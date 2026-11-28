@@ -165,7 +165,8 @@ jobs:
       issues: write
       pull-requests: write
       statuses: write
-    # 같은 저장소 상대 경로는 이 파일과 같은 커밋의 PR 원본을 부름(이슈·PR 원본 버전이 어긋나지 않음)
-    uses: ./.github/workflows/repo-rule-keeper.yml
+    # 다른 저장소가 호출할 때 ./ 경로는 호출한 저장소를 가리킬 수 있어 태그 경로로 부름
+    # 두 원본은 같은 v2 태그로 함께 이동하므로 버전이 어긋나는 구간은 태그 이동 순간뿐임
+    uses: BOAZ-website/engineering-playbook/.github/workflows/repo-rule-keeper.yml@v2
     with:
       pr: ${{ matrix.pr }}
