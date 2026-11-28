@@ -94,6 +94,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 태그 | engineering-playbook은 `v*` 태그 보호 룰셋을 둠(관리자만 태그 이동). design-system의 `v*` 태그 보호는 유지 |
 
 - 우회 사용 기준: 리뷰어가 응답할 수 없는데 머지를 미룰 수 없을 때(예: 규칙·자동화 자체를 고치는 PR, 시즌 일정상 급한 문서). 우회해 머지했으면 PR에 `우회 사유: <이유>` 댓글을 남기고, 리뷰어가 사후 리뷰함
+- fork PR은 받지 않음. 팀원은 저장소 브랜치로 PR을 올림. fork PR은 `GITHUB_TOKEN`이 읽기 전용이라 repo-rule-keeper가 커밋 상태를 기록하지 못해 필수 검사를 통과할 수 없음
 - 커밋 상태 이름: PR 대상이 저장소 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`. 예: `dev`가 기본인 저장소의 `main` 대상 릴리스·hotfix PR은 `repo-rule-keeper (main)`
 - backend-docs는 비공개라 무료 플랜에서 룰셋을 강제할 수 없어 표시만 함(리뷰어가 검사 상태를 확인하고 머지)
 - 저장소 CI 검사 이름은 잡 이름이므로 룰셋을 설정할 때 Actions 화면의 체크 이름으로 확인함
@@ -133,7 +134,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 브랜치·이슈·PR·리뷰는 engineering-playbook을 따른다.
 - 공통: conventions/issue-pr.md, conventions/git.md, conventions/code-review.md
 - 이 저장소의 차이: conventions/repos.md의 <저장소> 행
-- 이슈 생성: tools/new-issue.sh(필수 6값), PR은 Closes 1개
+- 이슈 생성: engineering-playbook 저장소의 tools/new-issue.sh(playbook을 클론해 실행, 필수 6값), PR은 Closes 1개
 - AI 도구 사용: conventions/ai-usage.md
 이 저장소 고유 규칙(여기에만 둠):
 - 커밋: <형식>, 훅 <있음/없음>
