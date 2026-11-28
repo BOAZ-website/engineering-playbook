@@ -118,8 +118,11 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 용도 | 한 저장소 안의 WBS Phase 단위로 한정. 스프린트·Epic 용도로 쓰지 않음(팀 Notion에서 관리, `process/dev-cycle.md`) |
 | 이름 | `Phase N 내용`. SRE처럼 에픽 단계가 있으면 `SRE P0 내용` 같은 기존 형식 허용 |
 | 생성·종료 | Phase를 시작할 때 그 Phase의 마일스톤과 이슈만 만들고, Phase가 끝나면 닫음. 만드는 사람은 그 저장소 담당(리드) 또는 PM |
+| 이슈 연결 | Phase를 시작할 때 리드 또는 PM이 그 Phase의 필수 WBS 이슈를 모두 마일스톤에 연결함. 착수 전에 만든 기존 이슈도 포함. 범위가 바뀌면 같은 날 연결을 고침 |
+| 종료 조건 | 닫기 전에 리드 또는 PM이 WBS 문서와 마일스톤 이슈 목록을 대조함. 끝나지 않은 항목은 다음 Phase 마일스톤으로 옮기고, 옮긴 항목과 이유를 닫는 마일스톤 설명에 적은 뒤 닫음 |
 | 사용 저장소 | product-infra, design-system만 씀(`conventions/repos.md`) |
 
+- 진행률(닫힌 이슈 수/전체)은 연결된 이슈만 셈. 필수 이슈가 빠지면 100%여도 Phase가 끝나지 않았을 수 있어 연결과 종료 대조를 담당에게 맡김
 - 이유: 마일스톤은 저장소 단위라 조직 공통 분류(Project, Priority, Type)로 쓸 수 없음. 한 저장소 안의 Phase 진행률(닫힌 이슈 수/전체)을 보는 용도로만 씀
 
 ## PR
