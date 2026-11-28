@@ -44,7 +44,7 @@ PM의 판단 기준: `org/pm-guide.md`
 |---|---|
 | 생성 담당 | GitHub 조직 소유자 |
 | 생성 시점 | 기수 시작 전 |
-| 부여·회수와 이전 기수 팀 정리 | `org/handover.md`의 "GitHub 팀 교체". 이전 기수 팀은 삭제하지 않고 Write로 조정해 기여할 수 있게 둠 |
+| 부여·회수와 이전 기수 팀 정리 | `org/handover.md`의 "GitHub 팀 교체". 현재 활동 기수 팀은 할당 저장소 Maintain, 이전 기수 팀은 삭제하지 않고 Write로 낮춤(`org/access.md` "팀별 저장소 권한") |
 
 | 기수 | 기수 팀 | PM 팀 |
 |---|---|---|
