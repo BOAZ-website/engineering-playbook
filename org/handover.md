@@ -81,16 +81,29 @@
 
 ## GitHub 팀 교체
 
-기수마다 GitHub 조직에 기수 팀(팀원 전체)과 PM 팀을 새로 만듦. 팀 이름 규칙: `org/roles-and-authority.md`의 "기수별 GitHub 팀"
+기수마다 GitHub 조직에 기수 팀과 PM 팀을 새로 만들고, 저장소 권한과 조직 Owner를 넘김. 팀 이름 규칙: `org/roles-and-authority.md`의 "기수별 GitHub 팀". 권한 기준: `org/access.md` "팀별 저장소 권한"
 
-| 순서 | 작업 | 담당 |
-|---|---|---|
-| A | 새 기수 팀 생성, 새 기수 팀원 전체 추가 (기수 시작 전). 27&28기부터 엔지니어는 팀 하나로 묶고 Product 저장소 전부와 engineering-playbook에 Maintain(`org/access.md` "팀별 저장소 권한") | GitHub 조직 소유자 |
-| B | 아래 "승인 팀 교체" 수행 | 아래 표 참조 |
-| B2 | 조직 Owner를 새 기수 PM 팀·PO로 교체(새 Owner 지정 → 확인 → 이전 Owner를 Member로)와 고정 팀 `master` 구성원을 새 기수 PO로 교체. Owner는 룰셋 우회, `master`는 호출 파일 code owner를 맡으므로 비워 두지 않음 | GitHub 조직 소유자 |
-| C | 이전 기수 팀 정리. 새 기수 팀 확인 후 처리하며, 이전 기수 팀의 저장소 권한 회수 포함 | GitHub 조직 소유자 |
+### 부여와 회수 절차
 
-- engineering-playbook 관리 주체는 기수 교체 때 새 기수의 PM 팀으로 넘어감. 관리 주체는 `main` 보호 규칙의 PM 예외 팀과 저장소 maintain 권한을 가진 팀. 이전 PM 팀은 새 팀 확인 후 제거함(아래 4~6단계)
+| 순서 | 시점 | 작업 | 담당 |
+|---|---|---|---|
+| 1 | 교체 4주 전 | 인수인계 이슈에 새 기수 팀 구성(PM 팀원, 엔지니어 팀원, 서비스운영팀장)을 적음 | 현 PM |
+| 2 | 교체 2주 전 | 새 기수 팀 생성: PM 팀(`n`th-PM), 엔지니어 팀(`n`th-engineer). 팀원 추가 | GitHub 조직 소유자 |
+| 3 | 교체 2주 전 | 새 팀에 저장소 권한 부여: PM 팀은 모든 저장소 Maintain, 엔지니어 팀은 Product 저장소 전부와 engineering-playbook Maintain | GitHub 조직 소유자 |
+| 4 | 교체 2주 전 | 새 PM 팀원을 조직 Owner로 지정(Organization role: Owner) | GitHub 조직 소유자 |
+| 5 | 교체 2주 전 | 고정 팀 `master` 구성원을 새 서비스운영팀장으로 교체(새 구성원 추가 → 확인 → 이전 구성원 제거). `master`는 repo-rule-keeper 호출 파일 code owner라 비워 두지 않음 | GitHub 조직 소유자 |
+| 6 | 교체 2주 전 | 아래 "승인 팀 교체" 수행(운영 배포 승인자) | 아래 표 참조 |
+| 7 | 교체 2주 전 | 리뷰어 지정 기준(PM 팀)을 새 팀으로 바꿈. 열린 PR의 리뷰 요청도 새 팀으로 옮김 | 신임 PM |
+| 8 | 교체일까지 | 새 팀원이 실제로 확인: PR 올리기·리뷰 승인(엔지니어), 우회 머지·룰셋 화면 접근(새 Owner), 호출 파일 PR 승인(`master`) | 신임 PM |
+| 9 | 교체일 | 이전 기수 팀의 저장소 권한을 Read로 낮춤(팀은 기록 보존용으로 남김) | GitHub 조직 소유자 |
+| 10 | 교체일 | 이전 기수 PM 팀원의 Owner 유지 여부를 정함. 유지하지 않으면 Member로 바꿈 | 신임 PM |
+| 11 | 교체일 | 팀이나 Owner로 받지 않은 개인 저장소 권한(Outside collaborator, 개인 추가 권한)을 점검하고 회수 | GitHub 조직 소유자 |
+| 12 | 교체 2주 후 | 결과(팀별 권한, Owner 명단 변경, 회수 일자)를 인수인계 이슈에 기록. 실명 명단은 팀 Notion | 신임 PM |
+
+- 새 권한을 먼저 주고 확인한 뒤 이전 권한을 낮춤. 순서를 바꾸면 리뷰·우회·배포 승인을 할 사람이 없는 기간이 생김
+- 조직 기본 권한은 Read이므로, 팀 권한을 주기 전에는 새 팀원이 push할 수 없음
+- 저장소 Admin은 Owner에게만 둠. 팀에 Admin을 주지 않음(룰셋과 운영 배포 승인 설정을 바꿀 수 있음)
+- 조직 Owner는 기수 PM 팀(1st-pm, 2nd-pmo, 3rd-PM, …) 구성원에게 줌. 이전 기수 PM의 Owner 유지 여부는 순서 10에서 정하며, 유지하면 Owner 명단과 사유를 팀 Notion에 적음
 
 ### 승인 팀 교체
 
@@ -99,12 +112,12 @@
 | 순서 | 작업 | 담당 |
 |---|---|---|
 | 1 | 새 기수 PM 팀(`n`th-PM) 생성, 신임 PM 추가 | GitHub 조직 소유자 |
-| 2 | 새 팀에 backend, frontend, frontend_admin, product-infra 읽기 권한 부여 | GitHub 조직 소유자 |
+| 2 | 새 팀 저장소 권한 확인(위 "부여와 회수 절차" 순서 3에서 Maintain을 줌. 승인자는 읽기 이상이면 됨) | GitHub 조직 소유자 |
 | 3 | 4개 저장소 `production` 환경 승인자에 새 팀 추가, Product 담당 승인자를 새 담당자로 교체 | 저장소 관리자 |
-| 4 | engineering-playbook `main` 보호 규칙의 PM 예외 팀을 새 팀으로 교체, 저장소 maintain 권한 부여 | GitHub 조직 소유자 |
+| 4 | 룰셋 우회는 조직 Owner가 맡으므로 위 "부여와 회수 절차" 순서 4의 Owner 지정으로 대신함 | GitHub 조직 소유자 |
 | 5 | 다음 운영 배포에서 신임 PM 또는 새 담당자가 승인할 수 있는지 확인 | 신임 PM |
 | 5-1 | (26&27기 → 27&28기 교체 때 한 번) 4개 저장소 `production` 환경의 관리자 우회 금지를 끔. 긴급 배포의 관리자 우회 규칙(`process/release.md` "운영 배포 승인") 적용 | 저장소 관리자 |
-| 6 | 이전 팀(PMO 또는 PM 팀)을 환경 승인자와 playbook 예외에서 제거 | GitHub 조직 소유자 |
+| 6 | 이전 팀(PMO 또는 PM 팀)을 환경 승인자에서 제거 | GitHub 조직 소유자 |
 
 - 새 팀을 먼저 추가하고 확인한 뒤 이전 팀을 제거함. 순서를 바꾸면 승인자가 없는 기간이 생김
 - 승인자는 저장소 읽기 권한 이상이 있어야 함

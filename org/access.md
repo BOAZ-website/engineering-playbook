@@ -41,7 +41,7 @@ PM 결정(2026-11-29). 설정 변경은 조직 소유자가 함
 |---|---|---|
 | 2단계 인증(2FA) | 조직 멤버 전원 필수. 켜면 2FA가 없는 멤버는 조직에서 빠지므로, 켜기 전에 전원이 2FA를 설정했는지 확인함 | 꺼짐 |
 | 멤버 기본 권한 | Read. 저장소 쓰기는 팀 단위로 줌(아래 "팀별 저장소 권한") | Read(2026-11-29 적용) |
-| 조직 소유자(Owner) | 기수의 PM 팀·PO만. 나머지 팀원은 Member(기본 권한 Write로 개발 작업은 그대로 함). Owner가 룰셋 우회 주체임(`conventions/repos.md` "룰셋 표준"). 시크릿·배포 설정이 필요한 담당은 해당 저장소 Admin 역할을 받음 | 1st-pm·2nd-pmo 팀원만 Owner(2026-11-29 적용) |
+| 조직 소유자(Owner) | 각 기수 PM 팀(1st-pm, 2nd-pmo, 3rd-PM, …) 구성원만. 나머지 팀원은 Member(팀 권한으로 개발 작업을 함). Owner가 룰셋 우회 주체임(`conventions/repos.md` "룰셋 표준"). 시크릿·배포 설정이 필요한 담당은 해당 저장소 Admin 역할을 받음 | 1st-pm·2nd-pmo 팀원만 Owner(2026-11-29 적용) |
 | 저장소 생성 | 조직 소유자만. 새 저장소는 `conventions/repos.md` "새 저장소 추가" 절차를 따름 | 조직 소유자만(2026-11-29 적용) |
 | 외부 협력자(outside collaborator) | PM 승인 후 추가. 기한(절대 날짜)을 정하고 기한 후 회수 | 0명 |
 
@@ -54,11 +54,12 @@ PM 결정(2026-11-29). 기본 권한이 Read이므로 쓰기는 아래 팀 권�
 | 기수 팀(26&27기: backend·frontend·infra·design 팀별) | 그 팀에 할당된 저장소 전부(engineering-playbook 포함) | Maintain |
 | 기수 엔지니어 팀(27&28기부터 하나로 묶음) | Product 저장소 전부와 engineering-playbook | Maintain. 엔지니어는 담당 영역을 고정하지 않음(README "팀 구성") |
 | 기수 PM 팀 | 모든 저장소 | Maintain. 리뷰어 승인이 룰셋 승인 수에 들어가려면 쓰기 권한이 필요함 |
-| 고정 팀 `master`(PO 1명) | 모든 저장소 | Write. repo-rule-keeper 호출 파일 code owner. PO가 부재하면 Owner가 룰셋 우회로 머지하고 사후 확인 |
-| 이전 기수 팀 | 그때 할당된 저장소 | 유지(기록 보존용) |
+| 고정 팀 `master`(서비스운영팀장 1명) | 모든 저장소 | Write. repo-rule-keeper 호출 파일 code owner. 부재하면 Owner가 룰셋 우회로 머지하고 사후 확인 |
+| 이전 기수 팀 | 그때 할당된 저장소 | Read(기록 보존용. 팀은 삭제하지 않음) |
 | 조직 Owner | 모든 저장소 | Admin(시크릿, 룰셋, 배포 환경 설정, 룰셋 우회) |
 
 - 저장소 Admin은 Owner에게만 둠. 저장소 Admin은 룰셋과 운영 배포 승인 설정을 바꿀 수 있어 Owner만 우회하는 설계를 무력화함
+- 기수 교체 때 부여·회수 순서: `org/handover.md` "GitHub 팀 교체"
 - 담당 저장소 할당은 PM이 기수 시작 때 정함. 다른 저장소 작업이 필요하면 PM에게 팀 권한 추가를 요청함(위 "요청과 부여 절차")
 - 기본 권한을 Read로 바꿀 때는 팀 권한을 먼저 준 뒤 바꿈(반대 순서면 그사이 push가 막힘)
 
