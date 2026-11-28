@@ -90,8 +90,8 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 필수 검사 | `repo-rule-keeper`(`main` 룰셋은 `repo-rule-keeper (main)`)와 저장소 CI 검사(위 "필수 CI 검사" 열) |
 | 필수 검사 출처 | GitHub Actions로 고정함. 아무나 커밋 상태를 써서 검사를 통과시키지 못하게 하기 위함 |
 | 머지 방식 | merge commit만 허용. squash·rebase는 저장소 설정에서 끔 |
-| 우회 | 고정 팀 `po`만 PR 머지 때 우회 가능(bypass mode: pull_request). 승인·필수 검사 없이 머지할 수 있으나 `main` 직접 push·강제 push·삭제는 그대로 막힘. 다른 팀·개인은 우회 없음. 팀 이름에 기수 번호를 넣지 않고, 기수가 바뀌면 구성원만 교체함(`org/handover.md` "GitHub 팀 교체") |
-| 워크플로 파일 리뷰 | `.github/workflows/` 변경은 code owner(`po` 팀) 승인 필수(룰셋 "Require review from Code Owners"). 저장소에 `.github/CODEOWNERS`를 두고 견본 `tools/templates/CODEOWNERS`의 줄을 넣음. 이유: 쓰기 권한자가 PR에서 호출 파일을 고쳐 검사를 건너뛰고 통과 상태를 만들 수 있음 |
+| 우회 | 조직 소유자(Owner)만 PR 머지 때 우회 가능(bypass actor: Organization admin, bypass mode: pull_request). 승인·필수 검사 없이 머지할 수 있으나 `main` 직접 push·강제 push·삭제는 그대로 막힘. Owner는 기수의 PM 팀·PO만 두고 나머지 팀원은 Member(`org/access.md` "GitHub 조직 설정"). 기수가 바뀌면 Owner를 교체함(`org/handover.md` "GitHub 팀 교체") |
+| 워크플로 파일 리뷰 | repo-rule-keeper 호출 파일 2개(`.github/workflows/repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`) 변경은 code owner(고정 팀 `po`) 승인 필수. 저장소 고유 CI·배포 워크플로는 일반 리뷰(룰셋 "Require review from Code Owners"). 저장소에 `.github/CODEOWNERS`를 두고 견본 `tools/templates/CODEOWNERS`의 줄을 넣음. 이유: 쓰기 권한자가 PR에서 호출 파일을 고쳐 검사를 건너뛰고 통과 상태를 만들 수 있음. `po`는 기수 번호 없는 고정 팀으로 기수마다 구성원만 바꿈 |
 | 태그 | engineering-playbook은 `v*` 태그 보호 룰셋을 둠(관리자만 태그 이동). design-system의 `v*` 태그 보호는 유지 |
 
 - 우회 사용 기준: 리뷰어가 응답할 수 없는데 머지를 미룰 수 없을 때(예: 규칙·자동화 자체를 고치는 PR, 시즌 일정상 급한 문서). 우회해 머지했으면 PR에 `우회 사유: <이유>` 댓글을 남기고, 리뷰어가 사후 리뷰함
