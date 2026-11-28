@@ -66,12 +66,23 @@ jobs:
               await github.rest.issues.addAssignees({ owner, repo, issue_number: n, assignees: [first.user.login] });
             }
 
-            // 정리가 끝난 뒤 다시 조회한 결과 하나로 검사 입력 전체를 만듦(두 조회 값을 섞으면 옛 본문으로 통과할 수 있음). updated_at은 판정 전 변경 확인 기준
+            // 정리가 끝난 뒤 다시 조회한 결과 하나로 검사 입력 전체를 만듦(두 조회 값을 섞으면 옛 본문으로 통과할 수 있음). fp는 판정 전 변경 확인 기준
             const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: n });
             if (pr.head.sha !== first.head.sha) { core.setFailed('검사 중 새 커밋이 올라옴, 새 실행이 검사함'); return; }
+            // 판정에 쓰는 입력만 모은 지문. updated_at은 봇 댓글·라벨처럼 재검사를 부르지 않는 변경에도 바뀌어 pending이 남으므로 쓰지 않음
+            const fpOf = async x => {
+              const ref = [...(x.body || '').replace(/<!--[\s\S]*?-->/g, '').matchAll(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi)];
+              const iss = ref.length === 1 && !ref[0][1] ? Number(ref[0][3]) : 0;
+              const cs = async num => (await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: num }))
+                .filter(c => c.user?.type !== 'Bot').map(c => c.body || '').filter(b => b.includes('사유:'));
+              const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: x.number });
+              return JSON.stringify([x.head.sha, x.base.ref, x.title, x.body || '', x.assignees.map(a => a.login).sort(),
+                x.requested_reviewers.map(u => u.login).sort(), x.requested_teams.map(t => t.slug).sort(), reviews.length,
+                await cs(x.number), iss ? [(await github.rest.issues.get({ owner, repo, issue_number: iss })).data.body || '', await cs(iss)] : null]);
+            };
             core.setOutput('ctx', ctxOf(pr));
             core.setOutput('pr', JSON.stringify({
-              number: n, sha: pr.head.sha, updatedAt: pr.updated_at, title: pr.title, body: pr.body || '', baseRef: pr.base.ref, headRef: pr.head.ref,
+              number: n, sha: pr.head.sha, fp: await fpOf(pr), title: pr.title, body: pr.body || '', baseRef: pr.base.ref, headRef: pr.head.ref,
               defaultBranch: pr.base.repo.default_branch, user: pr.user.login, assignees: pr.assignees.map(a => a.login), context: ctxOf(pr),
             }));
 
@@ -278,9 +289,20 @@ jobs:
               fails.push(needs[k]?.outputs?.fail || `${name} 잡 ${r || '결과 없음'}`);
             }
             const ok = fails.length === 0;
-            // 검사 중에 PR이 바뀌었으면(제목·본문 편집, 새 커밋 등) 오래된 결과로 최신 결과를 덮지 않음. 바뀐 이벤트의 새 실행이 기록함
+            // 판정에 쓰는 입력만 모은 지문. updated_at은 봇 댓글·라벨처럼 재검사를 부르지 않는 변경에도 바뀌어 pending이 남으므로 쓰지 않음
+            const fpOf = async x => {
+              const ref = [...(x.body || '').replace(/<!--[\s\S]*?-->/g, '').matchAll(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi)];
+              const iss = ref.length === 1 && !ref[0][1] ? Number(ref[0][3]) : 0;
+              const cs = async num => (await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: num }))
+                .filter(c => c.user?.type !== 'Bot').map(c => c.body || '').filter(b => b.includes('사유:'));
+              const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: x.number });
+              return JSON.stringify([x.head.sha, x.base.ref, x.title, x.body || '', x.assignees.map(a => a.login).sort(),
+                x.requested_reviewers.map(u => u.login).sort(), x.requested_teams.map(t => t.slug).sort(), reviews.length,
+                await cs(x.number), iss ? [(await github.rest.issues.get({ owner, repo, issue_number: iss })).data.body || '', await cs(iss)] : null]);
+            };
+            // 검사 중에 판정 입력(커밋, 대상, 제목·본문, 담당자·리뷰어, 사유 댓글, 연결 이슈)이 바뀌었으면 오래된 결과로 최신 결과를 덮지 않음. 바뀐 이벤트의 새 실행이 기록함
             const { data: now } = await github.rest.pulls.get({ owner, repo, pull_number: pr.number });
-            if (now.head.sha !== pr.sha || now.base.ref !== pr.baseRef || now.updated_at !== pr.updatedAt) {
+            if (await fpOf(now) !== pr.fp) {
               core.notice(`PR #${pr.number}이 검사 중에 바뀌어 상태를 기록하지 않음(새 실행이 기록)`);
             } else {
               await github.rest.repos.createCommitStatus({
