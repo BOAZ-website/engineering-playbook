@@ -122,7 +122,7 @@ BOAZ-website 조직의 저장소 8개 전부임. 앞의 5개는 Product, 나머�
 
 이 저장소는 누구나 볼 수 있습니다. 문서를 쓸 때 아래를 지킵니다.
 
-- 사람은 실명이나 계정명 대신 역할명(PM, Product Engineer)으로 적습니다.
+- 사람은 실명이나 계정명 대신 역할명(PM, Product Engineer)으로 적습니다. 예외: README 맨 위의 author 표기는 작성자 계정명을 그대로 둡니다.
 - 내부 링크(Notion, Google Drive, Figma, AWS 콘솔, Discord)를 적지 않습니다. "팀 Notion의 ○○ 페이지"처럼 이름으로만 가리킵니다.
 - 시크릿, 계정 ID, 자원 ID, IP, 호스트명을 적지 않습니다.
 
