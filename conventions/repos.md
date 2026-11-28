@@ -109,7 +109,10 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 
 - 공개 저장소 전부 secret scanning과 push protection을 켬(2026-11-29 현황: 7개 공개 저장소 모두 켜짐)
 - Actions `GITHUB_TOKEN` 기본 권한은 읽기 전용으로 둠. 쓰기가 필요한 워크플로는 파일의 `permissions:`에 직접 적음(2026-11-29 현황: 7개 공개 저장소 모두 읽기 전용)
-- Dependabot 보안 알림(alerts)은 켜고, 자동 보안 업데이트 PR은 켜지 않음. 알림은 담당 Product Engineer가 확인하고 필요하면 `[Chore]` 이슈를 만듦(2026-11-29 현황: 7개 공개 저장소 모두 알림 켜짐, 자동 PR 꺼짐)
+- Dependabot 보안 알림(alerts)은 켜고, 자동 보안 업데이트 PR은 켜지 않음(2026-11-29 현황: 7개 공개 저장소 모두 알림 켜짐, 자동 PR 꺼짐)
+  - Critical·High 알림: 다음 스프린트 안에 `[Chore]` 이슈로 고치거나, "영향 없음" 사유를 적고 알림을 닫음(dismiss)
+  - 그 밖의 알림: 스프린트 회고 때 한 번 훑음
+  - 확인 담당은 저장소 담당 팀, 누락 점검은 PM
 - 시크릿은 코드, 문서, PR, 이슈, AI 도구에 넣지 않음(`conventions/doc-writing.md`, `conventions/ai-usage.md`)
 
 ## 새 저장소 추가
@@ -128,6 +131,19 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 - [ ] AWS 배포가 필요하면 배포 롤 신뢰 조건을 `org/aws-access.md` 절차대로 설정함([org/aws-access.md](../org/aws-access.md))
 - [ ] 이 문서의 표에 저장소 행을 추가함
 - [ ] 워크스페이스 루트 `CLAUDE.md`의 저장소 표에 추가함
+
+## 저장소 보관
+
+- 임시 저장소는 만들 때 종료일(절대 날짜)을 이 문서의 표에 적음. 예: frontend_recruiting_admin(2026-12-25 뒤)
+- 보관(archive) 전 체크리스트
+
+- [ ] 열린 이슈·PR을 정리함(이관 또는 닫기)
+- [ ] 시크릿, 배포 자격, AWS 연결(배포 롤 신뢰 조건)을 회수함
+- [ ] 팀 권한을 정리함
+- [ ] README 저장소 표와 이 문서의 표에서 빼거나 "보관"으로 표시함
+- [ ] 조직 Project 보드의 열린 항목을 정리함
+
+- 보관 실행은 Owner
 
 ## 저장소 쪽 안내 문구 견본
 
