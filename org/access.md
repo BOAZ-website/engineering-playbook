@@ -40,12 +40,57 @@ PM 결정(2026-11-29). 설정 변경은 조직 소유자가 함
 | 항목 | 규칙 | 현황(2026-11-29) |
 |---|---|---|
 | 2단계 인증(2FA) | 조직 멤버 전원 필수. 켜면 2FA가 없는 멤버는 조직에서 빠지므로, 켜기 전에 전원이 2FA를 설정했는지 확인함 | 꺼짐 |
-| 멤버 기본 권한 | Read. 저장소 쓰기는 팀 단위로 줌(기수 팀에 저장소별 Write, playbook은 PM 팀 Maintain) | Write. 쓰기 권한이 기본 권한에서 나오고 있어 팀별 Write를 먼저 준 뒤 Read로 바꿈 |
+| 멤버 기본 권한 | Read. 저장소 쓰기는 팀 단위로 줌(아래 "팀별 저장소 권한") | Read(2026-11-29 적용) |
+| 조직 소유자(Owner) | 각 기수 PM 팀(1st-pm, 2nd-pmo, 3rd-PM, …) 구성원만. 나머지 팀원은 Member(팀 권한으로 개발 작업을 함). Owner가 룰셋 우회 주체임(`conventions/repos.md` "룰셋 표준"). 시크릿·배포 설정이 필요한 담당은 해당 저장소 Admin 역할을 받음 | 1st-pm·2nd-pmo 팀원만 Owner(2026-11-29 적용) |
 | 저장소 생성 | 조직 소유자만. 새 저장소는 `conventions/repos.md` "새 저장소 추가" 절차를 따름 | 조직 소유자만(2026-11-29 적용) |
 | 외부 협력자(outside collaborator) | PM 승인 후 추가. 기한(절대 날짜)을 정하고 기한 후 회수 | 0명 |
 
+### 팀별 저장소 권한
+
+PM 결정(2026-11-29). 기본 권한이 Read이므로 쓰기는 아래 팀 권한으로만 생김
+
+원칙
+
+| 구분 | 권한 | 이유 |
+|---|---|---|
+| 현재 활동 기수 팀(PM 팀, 엔지니어 팀, 디자인 팀) | 할당된 저장소 Maintain | 저장소를 관리하는 기수. 이슈·라벨·일부 설정까지 다룸 |
+| 이전 기수 팀 | 할당된 저장소 Write | 기여는 PR로 계속할 수 있게 둠. 관리는 현재 기수가 맡음 |
+| 조직 Owner(각 기수 PM 팀 구성원) | 모든 저장소 Admin | 시크릿, 룰셋, 배포 환경 설정, 룰셋 우회 |
+
+- 기수가 바뀌는 날 현재 기수 팀의 Maintain을 Write로 낮추고, 새 기수 팀에 Maintain을 줌(`org/handover.md` "GitHub 팀 교체" 순서 3, 9)
+- 이전 기수 팀은 삭제하지 않음. Read로 낮추면 fork PR밖에 남지 않는데, fork PR은 repo-rule-keeper가 상태를 기록하지 못해 머지할 수 없음
+- Write 권한자의 리뷰 승인도 룰셋 승인 수에 들어감. 리뷰어는 작성자가 현재 기수에서 지정함
+
+| 팀 | 저장소 | 권한 |
+|---|---|---|
+| 기수 팀(26&27기: backend·frontend·infra·design 팀별) | 그 팀에 할당된 저장소 전부(engineering-playbook 포함) | Maintain |
+| 기수 엔지니어 팀(27&28기부터 하나로 묶음) | Product 저장소 전부와 engineering-playbook | Maintain. 엔지니어는 담당 영역을 고정하지 않음(README "팀 구성") |
+| 기수 PM 팀 | 모든 저장소 | Maintain. 리뷰어 승인이 룰셋 승인 수에 들어가려면 쓰기 권한이 필요함 |
+| 고정 팀 `master`(서비스운영팀장 1명) | 모든 저장소 | Write. `.github/workflows/`와 `.github/CODEOWNERS`의 code owner. 부재하면 Owner가 룰셋 우회로 머지하고 사후 확인 |
+| 이전 기수 팀 | 그때 할당된 저장소 | Write(기여는 PR로 함. 저장소 관리 권한인 Maintain은 주지 않음. 팀은 삭제하지 않음) |
+| 조직 Owner | 모든 저장소 | Admin(시크릿, 룰셋, 배포 환경 설정, 룰셋 우회) |
+
+- 저장소 Admin은 Owner에게만 둠. 저장소 Admin은 룰셋과 운영 배포 승인 설정을 바꿀 수 있어 Owner만 우회하는 설계를 무력화함
+- 기수 교체 때 부여·회수 순서: `org/handover.md` "GitHub 팀 교체"
+- 담당 저장소 할당은 PM이 기수 시작 때 정함. 다른 저장소 작업이 필요하면 PM에게 팀 권한 추가를 요청함(위 "요청과 부여 절차")
+- 기본 권한을 Read로 바꿀 때는 팀 권한을 먼저 준 뒤 바꿈(반대 순서면 그사이 push가 막힘)
+
 - 근거: 기본 권한이 Write이면 새 멤버가 모든 저장소에 바로 쓸 수 있어 최소 권한 원칙과 맞지 않음. 2FA가 없으면 계정 하나가 털렸을 때 공개 저장소와 배포가 함께 위험해짐
 - Actions 기본 권한, Dependabot, secret scanning 같은 저장소 보안 설정은 `conventions/repos.md` "룰셋 표준"의 "보안 설정"
+
+### 점검
+
+Owner가 기수 교체 때와 스프린트 점검 때 확인함. `admin:org` 권한 필요(`gh auth refresh -h github.com -s admin:org`)
+
+```bash
+# 조직 기본 권한(read)과 Owner 수
+gh api orgs/BOAZ-website --jq .default_repository_permission
+gh api 'orgs/BOAZ-website/members?role=admin' --jq length
+# 개인 직접 권한(0건이어야 함)
+for r in $(gh api orgs/BOAZ-website/repos --paginate --jq '.[].name'); do echo "$r: $(gh api "repos/BOAZ-website/$r/collaborators?affiliation=direct" --jq '[.[].login]|join(",")')"; done
+# backend-docs main 커밋 중 PR과 연결되지 않은 것(Actions 봇 커밋 제외)
+for c in $(gh api 'repos/BOAZ-website/backend-docs/commits?sha=main&per_page=50' --jq '.[]|select(.author.login!="github-actions[bot]")|.sha'); do n=$(gh api repos/BOAZ-website/backend-docs/commits/$c/pulls --jq '[.[]|select(.merged_at)]|length'); [ "$n" = 0 ] && echo "PR 없음: $c"; done
+```
 
 ## 요청과 부여 절차
 

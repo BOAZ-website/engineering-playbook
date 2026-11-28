@@ -1,0 +1,4 @@
+# 워크플로 원본·호출 파일, 호출 견본, CODEOWNERS 변경은 master 팀(서비스운영팀장) 승인 필수(conventions/repos.md "룰셋 표준")
+/.github/workflows/ @BOAZ-website/master
+/tools/callers/ @BOAZ-website/master
+/.github/CODEOWNERS @BOAZ-website/master

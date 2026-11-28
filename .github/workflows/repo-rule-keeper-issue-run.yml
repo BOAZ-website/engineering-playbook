@@ -1,5 +1,5 @@
 # playbook 자신의 이슈·댓글 규칙 호출 파일(원본: repo-rule-keeper-issue.yml, 로컬 경로로 호출)
-name: "🛡️ repo-rule-keeper"
+name: "🛡️ repo-rule-keeper (Issue)"
 on:
   issues: { types: [opened, edited, labeled, unlabeled, assigned, unassigned] }
   issue_comment: { types: [created, edited, deleted] }

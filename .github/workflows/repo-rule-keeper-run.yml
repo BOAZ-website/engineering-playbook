@@ -1,5 +1,5 @@
 # playbook 자신의 PR 규칙 검사 호출 파일(원본: repo-rule-keeper.yml, 로컬 경로로 호출)
-name: "🛡️ repo-rule-keeper"
+name: "🛡️ repo-rule-keeper (PR)"
 on:
   pull_request: { types: [opened, edited, synchronize, reopened, ready_for_review, review_requested, review_request_removed, assigned, unassigned, labeled, unlabeled] }
   pull_request_review: { types: [submitted, dismissed] }

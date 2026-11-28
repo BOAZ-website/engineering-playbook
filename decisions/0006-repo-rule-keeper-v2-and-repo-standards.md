@@ -48,19 +48,24 @@
 | 날짜 | 커밋 | 확인한 시험 PR |
 |---|---|---|
 | 2026-11-29 | `472ea98` | playbook #57, #59 |
+| 2026-11-29 | `f3e56be`(이전 `472ea98`에서 이동. PR #65 recheck 경로, #67 pending 잔류, #69 이슈 실행 취소 수정) | playbook #67·#71 PR 검사 통과, 7개 저장소 PR 재검사 통과 |
 
 ### 3. 저장소 공통 표준
 
 - 머지 방식: 모든 저장소 merge commit만 허용, squash·rebase는 끔. 이유: 커밋마다 `type: 설명 (#이슈)`가 남고 `dev` → `main` 릴리스·hotfix 역머지에서 이력이 갈라지지 않음. PR을 작게(PR 하나 = 이슈 하나) 유지해 이력을 읽기 쉽게 함(`conventions/code-review.md`)
 - 릴리스 PR 승인 수: 일반 PR과 같이 1명
-- 룰셋 표준: 대상은 기본 브랜치(`dev`가 기본이면 `main`도). 삭제·강제 push 금지, PR 필수(승인 1, 새 커밋 시 이전 승인 무효화, 리뷰 대화 모두 해결), 필수 검사는 `repo-rule-keeper`(main 룰셋은 `repo-rule-keeper (main)`)와 저장소 CI 검사, 필수 검사 출처는 GitHub Actions로 고정, merge commit만 허용. playbook에는 `v*` 태그 보호 룰셋(관리자만 태그 이동). backend-docs는 비공개라 무료 플랜에서 강제할 수 없어 표시만 함(`conventions/repos.md` "룰셋 표준")
+- 룰셋 표준: 대상은 기본 브랜치(`dev`가 기본이면 `main`도). 삭제·강제 push 금지, PR 필수(승인 1, 새 커밋 시 이전 승인 무효화, 리뷰 대화 모두 해결), 필수 검사는 `repo-rule-keeper`(main 룰셋은 `repo-rule-keeper (main)`)와 저장소 CI 검사, 필수 검사 출처는 GitHub Actions로 고정, merge commit만 허용. playbook에는 `v*` 태그 보호 룰셋(조직 Owner만 태그 이동). backend-docs는 비공개라 무료 플랜에서 강제할 수 없어 표시만 함(`conventions/repos.md` "룰셋 표준")
 - 저장소 CI 필수 검사: backend `CI`, frontend `CI`, frontend_admin `build`·`format`·`lint`·`typecheck`, product-infra `CI`, design-system `CI`, backend-docs `Generated Files`, engineering-playbook 없음, frontend_recruiting_admin 없음(임시 저장소라 도입하지 않음). 실제 체크 이름은 잡 이름이라 룰셋 설정 시 Actions 화면의 체크 이름으로 확인함. Fix PR에는 재현 테스트나 확인 절차를 PR 본문에 적음
 - 비밀값: 공개 저장소 전부 secret scanning과 push protection을 켬. 시크릿은 코드, 문서, PR, 이슈, AI 도구에 넣지 않음
 - AI 도구: 책임은 PR 작성자, 직접 확인한 내용만 "확인"에 적음, 시크릿·개인정보·비공개 명세는 외부 AI 도구에 넣지 않음, AI로 이슈를 만들 때는 `tools/new-issue.sh`, 저장소 AI 지침 파일에 playbook 포인터를 둠(`conventions/ai-usage.md`)
 
-- 룰셋 우회(2026-11-29 추가, 이슈 #62): PO 팀(`2nd-po`)만 PR 머지 때 우회 가능. `main` 직접 push는 계속 금지. 우회하면 PR에 사유 댓글을 남기고 리뷰어가 사후 리뷰함. 이유: 리뷰어 3명이 모두 응답하지 못할 때 규칙·자동화 수정이 막히지 않게 하되, 우회 주체를 한 팀으로 좁히고 기록을 남김
+- 룰셋 우회(2026-11-29 추가, 이슈 #62, 아래 "우회 주체와 워크플로 code owner"에서 조직 Owner로 바뀜): PO 팀(`2nd-po`)만 PR 머지 때 우회 가능. `main` 직접 push는 계속 금지. 우회하면 PR에 사유 댓글을 남기고 리뷰어가 사후 리뷰함. 이유: 리뷰어 3명이 모두 응답하지 못할 때 규칙·자동화 수정이 막히지 않게 하되, 우회 주체를 한 팀으로 좁히고 기록을 남김
 
 - recheck 경로(2026-11-29 추가, 이슈 #64): 이슈용 원본의 "PR 재검사" 잡은 PR 원본을 `@v2` 태그 경로로 부름. `./` 상대 경로는 다른 저장소가 호출할 때 호출한 저장소를 가리킬 수 있기 때문. 두 원본이 같은 태그로 움직이므로 버전 차이는 태그 이동 순간뿐임. playbook 자체 시험은 로컬 호출 파일(`-run.yml`)로 함
+
+- 우회 주체와 워크플로 code owner(2026-11-29 추가, 이슈 #72): 룰셋 우회를 `2nd-po` 팀에서 조직 소유자(Owner)로 바꿈. Owner는 각 기수 PM 팀 구성원만 두고 나머지는 Member로 내림(조직 기본 권한 Write라 개발 작업 영향 없음). repo-rule-keeper 호출 파일 2개는 고정 팀 `master`의 code owner 승인을 필수로 함. 쓰기 권한자가 PR에서 호출 파일을 고쳐 검사를 건너뛰는 것을 막기 위함. 저장소 고유 CI·배포 워크플로까지 넣으면 엔지니어의 CI 수정이 PO 승인에 묶여 범위를 좁힘
+
+- 검사 신뢰 보강(2026-11-29 추가, Codex 검토): code owner 범위를 호출 파일 2개에서 `.github/workflows/` 전체와 `.github/CODEOWNERS`로 넓힘. 필수 검사는 이름과 GitHub Actions 출처만 확인하므로 다른 워크플로도 같은 출처로 통과 상태를 쓸 수 있고, CODEOWNERS를 보호하지 않으면 PR로 보호 줄을 지울 수 있음. 저장소 CI 수정도 서비스운영팀장 승인이 필요해짐(부재 시 Owner 우회). backend-docs는 무료 플랜이라 직접 push를 막을 수 없어 감지 워크플로와 점검으로 보완하고, 유료 플랜 전환은 별도 결정
 
 ## 근거
 
@@ -76,7 +81,7 @@
 | 저장소별 v2 호출 파일 PR 재작성(열린 PR 7개) | [담당 미정] | [담당 미정] | `conventions/repos.md` 표의 "repo-rule-keeper 적용"이 적용으로 바뀜 |
 | 저장소별 룰셋과 머지 방식 설정 | PM | [담당 미정] | `conventions/repos.md` "룰셋 표준"과 같음 |
 | 공개 저장소 secret scanning과 push protection 켜기 | PM | [담당 미정] | 모든 공개 저장소에서 켜짐 확인 |
-| playbook `v*` 태그 보호 룰셋 | PM | [담당 미정] | 관리자만 태그 이동 가능 |
+| playbook `v*` 태그 보호 룰셋 | PM | 2026-11-29(완료) | 조직 Owner만 태그 이동 가능 |
 
 - 되돌림 조건: 검사 오탐이 반복되거나 룰셋 필수 검사로 머지가 막히는 문제가 생기면 위 "되돌리기"를 따름
 - 이 결정은 `decisions/0004-issue-pr-check-automation.md`, `decisions/0005-title-type-unification.md`의 갱신 한 줄로 연결됨

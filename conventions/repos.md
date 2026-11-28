@@ -90,13 +90,18 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 필수 검사 | `repo-rule-keeper`(`main` 룰셋은 `repo-rule-keeper (main)`)와 저장소 CI 검사(위 "필수 CI 검사" 열) |
 | 필수 검사 출처 | GitHub Actions로 고정함. 아무나 커밋 상태를 써서 검사를 통과시키지 못하게 하기 위함 |
 | 머지 방식 | merge commit만 허용. squash·rebase는 저장소 설정에서 끔 |
-| 우회 | PO 팀(`2nd-po`)만 PR 머지 때 우회 가능(bypass mode: pull_request). 승인·필수 검사 없이 머지할 수 있으나 `main` 직접 push·강제 push·삭제는 그대로 막힘. 다른 팀·개인은 우회 없음. 기수가 바뀌면 그 기수의 PO 팀으로 바꿈 |
-| 태그 | engineering-playbook은 `v*` 태그 보호 룰셋을 둠(관리자만 태그 이동). design-system의 `v*` 태그 보호는 유지 |
+| 우회 | 조직 소유자(Owner)만 PR 머지 때 우회 가능(bypass actor: Organization admin, bypass mode: pull_request). 승인·필수 검사 없이 머지할 수 있으나 `main` 직접 push·강제 push·삭제는 그대로 막힘. Owner는 각 기수 PM 팀 구성원만 두고 나머지 팀원은 Member(`org/access.md` "GitHub 조직 설정"). 기수가 바뀌면 Owner를 교체함(`org/handover.md` "GitHub 팀 교체") |
+| 워크플로 파일 리뷰 | `.github/workflows/` 전체와 `.github/CODEOWNERS` 변경은 code owner(고정 팀 `master`, 서비스운영팀장) 승인 필수(룰셋 "Require review from Code Owners"). 저장소에 `.github/CODEOWNERS`를 두고 견본 `tools/templates/CODEOWNERS`의 줄을 넣음. 이유: 필수 검사는 이름과 출처(GitHub Actions)만 확인하므로, 쓰기 권한자가 PR에서 워크플로를 새로 넣거나 고치면 같은 출처로 `repo-rule-keeper` 통과 상태를 기록할 수 있음. CODEOWNERS 자체를 보호하지 않으면 PR로 보호 줄을 지울 수 있음. `master`는 기수 번호 없는 고정 팀으로 기수마다 구성원만 바꿈 |
+| 태그 | engineering-playbook은 `v*` 태그 보호 룰셋을 둠(조직 Owner만 태그 이동). design-system의 `v*` 태그 보호는 유지 |
 
 - 우회 사용 기준: 리뷰어가 응답할 수 없는데 머지를 미룰 수 없을 때(예: 규칙·자동화 자체를 고치는 PR, 시즌 일정상 급한 문서). 우회해 머지했으면 PR에 `우회 사유: <이유>` 댓글을 남기고, 리뷰어가 사후 리뷰함
 - fork PR은 받지 않음. 팀원은 저장소 브랜치로 PR을 올림. fork PR은 `GITHUB_TOKEN`이 읽기 전용이라 repo-rule-keeper가 커밋 상태를 기록하지 못해 필수 검사를 통과할 수 없음
 - 커밋 상태 이름: PR 대상이 저장소 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`. 예: `dev`가 기본인 저장소의 `main` 대상 릴리스·hotfix PR은 `repo-rule-keeper (main)`
-- backend-docs는 비공개라 무료 플랜에서 룰셋을 강제할 수 없어 표시만 함(리뷰어가 검사 상태를 확인하고 머지)
+- backend-docs는 비공개라 무료 플랜에서 룰셋·브랜치 보호를 강제할 수 없음. 쓰기 권한자는 `main`에 직접 push할 수 있으므로 아래로 보완함(완전한 차단은 유료 플랜 필요)
+  - `main` 직접 push 감지 워크플로(`direct-push-alert.yml`): PR 머지가 아닌 커밋이 `main`에 들어오면 이슈를 만들고 PM 팀을 호출함. Actions 봇의 자동 생성 커밋은 제외
+  - PM이 스프린트 점검 때 `main` 커밋 중 PR과 연결되지 않은 것을 확인함(`org/access.md` "점검")
+  - 직접 push가 확인되면 되돌리는 PR을 올리고 경위를 기록함
+- 저장소 CI 워크플로는 `statuses`·`checks` 쓰기 권한을 주지 않음(Actions 기본 권한 읽기 전용 유지). 쓰기가 필요한 것은 repo-rule-keeper 호출 파일뿐임
 - 저장소 CI 검사 이름은 잡 이름이므로 룰셋을 설정할 때 Actions 화면의 체크 이름으로 확인함
 - frontend_recruiting_admin은 임시 저장소라 CI 필수 검사를 도입하지 않음. engineering-playbook은 CI 검사가 없음
 
@@ -115,6 +120,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 - [ ] GitHub 기본 라벨을 지우고 작업 종류 라벨 9종을 이름·색·설명까지 같게 만듦(`conventions/issue-pr.md` "라벨")
 - [ ] 룰셋을 "룰셋 표준" 절대로 설정함(공개 저장소만. 필수 검사는 기본 브랜치 룰셋 `repo-rule-keeper`, `main` 룰셋 `repo-rule-keeper (main)`과 저장소 CI 검사)
 - [ ] 공개 저장소면 secret scanning과 push protection을 켬("룰셋 표준" 절의 "보안 설정"). Dependabot 알림을 켜고 Actions 기본 권한이 읽기 전용인지 확인함
+- [ ] `tools/templates/CODEOWNERS`의 줄을 `.github/CODEOWNERS`에 넣음(파일이 있으면 끝에 덧붙임). `master` 팀에 저장소 push 권한을 줌(code owner가 되려면 쓰기 권한 필요)
 - [ ] 저장소 설정에서 merge commit만 허용하고 squash·rebase는 끔
 - [ ] 저장소 설정 "Automatically delete head branches"를 켬(`conventions/git.md` "브랜치")
 - [ ] 커밋 훅을 설정하거나 커밋 형식을 이 문서의 표에 적음
