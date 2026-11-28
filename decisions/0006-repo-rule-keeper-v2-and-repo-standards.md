@@ -79,7 +79,7 @@
 | 저장소별 v2 호출 파일 PR 재작성(열린 PR 7개) | [담당 미정] | [담당 미정] | `conventions/repos.md` 표의 "repo-rule-keeper 적용"이 적용으로 바뀜 |
 | 저장소별 룰셋과 머지 방식 설정 | PM | [담당 미정] | `conventions/repos.md` "룰셋 표준"과 같음 |
 | 공개 저장소 secret scanning과 push protection 켜기 | PM | [담당 미정] | 모든 공개 저장소에서 켜짐 확인 |
-| playbook `v*` 태그 보호 룰셋 | PM | [담당 미정] | 관리자만 태그 이동 가능 |
+| playbook `v*` 태그 보호 룰셋 | PM | 2026-11-29(완료) | 조직 Owner만 태그 이동 가능 |
 
 - 되돌림 조건: 검사 오탐이 반복되거나 룰셋 필수 검사로 머지가 막히는 문제가 생기면 위 "되돌리기"를 따름
 - 이 결정은 `decisions/0004-issue-pr-check-automation.md`, `decisions/0005-title-type-unification.md`의 갱신 한 줄로 연결됨
