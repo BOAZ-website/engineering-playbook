@@ -66,7 +66,7 @@ PM 결정(2026-11-29). 기본 권한이 Read이므로 쓰기는 아래 팀 권�
 | 기수 팀(26&27기: backend·frontend·infra·design 팀별) | 그 팀에 할당된 저장소 전부(engineering-playbook 포함) | Maintain |
 | 기수 엔지니어 팀(27&28기부터 하나로 묶음) | Product 저장소 전부와 engineering-playbook | Maintain. 엔지니어는 담당 영역을 고정하지 않음(README "팀 구성") |
 | 기수 PM 팀 | 모든 저장소 | Maintain. 리뷰어 승인이 룰셋 승인 수에 들어가려면 쓰기 권한이 필요함 |
-| 고정 팀 `master`(서비스운영팀장 1명) | 모든 저장소 | Write. repo-rule-keeper 호출 파일 code owner. 부재하면 Owner가 룰셋 우회로 머지하고 사후 확인 |
+| 고정 팀 `master`(서비스운영팀장 1명) | 모든 저장소 | Write. `.github/workflows/`와 `.github/CODEOWNERS`의 code owner. 부재하면 Owner가 룰셋 우회로 머지하고 사후 확인 |
 | 이전 기수 팀 | 그때 할당된 저장소 | Write(기여는 PR로 함. 저장소 관리 권한인 Maintain은 주지 않음. 팀은 삭제하지 않음) |
 | 조직 Owner | 모든 저장소 | Admin(시크릿, 룰셋, 배포 환경 설정, 룰셋 우회) |
 
@@ -77,6 +77,20 @@ PM 결정(2026-11-29). 기본 권한이 Read이므로 쓰기는 아래 팀 권�
 
 - 근거: 기본 권한이 Write이면 새 멤버가 모든 저장소에 바로 쓸 수 있어 최소 권한 원칙과 맞지 않음. 2FA가 없으면 계정 하나가 털렸을 때 공개 저장소와 배포가 함께 위험해짐
 - Actions 기본 권한, Dependabot, secret scanning 같은 저장소 보안 설정은 `conventions/repos.md` "룰셋 표준"의 "보안 설정"
+
+### 점검
+
+Owner가 기수 교체 때와 스프린트 점검 때 확인함. `admin:org` 권한 필요(`gh auth refresh -h github.com -s admin:org`)
+
+```bash
+# 조직 기본 권한(read)과 Owner 수
+gh api orgs/BOAZ-website --jq .default_repository_permission
+gh api 'orgs/BOAZ-website/members?role=admin' --jq length
+# 개인 직접 권한(0건이어야 함)
+for r in $(gh api orgs/BOAZ-website/repos --paginate --jq '.[].name'); do echo "$r: $(gh api "repos/BOAZ-website/$r/collaborators?affiliation=direct" --jq '[.[].login]|join(",")')"; done
+# backend-docs main 커밋 중 PR과 연결되지 않은 것(Actions 봇 커밋 제외)
+for c in $(gh api 'repos/BOAZ-website/backend-docs/commits?sha=main&per_page=50' --jq '.[]|select(.author.login!="github-actions[bot]")|.sha'); do n=$(gh api repos/BOAZ-website/backend-docs/commits/$c/pulls --jq '[.[]|select(.merged_at)]|length'); [ "$n" = 0 ] && echo "PR 없음: $c"; done
+```
 
 ## 요청과 부여 절차
 
