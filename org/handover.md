@@ -85,7 +85,7 @@
 
 | 순서 | 작업 | 담당 |
 |---|---|---|
-| A | 새 기수 팀 생성, 새 기수 팀원 전체 추가 (기수 시작 전) | GitHub 조직 소유자 |
+| A | 새 기수 팀 생성, 새 기수 팀원 전체 추가 (기수 시작 전). 27&28기부터 엔지니어는 팀 하나로 묶고 Product 저장소 전부와 engineering-playbook에 Maintain(`org/access.md` "팀별 저장소 권한") | GitHub 조직 소유자 |
 | B | 아래 "승인 팀 교체" 수행 | 아래 표 참조 |
 | B2 | 조직 Owner를 새 기수 PM 팀·PO로 교체(새 Owner 지정 → 확인 → 이전 Owner를 Member로)와 고정 팀 `master` 구성원을 새 기수 PO로 교체. Owner는 룰셋 우회, `master`는 호출 파일 code owner를 맡으므로 비워 두지 않음 | GitHub 조직 소유자 |
 | C | 이전 기수 팀 정리. 새 기수 팀 확인 후 처리하며, 이전 기수 팀의 저장소 권한 회수 포함 | GitHub 조직 소유자 |
