@@ -68,6 +68,14 @@
 - 작업이 어느 구분인지 애매하면 승인 필요 작업으로 보고 PM에게 Ticket 생성과 승인을 요청함
 - 단순 작업은 Product Engineer가 Ticket을 만들고 담당으로 지정한 뒤 PM에게 알림
 
+운영진 요청 접수
+
+- 대상: 공고 수정, 데이터 정정, 계정 요청 등 장애가 아닌 운영 요청
+- 창구: 팀 메신저의 정해진 창구 하나로만 받음
+- 처리: PM이 1영업일 안에 Ticket을 만들거나 거절 사유를 답함. 우선순위는 `conventions/issue-pr.md` "분류 기준"
+- 운영 DB 직접 수정은 승인 필요 작업으로 다룸: PM 승인, 실행 전 백업 확인, 실행 기록
+- 장애 기준에 해당하면 `process/incident.md`
+
 생성부터 종료까지 흐름(개발 작업)
 
 1. GitHub 이슈를 먼저 만듦. 필수 6값, `tools/new-issue.sh`, 원천은 `conventions/issue-pr.md` "이슈"와 "분류 방식"([링크](../conventions/issue-pr.md))

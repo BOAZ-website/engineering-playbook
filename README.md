@@ -42,6 +42,9 @@ BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. �
 | 웹사이트, 관리자 페이지, 인프라, 디자인 시스템 작업을 처음 한다 | [products/website.md](products/website.md), [products/admin.md](products/admin.md), [products/infra.md](products/infra.md), [products/design-system.md](products/design-system.md) |
 | API 응답 형식, 인증, 배포 순서를 확인한다 | [contracts/api.md](contracts/api.md), [contracts/auth.md](contracts/auth.md), [contracts/release-order.md](contracts/release-order.md) |
 | 장애가 났다 | [process/incident.md](process/incident.md) |
+| 시크릿이 유출됐다 | [process/incident.md](process/incident.md) "시크릿 유출" |
+| 운영진이 공고 수정·데이터 정정 같은 요청을 했다 | [process/dev-cycle.md](process/dev-cycle.md) "운영진 요청 접수" |
+| 저장소를 보관(archive)한다 | [conventions/repos.md](conventions/repos.md) "저장소 보관" |
 | 모집 시즌을 준비한다 | [process/recruiting-season.md](process/recruiting-season.md) |
 | 권한을 요청한다(저장소, 조직, 시크릿 등) | [org/access.md](org/access.md) |
 | AWS 계정을 발급하거나 회수한다 | [org/aws-access.md](org/aws-access.md) |
