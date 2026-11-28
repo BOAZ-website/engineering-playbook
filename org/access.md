@@ -51,9 +51,7 @@ PM 결정(2026-11-29). 기본 권한이 Read이므로 쓰기는 아래 팀 권�
 
 | 팀 | 저장소 | 권한 |
 |---|---|---|
-| 기수 엔지니어 팀(backend·frontend·infra) | 그 팀의 담당 저장소 | Maintain |
-| 기수 디자인 팀 | design-system | Maintain |
-| 기수 엔지니어 팀 | engineering-playbook | Write(회고 개선 항목 등 규칙 PR) |
+| 기수 팀(엔지니어·디자인) | 그 팀에 할당된 저장소 전부(engineering-playbook 포함) | Maintain |
 | 기수 PM 팀 | 모든 저장소 | Maintain. 리뷰어 승인이 룰셋 승인 수에 들어가려면 쓰기 권한이 필요함 |
 | 고정 팀 `master`(PO 1명) | 모든 저장소 | Write. repo-rule-keeper 호출 파일 code owner. PO가 부재하면 Owner가 룰셋 우회로 머지하고 사후 확인 |
 | 이전 기수 팀 | 그때 할당된 저장소 | 유지(기록 보존용) |
