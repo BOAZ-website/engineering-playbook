@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-11-27
+> 최종 검토일: 2026-11-29
 > 적용 범위: backend, frontend, frontend_admin, product-infra
 > 상태: 확정
 
@@ -15,6 +15,8 @@
 | 4 | 머지. 이후 저장소별 배포 자동 실행 | Product Engineer |
 | 5 | 배포 결과 확인 | Product Engineer |
 
+- 1단계 조건: 릴리스할 변경이 QA 대상이면 `process/dev-cycle.md` "큰 작업의 완료 QA"를 통과해야 함
+- QA 결과 위치: 상위 GitHub 이슈 댓글. 2단계 PR의 검증 결과와 운영 배포 승인 요청에 그 링크를 적음
 - 리뷰어 수: `conventions/code-review.md`
 - PR 제목 형식: `[Release] 내용`(`conventions/git.md`)
 - 릴리스 PR에는 DB 백필 기록(아래 참조)이 있으면 포함
@@ -152,6 +154,7 @@
 | 시기 | 모집 시즌 전환 금지 기간이 아님. 금지 기간에는 hotfix만 승인 |
 | DB 스키마 변경 | 포함 시 RDS 유지보수·백업 시간대를 피함(위 "DB 스키마 변경") |
 | 인프라 | product-infra는 plan 결과에 보호 자원 삭제·교체(`delete`/`replace`)가 없음. 있으면 `products/infra.md` 절차를 따름 |
+| QA | QA 대상 릴리스(`process/dev-cycle.md` "큰 작업의 완료 QA")는 승인 요청에 QA 결과 링크가 있고 출시 차단 결함이 0건. 없으면 승인하지 않음 |
 | 롤백 방법 | DB 스키마 변경 PR과 인프라 변경 PR은 승인 요청에 롤백 방법이 적혀 있어야 함. 없으면 승인하지 않음 |
 
 - 하나라도 충족하지 않으면 Reject를 누르고 코멘트에 사유를 적음. Reject하면 워크플로가 실패 처리됨
