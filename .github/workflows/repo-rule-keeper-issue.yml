@@ -126,7 +126,8 @@ jobs:
 
   find-pr:
     name: 연결 PR 찾기
-    if: github.event_name == 'issue_comment' || (github.event_name == 'issues' && github.event.action == 'edited')
+    # 이슈 이벤트 전체에서 실행. 대기 중인 edited 실행이 labeled 등 뒤 실행에 밀려 취소돼도 재검사가 빠지지 않게 함
+    if: github.event_name == 'issue_comment' || (github.event_name == 'issues' && !github.event.issue.pull_request)
     runs-on: ubuntu-latest
     outputs:
       prs: ${{ steps.find.outputs.prs }}
