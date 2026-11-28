@@ -28,16 +28,16 @@
 
 ### 템플릿·검사·룰셋·AI 지침 파일
 
-| 저장소 | 절차 전용 이슈 템플릿 | repo-rule-keeper 적용 | 룰셋 | 필수 CI 검사 | AI 지침 파일 |
-|---|---|---|---|---|---|
-| backend | 없음(`feature_request.md`는 `task.yml`로 대체 예정) | 미적용(PR #260 열림, 옛 방식) | 없음 | `CI` | `AGENTS.md`(`CLAUDE.md`는 `@AGENTS.md`) |
-| frontend | 없음 | 미적용(PR #211 열림, 옛 방식) | `dev` 룰셋 비활성 | `CI` | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) |
-| frontend_admin | 없음 | 미적용(PR #102 열림, 옛 방식) | 없음 | `build`, `format`, `lint`, `typecheck` | `CLAUDE.md`, `CONTRIBUTING.md` |
-| frontend_recruiting_admin(임시 저장소: 28기 서류 평가 기간(~2026-12-25)만 쓰고 끝나면 보관(archive)) | 없음(템플릿 없음) | 미적용(PR #7 열림, 옛 방식) | 없음 | 없음(임시 저장소라 도입하지 않음) | 없음 |
-| product-infra | 없음 | 미적용(PR #140 열림, 옛 방식) | 없음 | `CI` | `CLAUDE.md` |
-| backend-docs(비공개) | `docs_task.md`(유지) | 미적용(PR #27 열림, 옛 방식) | 없음(무료 플랜 비공개라 강제할 수 없어 표시만 함) | `Generated Files` | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) |
-| engineering-playbook | `recruiting-season.md`(유지) | 적용(로컬 호출 `repo-rule-keeper-run`, `repo-rule-keeper-issue-run`) | `main` 보호(2026-11-28 작업 중 일시 비활성) | 없음 | 없음 |
-| design-system | 없음 | 미적용(PR #100 열림, 옛 방식) | `v*` 태그 보호만 | `CI` | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` |
+| 저장소 | 절차 전용 이슈 템플릿 | repo-rule-keeper 적용 | 룰셋 | 필수 CI 검사 | AI 지침 파일 | 마일스톤 |
+|---|---|---|---|---|---|---|
+| backend | 없음(`feature_request.md`는 `task.yml`로 대체 예정) | 미적용(PR #260 열림, 옛 방식) | 없음 | `CI` | `AGENTS.md`(`CLAUDE.md`는 `@AGENTS.md`) | 사용 안 함 |
+| frontend | 없음 | 미적용(PR #211 열림, 옛 방식) | `dev` 룰셋 비활성 | `CI` | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
+| frontend_admin | 없음 | 미적용(PR #102 열림, 옛 방식) | 없음 | `build`, `format`, `lint`, `typecheck` | `CLAUDE.md`, `CONTRIBUTING.md` | 사용 안 함 |
+| frontend_recruiting_admin(임시 저장소: 28기 서류 평가 기간(~2026-12-25)만 쓰고 끝나면 보관(archive)) | 없음(템플릿 없음) | 미적용(PR #7 열림, 옛 방식) | 없음 | 없음(임시 저장소라 도입하지 않음) | 없음 | 사용 안 함 |
+| product-infra | 없음 | 미적용(PR #140 열림, 옛 방식) | 없음 | `CI` | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
+| backend-docs(비공개) | `docs_task.md`(유지) | 미적용(PR #27 열림, 옛 방식) | 없음(무료 플랜 비공개라 강제할 수 없어 표시만 함) | `Generated Files` | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
+| engineering-playbook | `recruiting-season.md`(유지) | 적용(로컬 호출 `repo-rule-keeper-run`, `repo-rule-keeper-issue-run`) | `main` 보호(2026-11-28 작업 중 일시 비활성) | 없음 | 없음 | 사용 안 함 |
+| design-system | 없음 | 미적용(PR #100 열림, 옛 방식) | `v*` 태그 보호만 | `CI` | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |
 
 - 열린 PR 7개(backend #260, frontend #211, frontend_admin #102, frontend_recruiting_admin #7, product-infra #140, backend-docs #27, design-system #100)는 옛 issue-check 방식이라 v2 호출 파일로 다시 만들 예정임
 - "필수 CI 검사"의 값은 워크플로 잡 이름임. 룰셋에 지정할 때는 저장소 Actions 화면에 보이는 체크 이름으로 확인함(워크플로 이름과 잡 이름이 합쳐져 보일 수 있음)
