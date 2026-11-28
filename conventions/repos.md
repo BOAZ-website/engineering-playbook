@@ -91,7 +91,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 필수 검사 출처 | GitHub Actions로 고정함. 아무나 커밋 상태를 써서 검사를 통과시키지 못하게 하기 위함 |
 | 머지 방식 | merge commit만 허용. squash·rebase는 저장소 설정에서 끔 |
 | 우회 | 조직 소유자(Owner)만 PR 머지 때 우회 가능(bypass actor: Organization admin, bypass mode: pull_request). 승인·필수 검사 없이 머지할 수 있으나 `main` 직접 push·강제 push·삭제는 그대로 막힘. Owner는 기수의 PM 팀·PO만 두고 나머지 팀원은 Member(`org/access.md` "GitHub 조직 설정"). 기수가 바뀌면 Owner를 교체함(`org/handover.md` "GitHub 팀 교체") |
-| 워크플로 파일 리뷰 | repo-rule-keeper 호출 파일 2개(`.github/workflows/repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`) 변경은 code owner(고정 팀 `po`) 승인 필수. 저장소 고유 CI·배포 워크플로는 일반 리뷰(룰셋 "Require review from Code Owners"). 저장소에 `.github/CODEOWNERS`를 두고 견본 `tools/templates/CODEOWNERS`의 줄을 넣음. 이유: 쓰기 권한자가 PR에서 호출 파일을 고쳐 검사를 건너뛰고 통과 상태를 만들 수 있음. `po`는 기수 번호 없는 고정 팀으로 기수마다 구성원만 바꿈 |
+| 워크플로 파일 리뷰 | repo-rule-keeper 호출 파일 2개(`.github/workflows/repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`) 변경은 code owner(고정 팀 `master`) 승인 필수. 저장소 고유 CI·배포 워크플로는 일반 리뷰(룰셋 "Require review from Code Owners"). 저장소에 `.github/CODEOWNERS`를 두고 견본 `tools/templates/CODEOWNERS`의 줄을 넣음. 이유: 쓰기 권한자가 PR에서 호출 파일을 고쳐 검사를 건너뛰고 통과 상태를 만들 수 있음. `master`는 기수 번호 없는 고정 팀으로 기수마다 구성원만 바꿈 |
 | 태그 | engineering-playbook은 `v*` 태그 보호 룰셋을 둠(관리자만 태그 이동). design-system의 `v*` 태그 보호는 유지 |
 
 - 우회 사용 기준: 리뷰어가 응답할 수 없는데 머지를 미룰 수 없을 때(예: 규칙·자동화 자체를 고치는 PR, 시즌 일정상 급한 문서). 우회해 머지했으면 PR에 `우회 사유: <이유>` 댓글을 남기고, 리뷰어가 사후 리뷰함
@@ -116,7 +116,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 - [ ] GitHub 기본 라벨을 지우고 작업 종류 라벨 9종을 이름·색·설명까지 같게 만듦(`conventions/issue-pr.md` "라벨")
 - [ ] 룰셋을 "룰셋 표준" 절대로 설정함(공개 저장소만. 필수 검사는 기본 브랜치 룰셋 `repo-rule-keeper`, `main` 룰셋 `repo-rule-keeper (main)`과 저장소 CI 검사)
 - [ ] 공개 저장소면 secret scanning과 push protection을 켬("룰셋 표준" 절의 "보안 설정"). Dependabot 알림을 켜고 Actions 기본 권한이 읽기 전용인지 확인함
-- [ ] `tools/templates/CODEOWNERS`의 줄을 `.github/CODEOWNERS`에 넣음(파일이 있으면 끝에 덧붙임). `po` 팀에 저장소 push 권한을 줌(code owner가 되려면 쓰기 권한 필요)
+- [ ] `tools/templates/CODEOWNERS`의 줄을 `.github/CODEOWNERS`에 넣음(파일이 있으면 끝에 덧붙임). `master` 팀에 저장소 push 권한을 줌(code owner가 되려면 쓰기 권한 필요)
 - [ ] 저장소 설정에서 merge commit만 허용하고 squash·rebase는 끔
 - [ ] 저장소 설정 "Automatically delete head branches"를 켬(`conventions/git.md` "브랜치")
 - [ ] 커밋 훅을 설정하거나 커밋 형식을 이 문서의 표에 적음

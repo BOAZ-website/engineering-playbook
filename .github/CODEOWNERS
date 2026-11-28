@@ -1,3 +1,3 @@
-# 워크플로 원본·호출 파일과 호출 견본 변경은 PO 팀 승인 필수(conventions/repos.md "룰셋 표준")
-/.github/workflows/ @BOAZ-website/po
-/tools/callers/ @BOAZ-website/po
+# 워크플로 원본·호출 파일과 호출 견본 변경은 master 팀(PM·PO) 승인 필수(conventions/repos.md "룰셋 표준")
+/.github/workflows/ @BOAZ-website/master
+/tools/callers/ @BOAZ-website/master
