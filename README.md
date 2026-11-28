@@ -1,6 +1,6 @@
 # engineering-playbook
 
-> 2026-11-28 개편(최종 검토일 2026-11-29), 2026-11-24 기준 1.0 Ver.  
+> 최종 갱신: 2026-11-29  
 > author: @daehyun-bigbread
 
 BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. 브랜치를 어떻게 만들고, PR을 어떻게 올리고, 누가 무엇을 결정하고, 운영에 어떻게 배포하는지를 한곳에서 찾을 수 있습니다.
@@ -141,6 +141,4 @@ BOAZ-website 조직의 저장소 8개 전부임. 앞의 5개는 Product, 나머�
 
 모든 문서는 6개월마다, 기수가 바뀌기 전에 한 번씩 검토합니다.
 
-## 문서 상태
-
-2026-11-25 기준으로 관리자 페이지 문서를 뺀 모든 문서가 확정 상태입니다. 확정 문서는 27&28기부터 팀이 지켜야 하는 규칙입니다. 관리자 페이지 문서는 백엔드 연동이 시작되면 확정합니다. 2026-11-27에 추가한 [process/recruiting-season.md](process/recruiting-season.md)와 [decisions/0003](decisions/0003-recruiting-season-roles-and-checklist.md)은 같은 날 채택되어 확정 상태입니다. 체크리스트의 `(초기 기준)` 수치는 매 시즌 회고에서 실측값으로 고칩니다. 2026-11-28에 추가한 [org/aws-access.md](org/aws-access.md)도 확정 상태입니다. 각 문서 맨 위에 담당 역할, 최종 검토일, 적용 범위, 상태가 적혀 있습니다. 통일 기준을 각 저장소에 실제로 적용하는 현황과 일정은 [conventions/repos.md](conventions/repos.md)에 있습니다.
+README에는 문서별 상태나 현황 서술을 넣지 않고 갱신 날짜만 적습니다. 문서별 상태는 각 문서 머리말(담당 역할, 최종 검토일, 적용 범위, 상태)에 둡니다. 저장소별 적용 현황과 일정은 [conventions/repos.md](conventions/repos.md)에 있습니다.

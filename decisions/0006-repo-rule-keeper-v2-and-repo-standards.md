@@ -67,6 +67,8 @@
 
 - 검사 신뢰 보강(2026-11-29 추가, Codex 검토): code owner 범위를 호출 파일 2개에서 `.github/workflows/` 전체와 `.github/CODEOWNERS`로 넓힘. 필수 검사는 이름과 GitHub Actions 출처만 확인하므로 다른 워크플로도 같은 출처로 통과 상태를 쓸 수 있고, CODEOWNERS를 보호하지 않으면 PR로 보호 줄을 지울 수 있음. 저장소 CI 수정도 서비스운영팀장 승인이 필요해짐(부재 시 Owner 우회). backend-docs는 무료 플랜이라 직접 push를 막을 수 없어 감지 워크플로와 점검으로 보완하고, 유료 플랜 전환은 별도 결정
 
+- 마일스톤(2026-11-29 추가, PM 결정): 선택 항목으로, 한 저장소 안의 WBS Phase 진행률을 보는 용도로만 씀(product-infra, design-system). 저장소 단위라 조직 공통 분류로 쓸 수 없고, 스프린트·Epic은 팀 Notion에서 관리함. 규칙은 `conventions/issue-pr.md` "마일스톤"
+
 ## 근거
 
 - 잡을 나누면 PR 검사 목록에서 위반 규칙이 바로 보이고, 대상 브랜치별 상태 이름으로 같은 커밋의 `main`·`dev` PR 결과가 섞이지 않음

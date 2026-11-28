@@ -108,6 +108,20 @@ Project 값 판정 기준(위에서부터 먼저 맞는 것)
 - 이슈를 대신 만들어 준 경우(예: 회의 결정을 PM이 이슈로 옮김)에도 만든 사람을 먼저 지정하고, 작업자가 정해지면 작업자를 추가함
 - 장애 대응 예외: 운영 장애로 바로 고쳐야 하면 이슈 없이 hotfix PR을 먼저 올리고 머지할 수 있음. 복구 뒤 24시간 안에 이슈(`[Hotfix]`, Type Bug, Priority Urgent, Project SRE & 장애 대응 또는 해당 제품)를 만들어 PR 링크를 적고 닫음. 장애 절차는 `process/incident.md`
 
+### 마일스톤
+
+PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`)
+
+| 항목 | 규칙 |
+|---|---|
+| 필수 여부 | 선택 항목. 이슈 필수 6값에 넣지 않음 |
+| 용도 | 한 저장소 안의 WBS Phase 단위로 한정. 스프린트·Epic 용도로 쓰지 않음(팀 Notion에서 관리, `process/dev-cycle.md`) |
+| 이름 | `Phase N 내용`. SRE처럼 에픽 단계가 있으면 `SRE P0 내용` 같은 기존 형식 허용 |
+| 생성·종료 | Phase를 시작할 때 그 Phase의 마일스톤과 이슈만 만들고, Phase가 끝나면 닫음. 만드는 사람은 그 저장소 담당(리드) 또는 PM |
+| 사용 저장소 | product-infra, design-system만 씀(`conventions/repos.md`) |
+
+- 이유: 마일스톤은 저장소 단위라 조직 공통 분류(Project, Priority, Type)로 쓸 수 없음. 한 저장소 안의 Phase 진행률(닫힌 이슈 수/전체)을 보는 용도로만 씀
+
 ## PR
 
 | 항목 | 규칙 |
