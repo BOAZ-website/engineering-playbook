@@ -34,6 +34,7 @@ BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. �
 | 저장소마다 다른 값: 기본 브랜치, 커밋 형식, 검사 적용 현황, 새 저장소 추가 | [conventions/repos.md](conventions/repos.md) |
 | 팀에 처음 합류했다 | 아래 "처음 읽는 순서" |
 | 티켓을 만들고 진행 상태를 남긴다 | [process/dev-cycle.md](process/dev-cycle.md) |
+| 스프린트 회고·재계획, 개발 계획서, 큰 작업 QA | [process/dev-cycle.md](process/dev-cycle.md) |
 | 운영에 배포하거나 급한 수정(hotfix)을 한다 | [process/release.md](process/release.md) |
 | 누가 결정하는지, 어떤 권한이 필요한지 알고 싶다 | [org/roles-and-authority.md](org/roles-and-authority.md) |
 | PM으로서 우선순위·결정·보고를 판단한다 | [org/pm-guide.md](org/pm-guide.md) |
