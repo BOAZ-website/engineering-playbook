@@ -44,8 +44,10 @@ jobs:
             core.setOutput('sha', first.head.sha);
             core.setOutput('ctx', ctxOf(first));
 
+            // 닫힌 PR은 상태를 쓰지 않음. 같은 커밋을 쓰는 열린 PR의 결과를 덮지 않기 위함(닫힌 PR에 댓글이 달려 재검사가 와도 마찬가지)
+            core.setOutput('open', first.state === 'open' ? '1' : '');
             // 커밋 상태를 먼저 pending으로 기록(최종 판정이 덮어씀)
-            await github.rest.repos.createCommitStatus({
+            if (first.state === 'open') await github.rest.repos.createCommitStatus({
               owner, repo, sha: first.head.sha, context: ctxOf(first), state: 'pending', description: '검사 중',
               target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`,
             });
@@ -72,13 +74,14 @@ jobs:
             // 판정에 쓰는 입력만 모은 지문. updated_at은 봇 댓글·라벨처럼 재검사를 부르지 않는 변경에도 바뀌어 pending이 남으므로 쓰지 않음
             const fpOf = async x => {
               const ref = [...(x.body || '').replace(/<!--[\s\S]*?-->/g, '').matchAll(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi)];
-              const iss = ref.length === 1 && !ref[0][1] ? Number(ref[0][3]) : 0;
-              const cs = async num => (await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: num }))
+              const iss = ref.length === 1 && (!(ref[0][1] || ref[0][2]) || `${ref[0][1]}/${ref[0][2]}`.toLowerCase() === `${owner}/${repo}`.toLowerCase()) ? Number(ref[0][3]) : 0;
+              const cs = async num => (await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: num }).catch(e => { if (e.status === 404) return []; throw e; }))
                 .filter(c => c.user?.type !== 'Bot').map(c => c.body || '').filter(b => b.includes('사유:'));
               const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: x.number });
               return JSON.stringify([x.head.sha, x.base.ref, x.title, x.body || '', x.assignees.map(a => a.login).sort(),
                 x.requested_reviewers.map(u => u.login).sort(), x.requested_teams.map(t => t.slug).sort(), reviews.length,
-                await cs(x.number), iss ? [(await github.rest.issues.get({ owner, repo, issue_number: iss })).data.body || '', await cs(iss)] : null]);
+                await cs(x.number), iss ? [(await github.rest.issues.get({ owner, repo, issue_number: iss })
+                  .catch(e => { if (e.status === 404) return { data: {} }; throw e; })).data.body || '', await cs(iss)] : null]);
             };
             core.setOutput('ctx', ctxOf(pr));
             core.setOutput('pr', JSON.stringify({
@@ -151,15 +154,21 @@ jobs:
             const body = pr.body.replace(/<!--[\s\S]*?-->/g, '');
             const CLOSES = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi;
             const closes = [...body.matchAll(CLOSES)];
-            const exempt = /^\[(Release|Hotfix)\]/i.test(pr.title) || pr.baseRef !== pr.defaultBranch;
+            // 면제는 제목이 아니라 브랜치로 판정: 기본 브랜치가 아닌 대상, 또는 소스가 dev(릴리스)·hotfix/*(대상 브랜치 잡과 같은 기준)
+            const exempt = pr.baseRef !== pr.defaultBranch || pr.headRef === 'dev' || /^hotfix\//i.test(pr.headRef);
             const fails = [];
             if (exempt ? closes.length > 1 : closes.length !== 1) {
-              fails.push(exempt ? 'Closes 이슈는 0~1개' : 'Closes 이슈 1개 필요');
+              fails.push(exempt ? `Closes 이슈는 0~1개(현재 ${closes.length}개)` : closes.length ? `Closes 이슈는 정확히 1개(현재 ${closes.length}개)` : 'Closes 이슈 1개 필요');
             }
             // 같은 저장소 이슈만 허용(owner/repo#n 형식이 현재 저장소가 아니면 실패)
             const { owner, repo } = context.repo;
-            if (closes.some(([, o, r]) => (o || r) && `${o}/${r}`.toLowerCase() !== `${owner}/${repo}`.toLowerCase())) {
-              fails.push('Closes는 같은 저장소 이슈만');
+            const same = ([, o, r]) => !(o || r) || `${o}/${r}`.toLowerCase() === `${owner}/${repo}`.toLowerCase();
+            if (!closes.every(same)) fails.push('Closes는 같은 저장소 이슈만');
+            // Closes 번호가 실제 이슈인지 확인(PR 번호나 없는 번호면 실패)
+            for (const num of new Set(closes.filter(same).map(m => Number(m[3])))) {
+              const issue = await github.rest.issues.get({ owner, repo, issue_number: num }).then(r => r.data, e => { if (e.status === 404) return null; throw e; });
+              if (!issue) fails.push(`Closes 이슈 #${num} 없음`);
+              else if (issue.pull_request) fails.push(`Closes는 이슈 번호만(#${num}은 PR)`);
             }
             const msg = fails.join(', ');
             core.setOutput('fail', msg);
@@ -220,28 +229,66 @@ jobs:
             const norm = s => s.replace(/[`*_]/g, '').replace(/\s+/g, ' ').trim();
             const items = b => (b || '').replace(/<!--[\s\S]*?-->/g, '').replace(/```[\s\S]*?```/g, '').split('\n').map(l => l.match(/^\s*[-*] \[ \]\s+(\S.*)$/)).filter(Boolean).map(m => norm(m[1]));
             const reasons = cs => cs.filter(c => c.user?.type !== 'Bot').flatMap(c => (c.body || '').split('\n')).map(norm).filter(l => l.startsWith('사유:'));
-            const uncovered = (its, rs) => its.filter(i => !rs.some(r => r.includes(i.slice(0, 30))));
-            const comments = (o, r, num) => github.paginate(github.rest.issues.listComments, { owner: o, repo: r, issue_number: num });
+            // 사유 줄은 "사유: <항목 앞부분> / <이유>". 항목 앞부분(30자)이 있고, 그 뒤의 마지막 " / " 다음 이유가 비어 있지 않아야 인정함
+            // 항목 문구 안의 "/"(예: API/UI)를 구분자로 보지 않도록 공백으로 둘러싼 " / "만 구분자로 보고, 이유가 항목 문구의 끝부분이면(항목 전문만 붙인 경우) 인정하지 않음
+            const covers = (r, i) => {
+              // "사유:" 바로 뒤에서 항목 문구가 시작해야 함(줄 중간에 나온 다른 항목 이름으로 인정하지 않음)
+              const b = r.replace(/^사유:\s*/, '');
+              // 항목 전문으로 시작하면 전문 바로 뒤의 " / <이유>"만 봄(항목 안의 " / "를 구분자로 쓰지 않음)
+              if (b.startsWith(i)) { const tail = b.slice(i.length); return tail.startsWith(' / ') && tail.slice(3).trim().length > 0; }
+              // 항목 앞부분(30자 이상)만 쓴 경우: " / "를 차례로 보며, 앞쪽이 항목 문구의 앞부분이고 뒤쪽 이유가 항목 문구의 이어지는 부분이 아니면 인정함
+              const k = i.slice(0, 30).trimEnd();
+              if (!b.startsWith(k)) return false;
+              for (let sep = b.indexOf(' / ', k.length); sep >= 0; sep = b.indexOf(' / ', sep + 1)) {
+                const pre = b.slice(0, sep).trim(), why = b.slice(sep + 3).trim();
+                if (why && i.startsWith(pre) && !i.startsWith(`${pre} / ${why.replace(/\s*\/$/, '')}`)) return true;
+              }
+              return false;
+            };
+            // 사유 줄과 미체크 항목을 일대일로 짝지음(최대 매칭). 사유 한 줄은 항목 하나에만 쓰이고, 줄 순서와 관계없이 가능한 한 많은 항목을 처리함
+            // its: [{ text, ok(r) }]. ok는 그 줄을 이 항목에 쓸 수 있는지(출처 제한: 이슈 댓글은 이슈 항목에만)
+            const unmatched = (its, rs) => {
+              const owner = new Array(rs.length).fill(-1);
+              const tryItem = (ii, seen) => {
+                for (let ri = 0; ri < rs.length; ri++) {
+                  if (seen[ri] || !its[ii].ok(rs[ri]) || !covers(rs[ri].line, its[ii].text)) continue;
+                  seen[ri] = true;
+                  if (owner[ri] < 0 || tryItem(owner[ri], seen)) { owner[ri] = ii; return true; }
+                }
+                return false;
+              };
+              return its.filter((_, ii) => !tryItem(ii, new Array(rs.length).fill(false)));
+            };
+            // 없는 이슈 번호(Closes #99999)는 이슈 연결 잡이 실패로 알리므로 여기서는 댓글 없음으로 처리함
+            const comments = (o, r, num) => github.paginate(github.rest.issues.listComments, { owner: o, repo: r, issue_number: num }).catch(e => { if (e.status === 404) return []; throw e; });
             const CLOSES = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi;
             const closes = [...pr.body.replace(/<!--[\s\S]*?-->/g, '').matchAll(CLOSES)];
             const fails = [];
 
             const prComments = await comments(owner, repo, n);
-            const prMiss = uncovered(items(pr.body), reasons(prComments));
-            if (prMiss.length) fails.push(`PR 미체크 항목 ${prMiss.length}개에 사유 없음`);
+            const prItems = items(pr.body).map(text => ({ text, src: 'pr', ok: r => r.src === 'pr' }));
+            let issueItems = [], issueComments = [];
 
             let issueMiss = [];
             if (closes.length === 1) {
               // 다른 저장소 Closes는 closes 잡이 실패 처리하므로 여기서는 조회하지 않음(같은 저장소만)
               const [, o, r, num] = closes[0];
               const same = !(o || r) || `${o}/${r}`.toLowerCase() === `${owner}/${repo}`.toLowerCase();
-              const { data: issue } = same ? await github.rest.issues.get({ owner, repo, issue_number: Number(num) }) : { data: { body: '' } };
-              const issueComments = same ? await comments(owner, repo, Number(num)) : [];
-              issueMiss = uncovered(items(issue.body), reasons([...prComments, ...issueComments]));
-              if (issueMiss.length) fails.push(`연결 이슈 미체크 항목 ${issueMiss.length}개에 사유 없음`);
+              // 없는 번호는 closes 잡이 실패 처리하므로 여기서는 빈 본문으로 봄
+              const { data: issue } = same ? await github.rest.issues.get({ owner, repo, issue_number: Number(num) })
+                .catch(e => { if (e.status === 404) return { data: { body: '' } }; throw e; }) : { data: { body: '' } };
+              issueComments = same ? await comments(owner, repo, Number(num)) : [];
+              issueItems = items(issue.body).map(text => ({ text, src: 'issue', ok: () => true }));
             }
+            // PR 항목과 연결 이슈 항목을 함께 짝지음. PR 댓글 줄은 어느 쪽에도 쓸 수 있지만 한 번만 쓰이고, 이슈 댓글 줄은 이슈 항목에만 쓰임
+            const lines = [...reasons(prComments).map(line => ({ line, src: 'pr' })), ...reasons(issueComments).map(line => ({ line, src: 'issue' }))];
+            const miss = unmatched([...prItems, ...issueItems], lines);
+            const prMiss = miss.filter(x => x.src === 'pr').map(x => x.text);
+            issueMiss = miss.filter(x => x.src === 'issue').map(x => x.text);
+            if (prMiss.length) fails.push(`PR 미체크 항목 ${prMiss.length}개에 사유 없음`);
+            if (issueMiss.length) fails.push(`연결 이슈 미체크 항목 ${issueMiss.length}개에 사유 없음`);
 
-            const msg = fails.join(', ');
+            const msg = fails.length ? fails.join(', ') + ' (형식: 사유: <항목 앞 30자> / <이유>, conventions/issue-pr.md)' : '';
             core.setOutput('fail', msg);
             await core.summary
               .addHeading(`PR #${n} 체크리스트 사유: ${msg ? '실패' : '통과'}`, 3)
@@ -274,7 +321,7 @@ jobs:
             if (!pr) {
               // PR 정리 잡이 SHA만 남기고 실패한 경우: pending이 남지 않도록 failure로 기록. 단 그 사이 새 커밋이 올라왔으면 쓰지 않음(새 실행이 기록)
               const { data: cur } = await github.rest.pulls.get({ owner, repo, pull_number: Number(process.env.NUMBER) });
-              if (cur.head.sha === sha) {
+              if (cur.state === 'open' && cur.head.sha === sha) {
                 await github.rest.repos.createCommitStatus({ owner, repo, sha, context: process.env.CTX || 'repo-rule-keeper', state: 'failure',
                   description: 'PR 정리 잡 실패(재실행 필요)', target_url: runUrl });
               } else core.notice('검사 중 새 커밋이 올라와 상태를 기록하지 않음(새 실행이 기록)');
@@ -288,31 +335,60 @@ jobs:
               // 검사 잡이 위반으로 실패하면 outputs.fail 문구를 쓰고, 문구가 없으면(API 오류·취소 등) 잡 이름으로 표시
               fails.push(needs[k]?.outputs?.fail || `${name} 잡 ${r || '결과 없음'}`);
             }
+            // 커밋 상태는 SHA·context(대상 브랜치) 단위로 공유됨. 같은 커밋으로 같은 대상에 열린 다른 PR이 있으면 한 PR의 성공이 다른 PR의 실패를 덮으므로 실패로 둠
+            // 조회에 실패해도 pending으로 남기지 않고 실패로 기록함(재실행 안내)
+            const dup = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 })
+              .then(l => l.filter(x => x.number !== pr.number && x.head.sha === pr.sha && x.base.ref === pr.baseRef).map(x => `#${x.number}`))
+              .catch(() => null);
+            if (dup === null) fails.unshift('같은 커밋 PR 중복 확인 실패(재실행 필요)');
+            else if (dup.length) fails.unshift(`같은 커밋으로 같은 대상에 열린 PR이 여럿(#${pr.number}, ${dup.join(', ')}). 하나만 남기세요`);
             const ok = fails.length === 0;
             // 판정에 쓰는 입력만 모은 지문. updated_at은 봇 댓글·라벨처럼 재검사를 부르지 않는 변경에도 바뀌어 pending이 남으므로 쓰지 않음
             const fpOf = async x => {
               const ref = [...(x.body || '').replace(/<!--[\s\S]*?-->/g, '').matchAll(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi)];
-              const iss = ref.length === 1 && !ref[0][1] ? Number(ref[0][3]) : 0;
-              const cs = async num => (await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: num }))
+              const iss = ref.length === 1 && (!(ref[0][1] || ref[0][2]) || `${ref[0][1]}/${ref[0][2]}`.toLowerCase() === `${owner}/${repo}`.toLowerCase()) ? Number(ref[0][3]) : 0;
+              const cs = async num => (await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: num }).catch(e => { if (e.status === 404) return []; throw e; }))
                 .filter(c => c.user?.type !== 'Bot').map(c => c.body || '').filter(b => b.includes('사유:'));
               const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: x.number });
               return JSON.stringify([x.head.sha, x.base.ref, x.title, x.body || '', x.assignees.map(a => a.login).sort(),
                 x.requested_reviewers.map(u => u.login).sort(), x.requested_teams.map(t => t.slug).sort(), reviews.length,
-                await cs(x.number), iss ? [(await github.rest.issues.get({ owner, repo, issue_number: iss })).data.body || '', await cs(iss)] : null]);
+                await cs(x.number), iss ? [(await github.rest.issues.get({ owner, repo, issue_number: iss })
+                  .catch(e => { if (e.status === 404) return { data: {} }; throw e; })).data.body || '', await cs(iss)] : null]);
             };
             // 검사 중에 판정 입력(커밋, 대상, 제목·본문, 담당자·리뷰어, 사유 댓글, 연결 이슈)이 바뀌었으면 오래된 결과로 최신 결과를 덮지 않음. 바뀐 이벤트의 새 실행이 기록함
             const { data: now } = await github.rest.pulls.get({ owner, repo, pull_number: pr.number });
-            if (await fpOf(now) !== pr.fp) {
+            if (now.state !== 'open') {
+              core.notice(`PR #${pr.number}이 닫혀 상태를 기록하지 않음(같은 커밋의 열린 PR 결과를 덮지 않음)`);
+            } else if (await fpOf(now) !== pr.fp) {
               core.notice(`PR #${pr.number}이 검사 중에 바뀌어 상태를 기록하지 않음(새 실행이 기록)`);
             } else {
+              // 같은 커밋·대상 PR 중복은 기록 직전에 다시 확인함. 조회에 실패하면 성공으로 기록하지 않음
+              const dupNow = async () => (await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 }))
+                .filter(x => x.number !== pr.number && x.head.sha === pr.sha && x.base.ref === pr.baseRef).map(x => `#${x.number}`);
+              if (ok) {
+                const d = await dupNow().catch(() => null);
+                if (d === null) fails.push('같은 커밋 PR 중복 확인 실패(재실행 필요)');
+                else if (d.length) fails.push(`같은 커밋으로 같은 대상에 열린 PR이 여럿(#${pr.number}, ${d.join(', ')}). 하나만 남기세요`);
+              }
+              const okNow = fails.length === 0;
               await github.rest.repos.createCommitStatus({
                 owner, repo, sha: pr.sha, context: pr.context,
-                state: ok ? 'success' : 'failure',
-                description: (ok ? '모든 규칙 충족' : fails.join(', ')).slice(0, 140),
+                state: okNow ? 'success' : 'failure',
+                description: (okNow ? '모든 규칙 충족' : fails.join(', ')).slice(0, 140),
                 target_url: runUrl,
               });
+              // 기록 직후에도 한 번 더 확인함. 그 사이 같은 커밋 PR이 열렸거나 조회에 실패하면 실패로 다시 씀(남은 짧은 틈은 GitHub App 도입 #91에서 해소)
+              if (okNow) {
+                const d2 = await dupNow().catch(() => null);
+                if (d2 === null || d2.length) {
+                  const why = d2 === null ? '같은 커밋 PR 중복 확인 실패(재실행 필요)' : `같은 커밋으로 같은 대상에 열린 PR이 여럿(#${pr.number}, ${d2.join(', ')}). 하나만 남기세요`;
+                  await github.rest.repos.createCommitStatus({ owner, repo, sha: pr.sha, context: pr.context, state: 'failure', description: why.slice(0, 140), target_url: runUrl });
+                  fails.push(why);
+                }
+              }
             }
+            const okFinal = fails.length === 0;
             await core.summary
-              .addHeading(`PR #${pr.number} repo-rule-keeper: ${ok ? '통과' : '실패'}`, 3)
-              .addList(ok ? ['모든 규칙 충족'] : fails)
+              .addHeading(`PR #${pr.number} repo-rule-keeper: ${okFinal ? '통과' : '실패'}`, 3)
+              .addList(okFinal ? ['모든 규칙 충족'] : fails)
               .write();

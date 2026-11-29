@@ -72,8 +72,9 @@ fi
 if [ -n "$RESUME" ]; then
   num=$RESUME; url="https://github.com/$ORG/$REPO/issues/$num"
   gh issue edit "$num" -R "$ORG/$REPO" --add-assignee "$ASSIGNEE" --add-label "$LABEL" >/dev/null || die "$url 담당자·라벨 지정 실패"
-  type_id=$(gh api graphql -f query='query($o:String!){organization(login:$o){issueTypes(first:10){nodes{id name}}}}' -f o=$ORG \
+  type_id=$(gh api graphql -f query='query($o:String!){organization(login:$o){issueTypes(first:50){nodes{id name}}}}' -f o=$ORG \
     -q ".data.organization.issueTypes.nodes[]|select(.name==\"$TYPE\").id")
+  [ -n "$type_id" ] || die "Type을 조직에서 찾지 못함: $TYPE"
 else
   url=$(gh issue create -R "$ORG/$REPO" --title "$TITLE" --body-file "$BODY" \
     --assignee "$ASSIGNEE" --label "$LABEL" --type "$TYPE" --project "$board_title")
@@ -87,6 +88,10 @@ issue_id=$(gh api "repos/$ORG/$REPO/issues/$num" -q .node_id) || fail "이슈 �
 if [ -n "${type_id:-}" ]; then
   gh api graphql -f query='mutation($i:ID!,$t:ID!){updateIssue(input:{id:$i,issueTypeId:$t}){clientMutationId}}' -f i="$issue_id" -f t="$type_id" >/dev/null || fail "Type 지정 실패"
 fi
+# 생성(--type)·재개 모두 실제 Type을 다시 조회해 확인(권한이 부족하면 오류 없이 Type이 빠질 수 있음)
+got_type=$(gh api graphql -f query='query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){issue(number:$n){issueType{name}}}}' \
+  -f o=$ORG -f r="$REPO" -F n="$num" -q '.data.repository.issue.issueType.name // empty') || fail "Type 조회 실패"
+[ "$got_type" = "$TYPE" ] || fail "Type 확인 실패(기대 $TYPE, 실제 ${got_type:-없음})"
 item_id=$(gh api graphql -f query='mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){item{id}}}' \
   -f p="$board_id" -f c="$issue_id" -q .data.addProjectV2ItemById.item.id) || fail "보드 편입 실패"
 gh api graphql -f query='mutation($p:ID!,$i:ID!,$f:ID!,$o:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$o}}){clientMutationId}}' \
