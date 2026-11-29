@@ -73,7 +73,7 @@ jobs:
             const fpOf = async x => {
               const ref = [...(x.body || '').replace(/<!--[\s\S]*?-->/g, '').matchAll(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi)];
               const iss = ref.length === 1 && !ref[0][1] ? Number(ref[0][3]) : 0;
-              const cs = async num => (await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: num }))
+              const cs = async num => (await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: num }).catch(e => { if (e.status === 404) return []; throw e; }))
                 .filter(c => c.user?.type !== 'Bot').map(c => c.body || '').filter(b => b.includes('사유:'));
               const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: x.number });
               return JSON.stringify([x.head.sha, x.base.ref, x.title, x.body || '', x.assignees.map(a => a.login).sort(),
@@ -238,7 +238,8 @@ jobs:
               return why.length > 0 && !i.endsWith(why);
             };
             const uncovered = (its, rs) => its.filter(i => !rs.some(r => covers(r, i)));
-            const comments = (o, r, num) => github.paginate(github.rest.issues.listComments, { owner: o, repo: r, issue_number: num });
+            // 없는 이슈 번호(Closes #99999)는 이슈 연결 잡이 실패로 알리므로 여기서는 댓글 없음으로 처리함
+            const comments = (o, r, num) => github.paginate(github.rest.issues.listComments, { owner: o, repo: r, issue_number: num }).catch(e => { if (e.status === 404) return []; throw e; });
             const CLOSES = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi;
             const closes = [...pr.body.replace(/<!--[\s\S]*?-->/g, '').matchAll(CLOSES)];
             const fails = [];
@@ -316,7 +317,7 @@ jobs:
             const fpOf = async x => {
               const ref = [...(x.body || '').replace(/<!--[\s\S]*?-->/g, '').matchAll(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi)];
               const iss = ref.length === 1 && !ref[0][1] ? Number(ref[0][3]) : 0;
-              const cs = async num => (await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: num }))
+              const cs = async num => (await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: num }).catch(e => { if (e.status === 404) return []; throw e; }))
                 .filter(c => c.user?.type !== 'Bot').map(c => c.body || '').filter(b => b.includes('사유:'));
               const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: x.number });
               return JSON.stringify([x.head.sha, x.base.ref, x.title, x.body || '', x.assignees.map(a => a.login).sort(),
