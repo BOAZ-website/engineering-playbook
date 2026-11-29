@@ -227,8 +227,16 @@ jobs:
             const norm = s => s.replace(/[`*_]/g, '').replace(/\s+/g, ' ').trim();
             const items = b => (b || '').replace(/<!--[\s\S]*?-->/g, '').replace(/```[\s\S]*?```/g, '').split('\n').map(l => l.match(/^\s*[-*] \[ \]\s+(\S.*)$/)).filter(Boolean).map(m => norm(m[1]));
             const reasons = cs => cs.filter(c => c.user?.type !== 'Bot').flatMap(c => (c.body || '').split('\n')).map(norm).filter(l => l.startsWith('사유:'));
-            // 사유 줄에 항목 앞부분(30자)이 있고, 그 뒤에 "/ 이유"가 비어 있지 않아야 인정함
-            const covers = (r, i) => { const k = i.slice(0, 30), at = r.indexOf(k); return at >= 0 && /\/\s*\S/.test(r.slice(at + k.length)); };
+            // 사유 줄은 "사유: <항목 앞부분> / <이유>". 항목 앞부분(30자)이 있고, 그 뒤의 마지막 " / " 다음 이유가 비어 있지 않아야 인정함
+            // 항목 문구 안의 "/"(예: API/UI)를 구분자로 보지 않도록 공백으로 둘러싼 " / "만 구분자로 보고, 이유가 항목 문구의 끝부분이면(항목 전문만 붙인 경우) 인정하지 않음
+            const covers = (r, i) => {
+              const k = i.slice(0, 30), at = r.indexOf(k);
+              if (at < 0) return false;
+              const sep = r.lastIndexOf(' / ');
+              if (sep < at + k.length) return false;
+              const why = r.slice(sep + 3).trim();
+              return why.length > 0 && !i.endsWith(why);
+            };
             const uncovered = (its, rs) => its.filter(i => !rs.some(r => covers(r, i)));
             const comments = (o, r, num) => github.paginate(github.rest.issues.listComments, { owner: o, repo: r, issue_number: num });
             const CLOSES = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi;
