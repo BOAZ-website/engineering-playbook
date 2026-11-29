@@ -107,6 +107,13 @@ PM 결정(2026-11-29, 이슈 #82). 공통 표준은 `conventions/repos.md` "룰�
 - 급한 복구는 콘솔·런북으로 먼저 조치하고 24시간 안에 사후 PR
 - 동결 기간 hotfix, drift 점검, state 잠금 해제·복구 상세는 product-infra `docs/guides/operations.md`가 기준
 
+### 문서 반영 시점
+
+- 작업에 딸린 문서는 그 작업의 마지막 PR에 함께 넣음
+- 운영 문서(season-runbook, operations, 장애 회고)는 코드 머지 직후, 늦어도 시즌 전환 전. 급하면 문서만 담은 PR
+- apply 결과 기록(import-log, inventory)은 apply 뒤 후속 작은 PR, 코드 없는 문서는 모아서 한 PR
+- 문서도 PR로만 머지함(직접 push 없음). 문서 PR의 plan 면제는 보류(2026-11-29). 상세: product-infra README "문서 반영 시점"
+
 ## 시즌 전환
 
 | 항목 | 내용 |
