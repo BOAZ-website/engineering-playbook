@@ -54,9 +54,10 @@
   # 새 작업 브랜치 만들기
   git fetch origin +refs/heads/dev:refs/remotes/origin/dev && git switch -c feat/12-login-api origin/dev
   # 작업 중 최신 dev 반영(충돌 해결 포함)
-  git fetch origin +refs/heads/dev:refs/remotes/origin/dev && git merge origin/dev
+  git fetch origin +refs/heads/dev:refs/remotes/origin/dev && git merge --ff origin/dev
   ```
 - 받기(`fetch`)와 다음 명령을 `&&`로 이음. 네트워크 오류 등으로 받기가 실패하면 오래된 `origin/dev`로 브랜치를 만들거나 병합하지 않고 멈춤
+- 병합에는 `--ff`를 붙임. `git merge`도 개인 설정(`merge.ff`)을 따라, `merge.ff=only`이면 작업 브랜치와 `dev`가 갈라졌을 때 멈추고 `merge.ff=false`이면 뒤처지기만 해도 병합 커밋을 만듦. `--ff`는 이 설정보다 우선해, 뒤처지기만 했으면 fast-forward하고 갈라졌으면 병합 커밋을 만듦(2026-11-29 임시 저장소에서 확인)
 
 왜 이렇게 하는지
 
