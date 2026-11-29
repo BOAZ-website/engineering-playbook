@@ -2,7 +2,7 @@
 
 사람과 AI 도구(Claude Code, Codex, Cursor 등)가 이 저장소에서 작업할 때 따르는 규칙.
 
-<!-- playbook-block:start 2026-11-29e -->
+<!-- playbook-block:start 2026-11-29f -->
 ## 필수: engineering-playbook 먼저 받기
 
 - 이 저장소가 기준 문서다. 이 저장소나 다른 저장소에서 작업하기 전에 이 저장소 폴더에서 아래 명령을 그대로 실행해 공식 저장소의 `main`으로 맞춘다.
@@ -11,6 +11,8 @@
     set -e
     P=.
     fail() { echo "중단: $1" >&2; exit 1; }
+    cdup=$(git -C "$P" rev-parse --show-cdup) || fail "저장소를 읽지 못함"
+    [ -z "$cdup" ] || fail "이 폴더가 저장소 최상위 폴더가 아님"
     url=$(git -C "$P" remote get-url origin) || fail "origin을 읽지 못함"
     u=${url%/}; u=${u%.git}
     case "$u" in
