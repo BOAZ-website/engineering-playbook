@@ -1,0 +1,179 @@
+> 담당 역할: PM | Product Engineer
+> 최종 검토일: 2026-11-29
+> 적용 범위: repo-rule-keeper를 적용한 BOAZ-website 조직 저장소
+> 상태: 확정
+
+# repo-rule-keeper 사용·운영 가이드
+
+PR과 이슈를 자동으로 검사하는 repo-rule-keeper의 사용법, 실패했을 때 고치는 법, 운영 절차를 모은 문서. 무엇을 검사하고 무엇이 실패인지는 [conventions/issue-pr.md](../conventions/issue-pr.md) "PR 검사 `repo-rule-keeper`"가 기준이며, 이 문서는 규칙을 다시 적지 않고 링크함
+
+## 1. 한눈에 보기
+
+| 독자 | 읽을 절 |
+|---|---|
+| 처음 PR을 올리는 팀원 | 2~6절 |
+| 운영 PM | 8~10절(7절은 이슈 알림이 달렸을 때) |
+
+- 머지 기준은 커밋 상태 `repo-rule-keeper` 하나임. PR 대상이 저장소 기본 브랜치가 아니면 `repo-rule-keeper (<대상>)`이며, 예는 `repo-rule-keeper (main)`
+- PR 화면의 개별 잡(제목, 이슈 연결 등)은 어느 규칙을 어겼는지 알려 주는 표시이고, 머지 가능 여부는 위 상태로 정해짐(6절)
+- 필수 검사 지정과 우회 기준은 [conventions/repos.md](../conventions/repos.md) "룰셋 표준"
+
+## 2. 무엇을 검사하나
+
+PR을 만들거나 고치면 아래 잡이 차례로 실행됨. 규칙 원문은 [conventions/issue-pr.md](../conventions/issue-pr.md) "PR 검사 `repo-rule-keeper`"
+
+| 잡(화면 이름) | 보는 것 |
+|---|---|
+| PR 정리 | PR을 한 번 조회하고 커밋 상태를 "검사 중"(pending)으로 기록함. 자동 수정도 여기서 함 |
+| 제목 | `[Type] 내용` 형식과 Type 9종 |
+| 대상 브랜치 | 기본 브랜치가 아닌 곳으로 보내는 PR이 `dev`(릴리스)나 `hotfix/*`에서 왔는지 |
+| 이슈 연결 | 본문의 `Closes #번호` 개수와 번호의 유효성 |
+| 담당자·리뷰어 | Assignee와 작성자가 아닌 Reviewer가 있는지 |
+| 체크리스트 사유 | 미체크 항목마다 사유 댓글이 있는지 |
+| 최종 판정 | 앞 잡의 결과를 모아 커밋 상태 `repo-rule-keeper`를 성공 또는 실패로 기록함 |
+
+- 자동 수정: 제목 `[Type]`에 맞는 작업 종류 라벨 1개만 남김, Assignee가 비면 PR 작성자를 지정함. 둘 다 PR 정리 잡이 함(작성자가 봇이면 Assignee는 지정하지 않음)
+- 이슈 쪽 검사와 자동 정리는 7절
+
+## 3. PR 올리는 순서
+
+1. 이슈를 만듦. AI나 명령줄은 `tools/new-issue.sh`를 씀([conventions/issue-pr.md](../conventions/issue-pr.md) "이슈")
+2. 기준 브랜치(기본 브랜치)에서 작업 브랜치를 만듦. 받기 명령은 [conventions/git.md](../conventions/git.md) "브랜치 흐름"의 명령을 그대로 씀
+3. PR 제목을 `[Type] 내용`으로 씀
+4. 본문의 이슈 줄에 `Closes #번호`를 1개만 씀(같은 저장소 이슈)
+5. 템플릿 체크리스트를 체크함. 체크하지 못한 항목은 항목마다 사유 댓글을 남김(5절)
+6. 작성자가 아닌 리뷰어를 지정함
+7. PR 화면 검사 목록에서 `repo-rule-keeper` 상태가 성공인지 확인함. 실패면 4절 표로 고침
+
+하지 말 것
+- fork에서 PR 올리기: fork PR은 커밋 상태를 기록하지 못해 필수 검사를 통과할 수 없음([conventions/repos.md](../conventions/repos.md) "룰셋 표준"). 저장소 브랜치로 올림
+- 같은 커밋으로 같은 대상 브랜치에 PR 여러 개 열기: 모두 실패로 기록됨(4절)
+
+## 4. 실패 고치기
+
+"화면에 보이는 문구"는 잡 요약, 커밋 상태 설명, 실패한 잡의 메시지에 나오는 문구임. 출처 행은 워크플로 원본 `.github/workflows/repo-rule-keeper.yml` 기준. 항목마다 어떤 항목이 빠졌는지는 해당 실행의 잡 요약에 나옴
+
+| 잡 | 화면에 보이는 문구 | 흔한 원인 | 고치는 법 |
+|---|---|---|---|
+| 제목 | `제목은 [Feat]·[Fix]·[Hotfix]·[Docs]·[Refactor]·[Style]·[Test]·[Release]·[Chore] 중 하나로 시작` | Type 오타, 대괄호 없음(`Feat: 내용`), `[Type]` 뒤에 내용이 없음 | PR 제목을 `[Type] 내용`으로 고침. 고치면 자동으로 재검사됨 |
+| 대상 브랜치 | `대상 브랜치는 <기본 브랜치>(기능 PR). <대상>는 릴리스(dev)·hotfix/*만` | 기능 PR을 `main`으로 보냄 | PR 화면 Edit에서 대상을 기본 브랜치로 바꿈. 릴리스는 `dev`, 긴급 수정은 `hotfix/*` 브랜치에서 올림 |
+| 이슈 연결 | `Closes 이슈 1개 필요` | 본문에 `Closes #번호`가 없음, 주석 안에 씀(주석은 무시됨) | 이슈 줄에 `Closes #번호`를 씀 |
+| 이슈 연결 | `Closes 이슈는 정확히 1개(현재 N개)` | `Closes`가 2개 이상 | 1개만 남기고, 작업을 나눠야 하면 하위 이슈로 나눔 |
+| 이슈 연결 | `Closes 이슈는 0~1개(현재 N개)` | 릴리스·hotfix PR에 `Closes`가 2개 이상 | 0~1개로 줄임 |
+| 이슈 연결 | `Closes는 같은 저장소 이슈만` | `Closes 조직/저장소#번호`처럼 다른 저장소 이슈를 씀 | 그 저장소에서 이슈를 따로 만들고 상위 이슈로 묶음(`conventions/issue-pr.md` "PR 제목과 이슈 연결") |
+| 이슈 연결 | `Closes 이슈 #N 없음` | 없는 번호, 오타 | 이슈 번호를 바로잡음 |
+| 이슈 연결 | `Closes는 이슈 번호만(#N은 PR)` | PR 번호를 씀 | 이슈 번호로 바꿈 |
+| 담당자·리뷰어 | `Reviewer 지정 필요` | 리뷰어를 지정하지 않음, 작성자 본인의 리뷰만 있음 | 작성자가 아닌 사람을 Reviewers에 추가함 |
+| 담당자·리뷰어 | `Assignee 지정 필요` | 자동 지정이 되지 않은 경우(작성자가 봇 등) | Assignees에 작성자를 지정함 |
+| 체크리스트 사유 | `PR 미체크 항목 N개에 사유 없음` | 체크하지 않았고 사유 댓글이 없음, 사유 댓글 형식이 틀림, ` / <이유>`가 없음 | 체크하거나 5절 형식으로 PR 댓글을 남김. 잡 요약의 `PR 미체크: <항목>` 목록이 대상 항목임 |
+| 체크리스트 사유 | `연결 이슈 미체크 항목 N개에 사유 없음` | 연결 이슈 본문에 미체크 항목이 남음 | 이슈 항목을 체크하거나 PR 댓글·이슈 댓글로 사유를 남김. 잡 요약의 `이슈 미체크: <항목>`이 대상임 |
+| 최종 판정 | `같은 커밋으로 같은 대상에 열린 PR이 여럿(#N, #M). 하나만 남기세요` | 같은 커밋으로 같은 대상 브랜치에 PR을 여러 개 엶 | 하나만 남기고 나머지를 닫은 뒤 남은 PR의 검사를 다시 실행함(본문 편집 또는 Re-run all jobs) |
+| 최종 판정 | `같은 커밋 PR 중복 확인 실패(재실행 필요)` | GitHub API 조회 오류 | Re-run all jobs |
+| PR 정리 | 커밋 상태 설명 `PR 정리 잡 실패(재실행 필요)`, 잡 메시지 `PR 정리 잡 실패` | PR 정리 잡 자체가 실패함(API 오류 등) | PR 화면 또는 Actions에서 실패한 실행을 Re-run함 |
+| 최종 판정 | `<잡 이름> 잡 <결과>`(예: `제목 잡 failure`) | 규칙 위반이 아니라 API 오류·취소로 검사 잡이 끝나지 못함 | Re-run all jobs |
+| PR 정리 | `검사 중 새 커밋이 올라옴, 새 실행이 검사함` | 검사 중에 push가 들어옴 | 조치 없음. 새 커밋의 실행이 검사함 |
+
+출처(`.github/workflows/repo-rule-keeper.yml`): 제목 109행, 대상 브랜치 133행, 이슈 연결 161·166·170·171행, 담당자·리뷰어 207·208행, 체크리스트 사유 288·289·291행, 최종 판정 336·343·344행, PR 정리 실패 326·328행, 새 커밋 안내 73행
+
+## 5. 사유 댓글
+
+체크하지 못한 항목에 남기는 댓글. 규칙과 형식 전체는 [conventions/issue-pr.md](../conventions/issue-pr.md) "사유 댓글 형식"이 기준이며, 요약은 아래와 같음
+
+- 형식: `사유: <항목 문구 앞부분> / <이유>`. 항목 문구는 앞 30자 이상을 그대로 복사함
+- 워크플로가 보는 방식: 비교 때 `` ` ``, `*`, `_`를 무시하고 연속 공백을 하나로 봄. 봇 댓글은 세지 않음
+
+인식됨
+
+```text
+사유: 운영 배포 확인 / 머지 뒤에만 확인 가능, 상위 이슈 #120에서 확인
+```
+
+인식되지 않음
+
+```text
+- 사유: 운영 배포 확인 / 해당 없음          ← 앞에 "-"가 붙음
+> 사유: 운영 배포 확인 / 해당 없음          ← 인용(">")으로 시작함
+사유: 운영 배포 확인                       ← "/ 이유"가 없음
+사유: 이슈 체크리스트 완료 / 후속 이슈로 옮김  ← 항목 문구를 줄이거나 바꿔 씀
+```
+
+| 항목이 있는 곳 | 사유를 쓰는 곳 |
+|---|---|
+| PR 본문 체크리스트 | PR 댓글(이슈 댓글은 인정되지 않음) |
+| `Closes`로 연결된 이슈 본문 체크리스트 | PR 댓글 또는 이슈 댓글 |
+
+- 한 댓글에 여러 줄을 써도 됨. 워크플로가 댓글을 줄 단위로 나눠 읽고, 사유 한 줄을 항목 하나에 짝지음. 한 줄은 항목 하나에만 쓰임
+- 체크리스트 항목은 `- [ ] 내용` 꼴의 미체크 줄만 대상이며, 주석(`<!-- -->`)과 코드 블록 안의 줄은 제외됨
+
+## 6. 재검사와 알려진 현상
+
+재검사가 도는 경우(호출 파일 `on:` 트리거 기준, [tools/callers/repo-rule-keeper.yml](../tools/callers/repo-rule-keeper.yml), [tools/callers/repo-rule-keeper-issue.yml](../tools/callers/repo-rule-keeper-issue.yml))
+
+| 계기 | 트리거 |
+|---|---|
+| PR 본문·제목·대상 편집, PR 열기·다시 열기, 커밋 push, 초안 해제 | `pull_request`의 `opened`, `edited`, `synchronize`, `reopened`, `ready_for_review` |
+| 리뷰어 지정·해제, 리뷰 제출·해제 | `review_requested`, `review_request_removed`, `pull_request_review`의 `submitted`, `dismissed` |
+| Assignee·라벨 변경 | `assigned`, `unassigned`, `labeled`, `unlabeled` |
+| PR 댓글, 이슈 댓글 작성·편집·삭제 | `issue_comment`의 `created`, `edited`, `deleted`. 연결된 열린 PR을 찾아 "PR 재검사" 잡이 다시 검사함 |
+| 연결 이슈 편집 | `issues`의 `edited` 등. 연결된 열린 PR을 찾아 다시 검사함 |
+
+- 이슈 댓글·편집 때 재검사 대상 PR은 Development 연결 또는(기본 브랜치가 아닌 곳을 향한 PR은) 본문의 `Closes #번호`로 찾음. 다른 저장소 이슈는 이 경로로 찾지 못함
+- 알려진 현상: 사유 댓글로 재검사가 성공해 상태가 `repo-rule-keeper` 성공이 되어도, 이전 PR 실행의 "체크리스트 사유" 잡은 빨간 X로 남을 수 있음. 댓글 재검사는 PR 이벤트가 아닌 이슈 댓글 이벤트의 별도 실행에서 돌아, 이전 PR 이벤트 실행의 잡 결과는 다시 쓰지 않음. 머지는 잡 표시가 아니라 커밋 상태로 판정함
+- 확인 위치: PR 화면 검사 목록의 `repo-rule-keeper`(대상이 기본 브랜치가 아니면 `repo-rule-keeper (<대상>)`) 상태
+- 새 커밋을 push하면 받아 둔 승인이 무효화됨(룰셋 "새 커밋 시 이전 승인 무효화", [conventions/repos.md](../conventions/repos.md) "룰셋 표준"). 승인 뒤에는 필요한 수정을 한 번에 모아 올림
+- 잡 표시를 바꾸고 싶으면 PR 본문을 편집하거나 Re-run all jobs를 실행함
+
+## 7. 이슈 자동 정리와 필수 값 알림
+
+이슈를 열거나 고칠 때(`opened`, `edited`, 라벨·담당자 변경) 실행됨. 규칙은 [conventions/issue-pr.md](../conventions/issue-pr.md) "이슈"
+
+| 잡 | 하는 일 |
+|---|---|
+| 이슈 자동 정리 | 담당자가 비면 작성자를 지정함. 제목 `[Type]`에 맞는 작업 종류 라벨을 붙이고 다른 작업 종류 라벨은 뗌. Type이 기대값과 다르면 변경을 시도함 |
+| 이슈 필수 값 알림 | 비어 있는 필수 값(제목 접두어·라벨, Type, Priority)을 마커 댓글 1개로 알림. 모두 채워지면 그 댓글을 "해결됨"으로 바꿔 접음 |
+
+- 이슈를 처음 열 때(`opened`)는 `tools/new-issue.sh`가 값을 채우는 동안 생성 2분 뒤까지 기다린 뒤 검사함
+- Priority와 보드·Project는 알림만 함. 이 값은 워크플로의 `GITHUB_TOKEN`으로 쓸 수 없고, 보드 편입·Project는 저장소 권한으로 확인도 할 수 없음(PM 스프린트 점검에서 확인, [conventions/issue-pr.md](../conventions/issue-pr.md) "필수 값과 누락 점검")
+- Priority 조회에 실패하면 누락으로 보고 "이슈 필수 값 알림" 잡을 실패시킴
+
+비어 있는 값 채우는 법
+- `tools/new-issue.sh -r <번호>`: 이미 만든 이슈에 다시 지정함. 빈 값만 채우지 않고 입력한 값으로 담당자·라벨·Type·보드·Project·Priority를 모두 다시 지정하므로 처음 실행과 같은 인자를 그대로 씀
+- 이슈 화면에서 직접: 사이드바의 Assignees, Labels, Type, Fields(Priority), Projects
+
+## 8. 우회와 비상
+
+- 우회는 `master` 팀만 PR 머지 때 할 수 있음. 승인과 필수 검사 없이 머지할 수 있으며, 기준과 사후 절차는 [conventions/repos.md](../conventions/repos.md) "룰셋 표준"(우회 사용 기준, 비상)
+- 우회해 머지하면 PR에 `우회 사유: <이유>` 댓글을 남기고, 리뷰어가 사후 리뷰함
+- 서비스운영팀장 부재 시: 다른 Owner가 해당 룰셋을 잠시 고쳐 머지하고 바로 되돌림. PR과 이슈에 사유·변경 내용·되돌린 시각을 기록함(같은 절)
+- 예외: product-infra의 plan 게이트(`Apply Ready`)는 우회가 없음
+- `main`에 호출 파일이 없는 저장소의 `main` 대상 hotfix PR은 `repo-rule-keeper (main)` 상태가 생기지 않아 우회로 머지함. 대상 저장소와 사유 댓글은 [conventions/repos.md](../conventions/repos.md) "저장소 현황"의 표 아래 설명을 따름
+
+## 9. 운영
+
+원본은 playbook의 `.github/workflows/repo-rule-keeper.yml`(PR용)과 `.github/workflows/repo-rule-keeper-issue.yml`(이슈·댓글용). 저장소의 호출 파일이 `@v2` 태그로 원본을 부르므로, 원본을 고치고 `v2` 태그를 옮기면 모든 저장소에 반영됨
+
+원본을 고치는 순서
+1. 이슈를 만듦
+2. PR을 올림. `.github/workflows/` 변경은 `master` code owner의 승인이 필요함
+3. 머지함
+4. 시험함. playbook은 로컬 호출 파일(`repo-rule-keeper-run.yml`, `repo-rule-keeper-issue-run.yml`)을 쓰므로 머지 즉시 새 원본이 실행됨. 따라서 머지 뒤 playbook에서 시험 이슈와 시험 PR을 만들어 확인하거나, 다른 저장소의 호출 파일을 `@v2` 대신 머지한 커밋 SHA로 잠시 바꿔 시험함
+5. `v2` 태그를 새 커밋으로 옮김. 태그 보호 룰셋이 있어 조직 Owner만 옮길 수 있음
+6. 저장소 확인: 호출 파일을 쓰는 저장소의 PR과 이슈 실행이 정상인지 Actions 화면에서 봄
+7. 태그 이동 전후 커밋을 [decisions/0006-repo-rule-keeper-v2-and-repo-standards.md](../decisions/0006-repo-rule-keeper-v2-and-repo-standards.md)의 "마지막 정상 커밋" 표에 남김
+
+되돌리기: 오탐이나 장애가 나면 `v2` 태그를 마지막 정상 커밋으로 다시 옮김. 긴급 완화가 필요하면 해당 저장소 룰셋의 필수 검사만 잠시 빼고 승인 규칙은 유지함. `v1` 태그는 잡 분리 전 방식이라 `v2` 호출 파일에는 효과가 없음(같은 결정 기록 "되돌리기")
+
+새 저장소 연결
+1. [tools/callers/](../tools/callers/)의 두 파일(`repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`)을 저장소 `.github/workflows/`에 같은 이름으로 복사함
+2. 이슈 폼, PR 템플릿, CODEOWNERS를 [tools/templates/](../tools/templates/)에서 복사함
+3. 룰셋 필수 검사에 `repo-rule-keeper`(`main` 룰셋은 `repo-rule-keeper (main)`)를 등록함
+4. 전체 체크리스트는 [conventions/repos.md](../conventions/repos.md) "새 저장소 추가"와 [conventions/issue-pr.md](../conventions/issue-pr.md) "새 저장소 추가"
+
+Actions 사용 분: backend-docs(비공개)는 사용 분이 듦(무료 월 2000분). PR 이벤트 1번에 잡 7개, 댓글 재검사 1번에 "연결 PR 찾기" 1개와 대상 PR마다 7개가 돎. 부족하면 그 저장소 호출 파일 두 개의 이벤트 종류를 함께 줄임(PR 이벤트만 줄여서는 댓글 재검사 비용이 줄지 않음)
+
+## 10. 알려진 한계
+
+- 같은 커밋 PR의 동시 판정에는 짧은 틈이 남음. 최종 판정이 기록 직후 한 번 더 확인하지만 그 사이 다른 PR이 열리면 성공이 잠시 보일 수 있음. 필수 상태를 다른 워크플로가 같은 이름으로 쓸 수 있는 한계도 있음. 둘 다 GitHub App 도입(이슈 #91)에서 해소할 예정이며 그전에는 워크플로 파일 변경에 code owner 승인을 요구해 보완함([conventions/repos.md](../conventions/repos.md) "룰셋 표준"의 워크플로 파일 리뷰)
+- 이슈 #106의 남은 항목(시즌 뒤 처리): 다른 팀원 계정이 만든 PR에서 담당자·리뷰어 규칙 실사용 확인, 사유 댓글 재검사 뒤에도 이전 실행의 "체크리스트 사유" 잡이 빨간 X로 남는 표시 개선(6절)
+- 비공개 무료 플랜인 backend-docs는 룰셋을 강제할 수 없음. `main` 직접 push 감지 워크플로 등으로 보완함(같은 절)
+- Priority와 보드·Project는 워크플로의 `GITHUB_TOKEN`으로 쓸 수 없어 알림만 함(7절)
