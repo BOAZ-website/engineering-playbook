@@ -94,7 +94,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 워크플로 파일 리뷰 | `.github/workflows/` 전체와 `.github/CODEOWNERS` 변경은 code owner(고정 팀 `master`, 서비스운영팀장) 승인 필수(룰셋 "Require review from Code Owners"). 저장소에 `.github/CODEOWNERS`를 두고 견본 `tools/templates/CODEOWNERS`의 줄을 넣음. 이유: 필수 검사는 이름과 출처(GitHub Actions)만 확인하므로, 쓰기 권한자가 PR에서 워크플로를 새로 넣거나 고치면 같은 출처로 `repo-rule-keeper` 통과 상태를 기록할 수 있음. CODEOWNERS 자체를 보호하지 않으면 PR로 보호 줄을 지울 수 있음. `master`는 기수 번호 없는 고정 팀으로 기수마다 구성원만 바꾸며, 룰셋 우회와 code owner를 함께 맡음. 서비스운영팀장이 작성한 워크플로 PR은 승인할 다른 code owner가 없으므로 본인이 우회 머지하고 사유 댓글을 남김 |
 | 태그 | engineering-playbook은 `v*` 태그 보호 룰셋을 둠(조직 Owner만 태그 이동). design-system의 `v*` 태그 보호는 유지 |
 
-- 예외: product-infra는 우회 없음(`master` 포함), 필수 검사에 `Apply Ready` 포함, `main` strict 끔(`dev` strict 켬). 경로는 `products/infra.md` "룰셋과 머지 게이트"
+- 예외: product-infra는 룰셋을 리뷰 룰셋(`master` 우회)과 plan 게이트 룰셋(필수 검사 `Apply Ready`, 우회 없음)으로 나눔. plan 게이트 룰셋은 `main` strict 끔(`dev` strict 켬). 경로는 `products/infra.md` "룰셋과 머지 게이트"
 - 우회 사용 기준: 리뷰어가 응답할 수 없는데 머지를 미룰 수 없을 때(예: 규칙·자동화 자체를 고치는 PR, 시즌 일정상 급한 문서). 우회해 머지했으면 PR에 `우회 사유: <이유>` 댓글을 남기고, 리뷰어가 사후 리뷰함
 - 서비스운영팀장 부재 시 비상: 다른 Owner가 해당 룰셋을 잠시 고쳐(우회 대상 추가 또는 필수 조건 해제) 머지하고 바로 되돌림. 룰셋 변경은 감사 로그에 남음. PR과 장애·작업 이슈에 사유·변경 내용·되돌린 시각을 기록함
 - fork PR은 받지 않음. 팀원은 저장소 브랜치로 PR을 올림. fork PR은 `GITHUB_TOKEN`이 읽기 전용이라 repo-rule-keeper가 커밋 상태를 기록하지 못해 필수 검사를 통과할 수 없음

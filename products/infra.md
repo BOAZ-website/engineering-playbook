@@ -87,13 +87,17 @@
 
 ## 룰셋과 머지 게이트
 
-PM 결정(2026-11-29, 이슈 #82). 공통 표준은 `conventions/repos.md` "룰셋 표준". 이 저장소의 예외만 적음
+PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `conventions/repos.md` "룰셋 표준". 이 저장소의 예외만 적음. 룰셋을 둘로 나눔
 
-| 항목 | 내용 |
-|---|---|
-| 우회 | 없음(`master` 포함) |
-| 필수 검사 | `repo-rule-keeper`(`main` 대상은 `repo-rule-keeper (main)`)와 `Apply Ready`(plan + `plan_gate.py`, 출처 GitHub Actions) |
-| strict | `dev` 켬, `main` 끔. apply 직전 재plan과 게이트가 대신함 |
+| 룰셋 | 대상 | 내용 | 우회 |
+|---|---|---|---|
+| 리뷰 | dev·main | 공통 표준과 같음(PR 필수, 승인 1명, 새 커밋 시 승인 무효화, code owner 리뷰, 대화 해결, merge commit만, 강제 push·삭제 금지). 필수 검사 `repo-rule-keeper`(`main`은 `repo-rule-keeper (main)`) | `master` 팀(PR 머지 때만) |
+| plan 게이트 | dev·main | 필수 검사 `Apply Ready`(plan + `plan_gate.py`, 출처 GitHub Actions), 강제 push·삭제 금지. strict는 `dev` 켬, `main` 끔(apply 직전 재plan과 게이트가 대신함) | 없음(`master`·Owner 포함) |
+
+- 동작: 팀원은 승인 1명 + `Apply Ready`. `master`는 승인 없이 머지할 수 있으나 `Apply Ready`는 통과해야 함. CI 장애로 `Apply Ready`가 돌지 못하면 누구도 머지할 수 없음
+- 게이트 변경 PR(`.github/**`, `scripts/plan_gate.py`, `scripts/plan_summary.py`, `scripts/apply-group.sh`): `master`도 우회하지 않고 승인 1명. 이유: `pull_request` 검사는 PR의 `ci.yml`·scripts로 실행되어 게이트를 약하게 고친 PR이 스스로 통과할 수 있음. 머지 뒤 감사 로그 확인. 신뢰된 실행 경로로 검사를 옮기는 기술적 강제는 시즌 뒤 후속 과제
+- 우회 머지는 `우회 사유:` 댓글, 사후 리뷰는 영업일 2일 안
+- 서비스운영팀장 부재 시 비상: 다른 Owner는 리뷰 룰셋만 잠시 고치고 plan 게이트 룰셋은 고치지 않음
 
 ### 인프라 hotfix 경로
 
@@ -103,8 +107,8 @@ PM 결정(2026-11-29, 이슈 #82). 공통 표준은 `conventions/repos.md` "룰�
 | 2 | `main` 머지 후 `main`을 `dev`로 역머지 |
 | 3 | `dev`에서 apply(`scripts/apply-group.sh`). apply 직전 재plan·게이트를 거쳐 저장된 plan을 적용 |
 
-- CI 장애 시 룰셋을 우회하지 않고 CI를 복구해 재실행
-- 급한 복구는 콘솔·런북으로 먼저 조치하고 24시간 안에 사후 PR
+- CI 장애 시 우회하지 않고 기존 PR의 `pull_request` 실행을 전체 재실행(Re-run all jobs)하거나 CI 복구 뒤 PR 이벤트를 다시 일으킴. `workflow_dispatch`로는 필수 검사가 복구되지 않음. 복구 완료 기준은 대상 PR의 필수 검사 통과
+- 급한 복구는 콘솔·런북으로 먼저 조치하고 24시간 안에 사후 PR. CI 장애 중에는 기한을 CI 복구 때까지 늦춤
 - 동결 기간 hotfix, drift 점검, state 잠금 해제·복구 상세는 product-infra `docs/guides/operations.md`가 기준
 
 ### 문서 반영 시점
