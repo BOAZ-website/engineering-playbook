@@ -72,7 +72,7 @@ jobs:
             // 판정에 쓰는 입력만 모은 지문. updated_at은 봇 댓글·라벨처럼 재검사를 부르지 않는 변경에도 바뀌어 pending이 남으므로 쓰지 않음
             const fpOf = async x => {
               const ref = [...(x.body || '').replace(/<!--[\s\S]*?-->/g, '').matchAll(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi)];
-              const iss = ref.length === 1 && !ref[0][1] ? Number(ref[0][3]) : 0;
+              const iss = ref.length === 1 && (!(ref[0][1] || ref[0][2]) || `${ref[0][1]}/${ref[0][2]}`.toLowerCase() === `${owner}/${repo}`.toLowerCase()) ? Number(ref[0][3]) : 0;
               const cs = async num => (await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: num }).catch(e => { if (e.status === 404) return []; throw e; }))
                 .filter(c => c.user?.type !== 'Bot').map(c => c.body || '').filter(b => b.includes('사유:'));
               const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: x.number });
@@ -232,10 +232,12 @@ jobs:
             const covers = (r, i) => {
               const k = i.slice(0, 30), at = r.indexOf(k);
               if (at < 0) return false;
-              const sep = r.lastIndexOf(' / ');
-              if (sep < at + k.length) return false;
-              const why = r.slice(sep + 3).trim();
-              return why.length > 0 && !i.endsWith(why);
+              // 항목 앞부분(30자 이상) 뒤의 " / "를 차례로 보며, 앞쪽이 항목 문구의 앞부분이고 뒤쪽 이유가 항목 문구의 이어지는 부분이 아니면 인정함
+              for (let sep = r.indexOf(' / ', at + k.length); sep >= 0; sep = r.indexOf(' / ', sep + 1)) {
+                const pre = r.slice(at, sep).trim(), why = r.slice(sep + 3).trim();
+                if (why && i.startsWith(pre) && !i.startsWith(`${pre} / ${why}`)) return true;
+              }
+              return false;
             };
             const uncovered = (its, rs) => its.filter(i => !rs.some(r => covers(r, i)));
             // 없는 이슈 번호(Closes #99999)는 이슈 연결 잡이 실패로 알리므로 여기서는 댓글 없음으로 처리함
@@ -316,7 +318,7 @@ jobs:
             // 판정에 쓰는 입력만 모은 지문. updated_at은 봇 댓글·라벨처럼 재검사를 부르지 않는 변경에도 바뀌어 pending이 남으므로 쓰지 않음
             const fpOf = async x => {
               const ref = [...(x.body || '').replace(/<!--[\s\S]*?-->/g, '').matchAll(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi)];
-              const iss = ref.length === 1 && !ref[0][1] ? Number(ref[0][3]) : 0;
+              const iss = ref.length === 1 && (!(ref[0][1] || ref[0][2]) || `${ref[0][1]}/${ref[0][2]}`.toLowerCase() === `${owner}/${repo}`.toLowerCase()) ? Number(ref[0][3]) : 0;
               const cs = async num => (await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: num }).catch(e => { if (e.status === 404) return []; throw e; }))
                 .filter(c => c.user?.type !== 'Bot').map(c => c.body || '').filter(b => b.includes('사유:'));
               const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: x.number });
@@ -330,23 +332,28 @@ jobs:
             if (await fpOf(now) !== pr.fp) {
               core.notice(`PR #${pr.number}이 검사 중에 바뀌어 상태를 기록하지 않음(새 실행이 기록)`);
             } else {
+              // 같은 커밋·대상 PR 중복은 기록 직전에 다시 확인함. 조회에 실패하면 성공으로 기록하지 않음
+              const dupNow = async () => (await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 }))
+                .filter(x => x.number !== pr.number && x.head.sha === pr.sha && x.base.ref === pr.baseRef).map(x => `#${x.number}`);
+              if (ok) {
+                const d = await dupNow().catch(() => null);
+                if (d === null) fails.push('같은 커밋 PR 중복 확인 실패(재실행 필요)');
+                else if (d.length) fails.push(`같은 커밋으로 같은 대상에 열린 PR이 여럿(#${pr.number}, ${d.join(', ')}). 하나만 남기세요`);
+              }
+              const okNow = fails.length === 0;
               await github.rest.repos.createCommitStatus({
                 owner, repo, sha: pr.sha, context: pr.context,
-                state: ok ? 'success' : 'failure',
-                description: (ok ? '모든 규칙 충족' : fails.join(', ')).slice(0, 140),
+                state: okNow ? 'success' : 'failure',
+                description: (okNow ? '모든 규칙 충족' : fails.join(', ')).slice(0, 140),
                 target_url: runUrl,
               });
-              // 같은 커밋·대상 PR이 동시에 판정되면 먼저 확인한 쪽의 성공이 나중에 쓰여 다른 쪽의 실패를 덮을 수 있음. 성공을 쓴 뒤 다시 조회해 중복이 생겼으면 실패로 다시 씀
-              if (ok) {
-                const dup2 = (await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 }))
-                  .filter(x => x.number !== pr.number && x.head.sha === pr.sha && x.base.ref === pr.baseRef).map(x => `#${x.number}`);
-                if (dup2.length) {
-                  await github.rest.repos.createCommitStatus({
-                    owner, repo, sha: pr.sha, context: pr.context, state: 'failure',
-                    description: `같은 커밋으로 같은 대상에 열린 PR이 여럿(#${pr.number}, ${dup2.join(', ')}). 하나만 남기세요`.slice(0, 140),
-                    target_url: runUrl,
-                  });
-                  fails.push(`같은 커밋으로 같은 대상에 열린 PR이 여럿(#${pr.number}, ${dup2.join(', ')})`);
+              // 기록 직후에도 한 번 더 확인함. 그 사이 같은 커밋 PR이 열렸거나 조회에 실패하면 실패로 다시 씀(남은 짧은 틈은 GitHub App 도입 #91에서 해소)
+              if (okNow) {
+                const d2 = await dupNow().catch(() => null);
+                if (d2 === null || d2.length) {
+                  const why = d2 === null ? '같은 커밋 PR 중복 확인 실패(재실행 필요)' : `같은 커밋으로 같은 대상에 열린 PR이 여럿(#${pr.number}, ${d2.join(', ')}). 하나만 남기세요`;
+                  await github.rest.repos.createCommitStatus({ owner, repo, sha: pr.sha, context: pr.context, state: 'failure', description: why.slice(0, 140), target_url: runUrl });
+                  fails.push(why);
                 }
               }
             }
