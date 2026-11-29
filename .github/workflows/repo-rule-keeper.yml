@@ -237,7 +237,7 @@ jobs:
               // 항목 전문으로 시작하면 전문 바로 뒤의 " / <이유>"만 봄(항목 안의 " / "를 구분자로 쓰지 않음)
               if (b.startsWith(i)) { const tail = b.slice(i.length); return tail.startsWith(' / ') && tail.slice(3).trim().length > 0; }
               // 항목 앞부분(30자 이상)만 쓴 경우: " / "를 차례로 보며, 앞쪽이 항목 문구의 앞부분이고 뒤쪽 이유가 항목 문구의 이어지는 부분이 아니면 인정함
-              const k = i.slice(0, 30);
+              const k = i.slice(0, 30).trimEnd();
               if (!b.startsWith(k)) return false;
               for (let sep = b.indexOf(' / ', k.length); sep >= 0; sep = b.indexOf(' / ', sep + 1)) {
                 const pre = b.slice(0, sep).trim(), why = b.slice(sep + 3).trim();
@@ -245,14 +245,19 @@ jobs:
               }
               return false;
             };
-            // 사유 줄 하나는 항목 하나에만 적용함. 여러 항목에 맞으면(예: "운영 배포 확인"과 "운영 배포 확인 / 롤백 확인") 가장 긴 항목에만 적용
-            const uncovered = (its, rs) => {
-              const done = new Set();
-              for (const r of rs) {
-                const hit = its.map((i, idx) => [i, idx]).filter(([i, idx]) => !done.has(idx) && covers(r, i)).sort((a, b) => b[0].length - a[0].length)[0];
-                if (hit) done.add(hit[1]);
-              }
-              return its.filter((_, idx) => !done.has(idx));
+            // 사유 줄과 미체크 항목을 일대일로 짝지음(최대 매칭). 사유 한 줄은 항목 하나에만 쓰이고, 줄 순서와 관계없이 가능한 한 많은 항목을 처리함
+            // its: [{ text, ok(r) }]. ok는 그 줄을 이 항목에 쓸 수 있는지(출처 제한: 이슈 댓글은 이슈 항목에만)
+            const unmatched = (its, rs) => {
+              const owner = new Array(rs.length).fill(-1);
+              const tryItem = (ii, seen) => {
+                for (let ri = 0; ri < rs.length; ri++) {
+                  if (seen[ri] || !its[ii].ok(rs[ri]) || !covers(rs[ri].line, its[ii].text)) continue;
+                  seen[ri] = true;
+                  if (owner[ri] < 0 || tryItem(owner[ri], seen)) { owner[ri] = ii; return true; }
+                }
+                return false;
+              };
+              return its.filter((_, ii) => !tryItem(ii, new Array(rs.length).fill(false)));
             };
             // 없는 이슈 번호(Closes #99999)는 이슈 연결 잡이 실패로 알리므로 여기서는 댓글 없음으로 처리함
             const comments = (o, r, num) => github.paginate(github.rest.issues.listComments, { owner: o, repo: r, issue_number: num }).catch(e => { if (e.status === 404) return []; throw e; });
@@ -261,8 +266,8 @@ jobs:
             const fails = [];
 
             const prComments = await comments(owner, repo, n);
-            const prMiss = uncovered(items(pr.body), reasons(prComments));
-            if (prMiss.length) fails.push(`PR 미체크 항목 ${prMiss.length}개에 사유 없음`);
+            const prItems = items(pr.body).map(text => ({ text, src: 'pr', ok: r => r.src === 'pr' }));
+            let issueItems = [], issueComments = [];
 
             let issueMiss = [];
             if (closes.length === 1) {
@@ -272,10 +277,16 @@ jobs:
               // 없는 번호는 closes 잡이 실패 처리하므로 여기서는 빈 본문으로 봄
               const { data: issue } = same ? await github.rest.issues.get({ owner, repo, issue_number: Number(num) })
                 .catch(e => { if (e.status === 404) return { data: { body: '' } }; throw e; }) : { data: { body: '' } };
-              const issueComments = same ? await comments(owner, repo, Number(num)) : [];
-              issueMiss = uncovered(items(issue.body), reasons([...prComments, ...issueComments]));
-              if (issueMiss.length) fails.push(`연결 이슈 미체크 항목 ${issueMiss.length}개에 사유 없음`);
+              issueComments = same ? await comments(owner, repo, Number(num)) : [];
+              issueItems = items(issue.body).map(text => ({ text, src: 'issue', ok: () => true }));
             }
+            // PR 항목과 연결 이슈 항목을 함께 짝지음. PR 댓글 줄은 어느 쪽에도 쓸 수 있지만 한 번만 쓰이고, 이슈 댓글 줄은 이슈 항목에만 쓰임
+            const lines = [...reasons(prComments).map(line => ({ line, src: 'pr' })), ...reasons(issueComments).map(line => ({ line, src: 'issue' }))];
+            const miss = unmatched([...prItems, ...issueItems], lines);
+            const prMiss = miss.filter(x => x.src === 'pr').map(x => x.text);
+            issueMiss = miss.filter(x => x.src === 'issue').map(x => x.text);
+            if (prMiss.length) fails.push(`PR 미체크 항목 ${prMiss.length}개에 사유 없음`);
+            if (issueMiss.length) fails.push(`연결 이슈 미체크 항목 ${issueMiss.length}개에 사유 없음`);
 
             const msg = fails.length ? fails.join(', ') + ' (형식: 사유: <항목 앞 30자> / <이유>, conventions/issue-pr.md)' : '';
             core.setOutput('fail', msg);
