@@ -122,6 +122,8 @@ PR을 만들거나 고치면 아래 잡이 차례로 실행됨. 규칙 원문은
 - 확인 위치: PR 화면 검사 목록의 `repo-rule-keeper`(대상이 기본 브랜치가 아니면 `repo-rule-keeper (<대상>)`) 상태
 - 새 커밋을 push하면 받아 둔 승인이 무효화됨(룰셋 "새 커밋 시 이전 승인 무효화", [conventions/repos.md](../conventions/repos.md) "룰셋 표준"). 승인 뒤에는 필요한 수정을 한 번에 모아 올림
 - 잡 표시를 바꾸고 싶으면 PR 본문을 편집하거나 Re-run all jobs를 실행함
+- 오래된 판정 방지: "최종 판정" 잡은 상태를 기록하기 직전에 PR을 다시 읽어 판정에 쓴 입력(커밋, 제목·본문, 대상, 담당자·리뷰어, 사유 댓글, 연결 이슈)이 그사이 바뀌었으면 상태를 기록하지 않음. 이때 잡 로그에 `PR #<번호>이 검사 중에 바뀌어 상태를 기록하지 않음(새 실행이 기록)` 안내가 남음. PR이 닫혀 있으면 `...닫혀 상태를 기록하지 않음`, "PR 정리" 단계에서 새 커밋을 본 경우는 `검사 중 새 커밋이 올라와 상태를 기록하지 않음(새 실행이 기록)`이 남음
+- 위 안내가 남았는데 `repo-rule-keeper` 상태가 갱신되지 않으면: Actions 화면에서 같은 PR의 더 나중 실행(PR 이벤트나 이슈 댓글 이벤트)이 끝났는지 확인함. 찾을 수 없거나 끝났는데도 상태가 그대로면 PR 본문을 아무 데나 한 글자 고쳐 저장해 새 검사를 직접 요청함
 
 ## 7. 이슈 자동 정리와 필수 값 알림
 
@@ -156,17 +158,24 @@ PR을 만들거나 고치면 아래 잡이 차례로 실행됨. 규칙 원문은
 1. 이슈를 만듦
 2. PR을 올림. `.github/workflows/` 변경은 `master` code owner의 승인이 필요함
 3. 머지함
-4. 시험함. playbook은 로컬 호출 파일(`repo-rule-keeper-run.yml`, `repo-rule-keeper-issue-run.yml`)을 쓰므로 머지 즉시 새 원본이 실행됨. 따라서 머지 뒤 playbook에서 시험 이슈와 시험 PR을 만들어 확인하거나, 다른 저장소의 호출 파일을 `@v2` 대신 머지한 커밋 SHA로 잠시 바꿔 시험함
+4. 시험함. playbook은 로컬 호출 파일(`repo-rule-keeper-run.yml`, `repo-rule-keeper-issue-run.yml`)을 쓰므로 머지 즉시 새 원본이 실행됨. 머지 뒤 playbook에서 시험 이슈와 시험 PR을 만들어 확인하거나, 다른 저장소의 호출 파일을 `@v2` 대신 머지한 커밋 SHA로 잠시 바꿔 시험함
+   - 주의: 이슈용 원본의 "PR 재검사" 잡은 PR용 원본을 `@v2`로 다시 부름(`repo-rule-keeper-issue.yml`의 `uses: ...repo-rule-keeper.yml@v2`). 따라서 태그를 옮기기 전에는 playbook에서든 다른 저장소에서든 사유 댓글·이슈 편집으로 도는 재검사가 새 PR 검사가 아니라 기존 `v2`의 PR 검사로 돎. PR용 원본을 고친 변경은 PR 이벤트(본문 편집, 커밋 push)로만 시험해야 함
+   - 댓글 재검사 경로까지 새 버전으로 확인하려면 태그를 옮긴 직후 시험 PR에 사유 댓글을 달아 `repo-rule-keeper` 상태가 갱신되는지 확인하고, 이상하면 바로 되돌림(아래)
 5. `v2` 태그를 새 커밋으로 옮김. 태그 보호 룰셋이 있어 조직 Owner만 옮길 수 있음
 6. 저장소 확인: 호출 파일을 쓰는 저장소의 PR과 이슈 실행이 정상인지 Actions 화면에서 봄
 7. 태그 이동 전후 커밋을 [decisions/0006-repo-rule-keeper-v2-and-repo-standards.md](../decisions/0006-repo-rule-keeper-v2-and-repo-standards.md)의 "마지막 정상 커밋" 표에 남김
 
-되돌리기: 오탐이나 장애가 나면 `v2` 태그를 마지막 정상 커밋으로 다시 옮김. 긴급 완화가 필요하면 해당 저장소 룰셋의 필수 검사만 잠시 빼고 승인 규칙은 유지함. `v1` 태그는 잡 분리 전 방식이라 `v2` 호출 파일에는 효과가 없음(같은 결정 기록 "되돌리기")
+되돌리기: 호출 방식에 따라 둘로 나뉨
+- 다른 저장소(`@v2` 호출): `v2` 태그를 마지막 정상 커밋으로 다시 옮김
+- playbook 자체(로컬 호출): 태그를 옮겨도 기본 브랜치에 머지된 원본이 그대로 실행되므로, 문제 커밋을 되돌리는 PR(`git revert`)을 올려 머지함. 검사 장애 때문에 이 되돌리기 PR도 머지할 수 없으면 `master` 우회로 머지하고 사유 댓글을 남김(8절, 서비스운영팀장 부재 시 비상 절차)
+- 공통: 긴급 완화가 필요하면 해당 저장소 룰셋의 필수 검사만 잠시 빼고 승인 규칙은 유지함. `v1` 태그는 잡 분리 전 방식이라 `v2` 호출 파일에는 효과가 없음(같은 결정 기록 "되돌리기")
 
 새 저장소 연결
 1. [tools/callers/](../tools/callers/)의 두 파일(`repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`)을 저장소 `.github/workflows/`에 같은 이름으로 복사함
 2. 이슈 폼, PR 템플릿, CODEOWNERS를 [tools/templates/](../tools/templates/)에서 복사함
-3. 룰셋 필수 검사에 `repo-rule-keeper`(`main` 룰셋은 `repo-rule-keeper (main)`)를 등록함
+3. 룰셋 필수 검사를 등록함. 상태 이름은 PR 대상이 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`임
+   - 기본 브랜치 룰셋(`main`만 쓰는 저장소의 `main` 포함): `repo-rule-keeper`
+   - `dev`가 기본인 저장소의 `main` 룰셋: `repo-rule-keeper (main)`. 이 상태는 `main`에 호출 파일이 들어간 뒤(다음 릴리스)에만 생기므로, 그전에 등록하면 `main` 대상 PR은 우회로 머지해야 함(8절)
 4. 전체 체크리스트는 [conventions/repos.md](../conventions/repos.md) "새 저장소 추가"와 [conventions/issue-pr.md](../conventions/issue-pr.md) "새 저장소 추가"
 
 Actions 사용 분: backend-docs(비공개)는 사용 분이 듦(무료 월 2000분). PR 이벤트 1번에 잡 7개, 댓글 재검사 1번에 "연결 PR 찾기" 1개와 대상 PR마다 7개가 돎. 부족하면 그 저장소 호출 파일 두 개의 이벤트 종류를 함께 줄임(PR 이벤트만 줄여서는 댓글 재검사 비용이 줄지 않음)
