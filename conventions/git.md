@@ -52,11 +52,14 @@
 - 기준 브랜치의 최신 변경은 아래 명령으로 받음. 받을 브랜치를 refspec으로 적어, 저장소의 fetch 설정(`remote.origin.fetch`)과 관계없이 `origin/dev`가 갱신되게 함. `git pull`은 개인 설정(`pull.rebase`, `pull.ff`)에 따라 rebase되거나 멈추므로 쓰지 않음. `main`만 쓰는 저장소는 `dev`를 `main`으로 바꿔 씀. 저장소 문서와 스크립트도 이 명령을 씀
   ```bash
   # 새 작업 브랜치 만들기
-  git fetch origin +refs/heads/dev:refs/remotes/origin/dev && git switch -c feat/12-login-api origin/dev
+  git fetch origin +refs/heads/dev:refs/remotes/origin/dev && git switch --no-track -c feat/12-login-api origin/dev
+  # 첫 push(같은 이름의 원격 브랜치를 업스트림으로 설정)
+  git push -u origin feat/12-login-api
   # 작업 중 최신 dev 반영(충돌 해결 포함)
   git fetch origin +refs/heads/dev:refs/remotes/origin/dev && git merge --ff origin/dev
   ```
 - 받기(`fetch`)와 다음 명령을 `&&`로 이음. 네트워크 오류 등으로 받기가 실패하면 오래된 `origin/dev`로 브랜치를 만들거나 병합하지 않고 멈춤
+- 새 브랜치는 `--no-track`으로 만들고 첫 push를 `-u origin <브랜치>`로 함. 그냥 `switch -c ... origin/dev`로 만들면 업스트림이 `origin/dev`로 잡혀, 인자 없는 `git push`가 실패하거나(기본 `push.default=simple`) 보호 브랜치 `dev`로 push를 시도함(`push.default=upstream`)(2026-11-29 임시 저장소에서 확인)
 - 병합에는 `--ff`를 붙임. `git merge`도 개인 설정(`merge.ff`)을 따라, `merge.ff=only`이면 작업 브랜치와 `dev`가 갈라졌을 때 멈추고 `merge.ff=false`이면 뒤처지기만 해도 병합 커밋을 만듦. `--ff`는 이 설정보다 우선해, 뒤처지기만 했으면 fast-forward하고 갈라졌으면 병합 커밋을 만듦(2026-11-29 임시 저장소에서 확인)
 
 왜 이렇게 하는지
