@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-11-27
+> 최종 검토일: 2026-11-29
 > 적용 범위: product-infra 저장소
 > 상태: 확정
 
@@ -51,6 +51,7 @@
 | 문서 지도, 역할별 읽기 순서 | `docs/README.md` |
 | 그룹 import 공통 절차 | `docs/guides/import-procedure.md` |
 | 시즌 전환 런북 | `docs/guides/season-runbook.md` |
+| 운영 절차(hotfix, drift 점검, state 잠금·복구) | `docs/guides/operations.md` |
 | 작업 규칙 | `CLAUDE.md` |
 | 조사·결정·import 기록 | 저장소 `docs/records/`. 식별자가 있어 이 문서에서 요약하지 않음 |
 
@@ -82,8 +83,29 @@
 - 읽기 전용 권한자는 plan과 PR까지 수행. 머지·apply는 관리자에게 요청
 - 관리자도 코드·Terraform·스크립트 변경은 PR로 머지
 - 문서만 바꾸는 변경은 관리자가 `dev`에 직접 push 가능(2026-11-24부터). 민감 정보 검사 통과와 강제 push 금지 조건
-- 관리자에게도 규칙 적용(enforce admins)은 꺼져 있어 기술적 우회는 가능. 규칙으로 금지
 - 리뷰 승인은 자동 강제하지 않음(승인 0명). 리뷰 요청은 규칙
+
+## 룰셋과 머지 게이트
+
+PM 결정(2026-11-29, 이슈 #82). 공통 표준은 `conventions/repos.md` "룰셋 표준". 이 저장소의 예외만 적음
+
+| 항목 | 내용 |
+|---|---|
+| 우회 | 없음(`master` 포함) |
+| 필수 검사 | `repo-rule-keeper`(`main` 대상은 `repo-rule-keeper (main)`)와 `Apply Ready`(plan + `plan_gate.py`, 출처 GitHub Actions) |
+| strict | `dev` 켬, `main` 끔. apply 직전 재plan과 게이트가 대신함 |
+
+### 인프라 hotfix 경로
+
+| 순서 | 작업 |
+|---|---|
+| 1 | `hotfix/*` 브랜치에서 `main` 대상 PR. `Apply Ready` 통과 필요 |
+| 2 | `main` 머지 후 `main`을 `dev`로 역머지 |
+| 3 | `dev`에서 apply(`scripts/apply-group.sh`). apply 직전 재plan·게이트를 거쳐 저장된 plan을 적용 |
+
+- CI 장애 시 룰셋을 우회하지 않고 CI를 복구해 재실행
+- 급한 복구는 콘솔·런북으로 먼저 조치하고 24시간 안에 사후 PR
+- 동결 기간 hotfix, drift 점검, state 잠금 해제·복구 상세는 product-infra `docs/guides/operations.md`가 기준
 
 ## 시즌 전환
 
