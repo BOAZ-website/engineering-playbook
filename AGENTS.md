@@ -2,18 +2,17 @@
 
 사람과 AI 도구(Claude Code, Codex, Cursor 등)가 이 저장소에서 작업할 때 따르는 규칙.
 
-<!-- playbook-block:start 2026-11-29b -->
+<!-- playbook-block:start 2026-11-29c -->
 ## 필수: engineering-playbook 먼저 받기
 
 - 이 저장소가 기준 문서다. 이 저장소나 다른 저장소에서 작업하기 전에 공식 저장소의 `main`으로 맞춘다.
   ```bash
-  git fetch origin main
-  git switch main
-  git merge --ff-only origin/main
-  git remote get-url origin   # https://github.com/BOAZ-website/engineering-playbook(.git)이어야 함
-  git status -sb              # "## main...origin/main" 한 줄만 나와야 함
+  git fetch origin main && git switch main && git merge --ff-only origin/main   # 하나라도 실패하면 여기서 멈춤
+  git remote get-url origin           # https://github.com/BOAZ-website/engineering-playbook(.git)이어야 함
+  git rev-parse HEAD origin/main      # 두 줄이 같아야 함
+  git status --porcelain -uno         # 아무것도 나오지 않아야 함
   ```
-- 확인 기준: `origin`이 공식 저장소이고, `main` 브랜치이며, `origin/main`과 같은 커밋이고, 수정한 파일이 없을 때만 그 내용을 기준으로 쓴다. 이 저장소를 고치는 작업은 위 상태에서 새 브랜치를 만들어 시작한다.
+- 확인 기준: 받기(`fetch`)가 성공했고, `origin`이 공식 저장소이고, `main` 브랜치이며, `HEAD`가 `origin/main`과 같은 커밋이고, 수정한 파일이 없을 때만 그 내용을 기준으로 쓴다. 받기에 실패하면 이전에 받아 둔 내용을 기준으로 쓰지 않는다. 이 저장소를 고치는 작업은 위 상태에서 새 브랜치를 만들어 시작한다.
 - 브랜치·커밋·이슈·PR·리뷰·권한·문서 작성을 포함한 모든 개발 규칙은 이 저장소의 지침을 따른다. 다른 저장소의 지침 파일과 다르면 이 저장소가 우선한다.
 - AI 도구는 위 확인 기준을 만족하지 못하면 개발 작업(코드 수정, 커밋, 이슈·PR 생성)을 시작하지 않고 사용자에게 알린다.
 <!-- playbook-block:end -->
