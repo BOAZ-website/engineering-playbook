@@ -70,6 +70,7 @@ PM 결정(2026-11-29). 기본 권한이 Read이므로 쓰기는 아래 팀 권�
 | 이전 기수 팀 | 그때 할당된 저장소 | Write(기여는 PR로 함. 저장소 관리 권한인 Maintain은 주지 않음. 팀은 삭제하지 않음) |
 | 조직 Owner | 모든 저장소 | Admin(시크릿, 룰셋, 배포 환경 설정) |
 
+- product-infra 예외: 게이트 파일(`/.github/`, `scripts/plan_gate.py`, `scripts/plan_summary.py`, `scripts/apply-group.sh`)의 code owner는 `master`가 아닌 현 기수 엔지니어 팀이며, 새 팀에 product-infra 쓰기 권한이 있어야 함
 - 저장소 Admin은 Owner에게만 둠. 저장소 Admin은 룰셋과 운영 배포 승인 설정을 바꿀 수 있어 팀에 주면 `master`만 우회하는 설계를 무력화함
 - 기수 교체 때 부여·회수 순서: `org/handover.md` "GitHub 팀 교체"
 - 담당 저장소 할당은 PM이 기수 시작 때 정함. 다른 저장소 작업이 필요하면 PM에게 팀 권한 추가를 요청함(위 "요청과 부여 절차")

@@ -71,6 +71,8 @@
 - 팀 규칙 7가지 추가(이슈 #76): 시크릿 유출 대응, 로그·오류 응답 개인정보, Dependabot, 변경 종류별 테스트 기준, 운영진 요청 접수, 외부·유료 서비스 도입, 저장소 보관
 - 우회 주체를 master로 좁힘(2026-11-29 추가, 이슈 #80, PM 결정): 룰셋 우회를 조직 Owner에서 고정 팀 `master`(서비스운영팀장 1명)로 좁힘(bypass mode: pull_request). 이유: 우회 권한자를 1명으로 하고, 이전 기수 PM Owner의 우회를 막음. 서비스운영팀장 부재 시 비상은 다른 Owner가 룰셋을 잠시 고쳐 머지하고 바로 되돌리며, 룰셋 변경은 감사 로그에 남음(`conventions/repos.md` "룰셋 표준")
 - product-infra 룰셋 예외(2026-11-29 추가, PM 결정, 이슈 #82): 우회 없음(`master` 포함), 필수 검사 `repo-rule-keeper`(main은 `repo-rule-keeper (main)`)와 `Apply Ready`, dev strict 켬·main strict 끔(apply 직전 재plan·게이트가 대신함). 인프라 hotfix 경로는 `products/infra.md`
+- product-infra 룰셋 분리(2026-11-29 추가, PM 결정, 이슈 #86, 바로 위 줄의 "우회 없음(`master` 포함)"을 개정): 리뷰 룰셋(dev·main, `master` 팀 우회)과 plan 게이트 룰셋(dev·main, 필수 검사 `Apply Ready`, 우회 없음, strict는 dev만)으로 나눔. `master`는 승인 없이 머지할 수 있으나 `Apply Ready`는 통과해야 함. 게이트 변경 PR(`.github/**`, `scripts/plan_gate.py`, `scripts/plan_summary.py`, `scripts/apply-group.sh`)은 `master`도 승인 1명을 받음. 이유: `pull_request` 검사가 PR의 `ci.yml`·scripts로 실행되어 게이트를 약하게 고친 PR이 스스로 통과할 수 있음. 비상 시 다른 Owner는 리뷰 룰셋만 잠시 고침. 상세는 `products/infra.md`
+- product-infra 게이트 변경 통제를 GitHub 강제로 바꿈(2026-11-29 추가, PM 결정): `/.github/`, `scripts/plan_gate.py`, `scripts/plan_summary.py`, `scripts/apply-group.sh`의 code owner를 현 기수 엔지니어 팀(26&27기 `2nd-infra`, 27&28기부터 `nth-engineer`)으로 두고, plan 게이트 룰셋에 code owner 리뷰 필수(승인 수 0)를 추가함. 게이트 PR은 `master`도 그 팀 구성원의 승인 없이는 머지할 수 없음. 신뢰된 실행 경로는 후속 과제로 유지
 
 ## 근거
 
