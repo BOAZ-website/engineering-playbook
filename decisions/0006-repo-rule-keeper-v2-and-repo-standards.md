@@ -65,10 +65,11 @@
 
 - 우회 주체와 워크플로 code owner(2026-11-29 추가, 이슈 #72): 룰셋 우회를 `2nd-po` 팀에서 조직 소유자(Owner)로 바꿈. Owner는 각 기수 PM 팀 구성원만 두고 나머지는 Member로 내림(조직 기본 권한 Write라 개발 작업 영향 없음). repo-rule-keeper 호출 파일 2개는 고정 팀 `master`의 code owner 승인을 필수로 함. 쓰기 권한자가 PR에서 호출 파일을 고쳐 검사를 건너뛰는 것을 막기 위함. 저장소 고유 CI·배포 워크플로까지 넣으면 엔지니어의 CI 수정이 PO 승인에 묶여 범위를 좁힘
 
-- 검사 신뢰 보강(2026-11-29 추가, Codex 검토): code owner 범위를 호출 파일 2개에서 `.github/workflows/` 전체와 `.github/CODEOWNERS`로 넓힘. 필수 검사는 이름과 GitHub Actions 출처만 확인하므로 다른 워크플로도 같은 출처로 통과 상태를 쓸 수 있고, CODEOWNERS를 보호하지 않으면 PR로 보호 줄을 지울 수 있음. 저장소 CI 수정도 서비스운영팀장 승인이 필요해짐(부재 시 Owner 우회). backend-docs는 무료 플랜이라 직접 push를 막을 수 없어 감지 워크플로와 점검으로 보완하고, 유료 플랜 전환은 별도 결정
+- 검사 신뢰 보강(2026-11-29 추가, Codex 검토): code owner 범위를 호출 파일 2개에서 `.github/workflows/` 전체와 `.github/CODEOWNERS`로 넓힘. 필수 검사는 이름과 GitHub Actions 출처만 확인하므로 다른 워크플로도 같은 출처로 통과 상태를 쓸 수 있고, CODEOWNERS를 보호하지 않으면 PR로 보호 줄을 지울 수 있음. 저장소 CI 수정도 서비스운영팀장 승인이 필요해짐(부재 시 Owner의 룰셋 임시 변경, 아래 "우회 주체를 master로 좁힘"). backend-docs는 무료 플랜이라 직접 push를 막을 수 없어 감지 워크플로와 점검으로 보완하고, 유료 플랜 전환은 별도 결정
 
 - 마일스톤(2026-11-29 추가, PM 결정): 선택 항목으로, 한 저장소 안의 WBS Phase 진행률을 보는 용도로만 씀(product-infra, design-system). 저장소 단위라 조직 공통 분류로 쓸 수 없고, 스프린트·Epic은 팀 Notion에서 관리함. 규칙은 `conventions/issue-pr.md` "마일스톤"
 - 팀 규칙 7가지 추가(이슈 #76): 시크릿 유출 대응, 로그·오류 응답 개인정보, Dependabot, 변경 종류별 테스트 기준, 운영진 요청 접수, 외부·유료 서비스 도입, 저장소 보관
+- 우회 주체를 master로 좁힘(2026-11-29 추가, 이슈 #80, PM 결정): 룰셋 우회를 조직 Owner에서 고정 팀 `master`(서비스운영팀장 1명)로 좁힘(bypass mode: pull_request). 이유: 우회 권한자를 1명으로 하고, 이전 기수 PM Owner의 우회를 막음. 서비스운영팀장 부재 시 비상은 다른 Owner가 룰셋을 잠시 고쳐 머지하고 바로 되돌리며, 룰셋 변경은 감사 로그에 남음(`conventions/repos.md` "룰셋 표준")
 - product-infra 룰셋 예외(2026-11-29 추가, PM 결정, 이슈 #82): 우회 없음(`master` 포함), 필수 검사 `repo-rule-keeper`(main은 `repo-rule-keeper (main)`)와 `Apply Ready`, dev strict 켬·main strict 끔(apply 직전 재plan·게이트가 대신함). 인프라 hotfix 경로는 `products/infra.md`
 
 ## 근거
