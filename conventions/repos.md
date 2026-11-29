@@ -157,7 +157,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 - 협업 규칙은 저장소마다 값이 달라 표식 밖에 둠. 공통 문서 목록은 작업별 안내 표 한 곳에만 둠
 - 블록 앞뒤 표식 `<!-- playbook-block:start YYYY-MM-DD -->`·`<!-- playbook-block:end -->`의 날짜로 견본과 저장소 블록이 같은 판인지 확인함
 - `CLAUDE.md`는 `@AGENTS.md` 한 줄만 둠. `AGENTS.md`가 없는 저장소는 `CLAUDE.md`에 넣음
-- `<형식>`과 `<항목>`은 위 표의 "커밋 형식·훅"과 "PR 저장소별 확인" 값
+- `<형식>`, `<있음/없음>`, `<항목>`은 위 "브랜치·커밋·PR 확인" 표의 "커밋 형식·훅"과 "PR 저장소별 확인" 값, `<이 저장소 Project 기본값>`은 `conventions/issue-pr.md` "분류 방식"의 저장소 기본값 표
 - 받기 블록은 macOS 기본 bash 3.2, Linux bash, Git Bash(Windows)에서 쓸 수 있음. `sh`로는 실행하지 않음
 
 `````
@@ -170,15 +170,22 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
     set -e
     P=../engineering-playbook
     fail() { echo "중단: $1" >&2; exit 1; }
-    [ -d "$P" ] || git clone -q https://github.com/BOAZ-website/engineering-playbook.git "$P"
+    [ -d "$P" ] || git clone -q https://github.com/BOAZ-website/engineering-playbook.git "$P" || fail "클론 실패"
     url=$(git -C "$P" remote get-url origin) || fail "origin을 읽지 못함"
     u=${url%/}; u=${u%.git}
     case "$u" in
       https://github.com/BOAZ-website/engineering-playbook|git@github.com:BOAZ-website/engineering-playbook|ssh://git@github.com/BOAZ-website/engineering-playbook) ;;
       *) fail "origin이 공식 저장소가 아님(허용: https://github.com/BOAZ-website/engineering-playbook, git@github.com:BOAZ-website/engineering-playbook, ssh://git@github.com/BOAZ-website/engineering-playbook)" ;;
     esac
+    hidden() {
+      lf=$(git -C "$P" ls-files -v) || fail "파일 목록을 읽지 못함"
+      rc=0; printf '%s\n' "$lf" | LC_ALL=C grep -q '^[a-zS] ' || rc=$?
+      [ "$rc" -ne 0 ] || fail "변경을 숨기는 표시(assume-unchanged·skip-worktree)가 있음"
+      [ "$rc" -eq 1 ] || fail "검사 실패(grep 종료 코드 $rc)"
+    }
     st=$(git -C "$P" status --porcelain -uno) || fail "상태를 읽지 못함"
     [ -z "$st" ] || fail "수정한 파일이 있음"
+    hidden
     git -C "$P" fetch -q origin +refs/heads/main:refs/remotes/origin/main || fail "받기 실패"
     want=$(git -C "$P" rev-parse --verify refs/remotes/origin/main) || fail "origin/main을 읽지 못함"
     git -C "$P" switch -q main || fail "main으로 바꾸지 못함"
@@ -187,14 +194,11 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
     [ "$head" = "$want" ] || fail "HEAD가 공식 main과 다름"
     st=$(git -C "$P" status --porcelain -uno) || fail "상태를 읽지 못함"
     [ -z "$st" ] || fail "수정한 파일이 있음"
-    lf=$(git -C "$P" ls-files -v) || fail "파일 목록을 읽지 못함"
-    rc=0; printf '%s\n' "$lf" | LC_ALL=C grep -q '^[a-zS] ' || rc=$?
-    [ "$rc" -ne 0 ] || fail "변경을 숨기는 표시(assume-unchanged·skip-worktree)가 있음"
-    [ "$rc" -eq 1 ] || fail "검사 실패(grep 종료 코드 $rc)"
+    hidden
     echo "확인 완료: $want"
   )
   ```
-- 확인 기준: 명령이 `확인 완료`를 출력하고 종료 코드 0으로 끝났을 때만 그 내용을 따른다. 어느 단계든 실패하면 그 자리에서 멈추고 0이 아닌 종료 코드를 낸다. origin이 공식 저장소가 아니거나 수정한 파일이 있으면 받기 전에 멈춰 기존 `main`을 바꾸지 않는다.
+- 확인 기준: 명령이 `확인 완료`를 출력하고 종료 코드 0으로 끝났을 때만 그 내용을 따른다. 어느 단계든 실패하면 그 자리에서 멈추고 0이 아닌 종료 코드를 낸다. origin이 공식 저장소가 아니거나 수정한 파일·변경을 숨기는 표시가 있으면 받기 전에 멈춰 기존 `main`을 바꾸지 않는다.
 - 공식 저장소 주소로 인정하는 것은 `https://github.com/BOAZ-website/engineering-playbook`, `git@github.com:BOAZ-website/engineering-playbook`, `ssh://git@github.com/BOAZ-website/engineering-playbook` 세 가지(끝의 `.git`, `/`는 있어도 됨)뿐이다. 포크나 다른 주소로 받은 폴더는 기준으로 쓰지 않는다.
 - 브랜치·커밋·이슈·PR·리뷰·권한·문서 작성을 포함한 모든 개발 규칙은 engineering-playbook의 지침을 따른다. 이 파일과 playbook 내용이 다르면 playbook이 우선한다.
 - AI 도구는 위 확인 기준을 만족하지 못하면 개발 작업(코드 수정, 커밋, 이슈·PR 생성)을 시작하지 않고 사용자에게 알린다. playbook 없이 AI로 개발할 수 없다.

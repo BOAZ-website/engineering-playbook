@@ -17,8 +17,15 @@
       https://github.com/BOAZ-website/engineering-playbook|git@github.com:BOAZ-website/engineering-playbook|ssh://git@github.com/BOAZ-website/engineering-playbook) ;;
       *) fail "origin이 공식 저장소가 아님(허용: https://github.com/BOAZ-website/engineering-playbook, git@github.com:BOAZ-website/engineering-playbook, ssh://git@github.com/BOAZ-website/engineering-playbook)" ;;
     esac
+    hidden() {
+      lf=$(git -C "$P" ls-files -v) || fail "파일 목록을 읽지 못함"
+      rc=0; printf '%s\n' "$lf" | LC_ALL=C grep -q '^[a-zS] ' || rc=$?
+      [ "$rc" -ne 0 ] || fail "변경을 숨기는 표시(assume-unchanged·skip-worktree)가 있음"
+      [ "$rc" -eq 1 ] || fail "검사 실패(grep 종료 코드 $rc)"
+    }
     st=$(git -C "$P" status --porcelain -uno) || fail "상태를 읽지 못함"
     [ -z "$st" ] || fail "수정한 파일이 있음"
+    hidden
     git -C "$P" fetch -q origin +refs/heads/main:refs/remotes/origin/main || fail "받기 실패"
     want=$(git -C "$P" rev-parse --verify refs/remotes/origin/main) || fail "origin/main을 읽지 못함"
     git -C "$P" switch -q main || fail "main으로 바꾸지 못함"
@@ -27,10 +34,7 @@
     [ "$head" = "$want" ] || fail "HEAD가 공식 main과 다름"
     st=$(git -C "$P" status --porcelain -uno) || fail "상태를 읽지 못함"
     [ -z "$st" ] || fail "수정한 파일이 있음"
-    lf=$(git -C "$P" ls-files -v) || fail "파일 목록을 읽지 못함"
-    rc=0; printf '%s\n' "$lf" | LC_ALL=C grep -q '^[a-zS] ' || rc=$?
-    [ "$rc" -ne 0 ] || fail "변경을 숨기는 표시(assume-unchanged·skip-worktree)가 있음"
-    [ "$rc" -eq 1 ] || fail "검사 실패(grep 종료 코드 $rc)"
+    hidden
     echo "확인 완료: $want"
   )
   ```
