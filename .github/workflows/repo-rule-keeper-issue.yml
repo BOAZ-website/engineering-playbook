@@ -58,7 +58,9 @@ jobs:
             const wantType = TYPE_OF[typeLabel] || 'Task';
             if (issue.issueType?.name !== wantType) {
               try {
-                await github.rest.issues.update({ owner, repo, issue_number: number, type: wantType });
+                // 권한이 부족하면 REST가 Type을 조용히 무시하고 200을 돌려주므로 응답의 Type으로 반영 여부를 확인
+                const r = await github.rest.issues.update({ owner, repo, issue_number: number, type: wantType });
+                if (r.data.type?.name !== wantType) throw new Error(`REST 응답 Type ${r.data.type?.name || '없음'}`);
               } catch (restErr) {
                 try {
                   const t = await github.graphql(`query($o:String!){organization(login:$o){issueTypes(first:10){nodes{id name}}}}`, { o: owner });
