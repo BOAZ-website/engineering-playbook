@@ -92,6 +92,7 @@
 | 3 | 교체 2주 전 | 새 팀에 저장소 권한 부여: PM 팀은 모든 저장소 Maintain, 엔지니어 팀은 Product 저장소 전부와 engineering-playbook Maintain | GitHub 조직 소유자 |
 | 4 | 교체 2주 전 | 새 PM 팀원을 조직 Owner로 지정(Organization role: Owner) | GitHub 조직 소유자 |
 | 5 | 교체 2주 전 | 고정 팀 `master` 구성원을 새 서비스운영팀장으로 교체(아래 "`master` 권한 이전"). `master`는 룰셋 우회 주체이자 워크플로 code owner라 구성원 교체가 우회 권한 이전이므로 비워 두지 않음 | GitHub 조직 소유자 |
+| 5-1 | 교체 2주 전 | **필수**: product-infra `.github/CODEOWNERS`의 게이트 파일 code owner 팀 이름을 새 기수 엔지니어 팀으로 바꾸는 PR을 올림(26&27기 `2nd-infra` → 27&28기 `3rd-engineer` → 28&29기 `4th-engineer` → 이후 기수마다 번호 1씩 증가). 바꾸지 않으면 게이트 PR의 code owner 승인을 이전 기수만 할 수 있음. 이전 기수 팀이 Write로 남아 있어 이전 팀 구성원이 승인할 수 있음. 새 팀에 product-infra 쓰기 권한이 있어야 code owner로 동작하므로 순서 3 뒤에 진행 | 신임 엔지니어 |
 | 6 | 교체 2주 전 | 아래 "승인 팀 교체" 수행(운영 배포 승인자) | 아래 표 참조 |
 | 7 | 교체 2주 전 | 리뷰어 지정 기준(PM 팀)을 새 팀으로 바꿈. 열린 PR의 리뷰 요청도 새 팀으로 옮김 | 신임 PM |
 | 8 | 교체일까지 | 새 팀원이 실제로 확인: PR 올리기·리뷰 승인(엔지니어), 우회 머지(새 `master`), 룰셋 화면 접근(새 Owner), 호출 파일 PR 승인(`master`) | 신임 PM |

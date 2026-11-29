@@ -93,6 +93,8 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `c
 |---|---|---|---|
 | 리뷰 | dev·main | 공통 표준과 같음(PR 필수, 승인 1명, 새 커밋 시 승인 무효화, code owner 리뷰, 대화 해결, merge commit만, 강제 push·삭제 금지). 필수 검사 `repo-rule-keeper`(`main`은 `repo-rule-keeper (main)`) | `master` 팀(PR 머지 때만) |
 | plan 게이트 | dev·main | 필수 검사 `Apply Ready`(plan + `plan_gate.py`, 출처 GitHub Actions), 강제 push·삭제 금지. strict는 `dev` 켬, `main` 끔(apply 직전 재plan과 게이트가 대신함) | 없음(`master`·Owner 포함) |
+| 게이트 파일 code owner | `/.github/`, `scripts/plan_gate.py`, `scripts/plan_summary.py`, `scripts/apply-group.sh`는 현 기수 엔지니어 팀(26&27기 `2nd-infra`, 27&28기부터 `nth-engineer`). 다른 저장소의 `master`와 다른 예외 |
+| code owner 리뷰 | plan 게이트 룰셋(우회 없음)에 code owner 리뷰 필수(승인 수 0, code owner만)를 둠. 게이트 파일을 바꾸는 PR은 `master`도 그 팀 구성원의 승인 없이는 머지할 수 없고, 작성자 본인 승인은 인정되지 않아 서비스운영팀장의 게이트 PR도 다른 구성원의 승인이 필요함. 일반 PR은 영향 없음. 머지 뒤 감사 로그 확인은 유지하고, 게이트 검사를 신뢰된 실행 경로로 옮기는 일은 시즌 뒤 후속 과제 |
 
 - 동작: 팀원은 승인 1명 + `Apply Ready`. `master`는 승인 없이 머지할 수 있으나 `Apply Ready`는 통과해야 함. CI 장애로 `Apply Ready`가 돌지 못하면 누구도 머지할 수 없음
 - 게이트 변경 PR(`.github/**`, `scripts/plan_gate.py`, `scripts/plan_summary.py`, `scripts/apply-group.sh`): `master`도 우회하지 않고 승인 1명. 이유: `pull_request` 검사는 PR의 `ci.yml`·scripts로 실행되어 게이트를 약하게 고친 PR이 스스로 통과할 수 있음. 머지 뒤 감사 로그 확인. 신뢰된 실행 경로로 검사를 옮기는 기술적 강제는 시즌 뒤 후속 과제
