@@ -36,14 +36,14 @@
 | frontend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `Lint & Type Check`(`main`은 `repo-rule-keeper (main)`만) | 표준 / 표준(#217) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | frontend_admin | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `build`, `format`, `lint`, `typecheck` | 표준 / 없음 | `CLAUDE.md`, `CONTRIBUTING.md` | 사용 안 함 |
 | frontend_recruiting_admin(임시 저장소: 28기 서류 평가 기간(~2026-12-25)만 쓰고 끝나면 보관(archive)) | 있음 | 적용 | `main` 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
-| product-infra | 있음 | 적용(`dev`) | 리뷰 룰셋(`dev`·`main`, `master` 우회)과 plan 게이트 룰셋(`dev`·`main`, 우회 없음) | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰 | 문서 제외 전체를 현 기수 엔지니어 팀 / 옛 내용(릴리스 PR #151로 반영 대기) | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
+| product-infra | 있음 | 적용(`dev`·`main`) | 리뷰 룰셋(`dev`·`main`, `master` 우회)과 plan 게이트 룰셋(`dev`·`main`, 우회 없음) | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰 | 문서 제외 전체를 현 기수 엔지니어 팀 / 같음(릴리스 PR #151로 반영) | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
 | backend-docs(비공개) | 있음(`docs_task.md` 유지) | 적용 | 없음(무료 플랜 비공개라 강제할 수 없음. `direct-push-alert` 감지 워크플로로 보완) | `Generated Files`(표시만) | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | engineering-playbook | 있음(`recruiting-season.md` 유지) | 적용(로컬 호출 `repo-rule-keeper-run`, `repo-rule-keeper-issue-run`) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | design-system | 있음 | 적용(`dev`) | `dev`·`main` 보호, `v*` 태그 보호 | `repo-rule-keeper`(`main`은 `(main)`), `Tokens Build` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |
 
 - AI 지침 파일에는 견본의 표식 블록 2개(필수 받기 `2026-11-29f`, 작업별로 먼저 읽을 문서 `2026-11-29e`)와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣고 playbook 규칙 본문은 복사하지 않음. 8개 저장소 모두 같은 판으로 기본 브랜치에 반영됨(2026-11-29)
 - "필수 검사"의 값은 저장소 Actions 화면에 보이는 체크 이름임(워크플로 이름과 잡 이름이 합쳐져 보일 수 있음)
-- `main`에 repo-rule-keeper 호출 파일이 없는 저장소(backend, frontend, frontend_admin, product-infra, design-system)는 다음 릴리스 전까지 `main` 대상 hotfix PR에서 `repo-rule-keeper (main)` 상태가 생기지 않아 `master` 우회로 머지함(PR에 사유 댓글)
+- `main`에 repo-rule-keeper 호출 파일이 없는 저장소(backend, frontend, frontend_admin, design-system)는 다음 릴리스 전까지 `main` 대상 hotfix PR에서 `repo-rule-keeper (main)` 상태가 생기지 않아 `master` 우회로 머지함(PR에 사유 댓글)
 - 모든 저장소의 PR 머지 시 브랜치 자동 삭제가 켜져 있음(2026-11-28). 작업 종류 라벨 9종은 8개 저장소 모두 있음
 - 기본 브랜치가 `main`인 저장소(engineering-playbook, backend-docs, frontend_recruiting_admin)는 `dev`가 없음. `Closes`는 기본 브랜치를 향한 PR에서만 동작하므로 이 저장소의 일반 PR도 `main` 대상임(`conventions/git.md` "브랜치 흐름")
 - 커밋 훅은 로컬 설정(`git config core.hooksPath .githooks`)을 해야 동작함. backend 훅은 merge 커밋과 자동 생성 revert 커밋을 통과시킴
@@ -54,14 +54,16 @@
 
 | 저장소 | 차이 |
 |---|---|
-| backend | `main` 반영 대기(다음 릴리스). `main`에 흡수 대상 워크플로 남음: `auto-assign`, `pr-base-guard`, `title-guard` |
-| frontend | `main` 반영 대기(다음 릴리스). `main`에 흡수 대상 워크플로 남음: `auto-assign`, `auto-label` |
+| backend | `main` 반영 대기(다음 릴리스). `main`에 남은 예전 워크플로: `auto-assign`, `pr-base-guard`, `title-guard`(`main` 대상 PR에서 실행) |
+| frontend | `main` 반영 대기(다음 릴리스). `main`에 남은 예전 워크플로: `auto-assign`(`main` 대상 PR에서 실행), `auto-label`·`deploy-dev`(실행되지 않음) |
 | frontend_admin | `main` 반영 대기(다음 릴리스) |
 | frontend_recruiting_admin | 없음. 임시 저장소라 CI 필수 검사는 도입하지 않음 |
-| product-infra | `main` 반영 대기(릴리스 PR #151, CODEOWNERS 포함). `main`에 흡수 대상 워크플로 남음: `auto-assign`, `auto-label`, `pr-base-guard`, `title-guard` |
+| product-infra | 없음(릴리스 PR #151로 `main` 반영, 2026-11-29) |
 | backend-docs | 룰셋은 비공개 무료 플랜 한계로 강제 불가(감지 워크플로로 보완) |
 | engineering-playbook | 없음 |
-| design-system | `main` 반영 대기(다음 릴리스). `main`에 흡수 대상 워크플로 남음: `auto-assign`, `auto-label`, `pr-base-guard`, `title-guard` |
+| design-system | `main` 반영 대기(다음 릴리스). `main`에 남은 예전 워크플로: `auto-assign`, `pr-base-guard`, `title-guard`(`main` 대상 PR에서 실행), `auto-label`(실행되지 않음) |
+
+- `main`에 남은 예전 워크플로는 `dev`에서 이미 지웠으므로 다음 릴리스(`dev` → `main`) 머지 때 함께 지워짐. 그전까지 `title-guard`·`pr-base-guard`는 `main` 대상 hotfix PR의 제목·대상 브랜치를 검사함. "실행되지 않음"은 `dev` 대상 PR·이슈·`dev` push에서만 도는 파일이라 `main`에 있어도 실행되지 않는 것임(2026-11-29 확인)
 
 - 제목 검사, 자동 라벨, 작성자 자동 지정, 대상 브랜치 경고는 모두 repo-rule-keeper에 들어 있으므로 저장소별 `title-guard.yml`, `auto-label.yml`, `auto-assign.yml`, `pr-base-guard.yml`은 삭제함. 빌드·테스트·배포 워크플로(ci, cd, deploy 등)는 저장소 고유라 유지함
 - 저장소 고유라 repo-rule-keeper로 대체하지 않고 유지하는 워크플로: backend의 `docs-sync-reminder`, backend-docs의 `generated-files`·`direct-push-alert`, design-system의 `release-check`, 각 저장소의 CI·배포 워크플로
