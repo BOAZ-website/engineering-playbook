@@ -44,8 +44,10 @@ jobs:
             core.setOutput('sha', first.head.sha);
             core.setOutput('ctx', ctxOf(first));
 
+            // 닫힌 PR은 상태를 쓰지 않음. 같은 커밋을 쓰는 열린 PR의 결과를 덮지 않기 위함(닫힌 PR에 댓글이 달려 재검사가 와도 마찬가지)
+            core.setOutput('open', first.state === 'open' ? '1' : '');
             // 커밋 상태를 먼저 pending으로 기록(최종 판정이 덮어씀)
-            await github.rest.repos.createCommitStatus({
+            if (first.state === 'open') await github.rest.repos.createCommitStatus({
               owner, repo, sha: first.head.sha, context: ctxOf(first), state: 'pending', description: '검사 중',
               target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`,
             });
@@ -230,12 +232,15 @@ jobs:
             // 사유 줄은 "사유: <항목 앞부분> / <이유>". 항목 앞부분(30자)이 있고, 그 뒤의 마지막 " / " 다음 이유가 비어 있지 않아야 인정함
             // 항목 문구 안의 "/"(예: API/UI)를 구분자로 보지 않도록 공백으로 둘러싼 " / "만 구분자로 보고, 이유가 항목 문구의 끝부분이면(항목 전문만 붙인 경우) 인정하지 않음
             const covers = (r, i) => {
+              // 항목 전문이 있으면 전문 바로 뒤의 " / <이유>"만 봄(항목 안의 " / "를 구분자로 쓰지 않음)
+              const full = r.indexOf(i);
+              if (full >= 0) { const tail = r.slice(full + i.length); return tail.startsWith(' / ') && tail.slice(3).trim().length > 0; }
+              // 항목 앞부분(30자 이상)만 쓴 경우: " / "를 차례로 보며, 앞쪽이 항목 문구의 앞부분이고 뒤쪽 이유가 항목 문구의 이어지는 부분이 아니면 인정함
               const k = i.slice(0, 30), at = r.indexOf(k);
               if (at < 0) return false;
-              // 항목 앞부분(30자 이상) 뒤의 " / "를 차례로 보며, 앞쪽이 항목 문구의 앞부분이고 뒤쪽 이유가 항목 문구의 이어지는 부분이 아니면 인정함
               for (let sep = r.indexOf(' / ', at + k.length); sep >= 0; sep = r.indexOf(' / ', sep + 1)) {
                 const pre = r.slice(at, sep).trim(), why = r.slice(sep + 3).trim();
-                if (why && i.startsWith(pre) && !i.startsWith(`${pre} / ${why}`)) return true;
+                if (why && !why.endsWith('/') && i.startsWith(pre) && !i.startsWith(`${pre} / ${why}`)) return true;
               }
               return false;
             };
@@ -296,7 +301,7 @@ jobs:
             if (!pr) {
               // PR 정리 잡이 SHA만 남기고 실패한 경우: pending이 남지 않도록 failure로 기록. 단 그 사이 새 커밋이 올라왔으면 쓰지 않음(새 실행이 기록)
               const { data: cur } = await github.rest.pulls.get({ owner, repo, pull_number: Number(process.env.NUMBER) });
-              if (cur.head.sha === sha) {
+              if (cur.state === 'open' && cur.head.sha === sha) {
                 await github.rest.repos.createCommitStatus({ owner, repo, sha, context: process.env.CTX || 'repo-rule-keeper', state: 'failure',
                   description: 'PR 정리 잡 실패(재실행 필요)', target_url: runUrl });
               } else core.notice('검사 중 새 커밋이 올라와 상태를 기록하지 않음(새 실행이 기록)');
@@ -329,7 +334,9 @@ jobs:
             };
             // 검사 중에 판정 입력(커밋, 대상, 제목·본문, 담당자·리뷰어, 사유 댓글, 연결 이슈)이 바뀌었으면 오래된 결과로 최신 결과를 덮지 않음. 바뀐 이벤트의 새 실행이 기록함
             const { data: now } = await github.rest.pulls.get({ owner, repo, pull_number: pr.number });
-            if (await fpOf(now) !== pr.fp) {
+            if (now.state !== 'open') {
+              core.notice(`PR #${pr.number}이 닫혀 상태를 기록하지 않음(같은 커밋의 열린 PR 결과를 덮지 않음)`);
+            } else if (await fpOf(now) !== pr.fp) {
               core.notice(`PR #${pr.number}이 검사 중에 바뀌어 상태를 기록하지 않음(새 실행이 기록)`);
             } else {
               // 같은 커밋·대상 PR 중복은 기록 직전에 다시 확인함. 조회에 실패하면 성공으로 기록하지 않음
