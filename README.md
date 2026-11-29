@@ -36,6 +36,7 @@ BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. �
 | 티켓을 만들고 진행 상태를 남긴다 | [process/dev-cycle.md](process/dev-cycle.md) |
 | 스프린트 회고·재계획, 개발 계획서, 큰 작업 QA | [process/dev-cycle.md](process/dev-cycle.md) |
 | 운영에 배포하거나 급한 수정(hotfix)을 한다 | [process/release.md](process/release.md) |
+| PR 검사(repo-rule-keeper)가 실패했다, 사유 댓글을 쓴다, 검사를 운영한다 | [process/repo-rule-keeper.md](process/repo-rule-keeper.md) |
 | 누가 결정하는지, 어떤 권한이 필요한지 알고 싶다 | [org/roles-and-authority.md](org/roles-and-authority.md) |
 | PM으로서 우선순위·결정·보고를 판단한다 | [org/pm-guide.md](org/pm-guide.md) |
 | 백엔드 작업을 처음 한다 | [products/backend.md](products/backend.md) |
@@ -103,7 +104,7 @@ BOAZ-website 조직의 저장소 8개 전부임. 앞의 5개는 Product, 나머�
 | 폴더 | 담는 것 |
 |---|---|
 | [conventions/](conventions/) | 모든 저장소가 따르는 단일 규칙 원천: git, 이슈·PR, 코드 리뷰, 문서 작성, AI 도구 사용, 저장소별 차이 |
-| [process/](process/) | 일하는 절차: 개발 주기, 릴리스와 hotfix, 장애 대응, 모집 시즌 체크리스트 |
+| [process/](process/) | 일하는 절차: 개발 주기, 릴리스와 hotfix, 장애 대응, 모집 시즌 체크리스트, PR 검사(repo-rule-keeper) 사용·운영 |
 | [org/](org/) | 역할, 결정 권한, 접근 권한 규칙 |
 | [products/](products/) | Product별 작업 시작 안내 |
 | [contracts/](contracts/) | Product 사이의 약속: API 형식, 인증, 배포 순서, 디자인 시스템 버전 |
