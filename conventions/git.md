@@ -58,7 +58,17 @@
   # 작업 중 최신 dev 반영(충돌 해결 포함)
   git fetch origin +refs/heads/dev:refs/remotes/origin/dev && git merge --ff origin/dev
   ```
-- 받기(`fetch`)와 다음 명령을 `&&`로 이음. 네트워크 오류 등으로 받기가 실패하면 오래된 `origin/dev`로 브랜치를 만들거나 병합하지 않고 멈춤
+- 위 명령은 bash(Git Bash, macOS·Linux 터미널)와 PowerShell 7 이상에서 씀. Windows에 기본으로 깔린 Windows PowerShell 5.1은 `&&`를 지원하지 않아 구문 오류로 아무 명령도 실행되지 않으므로 아래 명령을 씀. 받기가 실패하면 `$LASTEXITCODE`가 0이 아니어서 다음 명령을 실행하지 않음
+  ```powershell
+  # 새 작업 브랜치 만들기
+  git fetch origin +refs/heads/dev:refs/remotes/origin/dev; if ($LASTEXITCODE -eq 0) { git switch --no-track -c feat/12-login-api origin/dev }
+  # 첫 push
+  git push -u origin feat/12-login-api
+  # 작업 중 최신 dev 반영
+  git fetch origin +refs/heads/dev:refs/remotes/origin/dev; if ($LASTEXITCODE -eq 0) { git merge --ff origin/dev }
+  ```
+- 받기(`fetch`)와 다음 명령을 `&&`(Windows PowerShell 5.1은 `if ($LASTEXITCODE -eq 0)`)로 이음. 네트워크 오류 등으로 받기가 실패하면 오래된 `origin/dev`로 브랜치를 만들거나 병합하지 않고 멈춤
+- 브랜치 이름에 `#`가 있는 저장소(frontend_admin 등)는 두 셸 모두에서 브랜치 이름을 작은따옴표로 감쌈. 셸마다 `#`를 주석이나 특수 문자로 읽는 조건이 달라 따옴표로 감싸는 편이 안전함
 - 새 브랜치는 `--no-track`으로 만들고 첫 push를 `-u origin <브랜치>`로 함. 그냥 `switch -c ... origin/dev`로 만들면 업스트림이 `origin/dev`로 잡혀, 인자 없는 `git push`가 실패하거나(기본 `push.default=simple`) 보호 브랜치 `dev`로 push를 시도함(`push.default=upstream`)(2026-11-29 임시 저장소에서 확인)
 - 병합에는 `--ff`를 붙임. `git merge`도 개인 설정(`merge.ff`)을 따라, `merge.ff=only`이면 작업 브랜치와 `dev`가 갈라졌을 때 멈추고 `merge.ff=false`이면 뒤처지기만 해도 병합 커밋을 만듦. `--ff`는 이 설정보다 우선해, 뒤처지기만 했으면 fast-forward하고 갈라졌으면 병합 커밋을 만듦(2026-11-29 임시 저장소에서 확인)
 
