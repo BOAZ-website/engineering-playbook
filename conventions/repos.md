@@ -34,7 +34,7 @@
 | frontend | 없음 | 미적용(PR #211 열림, 옛 방식) | `dev` 룰셋 비활성 | `CI` | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | frontend_admin | 없음 | 미적용(PR #102 열림, 옛 방식) | 없음 | `build`, `format`, `lint`, `typecheck` | `CLAUDE.md`, `CONTRIBUTING.md` | 사용 안 함 |
 | frontend_recruiting_admin(임시 저장소: 28기 서류 평가 기간(~2026-12-25)만 쓰고 끝나면 보관(archive)) | 없음(템플릿 없음) | 미적용(PR #7 열림, 옛 방식) | 없음 | 없음(임시 저장소라 도입하지 않음) | 없음 | 사용 안 함 |
-| product-infra | 없음 | 미적용(PR #140 열림, 옛 방식) | 없음 | `CI` | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
+| product-infra | 없음 | 미적용(PR #140 열림, 옛 방식) | 없음 | `Apply Ready`(plan + plan_gate.py, 출처 GitHub Actions) | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
 | backend-docs(비공개) | `docs_task.md`(유지) | 미적용(PR #27 열림, 옛 방식) | 없음(무료 플랜 비공개라 강제할 수 없어 표시만 함) | `Generated Files` | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | engineering-playbook | `recruiting-season.md`(유지) | 적용(로컬 호출 `repo-rule-keeper-run`, `repo-rule-keeper-issue-run`) | `main` 보호(2026-11-28 작업 중 일시 비활성) | 없음 | 없음 | 사용 안 함 |
 | design-system | 없음 | 미적용(PR #100 열림, 옛 방식) | `v*` 태그 보호만 | `CI` | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |
@@ -94,6 +94,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 워크플로 파일 리뷰 | `.github/workflows/` 전체와 `.github/CODEOWNERS` 변경은 code owner(고정 팀 `master`, 서비스운영팀장) 승인 필수(룰셋 "Require review from Code Owners"). 저장소에 `.github/CODEOWNERS`를 두고 견본 `tools/templates/CODEOWNERS`의 줄을 넣음. 이유: 필수 검사는 이름과 출처(GitHub Actions)만 확인하므로, 쓰기 권한자가 PR에서 워크플로를 새로 넣거나 고치면 같은 출처로 `repo-rule-keeper` 통과 상태를 기록할 수 있음. CODEOWNERS 자체를 보호하지 않으면 PR로 보호 줄을 지울 수 있음. `master`는 기수 번호 없는 고정 팀으로 기수마다 구성원만 바꾸며, 룰셋 우회와 code owner를 함께 맡음. 서비스운영팀장이 작성한 워크플로 PR은 승인할 다른 code owner가 없으므로 본인이 우회 머지하고 사유 댓글을 남김 |
 | 태그 | engineering-playbook은 `v*` 태그 보호 룰셋을 둠(조직 Owner만 태그 이동). design-system의 `v*` 태그 보호는 유지 |
 
+- 예외: product-infra는 우회 없음(`master` 포함), 필수 검사에 `Apply Ready` 포함, `main` strict 끔(`dev` strict 켬). 경로는 `products/infra.md` "룰셋과 머지 게이트"
 - 우회 사용 기준: 리뷰어가 응답할 수 없는데 머지를 미룰 수 없을 때(예: 규칙·자동화 자체를 고치는 PR, 시즌 일정상 급한 문서). 우회해 머지했으면 PR에 `우회 사유: <이유>` 댓글을 남기고, 리뷰어가 사후 리뷰함
 - 서비스운영팀장 부재 시 비상: 다른 Owner가 해당 룰셋을 잠시 고쳐(우회 대상 추가 또는 필수 조건 해제) 머지하고 바로 되돌림. 룰셋 변경은 감사 로그에 남음. PR과 장애·작업 이슈에 사유·변경 내용·되돌린 시각을 기록함
 - fork PR은 받지 않음. 팀원은 저장소 브랜치로 PR을 올림. fork PR은 `GITHUB_TOKEN`이 읽기 전용이라 repo-rule-keeper가 커밋 상태를 기록하지 못해 필수 검사를 통과할 수 없음

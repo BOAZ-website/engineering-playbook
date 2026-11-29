@@ -55,7 +55,7 @@
 - 머지 방식: 모든 저장소 merge commit만 허용, squash·rebase는 끔. 이유: 커밋마다 `type: 설명 (#이슈)`가 남고 `dev` → `main` 릴리스·hotfix 역머지에서 이력이 갈라지지 않음. PR을 작게(PR 하나 = 이슈 하나) 유지해 이력을 읽기 쉽게 함(`conventions/code-review.md`)
 - 릴리스 PR 승인 수: 일반 PR과 같이 1명
 - 룰셋 표준: 대상은 기본 브랜치(`dev`가 기본이면 `main`도). 삭제·강제 push 금지, PR 필수(승인 1, 새 커밋 시 이전 승인 무효화, 리뷰 대화 모두 해결), 필수 검사는 `repo-rule-keeper`(main 룰셋은 `repo-rule-keeper (main)`)와 저장소 CI 검사, 필수 검사 출처는 GitHub Actions로 고정, merge commit만 허용. playbook에는 `v*` 태그 보호 룰셋(조직 Owner만 태그 이동). backend-docs는 비공개라 무료 플랜에서 강제할 수 없어 표시만 함(`conventions/repos.md` "룰셋 표준")
-- 저장소 CI 필수 검사: backend `CI`, frontend `CI`, frontend_admin `build`·`format`·`lint`·`typecheck`, product-infra `CI`, design-system `CI`, backend-docs `Generated Files`, engineering-playbook 없음, frontend_recruiting_admin 없음(임시 저장소라 도입하지 않음). 실제 체크 이름은 잡 이름이라 룰셋 설정 시 Actions 화면의 체크 이름으로 확인함. Fix PR에는 재현 테스트나 확인 절차를 PR 본문에 적음
+- 저장소 CI 필수 검사: backend `CI`, frontend `CI`, frontend_admin `build`·`format`·`lint`·`typecheck`, product-infra `Apply Ready`, design-system `CI`, backend-docs `Generated Files`, engineering-playbook 없음, frontend_recruiting_admin 없음(임시 저장소라 도입하지 않음). 실제 체크 이름은 잡 이름이라 룰셋 설정 시 Actions 화면의 체크 이름으로 확인함. Fix PR에는 재현 테스트나 확인 절차를 PR 본문에 적음
 - 비밀값: 공개 저장소 전부 secret scanning과 push protection을 켬. 시크릿은 코드, 문서, PR, 이슈, AI 도구에 넣지 않음
 - AI 도구: 책임은 PR 작성자, 직접 확인한 내용만 "확인"에 적음, 시크릿·개인정보·비공개 명세는 외부 AI 도구에 넣지 않음, AI로 이슈를 만들 때는 `tools/new-issue.sh`, 저장소 AI 지침 파일에 playbook 포인터를 둠(`conventions/ai-usage.md`)
 
@@ -70,6 +70,7 @@
 - 마일스톤(2026-11-29 추가, PM 결정): 선택 항목으로, 한 저장소 안의 WBS Phase 진행률을 보는 용도로만 씀(product-infra, design-system). 저장소 단위라 조직 공통 분류로 쓸 수 없고, 스프린트·Epic은 팀 Notion에서 관리함. 규칙은 `conventions/issue-pr.md` "마일스톤"
 - 팀 규칙 7가지 추가(이슈 #76): 시크릿 유출 대응, 로그·오류 응답 개인정보, Dependabot, 변경 종류별 테스트 기준, 운영진 요청 접수, 외부·유료 서비스 도입, 저장소 보관
 - 우회 주체를 master로 좁힘(2026-11-29 추가, 이슈 #80, PM 결정): 룰셋 우회를 조직 Owner에서 고정 팀 `master`(서비스운영팀장 1명)로 좁힘(bypass mode: pull_request). 이유: 우회 권한자를 1명으로 하고, 이전 기수 PM Owner의 우회를 막음. 서비스운영팀장 부재 시 비상은 다른 Owner가 룰셋을 잠시 고쳐 머지하고 바로 되돌리며, 룰셋 변경은 감사 로그에 남음(`conventions/repos.md` "룰셋 표준")
+- product-infra 룰셋 예외(2026-11-29 추가, PM 결정, 이슈 #82): 우회 없음(`master` 포함), 필수 검사 `repo-rule-keeper`(main은 `repo-rule-keeper (main)`)와 `Apply Ready`, dev strict 켬·main strict 끔(apply 직전 재plan·게이트가 대신함). 인프라 hotfix 경로는 `products/infra.md`
 
 ## 근거
 
