@@ -232,14 +232,15 @@ jobs:
             // 사유 줄은 "사유: <항목 앞부분> / <이유>". 항목 앞부분(30자)이 있고, 그 뒤의 마지막 " / " 다음 이유가 비어 있지 않아야 인정함
             // 항목 문구 안의 "/"(예: API/UI)를 구분자로 보지 않도록 공백으로 둘러싼 " / "만 구분자로 보고, 이유가 항목 문구의 끝부분이면(항목 전문만 붙인 경우) 인정하지 않음
             const covers = (r, i) => {
-              // 항목 전문이 있으면 전문 바로 뒤의 " / <이유>"만 봄(항목 안의 " / "를 구분자로 쓰지 않음)
-              const full = r.indexOf(i);
-              if (full >= 0) { const tail = r.slice(full + i.length); return tail.startsWith(' / ') && tail.slice(3).trim().length > 0; }
+              // "사유:" 바로 뒤에서 항목 문구가 시작해야 함(줄 중간에 나온 다른 항목 이름으로 인정하지 않음)
+              const b = r.replace(/^사유:\s*/, '');
+              // 항목 전문으로 시작하면 전문 바로 뒤의 " / <이유>"만 봄(항목 안의 " / "를 구분자로 쓰지 않음)
+              if (b.startsWith(i)) { const tail = b.slice(i.length); return tail.startsWith(' / ') && tail.slice(3).trim().length > 0; }
               // 항목 앞부분(30자 이상)만 쓴 경우: " / "를 차례로 보며, 앞쪽이 항목 문구의 앞부분이고 뒤쪽 이유가 항목 문구의 이어지는 부분이 아니면 인정함
-              const k = i.slice(0, 30), at = r.indexOf(k);
-              if (at < 0) return false;
-              for (let sep = r.indexOf(' / ', at + k.length); sep >= 0; sep = r.indexOf(' / ', sep + 1)) {
-                const pre = r.slice(at, sep).trim(), why = r.slice(sep + 3).trim();
+              const k = i.slice(0, 30);
+              if (!b.startsWith(k)) return false;
+              for (let sep = b.indexOf(' / ', k.length); sep >= 0; sep = b.indexOf(' / ', sep + 1)) {
+                const pre = b.slice(0, sep).trim(), why = b.slice(sep + 3).trim();
                 if (why && !why.endsWith('/') && i.startsWith(pre) && !i.startsWith(`${pre} / ${why}`)) return true;
               }
               return false;
