@@ -241,7 +241,7 @@ jobs:
               if (!b.startsWith(k)) return false;
               for (let sep = b.indexOf(' / ', k.length); sep >= 0; sep = b.indexOf(' / ', sep + 1)) {
                 const pre = b.slice(0, sep).trim(), why = b.slice(sep + 3).trim();
-                if (why && !why.endsWith('/') && i.startsWith(pre) && !i.startsWith(`${pre} / ${why}`)) return true;
+                if (why && i.startsWith(pre) && !i.startsWith(`${pre} / ${why.replace(/\s*\/$/, '')}`)) return true;
               }
               return false;
             };
