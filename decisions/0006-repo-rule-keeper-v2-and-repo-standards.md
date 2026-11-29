@@ -73,6 +73,7 @@
 - product-infra 룰셋 예외(2026-11-29 추가, PM 결정, 이슈 #82): 우회 없음(`master` 포함), 필수 검사 `repo-rule-keeper`(main은 `repo-rule-keeper (main)`)와 `Apply Ready`, dev strict 켬·main strict 끔(apply 직전 재plan·게이트가 대신함). 인프라 hotfix 경로는 `products/infra.md`
 - product-infra 룰셋 분리(2026-11-29 추가, PM 결정, 이슈 #86, 바로 위 줄의 "우회 없음(`master` 포함)"을 개정): 리뷰 룰셋(dev·main, `master` 팀 우회)과 plan 게이트 룰셋(dev·main, 필수 검사 `Apply Ready`, 우회 없음, strict는 dev만)으로 나눔. `master`는 승인 없이 머지할 수 있으나 `Apply Ready`는 통과해야 함. 게이트 변경 PR(`.github/**`, `scripts/plan_gate.py`, `scripts/plan_summary.py`, `scripts/apply-group.sh`)은 `master`도 승인 1명을 받음. 이유: `pull_request` 검사가 PR의 `ci.yml`·scripts로 실행되어 게이트를 약하게 고친 PR이 스스로 통과할 수 있음. 비상 시 다른 Owner는 리뷰 룰셋만 잠시 고침. 상세는 `products/infra.md`
 - product-infra 게이트 변경 통제를 GitHub 강제로 바꿈(2026-11-29 추가, PM 결정): `/.github/`, `scripts/plan_gate.py`, `scripts/plan_summary.py`, `scripts/apply-group.sh`의 code owner를 현 기수 엔지니어 팀(26&27기 `2nd-infra`, 27&28기부터 `nth-engineer`)으로 두고, plan 게이트 룰셋에 code owner 리뷰 필수(승인 수 0)를 추가함. 게이트 PR은 `master`도 그 팀 구성원의 승인 없이는 머지할 수 없음. 신뢰된 실행 경로는 후속 과제로 유지
+- product-infra code owner 범위 확대(2026-11-29 추가, PM 결정, product-infra #144): 위 줄의 게이트 파일 4종을 문서를 뺀 모든 파일로 넓힘. CODEOWNERS는 `*`가 현 기수 엔지니어 팀(`2nd-infra`, `3rd-engineer`, `4th-engineer`), `/docs/`·`*.md`는 code owner 없음, `/.github/`는 md 포함 보호. 이유: Terraform 코드의 `data "external"`, `scripts/` 새 파일, 테스트·검사 설정, lock 파일 변경으로도 `Apply Ready`를 무력화할 수 있음. 인프라 코드·설정 PR은 `master`도 엔지니어 팀 다른 구성원의 승인이 필요하고 `master` 우회는 문서만 바꾼 PR에서만 실질적임. 신뢰된 실행 경로가 완료돼도 Terraform 코드는 plan과 apply 때 직접 실행되므로 범위는 유지함
 
 ## 근거
 
