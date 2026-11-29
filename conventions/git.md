@@ -49,6 +49,12 @@
 - PR 1건에는 이슈 1건의 변경만 포함(연결 방법은 `conventions/issue-pr.md` "PR 제목과 이슈 연결")
 - `dev`에는 완성된 변경만 올림. 미완성 작업은 자기 브랜치에 유지
 - 충돌 시 최신 `dev`를 작업 브랜치에 머지. 강제 push 금지
+- 기준 브랜치의 최신 변경은 아래 명령으로 받음. 받을 브랜치를 refspec으로 적어, 저장소의 fetch 설정(`remote.origin.fetch`)과 관계없이 `origin/dev`가 갱신되게 함. `git pull`은 개인 설정(`pull.rebase`, `pull.ff`)에 따라 rebase되거나 멈추므로 쓰지 않음. `main`만 쓰는 저장소는 `dev`를 `main`으로 바꿔 씀. 저장소 문서와 스크립트도 이 명령을 씀
+  ```bash
+  git fetch origin +refs/heads/dev:refs/remotes/origin/dev   # 아래 두 작업 전에 항상 먼저 실행
+  git switch -c feat/12-login-api origin/dev                 # 새 작업 브랜치 만들기
+  git merge origin/dev                                       # 작업 중 최신 dev 반영(충돌 해결 포함)
+  ```
 
 왜 이렇게 하는지
 
