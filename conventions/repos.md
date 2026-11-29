@@ -149,9 +149,22 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 
 ## 저장소 쪽 안내 문구 견본
 
-- 각 저장소의 `AGENTS.md`와 `CONTRIBUTING.md`에 아래 견본을 넣음. 규칙 본문은 저장소에 복사하지 않고 playbook을 가리키기만 함
+- 각 저장소의 `AGENTS.md`와 `CONTRIBUTING.md`에 아래 견본을 넣음. 규칙 본문은 저장소에 복사하지 않음. 저장소에는 아래 세 블록(필수 받기, 협업 규칙, 작업별로 먼저 읽을 문서)만 견본 그대로 넣고, 블록은 이 견본에서만 고침. playbook을 고치면 저장소 파일은 고치지 않아도 됨
+- 블록 앞뒤 표식 `<!-- playbook-block:start YYYY-MM-DD -->`·`<!-- playbook-block:end -->`의 날짜로 견본과 저장소 블록이 같은 판인지 확인함
 - `CLAUDE.md`는 `@AGENTS.md` 한 줄만 둠. `AGENTS.md`가 없는 저장소는 `CLAUDE.md`에 넣음
 - `<저장소>` 행은 위 표의 행, `<형식>`과 `<항목>`은 위 표의 "커밋 형식·훅"과 "PR 저장소별 확인" 값
+
+````
+## 필수: engineering-playbook 먼저 받기
+
+- 이 저장소에서 처음 작업하기 전에 engineering-playbook을 이 저장소와 같은 상위 폴더에 클론한다. 이미 있으면 작업 전에 최신으로 받는다.
+  ```bash
+  git clone https://github.com/BOAZ-website/engineering-playbook.git ../engineering-playbook
+  git -C ../engineering-playbook pull --ff-only   # 이미 있을 때
+  ```
+- 브랜치·커밋·이슈·PR·리뷰·권한을 포함한 모든 개발 규칙은 engineering-playbook의 지침을 따른다. 이 파일과 playbook 내용이 다르면 playbook이 우선한다.
+- AI 도구는 `../engineering-playbook`이 없거나 최신으로 받지 못하면 개발 작업(코드 수정, 커밋, 이슈·PR 생성)을 시작하지 않고 사용자에게 클론을 요청한다. playbook 없이 AI로 개발할 수 없다.
+````
 
 ```
 ## 협업 규칙
@@ -163,4 +176,22 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 이 저장소 고유 규칙(여기에만 둠):
 - 커밋: <형식>, 훅 <있음/없음>
 - PR 저장소별 확인: <항목>
+```
+
+```
+<!-- playbook-block:start 2026-11-29 -->
+## 작업별로 먼저 읽을 playbook 문서
+
+규칙은 아래 문서에만 있다. 이 파일에 기준을 복사하지 않는다. 해당 작업을 하기 전에 그 절을 읽고 따른다.
+
+| 작업 | 먼저 읽을 곳(`../engineering-playbook/` 기준) |
+|---|---|
+| 이슈 만들기 | `conventions/issue-pr.md` "이슈", "분류 방식", "분류 기준". 이슈는 `gh issue create`가 아니라 `tools/new-issue.sh`로 만든다 |
+| 브랜치·커밋 | `conventions/git.md`, 이 저장소 값은 `conventions/repos.md`의 이 저장소 행 |
+| PR 올리기·머지 | `conventions/issue-pr.md` "PR 제목과 이슈 연결", "PR", "체크리스트 완료와 머지·종료" |
+| 리뷰 | `conventions/code-review.md` |
+| AI 도구 사용 | `conventions/ai-usage.md` |
+
+- 이 저장소의 Project 기본값: <이 저장소 Project 기본값>
+<!-- playbook-block:end -->
 ```
