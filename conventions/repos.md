@@ -32,16 +32,16 @@
 
 | 저장소 | 이슈 폼(`task.yml`) | repo-rule-keeper | 룰셋(우회: `master` 팀) | 필수 검사 | CODEOWNERS(기본 브랜치 / `main`) | AI 지침 파일 | 마일스톤 |
 |---|---|---|---|---|---|---|---|
-| backend | 없음(PR #260 열림) | 미적용(PR #260 열림) | `dev`·`main` 보호 | `repo-rule-keeper`(`main`은 `repo-rule-keeper (main)`), `Gradle Build` | 없음 / 없음(PR #260) | `AGENTS.md`(`CLAUDE.md`는 `@AGENTS.md`) | 사용 안 함 |
+| backend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`(`main`은 `repo-rule-keeper (main)`), `Gradle Build` | 표준 / 없음 | `AGENTS.md`(`CLAUDE.md`는 `@AGENTS.md`) | 사용 안 함 |
 | frontend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `Lint & Type Check`(`main`은 `repo-rule-keeper (main)`만) | 표준 / 표준(#217) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | frontend_admin | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `build`, `format`, `lint`, `typecheck` | 표준 / 없음 | `CLAUDE.md`, `CONTRIBUTING.md` | 사용 안 함 |
 | frontend_recruiting_admin(임시 저장소: 28기 서류 평가 기간(~2026-12-25)만 쓰고 끝나면 보관(archive)) | 있음 | 적용 | `main` 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
-| product-infra | 있음 | 적용(`dev`) | 리뷰 룰셋(`dev`·`main`, `master` 우회)과 plan 게이트 룰셋(`dev`·`main`, 우회 없음) | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰 | 문서 제외 전체를 현 기수 엔지니어 팀 / 옛 내용(PR #146 열림) | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
+| product-infra | 있음 | 적용(`dev`) | 리뷰 룰셋(`dev`·`main`, `master` 우회)과 plan 게이트 룰셋(`dev`·`main`, 우회 없음) | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰 | 문서 제외 전체를 현 기수 엔지니어 팀 / 옛 내용(릴리스 PR #151로 반영 대기) | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
 | backend-docs(비공개) | 있음(`docs_task.md` 유지) | 적용 | 없음(무료 플랜 비공개라 강제할 수 없음. `direct-push-alert` 감지 워크플로로 보완) | `Generated Files`(표시만) | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | engineering-playbook | 있음(`recruiting-season.md` 유지) | 적용(로컬 호출 `repo-rule-keeper-run`, `repo-rule-keeper-issue-run`) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | design-system | 있음 | 적용(`dev`) | `dev`·`main` 보호, `v*` 태그 보호 | `repo-rule-keeper`(`main`은 `(main)`), `Tokens Build` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |
 
-- AI 지침 파일에는 견본의 블록(필수 받기, 협업 규칙, 작업별로 먼저 읽을 문서)을 넣고 playbook 규칙 본문은 복사하지 않음(저장소마다 "[Docs] AI 지침에 playbook 필수 받기와 작업별 문서 안내 추가" PR). backend는 PR #260 머지 뒤에 반영됨
+- AI 지침 파일에는 견본의 표식 블록 2개(필수 받기 `2026-11-29f`, 작업별로 먼저 읽을 문서 `2026-11-29e`)와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣고 playbook 규칙 본문은 복사하지 않음. 8개 저장소 모두 같은 판으로 기본 브랜치에 반영됨(2026-11-29)
 - "필수 검사"의 값은 저장소 Actions 화면에 보이는 체크 이름임(워크플로 이름과 잡 이름이 합쳐져 보일 수 있음)
 - `main`에 repo-rule-keeper 호출 파일이 없는 저장소(backend, frontend, frontend_admin, product-infra, design-system)는 다음 릴리스 전까지 `main` 대상 hotfix PR에서 `repo-rule-keeper (main)` 상태가 생기지 않아 `master` 우회로 머지함(PR에 사유 댓글)
 - 모든 저장소의 PR 머지 시 브랜치 자동 삭제가 켜져 있음(2026-11-28). 작업 종류 라벨 9종은 8개 저장소 모두 있음
@@ -54,11 +54,11 @@
 
 | 저장소 | 차이 |
 |---|---|
-| backend | repo-rule-keeper·이슈 폼·CODEOWNERS 미적용(PR #260 열림). 흡수 대상 워크플로 남음: `auto-assign`, `pr-base-guard`, `title-guard`(PR #260에서 삭제) |
+| backend | `main` 반영 대기(다음 릴리스). `main`에 흡수 대상 워크플로 남음: `auto-assign`, `pr-base-guard`, `title-guard` |
 | frontend | `main` 반영 대기(다음 릴리스). `main`에 흡수 대상 워크플로 남음: `auto-assign`, `auto-label` |
 | frontend_admin | `main` 반영 대기(다음 릴리스) |
 | frontend_recruiting_admin | 없음. 임시 저장소라 CI 필수 검사는 도입하지 않음 |
-| product-infra | `main` 반영 대기(다음 릴리스, CODEOWNERS는 PR #146). `main`에 흡수 대상 워크플로 남음: `auto-assign`, `auto-label`, `pr-base-guard`, `title-guard` |
+| product-infra | `main` 반영 대기(릴리스 PR #151, CODEOWNERS 포함). `main`에 흡수 대상 워크플로 남음: `auto-assign`, `auto-label`, `pr-base-guard`, `title-guard` |
 | backend-docs | 룰셋은 비공개 무료 플랜 한계로 강제 불가(감지 워크플로로 보완) |
 | engineering-playbook | 없음 |
 | design-system | `main` 반영 대기(다음 릴리스). `main`에 흡수 대상 워크플로 남음: `auto-assign`, `auto-label`, `pr-base-guard`, `title-guard` |
@@ -74,7 +74,7 @@
 |---|---|---|---|---|
 | 1 | playbook 공개 | 2026-11-24 | PM | 저장소 공개 상태(완료) |
 | 2 | 재사용 워크플로 도입(경고만) | 2026-11-28 | PM | playbook 로컬 호출 적용(완료) |
-| 3 | 저장소별 전환 | 2026-11-29(PM 결정으로 앞당김) | PM | 위 표의 전환 PR 머지, 저장소 포인터 반영(backend는 PR #260 대기) |
+| 3 | 저장소별 전환 | 2026-11-29(PM 결정으로 앞당김) | PM | 위 표의 전환 PR 머지, 저장소 포인터 반영(완료, backend는 PR #260으로 2026-11-29 반영) |
 | 4 | 차단 전환 | 2026-11-29(룰셋 적용, PM 결정으로 앞당김) | PM | 공용 검사 실패 시 머지 차단 확인(공개 저장소 룰셋에 필수 검사 `repo-rule-keeper`, `dev`가 기본인 저장소의 `main` 룰셋에는 `repo-rule-keeper (main)`) |
 
 - 기존 커밋 기록은 수정하지 않음. 적용 기준일부터 적용
