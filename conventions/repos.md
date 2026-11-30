@@ -38,7 +38,7 @@
 | frontend_recruiting_admin(임시 저장소: 28기 서류 평가 기간(~2026-12-25)만 쓰고 끝나면 보관(archive)) | 있음 | 적용 | `main` 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | product-infra | 있음 | 적용(`dev`·`main`) | 리뷰 룰셋(`dev`·`main`, `master` 우회)과 plan 게이트 룰셋(`dev`·`main`, 우회 없음) | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰 | 문서 제외 전체를 현 기수 엔지니어 팀 / 같음(릴리스 PR #151로 반영) | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
 | backend-docs(비공개) | 있음(`docs_task.md` 유지) | 적용 | 없음(무료 플랜 비공개라 강제할 수 없음. `direct-push-alert` 감지 워크플로로 보완) | `Generated Files`(표시만) | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
-| engineering-playbook | 있음(`recruiting-season.md` 유지) | 적용(로컬 호출 `repo-rule-keeper-run`, `repo-rule-keeper-issue-run`) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
+| engineering-playbook | 있음(`recruiting-season.md`, `incident.md` 유지) | 적용(로컬 호출 `repo-rule-keeper-run`, `repo-rule-keeper-issue-run`) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | design-system | 있음 | 적용(`dev`) | `dev`·`main` 보호, `v*` 태그 보호 | `repo-rule-keeper`(`main`은 `(main)`), `Tokens Build` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |
 
 - AI 지침 파일에는 견본의 표식 블록 2개(필수 받기 `2026-11-29f`, 작업별로 먼저 읽을 문서 `2026-11-29e`)와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣고 playbook 규칙 본문은 복사하지 않음. 8개 저장소 모두 같은 판으로 기본 브랜치에 반영됨(2026-11-29)

@@ -1,6 +1,6 @@
 ---
 name: '모집 시즌 체크리스트'
-about: '기수마다 서류 모집 시작 30일 전(D-30)에 여는 시즌 진행 이슈. 기준 문서: process/recruiting-season.md'
+about: '매 기수 모집 시즌마다 한 번 여는 시즌 진행 이슈(서류 모집 시작 30일 전). 기준 문서: process/recruiting-season.md'
 title: '[Docs] 모집 시즌 체크리스트 N기'
 labels: ''
 assignees: ''

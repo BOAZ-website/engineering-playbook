@@ -1,5 +1,5 @@
-name: 작업 이슈
-description: 일반 업무 이슈(engineering-playbook conventions/issue-pr.md "템플릿")
+name: Playbook 작업 이슈
+description: playbook의 규칙·문서·도구·워크플로 작업(conventions/issue-pr.md "템플릿")
 title: "[Type] "
 projects: ["BOAZ-website/1"]
 body:

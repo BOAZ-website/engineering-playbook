@@ -99,7 +99,7 @@ Project 값 판정 기준(위에서부터 먼저 맞는 것)
 | Priority, Project | 반드시 지정. Priority는 조직 이슈 필드, Project는 보드 필드("분류 방식") |
 | 보드 편입 | 반드시 조직 Project "BOAZ-website project"에 넣음. 권한이 없으면 PM에게 알림 |
 | 만드는 방법 | AI·명령줄로 만들 때는 [`tools/new-issue.sh`](../tools/new-issue.sh)를 씀. 6개 값(Assignee, 라벨, Type, Priority, 보드 편입, Project)을 한 번에 지정하고, 하나라도 빠지면 이슈를 만들지 않음. 라벨과 Type은 제목 접두어로 정해지므로 `-T`는 생략할 수 있고, 주면 접두어와 맞아야 함 |
-| 본문 | 이슈 폼 `task.yml`("템플릿") 사용. 체크리스트(`- [ ]`)로 머지 전에 확인할 수 있는 완료 조건만 적음(머지 뒤 확인은 상위 이슈) |
+| 본문 | 이슈 폼 `task.yml`("템플릿") 사용. `[Incident]`는 `incident.md` 템플릿 사용. 체크리스트(`- [ ]`)로 머지 전에 확인할 수 있는 완료 조건만 적음(머지 뒤 확인은 상위 이슈) |
 
 - 이유: 담당자가 없는 이슈는 진행하는 사람 없이 남고, 유형·우선순위·프로젝트가 없으면 보드에서 급한 일을 고를 수 없음. Project 밖의 이슈는 우선순위 목록에서 보이지 않음
 - GitHub은 필수 값 없이도 이슈를 만들 수 있어 생성 자체를 막지 못함. 생성 뒤 repo-rule-keeper가 검사함. 원본은 playbook의 재사용 워크플로 2개(PR용 `.github/workflows/repo-rule-keeper.yml`, 이슈·댓글용 `.github/workflows/repo-rule-keeper-issue.yml`)이고, 화면 표시 이름은 PR용 호출 파일 "🛡️ repo-rule-keeper (PR)", 이슈용 호출 파일 "🛡️ repo-rule-keeper (Issue)"임("PR 검사 `repo-rule-keeper`"). 이벤트 종류가 달라 실행이 따로 잡히므로 Actions 목록에서 구분되게 이름을 나눔. 저장소는 호출 파일 견본 [`tools/callers/repo-rule-keeper.yml`](../tools/callers/repo-rule-keeper.yml)(PR용)과 [`tools/callers/repo-rule-keeper-issue.yml`](../tools/callers/repo-rule-keeper-issue.yml)(이슈용)을 `.github/workflows/`에 같은 이름으로 복사해 두며 `@v2` 태그로 고정함. 호출 파일은 이 2개이고 playbook은 로컬 호출 파일 `.github/workflows/repo-rule-keeper-run.yml`(PR용), `.github/workflows/repo-rule-keeper-issue-run.yml`(이슈용)을 씀. 원본을 고치면 `v2` 태그를 옮겨 모든 저장소에 반영함. 태그 이동은 PM이 하고, 이동 전후 커밋을 `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`의 표에 남김
@@ -256,7 +256,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | `[Chore]` | `🧹 CHORE` | `Task` | 빌드·CI·의존성·설정·저장소 관리 | 의존성 버전 올리기, 워크플로 추가는 Chore. 배포 파이프라인 변경의 Project 값은 "분류 방식"의 판정 순서를 따름 |
 | `[Incident]` | `🚨 INCIDENT` | `Incident` | 장애 주관 이슈(engineering-playbook 이슈 전용, PR 제목 불가) | 장애 대응 hotfix·사후 조치는 기존 접두어를 쓰고 주관 이슈의 하위 이슈로 연결(`process/incident.md` "장애 이슈") |
 
-- 예외: 예전 형식인 `[Chore] 장애 `로 시작하는 제목(frontend#242, product-infra#163)도 Type `Incident`로 인정함(라벨은 `🧹 CHORE`). 새 장애 주관 이슈는 `[Incident]`를 씀. 장애 1건을 묶는 주관 이슈에만 쓰고 하위 작업 이슈에는 쓰지 않음(`process/incident.md` "장애 이슈")
+- 장애 1건을 묶는 주관 이슈에만 쓰고 하위 작업 이슈에는 쓰지 않음(`process/incident.md` "장애 이슈")
 - `[Incident]`는 engineering-playbook 이슈 전용. PR 제목 검사는 `Incident`를 허용하지 않음
 - 제목 접두어 하나로 라벨과 Type의 기대값이 정해짐. `tools/new-issue.sh`는 접두어로 Type을 정하고(`-T`는 생략 가능, 주면 접두어와 맞아야 함), repo-rule-keeper도 같은 대응을 씀
 - repo-rule-keeper의 이슈 규칙은 라벨을 자동으로 붙이고 Type 변경을 시도함. 저장소 토큰 권한이 없어 Type 변경에 실패하면 "Type 불일치(기대 X, 현재 Y)"로 누락 댓글에 알림(2026-11-28 시험, playbook #47에서 지정 실패 확인, 기존 기록 유지)
@@ -318,11 +318,11 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 이슈 | 작업 내용(무엇을 왜) / 작업 상세 내용(체크리스트, 완료 조건) / 참고 |
 | PR | 개요(`Closes #` 이슈 연결 줄) / 주요 변경 사항 / 상세 내용 / 확인(공통 체크리스트) / 저장소별 확인 / 참고 |
 
-- 원본 위치: playbook의 `.github/`(playbook 자신이 쓰는 파일)와 [`tools/templates/`](../tools/templates/)(다른 저장소용 견본: `task.yml`, `config.yml`, `PULL_REQUEST_TEMPLATE.md`). 저장소는 견본을 복사해 쓰고, 원본을 고치면 각 저장소 복사본을 함께 고침
+- 원본 위치: playbook의 `.github/`(playbook 자신이 쓰는 파일, 장애 주관 이슈 원본 `ISSUE_TEMPLATE/incident.md` 포함)와 [`tools/templates/`](../tools/templates/)(다른 저장소용 견본: `task.yml`, `config.yml`, `PULL_REQUEST_TEMPLATE.md`). 저장소는 견본을 복사해 쓰고, 원본을 고치면 각 저장소 복사본을 함께 고침
 - 일반 이슈는 이슈 폼 `task.yml`로 만듦. 빈 이슈는 만들 수 없게 `config.yml`에서 막음(`blank_issues_enabled: false`)
 - PR 공통 체크리스트: Closes 1개로 이슈를 연결했다, Assignee와 Reviewer를 지정했다, 연결된 이슈의 체크리스트를 완료했거나 항목별 사유 댓글이 있다
 - 저장소별 확인 예: backend 마이그레이션 파일, product-infra Terraform plan과 보호 리소스, engineering-playbook 최종 검토일·결정 기록·문서 간 어긋남·공개 저장소 확인(실명·계정 ID·시크릿 없음). 견본에는 `해당 없음(저장소별 항목으로 바꿈)`으로 두고 저장소가 바꿈
-- 예외: 특정 절차 전용 이슈 템플릿(예: engineering-playbook의 모집 시즌 체크리스트)은 일반 업무용 이슈 폼과 따로 둠
+- 예외: 특정 절차 전용 이슈 템플릿(예: engineering-playbook의 모집 시즌 체크리스트 `recruiting-season.md`, 장애 주관 이슈 `incident.md`)은 일반 업무용 이슈 폼과 따로 둠
 - 모양은 이 문서가 기준. 저장소 템플릿을 바꿀 때 이 문서를 먼저 고침
 
 ## 미결
