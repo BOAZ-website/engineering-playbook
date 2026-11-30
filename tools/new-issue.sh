@@ -12,7 +12,7 @@
 #   -a 담당자(기본: 실행한 사람)
 #   -r 이슈 번호: 이전 실행이 이슈 생성 뒤 실패했을 때 새로 만들지 않고 그 이슈에 다시 지정함(재개). 빈 값만 채우지 않고 입력한 값으로 담당자·라벨·Type·보드·Project·Priority를 모두 다시 지정하므로, 처음 실행과 같은 인자를 그대로 씀
 #   [Incident] 제목은 engineering-playbook 이슈 전용(장애 주관 이슈, process/incident.md "장애 이슈")
-#     예: tools/new-issue.sh -R engineering-playbook -t "[Incident] 2026-12-01 키" -P Urgent -j "SRE & 장애 대응" -b .github/ISSUE_TEMPLATE/incident.md(주관 이슈)
+#     예: tools/new-issue.sh -R engineering-playbook -t "[Incident] 2026-12-01 키" -P Urgent -j "SRE & 장애 대응" -b .github/ISSUE_TEMPLATE/incident.md   # 주관 이슈
 #   -b 파일이 ---로 시작하면 front matter(첫 --- ~ 두 번째 ---)를 떼고 본문만 보냄
 #   -p 상위 이슈(같은 저장소는 번호, 다른 저장소는 저장소#번호). 작업이 PR 여러 개로 나뉘면 하위 이슈로 만듦(PR 하나 = 이슈 하나)
 # 필요: gh(project 권한: gh auth refresh -s project), jq
@@ -82,7 +82,8 @@ if [ -n "$RESUME" ]; then
   [ -n "$type_id" ] || die "Type을 조직에서 찾지 못함: $TYPE"
 else
   body_tmp=$(mktemp); trap 'rm -f "$body_tmp"' EXIT
-  if [ "$(head -n1 "$BODY")" = '---' ]; then awk 'c>=2{print;next} /^---$/{c++}' "$BODY" >"$body_tmp"; else cat "$BODY" >"$body_tmp"; fi
+  # front matter 구분선은 CRLF 줄 끝도 인정함
+  first=$(head -n1 "$BODY"); if [ "${first%$'\r'}" = '---' ]; then awk 'c>=2{print;next} /^---\r?$/{c++}' "$BODY" >"$body_tmp"; else cat "$BODY" >"$body_tmp"; fi
   url=$(gh issue create -R "$ORG/$REPO" --title "$TITLE" --body-file "$body_tmp" \
     --assignee "$ASSIGNEE" --label "$LABEL" --type "$TYPE" --project "$board_title")
   num=${url##*/}
