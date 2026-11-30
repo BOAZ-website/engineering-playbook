@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-11-29
+> 최종 검토일: 2026-11-30
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -43,7 +43,7 @@
 
 - AI 지침 파일에는 견본의 표식 블록 2개(필수 받기 `2026-11-29f`, 작업별로 먼저 읽을 문서 `2026-11-29e`)와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣고 playbook 규칙 본문은 복사하지 않음. 8개 저장소 모두 같은 판으로 기본 브랜치에 반영됨(2026-11-29)
 - "필수 검사"의 값은 저장소 Actions 화면에 보이는 체크 이름임(워크플로 이름과 잡 이름이 합쳐져 보일 수 있음)
-- `main`에 repo-rule-keeper 호출 파일이 없는 저장소(backend, frontend, frontend_admin, design-system)는 다음 릴리스 전까지 `main` 대상 hotfix PR에서 `repo-rule-keeper (main)` 상태가 생기지 않아 `master` 우회로 머지함(PR에 사유 댓글)
+- `main`에 repo-rule-keeper 호출 파일이 없는 저장소(backend, frontend_admin, design-system)는 다음 릴리스 전까지 `main` 대상 hotfix PR에서 `repo-rule-keeper (main)` 상태가 생기지 않아 `master` 우회로 머지함(PR에 사유 댓글)
 - 모든 저장소의 PR 머지 시 브랜치 자동 삭제가 켜져 있음(2026-11-28). 작업 종류 라벨 9종은 8개 저장소 모두 있음
 - 기본 브랜치가 `main`인 저장소(engineering-playbook, backend-docs, frontend_recruiting_admin)는 `dev`가 없음. `Closes`는 기본 브랜치를 향한 PR에서만 동작하므로 이 저장소의 일반 PR도 `main` 대상임(`conventions/git.md` "브랜치 흐름")
 - 커밋 훅은 로컬 설정(`git config core.hooksPath .githooks`)을 해야 동작함. backend 훅은 merge 커밋과 자동 생성 revert 커밋을 통과시킴
@@ -55,7 +55,7 @@
 | 저장소 | 차이 |
 |---|---|
 | backend | `main` 반영 대기(다음 릴리스). `main`에 남은 예전 워크플로: `auto-assign`, `pr-base-guard`, `title-guard`(`main` 대상 PR에서 실행) |
-| frontend | `main` 반영 대기(다음 릴리스). `main`에 남은 예전 워크플로: `auto-assign`(`main` 대상 PR에서 실행), `auto-label`·`deploy-dev`(실행되지 않음) |
+| frontend | `main`에 통일 파일 반영됨(2026-11-30) |
 | frontend_admin | `main` 반영 대기(다음 릴리스) |
 | frontend_recruiting_admin | 없음. 임시 저장소라 CI 필수 검사는 도입하지 않음 |
 | product-infra | 없음(릴리스 PR #151로 `main` 반영, 2026-11-29) |
@@ -100,7 +100,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 태그 | engineering-playbook은 `v*` 태그 보호 룰셋을 둠(조직 Owner만 태그 이동). design-system의 `v*` 태그 보호는 유지 |
 
 - 예외: product-infra는 룰셋을 리뷰 룰셋(`master` 우회)과 plan 게이트 룰셋(필수 검사 `Apply Ready`, 우회 없음)으로 나눔. plan 게이트 룰셋은 `main` strict 끔(`dev` strict 켬). 경로는 `products/infra.md` "룰셋과 머지 게이트". 문서를 뺀 모든 파일의 code owner는 `master`가 아닌 현 기수 엔지니어 팀이며 plan 게이트 룰셋이 code owner 리뷰를 강제함
-- 우회 사용 기준: 리뷰어가 응답할 수 없는데 머지를 미룰 수 없을 때(예: 규칙·자동화 자체를 고치는 PR, 시즌 일정상 급한 문서). 우회해 머지했으면 PR에 `우회 사유: <이유>` 댓글을 남기고, 리뷰어가 사후 리뷰함
+- 우회 사용 기준: 리뷰어가 응답할 수 없는데 머지를 미룰 수 없을 때(예: 규칙·자동화 자체를 고치는 PR, 시즌 일정상 급한 문서). 우회해 머지했으면 PR에 `우회 사유: <이유>` 댓글을 남기고, 리뷰어가 사후 리뷰함. 사후 리뷰 기한은 일반 우회와 장애 hotfix가 다름: 일반 우회는 `products/infra.md`의 기준(영업일 2일 안), 작성자가 곧 우회 머지자인 장애 hotfix는 복구 뒤 첫 업무일
 - 서비스운영팀장 부재 시 비상: 다른 Owner가 해당 룰셋을 잠시 고쳐(우회 대상 추가 또는 필수 조건 해제) 머지하고 바로 되돌림. 룰셋 변경은 감사 로그에 남음. PR과 장애·작업 이슈에 사유·변경 내용·되돌린 시각을 기록함
 - fork PR은 받지 않음. 팀원은 저장소 브랜치로 PR을 올림. fork PR은 `GITHUB_TOKEN`이 읽기 전용이라 repo-rule-keeper가 커밋 상태를 기록하지 못해 필수 검사를 통과할 수 없음
 - 커밋 상태 이름: PR 대상이 저장소 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`. 예: `dev`가 기본인 저장소의 `main` 대상 릴리스·hotfix PR은 `repo-rule-keeper (main)`

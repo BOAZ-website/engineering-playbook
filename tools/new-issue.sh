@@ -11,6 +11,7 @@
 #   -j 보드 Project 값                      -b 본문 파일(이슈 템플릿 형식)
 #   -a 담당자(기본: 실행한 사람)
 #   -r 이슈 번호: 이전 실행이 이슈 생성 뒤 실패했을 때 새로 만들지 않고 그 이슈에 다시 지정함(재개). 빈 값만 채우지 않고 입력한 값으로 담당자·라벨·Type·보드·Project·Priority를 모두 다시 지정하므로, 처음 실행과 같은 인자를 그대로 씀
+#   [Incident] 제목은 engineering-playbook 이슈 전용(장애 주관 이슈, process/incident.md "장애 이슈")
 #   -p 상위 이슈(같은 저장소는 번호, 다른 저장소는 저장소#번호). 작업이 PR 여러 개로 나뉘면 하위 이슈로 만듦(PR 하나 = 이슈 하나)
 # 필요: gh(project 권한: gh auth refresh -s project), jq
 set -euo pipefail
@@ -41,11 +42,13 @@ case $prefix in
   feat) LABEL='⭐️ FEAT' ;; fix) LABEL='🐛 FIX' ;; hotfix) LABEL='🚑 HOTFIX' ;; docs) LABEL='✏️ DOCS' ;;
   refactor) LABEL='🛠️ REFACTOR' ;; style) LABEL='🧁 STYLE' ;; test) LABEL='🔎 TEST' ;;
   release) LABEL='🚀 RELEASE' ;; chore) LABEL='🧹 CHORE' ;;
-  *) die "제목은 [Feat]·[Fix]·[Hotfix]·[Docs]·[Refactor]·[Style]·[Test]·[Release]·[Chore] 중 하나로 시작" ;;
+  incident) [ "$REPO" = engineering-playbook ] || die "[Incident]는 engineering-playbook에만 만듦(process/incident.md)"
+            LABEL='🚨 INCIDENT' ;;
+  *) die "제목은 [Feat]·[Fix]·[Hotfix]·[Docs]·[Refactor]·[Style]·[Test]·[Release]·[Chore]·[Incident] 중 하나로 시작" ;;
 esac
 # Type은 제목 접두어로 정함(conventions/issue-pr.md "분류 기준"). -T를 주면 접두어와 맞는지만 확인함
-case $prefix in feat) WANT=Feature ;; fix|hotfix) WANT=Bug ;; *) WANT=Task ;; esac
-# 장애 주관·파트 상위 이슈(process/incident.md "장애 이슈")는 Incident
+case $prefix in feat) WANT=Feature ;; fix|hotfix) WANT=Bug ;; incident) WANT=Incident ;; *) WANT=Task ;; esac
+# 예전 형식 장애 주관 이슈(frontend#242 등)도 Incident로 인정
 case $TITLE in '[Chore] 장애 '*) WANT=Incident ;; esac
 [ -z "$TYPE" ] && TYPE=$WANT
 [ "$TYPE" = "$WANT" ] || die "Type이 제목 접두어와 다름: [$prefix]는 $WANT(입력 $TYPE)"

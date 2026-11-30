@@ -14,7 +14,7 @@
 | 항목 | 규칙 |
 |---|---|
 | 형식 | 모든 저장소의 PR·이슈 제목은 `[Type] 내용` |
-| Type | 9종: `Feat`, `Fix`, `Hotfix`, `Docs`, `Refactor`, `Style`, `Test`, `Release`, `Chore`(작업 종류 라벨 9종과 같음, "라벨") |
+| Type | 9종: `Feat`, `Fix`, `Hotfix`, `Docs`, `Refactor`, `Style`, `Test`, `Release`, `Chore`(작업 종류 라벨 9종과 같음, "라벨"). 이슈 제목에 한해 `Incident` 추가(engineering-playbook 이슈 전용, 장애 주관 이슈). PR 제목은 9종 그대로 |
 | 영역 | Type 뒤에 영역 표기를 허용. 예: `[Feat] [서류 평가] 내용` |
 | 예 | `[Feat] 로그인 API 구현` |
 | 본문 | 저장소 PR 템플릿의 섹션 이름과 순서 유지("템플릿") |
@@ -42,7 +42,7 @@
 | 작업 유형 | 이슈 Type(조직 이슈 유형) | `Feature`(기능 추가), `Bug`(오류 수정), `Task`(문서·설정·운영 작업). 기준은 "분류 기준" | 이슈 작성자 필수 |
 | 프로젝트 | 조직 Project "BOAZ-website project"의 Project 필드 | 홈페이지 운영 & 유지보수, 관리자 페이지 개발, Product Management, 온보딩, Terraform Migration, SRE & 장애 대응, Design System 구축, 서비스운영팀 업무 | 이슈 작성자 필수 |
 | 우선순위 | 조직 이슈 필드 Priority(이슈 사이드바 "Fields") | `Urgent`·`High`·`Medium`·`Low`. Notion의 긴급·높음·중간·낮음과 차례로 대응. 기준은 "분류 기준" | 이슈 작성자 필수 |
-| 작업 종류 | 작업 종류 라벨 9종 | 아래 "라벨" | 이슈 작성자 필수, PR은 제목에서 자동 |
+| 작업 종류 | 작업 종류 라벨(공통 9종, engineering-playbook 이슈는 `🚨 INCIDENT` 추가) | 아래 "라벨" | 이슈 작성자 필수, PR은 제목에서 자동 |
 | 기능 영역 | 저장소 기능 라벨 | 저장소가 정함(예: backend의 `auth`, `recruitment`) | 선택 |
 
 - 이유: 한 프로젝트가 여러 저장소에 걸침(예: 관리자 페이지 개발 = frontend_admin, backend, backend-docs). 저장소별 라벨로는 저장소마다 같은 라벨을 맞춰야 하고 한 곳에서 빠뜨리면 필터에서 빠지므로, 프로젝트는 조직 Project 필드 한 곳에서 정의함
@@ -103,10 +103,10 @@ Project 값 판정 기준(위에서부터 먼저 맞는 것)
 
 - 이유: 담당자가 없는 이슈는 진행하는 사람 없이 남고, 유형·우선순위·프로젝트가 없으면 보드에서 급한 일을 고를 수 없음. Project 밖의 이슈는 우선순위 목록에서 보이지 않음
 - GitHub은 필수 값 없이도 이슈를 만들 수 있어 생성 자체를 막지 못함. 생성 뒤 repo-rule-keeper가 검사함. 원본은 playbook의 재사용 워크플로 2개(PR용 `.github/workflows/repo-rule-keeper.yml`, 이슈·댓글용 `.github/workflows/repo-rule-keeper-issue.yml`)이고, 화면 표시 이름은 PR용 호출 파일 "🛡️ repo-rule-keeper (PR)", 이슈용 호출 파일 "🛡️ repo-rule-keeper (Issue)"임("PR 검사 `repo-rule-keeper`"). 이벤트 종류가 달라 실행이 따로 잡히므로 Actions 목록에서 구분되게 이름을 나눔. 저장소는 호출 파일 견본 [`tools/callers/repo-rule-keeper.yml`](../tools/callers/repo-rule-keeper.yml)(PR용)과 [`tools/callers/repo-rule-keeper-issue.yml`](../tools/callers/repo-rule-keeper-issue.yml)(이슈용)을 `.github/workflows/`에 같은 이름으로 복사해 두며 `@v2` 태그로 고정함. 호출 파일은 이 2개이고 playbook은 로컬 호출 파일 `.github/workflows/repo-rule-keeper-run.yml`(PR용), `.github/workflows/repo-rule-keeper-issue-run.yml`(이슈용)을 씀. 원본을 고치면 `v2` 태그를 옮겨 모든 저장소에 반영함. 태그 이동은 PM이 하고, 이동 전후 커밋을 `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`의 표에 남김
-- 동작: 이슈를 만들거나 고치거나 라벨·담당자를 바꿀 때마다 "이슈 자동 정리" 잡이 담당자가 비었으면 작성자로 채움. 이벤트마다 제목에 맞게 작업 종류 라벨을 교정함(9종 밖 라벨은 그대로 둠). Type이 기대값과 다르면 변경을 시도하고, 실패하면 "Type 불일치(기대 X, 현재 Y)"로 알림. 생성 직후 2분 대기는 이슈를 처음 열 때(opened)만 함. 이어서 "이슈 필수 값 알림" 잡이 비어 있는 값(라벨·Type 실패, Priority)을 마커가 붙은 댓글 1개로 갱신해 알림하고, 모두 채워지면 그 댓글을 "해결됨"으로 바꾸고 접음
+- 동작: 이슈를 만들거나 고치거나 라벨·담당자를 바꿀 때마다 "이슈 자동 정리" 잡이 담당자가 비었으면 작성자로 채움. 이벤트마다 제목에 맞게 작업 종류 라벨을 교정함(작업 종류 라벨이 아닌 라벨은 그대로 둠). Type이 기대값과 다르면 변경을 시도하고, 실패하면 "Type 불일치(기대 X, 현재 Y)"로 알림. 생성 직후 2분 대기는 이슈를 처음 열 때(opened)만 함. 이어서 "이슈 필수 값 알림" 잡이 비어 있는 값(라벨·Type 실패, Priority)을 마커가 붙은 댓글 1개로 갱신해 알림하고, 모두 채워지면 그 댓글을 "해결됨"으로 바꾸고 접음
 - Priority 조회에 실패하면 누락으로 보고 "이슈 필수 값 알림" 잡을 실패시킴(조용히 통과하지 않음). 보드 편입·Project는 저장소 권한으로 확인할 수 없어 PM 스프린트 점검에서 확인함
 - 이슈를 대신 만들어 준 경우(예: 회의 결정을 PM이 이슈로 옮김)에도 만든 사람을 먼저 지정하고, 작업자가 정해지면 작업자를 추가함
-- 장애 대응 예외: 운영 장애로 바로 고쳐야 하면 이슈 없이 hotfix PR을 먼저 올리고 머지할 수 있음. 복구 뒤 24시간 안에 이슈(`[Hotfix]`, Type Bug, Priority Urgent, Project SRE & 장애 대응 또는 해당 제품)를 만들어 PR 링크를 적고 닫음. 이 이슈는 장애 주관 이슈 또는 파트 상위 이슈의 하위 이슈로 연결함(`process/incident.md` "장애 이슈"). 장애 절차는 `process/incident.md`
+- 장애 대응 예외: 운영 장애로 바로 고쳐야 하면 이슈 없이 hotfix PR을 먼저 올리고 머지할 수 있음. 복구 뒤 24시간 안에 이슈(`[Hotfix]`, Type Bug, Priority Urgent, Project SRE & 장애 대응 또는 해당 제품)를 만들어 PR 링크를 적고 닫음. 이 이슈는 장애 주관 이슈의 하위 이슈로 연결함(`process/incident.md` "장애 이슈"). 장애 절차는 `process/incident.md`
 
 ### 마일스톤
 
@@ -254,8 +254,10 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | `[Test]` | `🔎 TEST` | `Task` | 테스트 코드만 추가·수정 | 버그 수정과 그 테스트는 Fix 하나 |
 | `[Release]` | `🚀 RELEASE` | `Task` | `dev` → `main` 릴리스 PR(이슈 없음) | - |
 | `[Chore]` | `🧹 CHORE` | `Task` | 빌드·CI·의존성·설정·저장소 관리 | 의존성 버전 올리기, 워크플로 추가는 Chore. 배포 파이프라인 변경의 Project 값은 "분류 방식"의 판정 순서를 따름 |
+| `[Incident]` | `🚨 INCIDENT` | `Incident` | 장애 주관 이슈(engineering-playbook 이슈 전용, PR 제목 불가) | 장애 대응 hotfix·사후 조치는 기존 접두어를 쓰고 주관 이슈의 하위 이슈로 연결(`process/incident.md` "장애 이슈") |
 
-- 예외: 제목이 `[Chore] 장애 `로 시작하는 장애 주관·파트 상위 이슈는 Type `Incident`(라벨은 `🧹 CHORE`). 장애 1건을 묶는 상위 이슈에만 쓰고 하위 작업 이슈에는 쓰지 않음(`process/incident.md` "장애 이슈")
+- 예외: 예전 형식인 `[Chore] 장애 `로 시작하는 제목(frontend#242, product-infra#163)도 Type `Incident`로 인정함(라벨은 `🧹 CHORE`). 새 장애 주관 이슈는 `[Incident]`를 씀. 장애 1건을 묶는 주관 이슈에만 쓰고 하위 작업 이슈에는 쓰지 않음(`process/incident.md` "장애 이슈")
+- `[Incident]`는 engineering-playbook 이슈 전용. PR 제목 검사는 `Incident`를 허용하지 않음
 - 제목 접두어 하나로 라벨과 Type의 기대값이 정해짐. `tools/new-issue.sh`는 접두어로 Type을 정하고(`-T`는 생략 가능, 주면 접두어와 맞아야 함), repo-rule-keeper도 같은 대응을 씀
 - repo-rule-keeper의 이슈 규칙은 라벨을 자동으로 붙이고 Type 변경을 시도함. 저장소 토큰 권한이 없어 Type 변경에 실패하면 "Type 불일치(기대 X, 현재 Y)"로 누락 댓글에 알림(2026-11-28 시험, playbook #47에서 지정 실패 확인, 기존 기록 유지)
 - 두 성격이 섞이면 주된 변경 하나를 고르고, 크면 하위 이슈로 나눔
@@ -299,12 +301,13 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | `🔎 TEST` | `#C5DEF5` | `[Test] 테스트 코드` |
 | `🚀 RELEASE` | `#0E8A16` | `[Release] dev → main 릴리스` |
 | `🧹 CHORE` | `#BFD4F2` | `[Chore] 빌드·CI·의존성·설정 등 부수 작업` |
+| `🚨 INCIDENT` | `#5319E7` | `[Incident] 장애 주관 이슈` |
 
-- 이름·색·설명은 모든 저장소에서 위 표와 같게 둠(2026-11-28 8개 저장소 일괄 적용). 저장소에서 바꾸지 않음
+- 이름·색·설명은 모든 저장소에서 위 표와 같게 둠(2026-11-28 8개 저장소 일괄 적용). 저장소에서 바꾸지 않음. 단 `🚨 INCIDENT`는 engineering-playbook 저장소에만 둠(2026-11-30)
 - repo-rule-keeper의 제목 검사와 자동 라벨은 이 표를 대응표로 씀. 제목 검사가 허용하는 접두어는 모두 이 표에 있어야 함
 - 기능 라벨(예: backend의 `auth`, `recruitment`, `monitoring`)은 저장소가 쓰고 싶을 때만 만들고 붙임. 조직 공통 규칙이 아니며, 프로젝트 구분에 쓰지 않음(프로젝트는 Project 필드)
 - 사람 이름 라벨은 쓰지 않음(담당자는 Assignee). frontend의 사람 이름 라벨 3개는 2026-11-28 삭제함
-- GitHub 기본 라벨(bug, documentation, enhancement, duplicate 등)은 쓰지 않음. 작업 종류 라벨과 겹치므로 2026-11-28 모든 저장소에서 삭제함. 새 저장소를 만들면 기본 라벨을 지우고 9종을 만듦
+- GitHub 기본 라벨(bug, documentation, enhancement, duplicate 등)은 쓰지 않음. 작업 종류 라벨과 겹치므로 2026-11-28 모든 저장소에서 삭제함. 새 저장소를 만들면 기본 라벨을 지우고 9종을 만듦(`🚨 INCIDENT`는 만들지 않음)
 
 ## 템플릿
 
