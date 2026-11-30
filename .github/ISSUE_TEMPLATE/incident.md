@@ -1,6 +1,6 @@
 ---
 name: '장애 주관 이슈'
-about: '서비스 장애 1건의 기록과 hotfix·사후 조치 이슈를 모으는 이슈. 기준 문서: process/incident.md'
+about: '장애 1건마다 하나 여는 대표 이슈. 경과를 기록하고 hotfix·사후 조치 이슈를 하위로 모음. 기준 문서: process/incident.md'
 title: '[Incident] YYYY-MM-DD 키'
 labels: '🚨 INCIDENT'
 ---
