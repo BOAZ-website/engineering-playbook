@@ -1,6 +1,6 @@
 # engineering-playbook
 
-> 최종 갱신: 2026-11-29  
+> 최종 갱신: 2026-12-01  
 > author: @daehyun-bigbread
 
 BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. 브랜치를 어떻게 만들고, PR을 어떻게 올리고, 누가 무엇을 결정하고, 운영에 어떻게 배포하는지를 한곳에서 찾을 수 있습니다.
@@ -32,6 +32,7 @@ BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. �
 | 저장소 공통 규칙: 문서·이슈·PR 본문 작성 | [conventions/doc-writing.md](conventions/doc-writing.md) |
 | 저장소 공통 규칙: AI 도구 사용 | [conventions/ai-usage.md](conventions/ai-usage.md) |
 | 저장소마다 다른 값: 기본 브랜치, 커밋 형식, 검사 적용 현황, 새 저장소 추가 | [conventions/repos.md](conventions/repos.md) |
+| 기록 위치: 상황별로 Notion 어느 위치에 무엇을 만드는지, 원천이 어디인지 | [conventions/record-locations.md](conventions/record-locations.md) |
 | 팀에 처음 합류했다 | 아래 "처음 읽는 순서" |
 | 티켓을 만들고 진행 상태를 남긴다 | [process/dev-cycle.md](process/dev-cycle.md) |
 | 스프린트 회고·재계획, 개발 계획서, 큰 작업 QA | [process/dev-cycle.md](process/dev-cycle.md) |
@@ -122,12 +123,14 @@ BOAZ-website 조직의 저장소 8개 전부임. 앞의 5개는 Product, 나머�
 | 백엔드 기능 명세, API 명세, 테스트 명세, ERD | 비공개 저장소 backend-docs(작업 방법은 `products/backend.md`) |
 | 시크릿, 키, 계정 정보 | 어디에도 적지 않습니다 |
 
+상황별로 Notion의 어느 위치에 무엇을 만드는지는 [conventions/record-locations.md](conventions/record-locations.md)에 있습니다.
+
 ## 공개 저장소 규칙
 
 이 저장소는 누구나 볼 수 있습니다. 문서를 쓸 때 아래를 지킵니다.
 
 - 사람은 실명이나 계정명 대신 역할명(PM, Product Engineer)으로 적습니다. 예외: README 맨 위의 author 표기는 작성자 계정명을 그대로 둡니다.
-- 내부 링크(Notion, Google Drive, Figma, AWS 콘솔, Discord)를 적지 않습니다. "팀 Notion의 ○○ 페이지"처럼 이름으로만 가리킵니다.
+- 팀 Notion 페이지 링크는 적을 수 있습니다(워크스페이스가 웹 게시를 할 수 없다는 전제이며, 이 전제가 바뀌면 다시 검토합니다). Google Drive, Figma, AWS 콘솔, Discord 링크는 적지 않습니다.
 - 시크릿, 계정 ID, 자원 ID, IP, 호스트명을 적지 않습니다.
 
 전체 목록은 [conventions/doc-writing.md](conventions/doc-writing.md)에 있습니다.
