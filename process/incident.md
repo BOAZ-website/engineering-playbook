@@ -99,7 +99,7 @@
 
 - `<키>`: 장애를 구분하는 짧은 영문 이름(소문자·하이픈). 같은 날 장애가 둘이어도 날짜와 키로 구분함. 보안 사고는 키를 일반화함(예: `security-1201`)
 - 제목 접두어 `[Incident]`는 작업 종류 라벨 `🚨 INCIDENT`(engineering-playbook 저장소에만 있음), Type `Incident`에 대응함. 이슈 전용이며 PR 제목에는 쓰지 않음
-- 예전 `[Chore] 장애 ` 제목(frontend#242, product-infra#163)도 `Incident`로 계속 인정함
+- 주관 이슈는 `.github/ISSUE_TEMPLATE/incident.md`(웹) 또는 `tools/new-issue.sh -R engineering-playbook -t "[Incident] ..." -P Urgent -j "SRE & 장애 대응" -b .github/ISSUE_TEMPLATE/incident.md`로 만듦
 - Project는 SRE & 장애 대응, Priority는 심각도(높음=Urgent, 중간=High, 낮음=Medium)
 - 같은 장애의 이슈 찾기: `"<발생일> <키>" in:title org:BOAZ-website`
 - 장애 이슈만 모아 보기: Project 뷰 https://github.com/orgs/BOAZ-website/projects/1/views/7
