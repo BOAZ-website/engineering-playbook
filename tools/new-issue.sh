@@ -45,6 +45,8 @@ case $prefix in
 esac
 # Type은 제목 접두어로 정함(conventions/issue-pr.md "분류 기준"). -T를 주면 접두어와 맞는지만 확인함
 case $prefix in feat) WANT=Feature ;; fix|hotfix) WANT=Bug ;; *) WANT=Task ;; esac
+# 장애 주관·파트 상위 이슈(process/incident.md "장애 이슈")는 Incident
+case $TITLE in '[Chore] 장애 '*) WANT=Incident ;; esac
 [ -z "$TYPE" ] && TYPE=$WANT
 [ "$TYPE" = "$WANT" ] || die "Type이 제목 접두어와 다름: [$prefix]는 $WANT(입력 $TYPE)"
 
