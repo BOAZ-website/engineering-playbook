@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-11-29
+> 최종 검토일: 2026-11-30
 > 적용 범위: backend, frontend, frontend_admin, product-infra
 > 상태: 확정
 
@@ -18,7 +18,7 @@
 - 1단계 조건: 릴리스할 변경이 QA 대상이면 `process/dev-cycle.md` "큰 작업의 완료 QA"를 통과해야 함
 - QA 결과 위치: 상위 GitHub 이슈 댓글. 2단계 PR의 검증 결과와 운영 배포 승인 요청에 그 링크를 적음
 - 리뷰어 수: `conventions/code-review.md`
-- PR 제목 형식: `[Release] 내용`(`conventions/git.md`)
+- PR 제목 형식: `[Release] dev → main 릴리스 (#이슈, ...)`(`conventions/git.md`). 승인 수는 1명(`conventions/code-review.md`)
 - 릴리스 PR에는 DB 백필 기록(아래 참조)이 있으면 포함
 - 배포 방식은 저장소마다 다름. 백엔드는 GitHub Actions 빌드 후 AWS CodeDeploy 배포. 프론트엔드·관리자는 S3와 CloudFront 서비스
 - 배포 후 점검: 저장소별 고정 체크리스트를 따름. 점검 담당은 PR을 올린 Product Engineer(5단계)
@@ -233,10 +233,10 @@ BOAZ 전체 일정 중 서비스 운영에 영향을 주는 시기. 상반기 �
 
 | 원칙 | 내용 | 상태 |
 |---|---|---|
-| 배포 금지 기간 | 서류 모집 시작 2일 전(D-2)부터 season-down 완료까지 릴리스 금지. 부득이한 배포(hotfix 포함)는 PM(서비스운영팀 팀장)에게 알리고 승인받은 뒤 진행. 시즌 전환 작업이 릴리스보다 우선 | 확정 |
+| 배포 금지 기간 | 모집 기간(`process/recruiting-season.md` 정의: 서류 모집 시작 2일 전(D-2)~season-down 완료)에는 릴리스 금지. 부득이한 배포(hotfix 포함)는 PM(서비스운영팀 팀장)에게 알리고 승인받은 뒤 진행. 시즌 전환 작업이 릴리스보다 우선 | 확정 |
 | DB 스키마 변경 | DB 스키마 변경이 든 릴리스는 시즌 전환과 같은 주에 하지 않음 | 확정 |
 | 사전 공유 | 시즌 전환 예정일과 겹치는 릴리스는 PM이 일정 조정 | 확정 |
-| 규칙 변경 보류 | 2026-12 리크루팅 시즌 중에는 저장소별 규칙 전환 보류 | 확정 |
+| 규칙 변경 보류 | 2026-12 리크루팅 시즌 중에는 저장소별 규칙 전환 보류. 예외: 장애 이슈 구조 개정과 repo-rule-keeper `v2` 태그 이동(2026-11-30 PM 결정, `decisions/0009-incident-lead-issue-in-playbook.md`) | 확정 |
 
 - 시즌 전환 현황: 단일 EC2 구성과 ALB + EC2 2대 + RDS Multi-AZ 구성 사이의 전환. backend 저장소의 `infra/scripts/season-up.sh`, `season-down.sh`로 수행 중
 - product-infra가 이 전환을 Terraform 변수로 이전 중. 이전 완료 후 절차를 이 문서에 갱신
@@ -253,5 +253,4 @@ BOAZ 전체 일정 중 서비스 운영에 영향을 주는 시기. 상반기 �
 
 | 질문 | 결정 필요 주체 | 필요 시점 |
 |---|---|---|
-| 릴리스 PR 제목 형식, 승인 수 | PM | `.github` 공용 검사 설계 전 |
 | 호환되지 않는 API 변경의 배포 순서 | PM | 첫 해당 변경 발생 전 |

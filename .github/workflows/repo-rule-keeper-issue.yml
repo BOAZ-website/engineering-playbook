@@ -26,7 +26,9 @@ jobs:
             const number = context.issue.number;
             const LABELS = { feat: '⭐️ FEAT', fix: '🐛 FIX', hotfix: '🚑 HOTFIX', docs: '✏️ DOCS', refactor: '🛠️ REFACTOR',
                              style: '🧁 STYLE', test: '🔎 TEST', release: '🚀 RELEASE', chore: '🧹 CHORE' };
-            const TYPE_OF = { '⭐️ FEAT': 'Feature', '🐛 FIX': 'Bug', '🚑 HOTFIX': 'Bug' };
+            // [Incident]는 engineering-playbook 이슈 전용(process/incident.md "장애 이슈")
+            if (repo === 'engineering-playbook') LABELS.incident = '🚨 INCIDENT';
+            const TYPE_OF = { '⭐️ FEAT': 'Feature', '🐛 FIX': 'Bug', '🚑 HOTFIX': 'Bug', '🚨 INCIDENT': 'Incident' };
 
             // 생성 직후에는 new-issue.sh가 필드를 채우는 중이므로 opened 이벤트에서만 생성 2분 뒤까지 기다림(편집 등에서는 기다리지 않음)
             const age = Date.now() - new Date(context.payload.issue.created_at);
@@ -43,7 +45,7 @@ jobs:
               await github.rest.issues.addAssignees({ owner, repo, issue_number: number, assignees: [issue.author.login] });
             }
 
-            // 이벤트마다(제목 수정 포함) 제목에서 기대 라벨을 계산해, 작업 종류 라벨 9종 중 기대값이 아닌 것은 떼고 기대값을 붙임(9종 밖 라벨은 보존)
+            // 이벤트마다(제목 수정 포함) 제목에서 기대 라벨을 계산해, 작업 종류 라벨 중 기대값이 아닌 것은 떼고 기대값을 붙임(작업 종류 라벨이 아닌 라벨은 보존)
             const m = issue.title.match(/^\[([A-Za-z]+)\]/);
             const typeLabel = m && LABELS[m[1].toLowerCase()];
             const have = issue.labels.nodes.map(l => l.name);
@@ -51,11 +53,13 @@ jobs:
               await github.rest.issues.removeLabel({ owner, repo, issue_number: number, name: l }).catch(() => {});
             }
             if (typeLabel && !have.includes(typeLabel)) await github.rest.issues.addLabels({ owner, repo, issue_number: number, labels: [typeLabel] });
-            if (!typeLabel) missing.push('제목 접두어와 작업 종류 라벨(`[Feat]`·`[Fix]`·`[Docs]`·`[Chore]` 등)');
+            if (!typeLabel) missing.push(/^\[Incident\]/i.test(issue.title)
+              ? '`[Incident]`는 engineering-playbook에만 만듦(process/incident.md "장애 이슈")'
+              : '제목 접두어와 작업 종류 라벨(`[Feat]`·`[Fix]`·`[Docs]`·`[Chore]` 등)');
 
             // Type: 현재 Type이 기대 Type과 다르면 변경 시도, 실패하면 누락으로 알림
             // REST는 Type을 이름으로 받아 조직 조회가 필요 없음(GITHUB_TOKEN은 조직 Issue Type 목록을 읽지 못함). 실패하면 GraphQL로 한 번 더 시도
-            // 장애 주관·파트 상위 이슈(process/incident.md "장애 이슈")는 Incident
+            // 예전 형식 `[Chore] 장애 ` 제목도 Incident로 인정
             const wantType = /^\[Chore\] 장애 /.test(issue.title) ? 'Incident' : (TYPE_OF[typeLabel] || 'Task');
             if (issue.issueType?.name !== wantType) {
               try {
