@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-11-28
+> 최종 검토일: 2026-12-01
 > 적용 범위: frontend 저장소(공개 홈페이지)
 > 상태: 확정
 
@@ -54,13 +54,14 @@
 | 실행·빌드·린트 명령, 폴더 구조 | frontend 저장소 `README.md` |
 | 문서 작성 규칙 | frontend 저장소 `AGENTS.md` |
 | 커밋·브랜치·PR 규칙 | `conventions/git.md` |
+| 코드 스타일 | 팀 Notion 컨벤션 DB의 FE 문서(보관 중인 이전 기록, 링크는 `conventions/record-locations.md`). frontend_admin은 자체 문서(`docs/04-code-style.md`)가 우선 |
 
 ## 첫 실행에 필요한 것
 
 | 순서 | 작업 | 확인 |
 |---|---|---|
 | 1 | 저장소 `README.md`의 설치·실행 절차 수행 | 개발 서버 기동 |
-| 2 | 루트에 `.env` 생성. 키 이름은 `VITE_API_BASE_URL`, `VITE_APP_URL` | 값은 팀 Notion 또는 PM 안내에 따라 개별 수령. 저장소에 커밋 금지 |
+| 2 | 루트에 `.env` 생성. 키 이름은 `VITE_API_BASE_URL`, `VITE_APP_URL` | 값은 비밀번호 관리자 팀 보관함에서 받음. 저장소에 커밋 금지 |
 | 3 | 타입 재생성이 필요하면 `SWAGGER_BASIC_AUTH` 준비 | 값은 개별 보관 |
 
 - Node 버전은 CI 기준 20, pnpm 버전은 CI 기준 10.18.2
@@ -121,11 +122,11 @@
 
 | 항목 | 내용 |
 |---|---|
-| 배포 경로 | `main` push → 워크플로 `deploy-www.yml`: 빌드 → S3 동기화(삭제 포함) → CloudFront 캐시 무효화 |
+| 배포 경로 | `main` push → 워크플로 `deploy-www.yml`: 빌드 → S3 동기화 → `index.html`을 no-cache로 마지막에 교체 → CloudFront 캐시 무효화. 해시가 붙은 이전 파일은 지우지 않고 나머지만 삭제 반영함. 실행 중인 배포는 취소하지 않음 |
 | 빌드 환경 변수 | `VITE_API_BASE_URL`, `VITE_APP_URL`(GitHub 저장소 변수) |
 | 승인 | 배포 job이 `production` 환경을 사용. 2026-11-25 기준 환경 승인자는 서비스운영팀(`2nd-PMO` 팀)으로 설정됨. 본인 승인 금지, 관리자 우회 금지, 배포 브랜치는 `main`만 허용 |
-| 확인 방법 | 배포 후 고정 체크리스트: 메인 페이지와 모집 페이지 열림, 브라우저 콘솔 오류 없음 |
-| 되돌리는 방법 | 되돌리기(revert) PR을 `main`에 머지해 재배포하는 것이 정식 절차. 워크플로에 롤백 전용 절차는 없으며, 배포가 `main` push마다 빌드해 S3를 덮어쓰고(삭제 포함) 캐시를 무효화함 |
+| 확인 방법 | 배포 후 고정 체크리스트: 메인 페이지와 모집 페이지 열림, 브라우저 콘솔 오류 없음, `index.html` no-cache, 참조 JS·CSS가 200과 올바른 MIME 유형, 없는 정적 파일 요청이 404(`process/release.md`) |
+| 되돌리는 방법 | 되돌리기(revert) PR을 `main`에 머지해 재배포하는 것이 정식 절차. 워크플로에 롤백 전용 절차는 없으며, 배포가 `main` push마다 빌드해 S3를 덮어쓰고 캐시를 무효화함. 되돌리기 전용 워크플로(Rollback WWW)는 `dev`에만 있고 운영에는 반영되지 않음 |
 | 되돌리기 승인 | 평소대로 운영 배포 승인 규칙(`process/release.md`) 적용. 긴급해도 승인 생략 불가. 관리자 우회 금지 설정이고 승인 팀 인원이 3명이라 빠르게 승인 가능 |
 
 - 백엔드 변경과 함께 배포할 때 순서: `contracts/release-order.md`

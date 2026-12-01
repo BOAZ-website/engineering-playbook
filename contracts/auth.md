@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-11-25
+> 최종 검토일: 2026-12-01
 > 적용 범위: backend, frontend, frontend_admin
 > 상태: 확정
 
@@ -12,9 +12,10 @@
 | 일반 사용자 | 소셜 로그인으로 access token 발급 |
 | 관리자 | 아이디·비밀번호 로그인 |
 | 접근 제어 위치 | 백엔드 `SecurityConfig`의 경로 매처 |
-| 미등록 경로 | 모두 `permitAll` |
+| 미등록 경로 | main(운영): 모두 `permitAll`. dev(다음 릴리스): 공개 경로만 화이트리스트로 열고 나머지는 차단 |
+| 인가 방식 | 역할이 아니라 permission 기반. JWT에 permission을 싣지 않고 요청마다 DB에서 조회함(dev 기준) |
 
-- 근거: 접근 제어가 한 곳에만 있으므로 누락이 곧 무인증 노출
+- 근거: 접근 제어가 한 곳에만 있으므로 누락이 곧 무인증 노출(main 기준). dev는 새 공개 API를 등록하지 않으면 403이 됨
 
 ## 일반 사용자
 
@@ -35,9 +36,9 @@
 | 항목 | 내용 |
 |---|---|
 | 로그인 | 아이디·비밀번호 |
-| 백엔드 역할 | `SUPER`, `TEAM` |
+| 백엔드 역할 | main(운영) `SUPER`, `TEAM`. dev(다음 릴리스) `MASTER`, `SUPER`, `TEAM`, `HOST` |
 | 보호 범위 | `/api/v1/admin/**` 전체가 두 역할로 보호됨 |
-| 관리자 페이지의 `HOST`, `CONTENT_ADMIN` | 백엔드에 없음. `products/admin.md` 참조 |
+| 관리자 페이지의 `CONTENT_ADMIN` | 백엔드에 없음. `HOST`는 main에 없고 dev에 있음. `products/admin.md` 참조 |
 | 관리자 페이지 연동 상태 | 2026-10-31 기준 미연동 |
 
 ## 새 API 추가 시 주의
@@ -67,4 +68,4 @@
 | 질문 | 결정 필요 주체 | 필요 시점 |
 |---|---|---|
 | 관리자 페이지 연동 시 토큰 저장·재발급 방식 | PM | 백엔드 연동 착수 전 |
-| `HOST`, `CONTENT_ADMIN` 역할의 백엔드 반영 | PM | 백엔드 연동 착수 전 |
+| `CONTENT_ADMIN` 역할의 백엔드 반영 | PM | 백엔드 연동 착수 전 |

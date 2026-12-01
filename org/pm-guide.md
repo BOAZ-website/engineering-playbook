@@ -77,7 +77,7 @@
 | 코드 리뷰 승인 | 맡김(`conventions/code-review.md`) |
 | 운영 배포 승인 | 규칙대로(`process/release.md` "운영 배포 승인") |
 | 한 Product 안의 기술 결정 | 맡김 |
-| 인프라 apply(보호 자원 변경 없음) | 상의 후 진행. Product Engineer가 코드 PR과 plan 결과를 PM에게 공유하고, apply는 PM이 실행 |
+| 인프라 apply(보호 자원 변경 없음) | 상의 후 진행. Product Engineer가 코드 PR과 plan 결과를 PM에게 공유하고, apply는 권한자(2명 이상, PM 포함 가능)가 실행하고 실행과 확인은 다른 사람이 함 |
 | 3절 항목 | PM 결정 |
 
 PM이 하는 일과 팀원에게 맡기는 일
@@ -85,7 +85,7 @@ PM이 하는 일과 팀원에게 맡기는 일
 | 일 | 담당 | 내용 |
 |---|---|---|
 | PR 리뷰 | 맡김 | Product Engineer끼리 리뷰함(`conventions/code-review.md`). PM은 3절 항목이 걸린 PR만 직접 확인 |
-| 인프라 apply | PM | 2026-11-25 기준 apply 워크플로(STA-11)가 없어 PM이 로컬에서 실행함. 워크플로 도입 후에는 `main` 머지 때 워크플로가 실행하고, PM 팀이 `production` 승인으로 apply를 허가함 |
+| 인프라 apply | apply 권한자(2명 이상, PM 포함 가능. 보호 자원은 PM 사전 승인) | 2026-11-25 기준 apply 워크플로(STA-11)가 없어 권한자가 로컬에서 실행함. 워크플로 도입 후에는 `main` 머지 때 워크플로가 실행하고, PM 팀이 `production` 승인으로 apply를 허가함 |
 | 결정 기록 작성 | 작업 담당 | 결정이 나온 작업을 하는 사람이 작업 중에 바로 씀. PM이 따로 모아 쓰지 않음 |
 | Notion 티켓 상태 갱신 | 티켓 담당 | 각 팀원이 자기 티켓의 상태를 직접 갱신함. PM은 스프린트 회의(2주)에서 어긋난 티켓만 확인 |
 | Notion 티켓 생성 | 팀원 또는 PM | 누구나 만들 수 있음. 팀원이 만들면 PM에게 알림. PM이 우선순위와 스프린트 배정을 확인함. 생성 담당과 사전 승인 기준은 `process/dev-cycle.md` "티켓 생성과 배정" |
