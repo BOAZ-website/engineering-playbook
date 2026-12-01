@@ -47,13 +47,14 @@
 | 복구·운영 절차(비공개 상세) | Notion | [Runbook](https://www.notion.so/4286710199ab808c901edc1032928bf6) | Runbook 행. 사용 여부는 샘플 정리 뒤 정함 | Infra 담당 | `process/incident.md` |
 | 계획된 운영 시험(경보, 부하) | GitHub 시험 이슈 | Notion `테스트` DB는 이전 기록(링크만 둠) | 시험 이슈 1건: 종류·등급, 시작·종료, 결과는 댓글 | 시험 담당 | `process/incident.md` "계획된 운영 시험" |
 | 큰 작업의 완료 QA | GitHub 상위 이슈 댓글 | [QA 현황](https://www.notion.so/3a26710199ab801b883cf164a32307b9)은 이전 기록 | 확인 항목 표와 결과. 협력 팀 확인 결과는 PM이 댓글로 옮김 | PM, 작성자가 아닌 확인자 | `process/dev-cycle.md` "큰 작업의 완료 QA" |
-| 모집 시즌 준비 | GitHub 시즌 이슈(정본은 playbook) | 비공개 시즌 페이지(Notion에서 확인 필요). `Recruiting 시즌 체크리스트`는 [엔지니어링 문서 (문서화)](https://www.notion.so/add6710199ab82868c8207b3e3ea347c)의 사본(링크 확인 필요) | P0~P10 게이트 체크와 단계별 댓글(GitHub). 증빙·역할 연결(Notion) | PM | `process/recruiting-season.md` |
+| 모집 시즌 준비 | GitHub 시즌 이슈(정본은 playbook). 기획 문서 `28기 리크루팅`의 PDF는 이전 기록, 정본은 시즌 이슈 | 비공개 시즌 페이지(Notion에서 확인 필요). `Recruiting 시즌 체크리스트`는 [엔지니어링 문서 (문서화)](https://www.notion.so/add6710199ab82868c8207b3e3ea347c)의 사본(링크 확인 필요) | P0~P10 게이트 체크와 단계별 댓글(GitHub). 증빙·역할 연결(Notion) | PM | `process/recruiting-season.md` |
 | 기수 교체 | GitHub 인수인계 이슈 | 인수인계 노트(Notion에서 확인 필요) | 7항목 노트 | 퇴임 PM, 신임 PM | `org/handover.md` "인수인계 노트" |
 | 신규 합류 | `org/onboarding.md` 체크리스트 | [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03)(Project `온보딩`), [회의록 리스트](https://www.notion.so/18f6710199ab822aa235014980561268)의 `{파트} - 온보딩 N차` | 합류 첫날·첫 주 항목 | PM | `org/onboarding.md` |
-| 웹사이트 데이터 업로드(아카이빙, 수료자후기) | Notion | [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03)의 `[운영]` 티켓, [Product Management DB](https://www.notion.so/3ab6710199ab800a9f28e092d95c889d) 가이드 | 정리 가이드 뒤 업로드 가이드 순서 | 운영 담당 | `process/dev-cycle.md` "티켓 생성과 배정" |
+| 웹사이트 데이터 업로드(아카이빙, 수료자후기) | Notion | [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03)의 `[운영]` 티켓, [Product Management DB](https://www.notion.so/3ab6710199ab800a9f28e092d95c889d) 가이드 | 정리 가이드 뒤 업로드 가이드 순서. 관리자 콘솔 콘텐츠 탭이 운영에 반영되면 Swagger 업로드 가이드는 이전 기록 | 운영 담당 | `process/dev-cycle.md` "티켓 생성과 배정" |
 | 권한 요청·회수 | `org/access.md` | 팀 Notion 권한 보유자 목록(Notion에서 확인 필요), AWS 접근 목록(Notion에서 확인 필요) | 목록 갱신 | PM | `org/access.md`, `org/aws-access.md` |
 | 주간 보고 | Notion | 주간 보고(Notion에서 확인 필요, 만들 예정) | 보고 양식(`org/pm-guide.md` "7. 상태 보고") | PM | `org/pm-guide.md` |
 | 리스크 표(RAID) | Notion | RAID 표(Notion에서 확인 필요, 만들 예정) | 유형, 내용, 담당 역할, 다음 검토일 | PM | `org/pm-guide.md` "8. 리스크 관리" |
 | 규칙·컨벤션 변경 | engineering-playbook | Notion 아님. `컨벤션` DB([링크](https://www.notion.so/0af6710199ab8305a01881d861d98602))는 보관 | playbook PR. 필요하면 결정 기록 | PM | `README.md` "문서를 고치는 방법" |
 | 환경 변수·시크릿 | 비밀번호 관리자 | Notion이 아님. 비밀번호 관리자 | 값은 어느 문서·이슈·PR에도 적지 않음 | PM | `org/access.md`, `conventions/doc-writing.md` |
 | 대표진·운영지원팀 요구 수집 | Notion | [PRD - TF](https://www.notion.so/3a26710199ab808ea341c8250686f431)의 [대표진의 요구사항](https://www.notion.so/3a26710199ab80a49ca6cf824df8fd0e), [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5)(운영지원팀 요구사항) | 요구사항 목록 | PM | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
+| 외부 요구 합의(대표진, 운영지원팀) | Notion | [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) DB의 문서 유형 `요구사항` | 요구한 쪽(역할), 받은 날, 요구 요약, 합의 결과, 합의일, 반영할 문서 | PM | `org/pm-guide.md` "7. 상태 보고", `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
