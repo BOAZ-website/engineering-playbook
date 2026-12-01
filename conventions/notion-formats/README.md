@@ -94,7 +94,7 @@
 | FE(디자인)팀 회의록 > Website Design - TF 회의록 | TF 디자인팀 회의 | `product-design.md` "FE(디자인)팀 회의록" | 이전 기록 |
 | 웹 페이지 DS(참고 페이지, Primitive Token, Semantic Token) | 디자인 토큰 초안 | `product-design.md` "웹 페이지 DS" | 사용 여부 미정(작성 중, 추후 반영) |
 | [QA 현황](https://www.notion.so/3a26710199ab801b883cf164a32307b9)(1차, 2차, 3차, 28기 서류평가 페이지 QA) | 회차별 QA 표 | `test-qa.md` "QA 현황" | 이전 기록 |
-| 테스트(Alarm Test, Spring Test, 부하 테스트, Example Templete) | 시험 기록 | `test-qa.md` "테스트 DB" | 이전 기록 |
+| 테스트(Alarm Test, Spring Test, 부하 테스트와 하위 K6 설정 가능한 값, 일반 테스트, Example Templete) | 시험 기록과 가이드 | `test-qa.md` "테스트 DB" | 이전 기록 |
 | 테스트 코드 명세서 | TF 시절 테스트 명세 표 | `test-qa.md` "테스트 코드 명세서" | 이전 기록 |
-| 테스트, 리서치 문서 (자료 공유) | 테스트·리서치 문서 보관 | `test-qa.md` "테스트, 리서치 문서 (자료 공유) DB" | 사용 중 |
-| 리서치 프로젝트, 인터뷰 | Notion 샘플 | `test-qa.md` "리서치 프로젝트와 인터뷰" | 이전 기록 |
+| 테스트, 리서치 문서 (자료 공유) DB(링크 확인 필요) | 테스트·리서치 문서 보관 | `test-qa.md` "테스트, 리서치 문서 (자료 공유) DB" | 사용 중 |
+| 리서치 프로젝트, 인터뷰 | Notion 샘플(행은 모두 삭제 대상, DB는 남김) | `test-qa.md` "리서치 프로젝트와 인터뷰" | 이전 기록 |

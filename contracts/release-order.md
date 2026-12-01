@@ -1,6 +1,6 @@
 > 담당 역할: PM | Product Engineer
 > 최종 검토일: 2026-12-01
-> 적용 범위: backend, frontend, frontend_admin
+> 적용 범위: backend, frontend, frontend_admin, frontend_recruiting_admin(2026-12-25까지)
 > 상태: 확정
 
 # 배포 순서
@@ -45,6 +45,7 @@
 - 단계 3은 단계 2 배포 확인 후에 수행
 - 단계 3 전에 구버전 프론트엔드가 캐시에 남아 있을 가능성 확인 (2026-11-25 기준 frontend 배포 워크플로는 S3 동기화 뒤 CloudFront 캐시를 전체 경로(`/*`)로 무효화함. 동기화 명령에 `Cache-Control` 지정 없음. frontend_admin 저장소에는 배포 워크플로 없음. 관리자 도메인은 서류 평가 기간(~2026-12-25) 서류 평가 앱이 관리자 콘솔 버킷 루트에서 서비스하며 그동안 관리자 콘솔은 배포하지 않음. 수동 배포 최소 규칙은 `process/release.md` "저장소별 환경")
 - 관리자 페이지가 백엔드와 연동된 뒤에는 관리자 페이지도 단계 2에 포함
+- 서류 평가 앱(frontend_recruiting_admin)이 쓰는 API(`/api/v1/admin/recruitment/*`, `/api/v1/auth/admin/*`, `/api/v1/admin/accounts/*`)의 호환되지 않는 변경은 평가 기간 중 위 3단계를 따름
 
 ## 시즌 전환과 겹칠 때
 

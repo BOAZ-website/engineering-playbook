@@ -51,7 +51,8 @@ Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/n
 | 관리 서비스 추가·Tier·SLO | Notion | [서비스 및 SLO](https://www.notion.so/4286710199ab802abf46fd79a4326b02)(위 변경 이력과 같은 SRE & 장애대응 아래) | 서비스 행(구분, 상태, Tier, 담당자) | PM, Infra 담당 | `process/incident.md` "Notion 서비스 목록" |
 | 복구·운영 절차(비공개 상세) | Notion | [Runbook](https://www.notion.so/4286710199ab808c901edc1032928bf6) | Runbook 행. 사용 여부는 시즌 뒤(2026-12-26 이후) 정함 | Infra 담당 | `process/incident.md` |
 | 계획된 운영 시험(경보, 부하) | GitHub 시험 이슈 | Notion `테스트` DB는 이전 기록(링크만 둠) | 시험 이슈 1건: 종류·등급, 시작·종료, 결과는 댓글 | 시험 담당 | `process/incident.md` "계획된 운영 시험" |
-| 큰 작업의 완료 QA | GitHub 상위 이슈 댓글 | [QA 현황](https://www.notion.so/3a26710199ab801b883cf164a32307b9)은 이전 기록 | 확인 항목 표와 결과. 협력 팀 확인 결과는 PM이 댓글로 옮김 | PM, 작성자가 아닌 확인자 | `process/dev-cycle.md` "큰 작업의 완료 QA" |
+| 큰 작업의 완료 QA | GitHub 상위 이슈 댓글 | [QA 현황](https://www.notion.so/3a26710199ab801b883cf164a32307b9)은 이전 기록 | 확인 항목 표와 결과. 협력 팀·운영진·대표진 확인은 팀이 필요할 때 요청하고 결과를 모아 댓글로 올림(운영진 요청 창구로 접수하지 않음) | PM, 작성자가 아닌 확인자 | `process/dev-cycle.md` "큰 작업의 완료 QA" |
+| 테스트·리서치 결과 문서 | Notion | `테스트, 리서치 문서 (자료 공유)` DB(링크 확인 필요) | 문서 행(유형 문서화, 개발 분야 Test). 설계·조사 산출물은 `엔지니어링 문서 (문서화)`에 둠 | 담당 Product Engineer | `conventions/notion-formats/test-qa.md` "테스트, 리서치 문서 (자료 공유) DB", `process/dev-cycle.md` "Notion 티켓 형식" |
 | 모집 시즌 준비 | GitHub 시즌 이슈(정본은 playbook). 기획 문서 `28기 리크루팅`의 PDF는 이전 기록, 정본은 시즌 이슈 | 비공개 시즌 페이지(Notion에서 확인 필요). `Recruiting 시즌 체크리스트`는 [엔지니어링 문서 (문서화)](https://www.notion.so/add6710199ab82868c8207b3e3ea347c)의 사본(링크 확인 필요) | P0~P10 게이트 체크와 단계별 댓글(GitHub). 증빙·역할 연결(Notion) | PM | `process/recruiting-season.md` |
 | 기수 교체 | GitHub 인수인계 이슈 | 인수인계 노트(Notion에서 확인 필요) | 7항목 노트 | 퇴임 PM, 신임 PM | `org/handover.md` "인수인계 노트" |
 | 신규 합류 | `org/onboarding.md` 체크리스트 | [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03)(Project `온보딩`), [회의록 리스트](https://www.notion.so/18f6710199ab822aa235014980561268)의 `{파트} - 온보딩 N차` | 합류 첫날·첫 주 항목 | PM | `org/onboarding.md` |
