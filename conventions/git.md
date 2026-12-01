@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-11-30
+> 최종 검토일: 2026-12-01
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -45,7 +45,7 @@
 - 대상 브랜치 규칙은 repo-rule-keeper가 검사함([issue-pr.md](issue-pr.md) "PR 검사")
 - 강제 방법: 저장소별 룰셋으로 `main` 직접 push를 막고, 필수 검사로 머지를 차단함. 커밋 상태 이름은 PR 대상이 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`이며, `dev`가 기본인 저장소의 `main` 룰셋은 `repo-rule-keeper (main)`을 필수로 지정함(`conventions/issue-pr.md` "PR 검사", `conventions/repos.md` "룰셋 표준"). 저장소별 적용 현황과 일정은 `conventions/repos.md`
 - hotfix 역머지 방법: 같은 `hotfix/*` 브랜치로 `dev` 대상 PR을 하나 더 올림(backend 선례: `main` 대상 PR과 `dev` 대상 PR을 한 쌍으로 올림)
-- 다른 작업 브랜치 위에 작업 브랜치를 만들지 않음
+- 다른 작업 브랜치 위에 작업 브랜치를 만들지 않음. 그 브랜치를 대상으로 한 PR은 대상 브랜치 검사에 실패하고, 앞 PR이 머지돼 대상이 바뀌면 받아 둔 승인이 취소됨(`process/repo-rule-keeper.md` 6절)
 - PR 1건에는 이슈 1건의 변경만 포함(연결 방법은 `conventions/issue-pr.md` "PR 제목과 이슈 연결")
 - `dev`에는 완성된 변경만 올림. 미완성 작업은 자기 브랜치에 유지
 - 충돌 시 최신 `dev`를 작업 브랜치에 머지. 강제 push 금지
