@@ -7,6 +7,8 @@
 
 상황별로 기록을 어디에 만드는지 한 표로 모은 문서. 근거는 `decisions/0010-notion-record-locations.md`. 팀 Notion 페이지 링크는 DB·목록 페이지만 허용하며(장애 기록처럼 비공개 기록이 든 개별 페이지는 이름으로 가리킴. 워크스페이스가 웹 게시를 할 수 없다는 전제, `conventions/doc-writing.md`), 이 전제가 바뀌면 다시 검토함
 
+Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/notion-formats/README.md`의 색인이 가리키는 영역별 문서에 있음. 형식을 바꿀 때는 그 문서를 먼저 고치고 Notion을 그다음에 바꿈
+
 ## 원천 규칙
 
 | 대상 | 원천 |
@@ -28,7 +30,7 @@
 |---|---|---|---|---|---|
 | 새 스프린트 시작 | Notion | [Sprint 관리](https://www.notion.so/aff6710199ab837cb11d810f411eea75) | `Sprint Week N` 행(기간, 진행 상태, Planning Page 연결) | PM | `process/dev-cycle.md` "스프린트" |
 | 스프린트 계획 회의 | Notion | [엔지니어링 회의 (Sprint 회의)](https://www.notion.so/c416710199ab82c39219011eccfda4ed) | `Sprint Week N Planning` 페이지(유형 Sprint Planning) | PM | `process/dev-cycle.md` "스프린트" |
-| 스프린트 종료·회고 | Notion | [엔지니어링 회의 (Sprint 회의)](https://www.notion.so/c416710199ab82c39219011eccfda4ed) | `Sprint Week N 회고` 페이지(유형 Sprint 회고) | PM(진행), Product Engineer(기록) | `process/dev-cycle.md` "스프린트 회고" |
+| 스프린트 종료·회고 | Notion | [엔지니어링 회의 (Sprint 회의)](https://www.notion.so/c416710199ab82c39219011eccfda4ed) | `Sprint Week N 회고` 페이지(유형 Sprint 회고). 스프린트 보고와 상시 Epic 점검도 이 페이지에서 함 | PM(진행·기록) | `process/dev-cycle.md` "스프린트 회고" |
 | 스프린트 도중 재계획 | Notion | [Sprint 관리](https://www.notion.so/aff6710199ab837cb11d810f411eea75)의 해당 Sprint 페이지 | `변경 기록` 표 한 줄 | PM | `process/dev-cycle.md` "스프린트 도중 재계획" |
 | 새 목표·큰 작업 착수 | Notion | [EPIC 로드맵](https://www.notion.so/1716710199ab83f598ec8126c369c13a) | `[영역] 이름` Epic 행. 신규 개발은 `해야 할 일`로 초안을 먼저 만들고 사전 문서 4종 확정 뒤 `진행 중` | PM | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
 | 사전 문서(PRD, WBS, 기능 명세, 계획서) | Notion. 백엔드 기능 명세는 backend-docs. Terraform WBS는 product-infra 저장소 `docs/wbs/`가 정본이고 Notion WBS 기획 문서는 이전 기록(링크로 대체) | [Product Management 문서 (인수인계, 기획)](https://www.notion.so/3ab6710199ab8028bc0de97321df2863)의 [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) | 문서 유형·Epic·확정일·확정 역할 속성과 태그를 채우고 작성 | PM, 담당 Product Engineer | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
@@ -37,7 +39,7 @@
 | 디자인 작업 | Notion | [디자인 & FE (Ticket) 작업](https://www.notion.so/ad46710199ab8303b925012f8c010a5e) | 티켓 행과 Figma 파일 첨부. GitHub 이슈는 만들지 않음 | 디자인 담당, PM | `process/dev-cycle.md` "작업 단위와 연결" |
 | 운영진 요청 | Notion(티켓) | 팀 메신저 창구([확인 필요: 창구 이름]) 후 [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03) | 1영업일 안에 티켓 또는 거절 답변 | PM | `process/dev-cycle.md` "운영진 요청 접수" |
 | Epic 하나 완료 | Notion | [엔지니어링 문서 (개발 문서 Only)](https://www.notion.so/d8a6710199ab836ab63981fb37ba6526)의 `엔지니어링 문서 (문서화)`([링크](https://www.notion.so/add6710199ab82868c8207b3e3ea347c)) | 설계·스펙·가이드 행(유형, 기능/프로젝트 = Epic). 유형 값은 문서, Infra, Data, 설계, API, 스펙, 제안, 설정 8종(복수 선택). 신규 행은 기능/프로젝트(Epic) 필수이며 기존에 비어 있는 행은 소급하지 않음. 등록 시점은 설계 확정 또는 Epic 완료 중 이른 때 | 담당 Product Engineer | `process/dev-cycle.md` "스프린트 회고" |
-| 디자인 시스템 컴포넌트 추가 | Notion. 구현은 design-system 저장소 | [디자인 & FE (Ticket) 작업](https://www.notion.so/ad46710199ab8303b925012f8c010a5e), [디자인 문서](https://www.notion.so/b0e6710199ab8237afae818ba3ba24df) | 컴포넌트형 티켓과 `Components - 이름` 명세서 | 디자인 담당, FE 담당 | `products/design-system.md` |
+| 디자인 시스템 컴포넌트 추가 | Notion. 구현은 design-system 저장소 | [디자인 & FE (Ticket) 작업](https://www.notion.so/ad46710199ab8303b925012f8c010a5e), [디자인 문서](https://www.notion.so/b0e6710199ab8237afae818ba3ba24df) | 컴포넌트형 티켓과 `Components - 이름` 페이지(정본은 design-system 저장소이고 Notion에는 저장소 링크만 둠) | 디자인 담당, FE 담당 | `products/design-system.md` |
 | 디자인 시스템 규칙 변경·요청 | Notion | [디자인 문서](https://www.notion.so/b0e6710199ab8237afae818ba3ba24df) > [디자인 변경 요청 사항](https://www.notion.so/3a26710199ab800cb3ccea8caa88e19d) | `디자인 시스템 변경 추가 삭제`, `디자인 요청사항` 행 | 디자인 담당, PM | `products/design-system.md` |
 | 파트·팀 회의 | Notion | [회의록 리스트](https://www.notion.so/18f6710199ab822aa235014980561268) | 행(Sprint 관리 연결, 회의 유형, 참석자). 결정 사항은 이슈로 옮김 | 회의 진행자 | `process/dev-cycle.md` "스프린트" |
 | 장애 발생 | 주관 이슈(engineering-playbook) | [SRE & 장애대응](https://www.notion.so/4286710199ab80b1939fc509f08714f7) 아래 `장애 기록`(Notion 현재 이름: Incident (장애 목록) / Production 변경 관련기록, [링크](https://www.notion.so/4286710199ab80b1898df7e381446d39)) | 주관 이슈가 공개 원천. Notion은 속성, 본문 사본, 비공개 기록 영역 | 장애 대응 담당, PM | `process/incident.md` "Notion 장애 기록" |
@@ -45,7 +47,7 @@
 | 장애 사후 분석 | 주관 이슈 | `장애 기록` 페이지의 "비공개 기록" 영역([Incident (장애 목록)](https://www.notion.so/4286710199ab80b1898df7e381446d39)) | playbook 양식의 사후 분석 | PM | `process/incident.md` "Notion 장애 기록" |
 | 운영 환경 변경(GitHub Actions 운영 배포 제외) | 변경 실행자의 기록 | `변경 이력`([SRE & 장애대응](https://www.notion.so/4286710199ab80b1939fc509f08714f7) 아래. Notion 현재 이름: Production 변경 관련기록, [링크](https://www.notion.so/4286710199ab80c2a809000b6aceb0ac)) | 한 줄 서술과 서비스, 실행 역할, 반영 시각, 유형, 처리, 확인 상태. 결과 기록의 원천은 PR이 없는 실행 작업이면 이슈 댓글이고 `변경 이력`은 한 줄 서술, 티켓 본문은 링크·요약 | 변경 실행자 | `process/incident.md` "Notion 변경 이력" |
 | 관리 서비스 추가·Tier·SLO | Notion | [서비스 및 SLO](https://www.notion.so/4286710199ab802abf46fd79a4326b02)(위 변경 이력과 같은 SRE & 장애대응 아래) | 서비스 행(구분, 상태, Tier, 담당자) | PM, Infra 담당 | `process/incident.md` "Notion 서비스 목록" |
-| 복구·운영 절차(비공개 상세) | Notion | [Runbook](https://www.notion.so/4286710199ab808c901edc1032928bf6) | Runbook 행. 사용 여부는 샘플 정리 뒤 정함 | Infra 담당 | `process/incident.md` |
+| 복구·운영 절차(비공개 상세) | Notion | [Runbook](https://www.notion.so/4286710199ab808c901edc1032928bf6) | Runbook 행. 사용 여부는 시즌 뒤(2026-12-26 이후) 정함 | Infra 담당 | `process/incident.md` |
 | 계획된 운영 시험(경보, 부하) | GitHub 시험 이슈 | Notion `테스트` DB는 이전 기록(링크만 둠) | 시험 이슈 1건: 종류·등급, 시작·종료, 결과는 댓글 | 시험 담당 | `process/incident.md` "계획된 운영 시험" |
 | 큰 작업의 완료 QA | GitHub 상위 이슈 댓글 | [QA 현황](https://www.notion.so/3a26710199ab801b883cf164a32307b9)은 이전 기록 | 확인 항목 표와 결과. 협력 팀 확인 결과는 PM이 댓글로 옮김 | PM, 작성자가 아닌 확인자 | `process/dev-cycle.md` "큰 작업의 완료 QA" |
 | 모집 시즌 준비 | GitHub 시즌 이슈(정본은 playbook). 기획 문서 `28기 리크루팅`의 PDF는 이전 기록, 정본은 시즌 이슈 | 비공개 시즌 페이지(Notion에서 확인 필요). `Recruiting 시즌 체크리스트`는 [엔지니어링 문서 (문서화)](https://www.notion.so/add6710199ab82868c8207b3e3ea347c)의 사본(링크 확인 필요) | P0~P10 게이트 체크와 단계별 댓글(GitHub). 증빙·역할 연결(Notion) | PM | `process/recruiting-season.md` |
@@ -53,9 +55,7 @@
 | 신규 합류 | `org/onboarding.md` 체크리스트 | [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03)(Project `온보딩`), [회의록 리스트](https://www.notion.so/18f6710199ab822aa235014980561268)의 `{파트} - 온보딩 N차` | 합류 첫날·첫 주 항목 | PM | `org/onboarding.md` |
 | 웹사이트 데이터 업로드(아카이빙, 수료자후기) | Notion | [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03)의 `[운영]` 티켓, [Product Management DB](https://www.notion.so/3ab6710199ab800a9f28e092d95c889d) 가이드 | 정리 가이드 뒤 업로드 가이드 순서. 관리자 콘솔 콘텐츠 탭이 운영에 반영되면 Swagger 업로드 가이드는 이전 기록 | 운영 담당 | `process/dev-cycle.md` "티켓 생성과 배정" |
 | 권한 요청·회수 | `org/access.md` | 팀 Notion 권한 보유자 목록(Notion에서 확인 필요), AWS 접근 목록(Notion에서 확인 필요) | 목록 갱신 | PM | `org/access.md`, `org/aws-access.md` |
-| 스프린트 보고 | Notion | 스프린트 보고(Notion에서 확인 필요, 만들 예정) | 보고 양식(`org/pm-guide.md` "7. 상태 보고") | PM | `org/pm-guide.md` |
-| 리스크 표(RAID) | Notion | RAID 표(Notion에서 확인 필요, 만들 예정) | 유형, 내용, 담당 역할, 다음 검토일 | PM | `org/pm-guide.md` "8. 리스크 관리" |
 | 규칙·컨벤션 변경 | engineering-playbook | Notion 아님. `컨벤션` DB([링크](https://www.notion.so/0af6710199ab8305a01881d861d98602))는 보관 | playbook PR. 필요하면 결정 기록 | PM | `README.md` "문서를 고치는 방법" |
 | 환경 변수·시크릿 | 비밀번호 관리자 | Notion이 아님. 비밀번호 관리자 | 값은 어느 문서·이슈·PR에도 적지 않음 | PM | `org/access.md`, `conventions/doc-writing.md` |
 | 대표진·운영지원팀 요구 수집 | Notion | [PRD - TF](https://www.notion.so/3a26710199ab808ea341c8250686f431)의 [대표진의 요구사항](https://www.notion.so/3a26710199ab80a49ca6cf824df8fd0e), [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5)(운영지원팀 요구사항) | 요구사항 목록 | PM | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
-| 외부 요구 합의(대표진, 운영지원팀) | Notion | [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) DB의 문서 유형 `요구사항` | 요구한 쪽(역할), 받은 날, 요구 요약, 합의 결과, 합의일, 반영할 문서 | PM | `org/pm-guide.md` "7. 상태 보고", `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
+| 외부 요구 합의(대표진, 운영지원팀) | Notion | [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) DB의 문서 유형 `요구사항` | 요구한 쪽(역할), 받은 날, 요구 요약, 합의 결과, 합의일(`확정일` 속성), 반영할 문서 | PM | `org/pm-guide.md` "7. 상태 보고", `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
