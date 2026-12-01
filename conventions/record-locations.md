@@ -16,6 +16,7 @@
 | Epic, Sprint, 개발이 아닌 티켓, 사람·역할 연결 | Notion |
 | 장애 공개 기록 | 주관 이슈(engineering-playbook). Notion은 속성, 본문 사본, 비공개 기록 |
 | 시크릿 | 비밀번호 관리자에만 둠(`org/access.md`). 어느 문서에도 적지 않음 |
+| 자원 ID, IP, AWS 콘솔 링크 | 게스트 공유가 없는 비공개 Notion 페이지에만 적을 수 있음. 공개 저장소에는 계속 금지(`conventions/doc-writing.md`) |
 
 ## 기록 위치 표
 
@@ -30,7 +31,7 @@
 | 스프린트 종료·회고 | Notion | [엔지니어링 회의 (Sprint 회의)](https://www.notion.so/c416710199ab82c39219011eccfda4ed) | `Sprint Week N 회고` 페이지(유형 Sprint 회고) | PM(진행), Product Engineer(기록) | `process/dev-cycle.md` "스프린트 회고" |
 | 스프린트 도중 재계획 | Notion | [Sprint 관리](https://www.notion.so/aff6710199ab837cb11d810f411eea75)의 해당 Sprint 페이지 | `변경 기록` 표 한 줄 | PM | `process/dev-cycle.md` "스프린트 도중 재계획" |
 | 새 목표·큰 작업 착수 | Notion | [EPIC 로드맵](https://www.notion.so/1716710199ab83f598ec8126c369c13a) | `[영역] 이름` Epic 행. 신규 개발은 `해야 할 일`로 초안을 먼저 만들고 사전 문서 4종 확정 뒤 `진행 중` | PM | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
-| 사전 문서(PRD, WBS, 기능 명세, 계획서) | Notion. 백엔드 기능 명세는 backend-docs | [Product Management 문서 (인수인계, 기획)](https://www.notion.so/3ab6710199ab8028bc0de97321df2863)의 [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) | 문서 유형·Epic·확정일·확정 역할 속성과 태그를 채우고 작성 | PM, 담당 Product Engineer | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
+| 사전 문서(PRD, WBS, 기능 명세, 계획서) | Notion. 백엔드 기능 명세는 backend-docs. Terraform WBS는 product-infra 저장소 `docs/wbs/`가 정본이고 Notion WBS 기획 문서는 이전 기록(링크로 대체) | [Product Management 문서 (인수인계, 기획)](https://www.notion.so/3ab6710199ab8028bc0de97321df2863)의 [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) | 문서 유형·Epic·확정일·확정 역할 속성과 태그를 채우고 작성 | PM, 담당 Product Engineer | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
 | 개발 작업 1건 | GitHub 이슈(Project·우선순위) | [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03) 또는 [디자인 & FE (Ticket) 작업](https://www.notion.so/ad46710199ab8303b925012f8c010a5e)(해당 Sprint 안) | GitHub 이슈를 먼저 만든 뒤 티켓 행(Epic, Sprint, 이슈 링크, GitHub 값을 복사한 Project·우선순위) | Product Engineer | `conventions/issue-pr.md` "분류 방식", `process/dev-cycle.md` "티켓 생성과 배정" |
 | 기획·운영·콘텐츠 작업 | Notion | [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03) | 티켓 행(Epic, Sprint, Project, 우선순위) | PM | `process/dev-cycle.md` "티켓 생성과 배정" |
 | 디자인 작업 | Notion | [디자인 & FE (Ticket) 작업](https://www.notion.so/ad46710199ab8303b925012f8c010a5e) | 티켓 행과 Figma 파일 첨부. GitHub 이슈는 만들지 않음 | 디자인 담당, PM | `process/dev-cycle.md` "작업 단위와 연결" |

@@ -53,6 +53,12 @@
 15. 티켓 운영 보강: 담당자가 여럿이면 맨 앞이 책임자, 도중 재계획 조건에 담당자 과부하 이관(PM 결정) 추가, 의사결정 티켓의 5줄 기록, 중단 티켓의 사유·재개 조건 기재(`process/dev-cycle.md`)
 16. 자동 AI 리뷰는 승인 수에 포함하지 않고 사람 승인 1명 이상을 요구함(`conventions/code-review.md`)
 17. 기록만 바꾸는 PR(apply 결과 기록, 상태 갱신)은 따로 올리지 않고 다음 문서 PR에 함께 올림(`products/infra.md` "문서 반영 시점", `process/incident.md`)
+18. Terraform 이전 WBS의 정본은 product-infra 저장소 `docs/wbs/`이며 Notion WBS 기획 문서는 이전 기록으로 저장소 링크로 대체함(`products/infra.md`, `conventions/record-locations.md`, `process/dev-cycle.md`)
+19. dev 환경이 없는 신규 앱은 가짜 데이터·시험 계정만 쓰고, 실제 사용 시작 전에 다시 배포하고, 쓰기 확인에 운영 시험 등급 규칙을 적용하고, PM이 승인하면 큰 작업 완료 QA를 운영 배포 뒤에 할 수 있음(`process/dev-cycle.md` "큰 작업의 완료 QA")
+20. 우선순위 긴급(Urgent) 예시에 "서류 평가 불가(평가 기간 평가 앱 사용 불가)"를 추가함(`conventions/issue-pr.md` "분류 기준", `org/pm-guide.md`)
+21. 배포 금지 기간에 장애가 아닌 필수 기능 변경은 PM 승인, 사유 기록, PR 본문의 "장애 아님"과 필요한 이유 명시를 조건으로 hotfix 경로로 배포할 수 있고 장애 주관 이슈는 만들지 않음(`process/release.md`)
+22. 스프린트(14일)보다 긴 티켓은 설계·합의 티켓만 허용하고 이월할 때마다 `비고`에 사유와 남은 단계를 적음. 그 밖의 티켓은 스프린트 안에 끝나도록 나눔(`process/dev-cycle.md`)
+23. 비공개 Notion 티켓·문서에는 자원 ID, IP, AWS 콘솔 링크를 적을 수 있음. 시크릿 값과 개인정보는 금지하고 게스트 공유가 없는 페이지에만 적으며 공개 저장소에는 계속 금지함(`conventions/doc-writing.md`, `conventions/record-locations.md`)
 
 ## 근거
 
@@ -65,6 +71,7 @@
 
 | 항목 | 담당 | 기한 | 완료 조건 |
 |---|---|---|---|
+| backend PR 템플릿 체크 항목 추가("프론트 타입 재생성 필요", `contracts/api.md`) | 백엔드 담당 | 시즌 뒤(2026-12-26 이후) | 템플릿에 항목 존재 |
 | Notion에서 확인 필요로 표시된 페이지(비공개 시즌 페이지, 권한 보유자 목록, AWS 접근 목록, 인수인계 노트, 주간 보고, RAID 표)의 링크 또는 신설 여부 확인. 운영진 요청 창구 이름 기재 | PM | 2026-12-20(서류 평가 시작 전) | 표에 링크가 들어가거나 만들 예정 표시가 사라짐 |
 
 - 되돌림 조건: 워크스페이스가 웹 게시를 할 수 있게 되면 링크 허용을 재검토함

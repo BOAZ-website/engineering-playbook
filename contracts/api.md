@@ -58,7 +58,7 @@
 
 | 순서 | 작업 | 담당 |
 |---|---|---|
-| 1 | 백엔드 PR 본문에 "프론트엔드 타입 재생성 필요" 기재 | 백엔드 PR 작성자 |
+| 1 | 백엔드 PR 본문에 "프론트엔드 타입 재생성 필요" 기재. backend PR 템플릿에 체크 항목을 둠(시즌 뒤 backend 저장소에서 추가) | 백엔드 PR 작성자 |
 | 2 | 팀 Notion의 해당 Ticket에 알림 | 백엔드 PR 작성자 |
 | 3 | 백엔드 `dev` 머지 | 리뷰어 승인 후 PR 작성자 |
 | 4 | frontend에서 `pnpm generate:types` 실행 | Product Engineer |
