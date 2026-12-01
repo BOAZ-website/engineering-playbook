@@ -53,7 +53,7 @@
 | 신규 합류 | `org/onboarding.md` 체크리스트 | [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03)(Project `온보딩`), [회의록 리스트](https://www.notion.so/18f6710199ab822aa235014980561268)의 `{파트} - 온보딩 N차` | 합류 첫날·첫 주 항목 | PM | `org/onboarding.md` |
 | 웹사이트 데이터 업로드(아카이빙, 수료자후기) | Notion | [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03)의 `[운영]` 티켓, [Product Management DB](https://www.notion.so/3ab6710199ab800a9f28e092d95c889d) 가이드 | 정리 가이드 뒤 업로드 가이드 순서. 관리자 콘솔 콘텐츠 탭이 운영에 반영되면 Swagger 업로드 가이드는 이전 기록 | 운영 담당 | `process/dev-cycle.md` "티켓 생성과 배정" |
 | 권한 요청·회수 | `org/access.md` | 팀 Notion 권한 보유자 목록(Notion에서 확인 필요), AWS 접근 목록(Notion에서 확인 필요) | 목록 갱신 | PM | `org/access.md`, `org/aws-access.md` |
-| 주간 보고 | Notion | 주간 보고(Notion에서 확인 필요, 만들 예정) | 보고 양식(`org/pm-guide.md` "7. 상태 보고") | PM | `org/pm-guide.md` |
+| 스프린트 보고 | Notion | 스프린트 보고(Notion에서 확인 필요, 만들 예정) | 보고 양식(`org/pm-guide.md` "7. 상태 보고") | PM | `org/pm-guide.md` |
 | 리스크 표(RAID) | Notion | RAID 표(Notion에서 확인 필요, 만들 예정) | 유형, 내용, 담당 역할, 다음 검토일 | PM | `org/pm-guide.md` "8. 리스크 관리" |
 | 규칙·컨벤션 변경 | engineering-playbook | Notion 아님. `컨벤션` DB([링크](https://www.notion.so/0af6710199ab8305a01881d861d98602))는 보관 | playbook PR. 필요하면 결정 기록 | PM | `README.md` "문서를 고치는 방법" |
 | 환경 변수·시크릿 | 비밀번호 관리자 | Notion이 아님. 비밀번호 관리자 | 값은 어느 문서·이슈·PR에도 적지 않음 | PM | `org/access.md`, `conventions/doc-writing.md` |
