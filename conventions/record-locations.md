@@ -60,5 +60,5 @@ Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/n
 | 권한 요청·회수 | `org/access.md` | 팀 Notion 권한 보유자 목록(Notion에서 확인 필요), AWS 접근 목록(Notion에서 확인 필요) | 목록 갱신 | PM | `org/access.md`, `org/aws-access.md` |
 | 규칙·컨벤션 변경 | engineering-playbook | Notion 아님. `컨벤션` DB([링크](https://www.notion.so/0af6710199ab8305a01881d861d98602))는 보관 | playbook PR. 필요하면 결정 기록 | PM | `README.md` "문서를 고치는 방법" |
 | 환경 변수·시크릿 | 비밀번호 관리자 | Notion이 아님. 비밀번호 관리자 | 값은 어느 문서·이슈·PR에도 적지 않음 | PM | `org/access.md`, `conventions/doc-writing.md` |
-| 대표진·운영지원팀 요구 수집 | Notion | [PRD - TF](https://www.notion.so/3a26710199ab808ea341c8250686f431)의 [대표진의 요구사항](https://www.notion.so/3a26710199ab80a49ca6cf824df8fd0e), [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5)(운영지원팀 요구사항) | 요구사항 목록 | PM | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
+| 대표진·운영지원팀 요구 수집 | Notion | [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) DB의 문서 유형 `요구사항`(PRD - TF의 대표진의 요구사항은 이전 기록) | 요구사항 목록 | PM | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
 | 외부 요구 합의(대표진, 운영지원팀) | Notion | [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) DB의 문서 유형 `요구사항` | 요구한 쪽(역할), 받은 날, 요구 요약, 합의 결과, 합의일(`확정일` 속성), 반영할 문서. 대표진의 디자인 요구도 이 유형 한 곳에 기록함 | PM | `org/pm-guide.md` "7. 상태 보고", `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |

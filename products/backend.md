@@ -83,11 +83,11 @@
 | 순서 | 항목 | 완료 조건 |
 |---|---|---|
 | 1 | 요구사항과 API 목록 확인 | backend-docs에 기능 명세서가 있고 협의 상태가 `확정`. 없으면 명세서부터 작성 |
-| 2 | `domain/<이름>/{controller,service,repository,entity,dto/{request,response}}` 생성 | 패키지 존재 |
+| 2 | `domain/<이름>/{controller,service,entity,dto/{request,response}}` 생성. 영속성이 있는 도메인은 `repository`도 생성 | 필요한 계층 패키지 존재 |
 | 3 | 공개용과 관리자용 컨트롤러 분리 | 관리자용은 `/api/v1/admin/...` 경로 |
 | 4 | 응답은 `ApiResponse<T>`로 감쌈 | 성공·실패 형식 일치 |
 | 5 | 오류는 `ErrorCode` enum과 `CustomException` 사용 | `ErrorCode`에 코드 추가 |
-| 6 | 인증이 필요한 경로를 `SecurityConfig`에 추가 | 미등록 경로는 모두 허용 상태이므로 누락 시 무인증 노출 |
+| 6 | 인증이 필요한 경로를 `SecurityConfig`에 추가 | main은 미등록 경로를 모두 허용하므로 누락 시 무인증 노출. dev는 공개 경로를 화이트리스트에 등록하지 않으면 403 |
 | 7 | Swagger 어노테이션 | 모든 컨트롤러에 `@Tag`(관리자용은 `[Admin]` 접두사), 인증 필요 시 `@SecurityRequirement(name = "bearerAuth")` |
 | 8 | 엔티티 변경 시 마이그레이션 파일 추가 | `./gradlew test` 통과 |
 | 9 | 테스트 계층 작성 | 해당 도메인에 있는 계층마다 테스트 파일 존재. `@DisplayName`에 기능 ID·TC ID 표기 |

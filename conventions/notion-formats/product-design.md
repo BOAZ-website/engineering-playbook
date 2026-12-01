@@ -13,7 +13,7 @@
 
 ### 속성 형식
 
-필수/선택과 값 기준은 dev-cycle이 정본이며 이 표는 Notion 형식만 정의함. 엔지니어링 DB와 같은 속성은 `engineering.md` "속성 형식"과 같음
+필수/선택과 값 기준은 dev-cycle이 정본이며 이 표는 Notion 형식만 정의함. 엔지니어링 DB와 같은 속성은 `engineering.md` "속성 형식"과 같음. 단 Github Issue는 엔지니어링 DB가 텍스트, 이 DB가 주소로 적혀 있음. 두 형식 모두 Notion에서 확인하기 전까지 추정이며 서로 다를 수 있음
 
 | 속성 | Notion 형식 | 비고 |
 |---|---|---|
