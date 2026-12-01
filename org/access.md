@@ -68,12 +68,14 @@ PM 결정(2026-11-29). 기본 권한이 Read이므로 쓰기는 아래 팀 권�
 | 기수 팀(26&27기: backend·frontend·infra·design 팀별) | 그 팀에 할당된 저장소 전부(engineering-playbook 포함) | Maintain |
 | 기수 엔지니어 팀(27&28기부터 하나로 묶음) | Product 저장소 전부와 engineering-playbook | Maintain. 엔지니어는 담당 영역을 고정하지 않음(README "팀 구성") |
 | 기수 PM 팀 | 모든 저장소 | Maintain. 리뷰어 승인이 룰셋 승인 수에 들어가려면 쓰기 권한이 필요함 |
-| 고정 팀 `master`(서비스운영팀장 1명) | 모든 저장소 | Write. 룰셋 우회(PR 머지 때만)와 `.github/workflows/`·`.github/CODEOWNERS` code owner를 맡음. 서비스운영팀장 부재 시 비상: 다른 Owner가 해당 룰셋을 잠시 고쳐 머지하고 바로 되돌림(감사 로그에 남음). PR과 장애·작업 이슈에 사유·변경 내용·되돌린 시각을 기록 |
+| 고정 팀 `master`(서비스운영팀장과 같은 기수 서비스운영팀원 1명, 2명) | 모든 저장소 | Write. 룰셋 우회(PR 머지 때만)와 `.github/workflows/`·`.github/CODEOWNERS` code owner를 맡음. 구성원 2명이 모두 부재 시 비상: 다른 Owner가 해당 룰셋을 잠시 고쳐 머지하고 바로 되돌림(감사 로그에 남음). PR과 장애·작업 이슈에 사유·변경 내용·되돌린 시각을 기록 |
 | 기수 디자인 팀(`2nd-design`) | engineering-playbook | Triage(2026-11-30 부여) |
 | 이전 기수 팀 | 그때 할당된 저장소 | Write(기여는 PR로 함. 저장소 관리 권한인 Maintain은 주지 않음. 팀은 삭제하지 않음) |
 | 조직 Owner | 모든 저장소 | Admin(시크릿, 룰셋, 배포 환경 설정) |
 
 - product-infra 예외: 문서(`/docs/`, `*.md`)를 뺀 모든 파일과 `/.github/`의 code owner는 `master`가 아닌 현 기수 엔지니어 팀이며, 새 팀에 product-infra 쓰기 권한이 있어야 함
+- `master`를 2명으로 두는 이유: 워크플로 파일을 고치는 `main` hotfix(예: 모집 기간 배포 설정 수정)는 code owner 승인이 필요함. 1명이면 그 사람이 작성자일 때 승인할 사람이 없어 우회로만 머지할 수 있음. 2명이면 작성자가 아닌 구성원이 승인해 우회 없이 머지함
+- 접수 기간 승인자 구성: `master` 구성원 중 한 명이 hotfix 작성자이면 다른 한 명이 code owner 승인을 함. 두 사람이 모두 응답할 수 없을 때만 `conventions/repos.md` "룰셋 표준"의 우회 기준과 비상 절차를 씀
 - 저장소 Admin은 Owner에게만 둠. 저장소 Admin은 룰셋과 운영 배포 승인 설정을 바꿀 수 있어 팀에 주면 `master`만 우회하는 설계를 무력화함
 - 기수 교체 때 부여·회수 순서: `org/handover.md` "GitHub 팀 교체"
 - 담당 저장소 할당은 PM이 기수 시작 때 정함. 다른 저장소 작업이 필요하면 PM에게 팀 권한 추가를 요청함(위 "요청과 부여 절차")
