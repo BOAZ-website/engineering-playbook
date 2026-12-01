@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-11-30
+> 최종 검토일: 2026-12-01
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -25,6 +25,17 @@
 | backend-docs(비공개) | `main` | `type: 설명 (#번호)`. `commit-msg` 훅 있음 | `build_index`·`build_dbml --lint`, ErrorCode 동기화, 비고·`updated` 갱신 |
 | engineering-playbook | `main` | 규약 `type: 설명 (#번호)`. 훅 없음 | 최종 검토일, 결정 기록, 문서 간 어긋남, 공개 저장소 확인 |
 | design-system | `dev` | `type: 설명 (#번호)`. `commit-msg` 훅 있음 | 개인 정보 없음, 외부 자료 출처·라이선스 |
+
+### 코드 스타일 문서
+
+| 저장소 | 코드 스타일 문서 |
+|---|---|
+| frontend | 팀 Notion 컨벤션 DB의 FE 문서(위치는 `conventions/record-locations.md`). 지금은 위치만 적고, 시즌이 끝난 뒤 frontend 저장소로 옮김 |
+| frontend_admin | 저장소 `docs/04-code-style.md` |
+| design-system | 저장소 `AGENTS.md` |
+| frontend_recruiting_admin | 없음(보관 예정) |
+
+- 위에 없는 저장소는 정해진 코드 스타일 문서가 없음 [확인 필요: backend 코드 스타일 문서 위치]
 
 ### 템플릿·검사·룰셋·AI 지침 파일
 

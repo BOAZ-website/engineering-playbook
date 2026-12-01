@@ -49,9 +49,10 @@
 - Project 필드 값은 Notion 티켓의 Project 속성과 같은 이름을 씀. 값을 추가·변경할 때 Notion과 함께 바꿈
 - 조직 이슈 필드 중 Start date, Target date, Effort와 보드의 Size·Estimate·Iteration 필드는 쓰지 않음. 관리할 값이 늘어나 누락만 생기므로 Priority 하나만 씀
 - 작업 순서와 원천
-  - 개발 작업(코드·설정 변경): GitHub 이슈를 먼저 만들고 Notion 티켓을 만듦. Project·우선순위의 원천은 GitHub 이슈. Notion 티켓에는 Epic·Sprint와 이슈 링크만 적고 Project·우선순위는 다시 적지 않음(이중 입력과 불일치 방지)
+  - 개발 작업(코드·설정 변경): GitHub 이슈를 먼저 만들고 Notion 티켓을 만듦. Project·우선순위의 원천은 GitHub 이슈. Notion 티켓에는 Epic·Sprint와 이슈 링크를 적고, Project·우선순위는 GitHub 값을 그대로 복사해 둠. 스프린트를 시작할 때 PM이 대조하고, 값이 다르면 원천인 GitHub 값으로 고침
   - 개발이 아닌 작업(기획, 디자인, 콘텐츠, 운영진 업무): Notion 티켓만 만듦. 원천은 Notion
   - 두 값이 다르면 원천 쪽 값으로 다른 쪽을 고침. 스프린트 시작 때 PM이 대조함
+  - 스프린트 도중 GitHub 이슈의 Project·Priority를 바꾼 사람은 연결된 Notion 티켓도 같은 날 고침
 - 이유: 개발 작업은 AI로 GitHub 이슈부터 만드는 경우가 많아, 이슈를 만들 때 값을 정하면 입력이 한 번으로 끝남. 계획(Epic·Sprint)은 Notion에서 운영함
 
 저장소 기본값(먼저 확인). 기본값이 있으면 그 값을 쓰고, 아래 판정 표 1~6은 기본값이 없는 저장소와 예외 판정에 씀
@@ -106,7 +107,7 @@ Project 값 판정 기준(위에서부터 먼저 맞는 것)
 - 동작: 이슈를 만들거나 고치거나 라벨·담당자를 바꿀 때마다 "이슈 자동 정리" 잡이 담당자가 비었으면 작성자로 채움. 이벤트마다 제목에 맞게 작업 종류 라벨을 교정함(작업 종류 라벨이 아닌 라벨은 그대로 둠). Type이 기대값과 다르면 변경을 시도하고, 실패하면 "Type 불일치(기대 X, 현재 Y)"로 알림. 생성 직후 2분 대기는 이슈를 처음 열 때(opened)만 함. 이어서 "이슈 필수 값 알림" 잡이 비어 있는 값(라벨·Type 실패, Priority)을 마커가 붙은 댓글 1개로 갱신해 알림하고, 모두 채워지면 그 댓글을 "해결됨"으로 바꾸고 접음
 - Priority 조회에 실패하면 누락으로 보고 "이슈 필수 값 알림" 잡을 실패시킴(조용히 통과하지 않음). 보드 편입·Project는 저장소 권한으로 확인할 수 없어 PM 스프린트 점검에서 확인함
 - 이슈를 대신 만들어 준 경우(예: 회의 결정을 PM이 이슈로 옮김)에도 만든 사람을 먼저 지정하고, 작업자가 정해지면 작업자를 추가함
-- 장애 대응 예외: 운영 장애로 바로 고쳐야 하면 이슈 없이 hotfix PR을 먼저 올리고 머지할 수 있음. 복구 뒤 24시간 안에 이슈(`[Hotfix]`, Type Bug, Priority Urgent, Project SRE & 장애 대응 또는 해당 제품)를 만들어 PR 링크를 적고 닫음. 이 이슈는 장애 주관 이슈의 하위 이슈로 연결함(`process/incident.md` "장애 이슈"). 장애 절차는 `process/incident.md`
+- 장애 대응 예외: 운영 장애로 바로 고쳐야 하면 이슈 없이 hotfix PR을 먼저 올리고 머지할 수 있음. 복구 뒤 24시간 안에 이슈(`[Hotfix]`, Type Bug, Priority Urgent, Project SRE & 장애 대응 또는 해당 제품)를 만들어 PR 링크를 적고 닫음. 이 이슈는 장애 주관 이슈의 하위 이슈로 연결함(`process/incident.md` "장애 이슈"). 장애 절차는 `process/incident.md`. 배포 금지 기간의 장애 아닌 필수 기능 변경 hotfix는 장애 주관 이슈를 만들지 않음(`process/release.md` "hotfix")
 
 ### 마일스톤
 
@@ -213,7 +214,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   1. 제안 이슈(Type `Task`, Project 값 Product Management)에 값의 정의 한 줄과 판정 표에 넣을 행을 적음
   2. PM이 승인함
   3. 변경 전 기존 배정을 내보냄(이슈 번호와 Project 값 목록을 저장)
-  4. Notion 두 DB(Engineering Ticket, 디자인 & FE Ticket)와 GitHub 조직 Project에 같은 이름으로 옵션을 추가함. GitHub 옵션은 웹 화면에서만 추가하고, 기존 옵션은 지우거나 이름을 바꾸지 않음
+  4. Notion 두 DB(`엔지니어링 (Ticket) 작업`, `디자인 & FE (Ticket) 작업`)와 GitHub 조직 Project에 같은 이름으로 옵션을 추가함. GitHub 옵션은 웹 화면에서만 추가하고, 기존 옵션은 지우거나 이름을 바꾸지 않음
   5. 세 곳에 옵션이 생긴 것을 확인한 뒤 이 문서의 판정 표와 정의를 고치는 PR을 머지함
   6. 기존 티켓을 판정 표로 다시 분류함
 - 중간에 멈추면 어디까지 했는지 제안 이슈 댓글에 기록함
@@ -228,7 +229,8 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 ### 필수 값과 누락 점검
 
 - 이슈 작성자 필수 값은 Assignee, 작업 종류 라벨, Type, Priority, 보드 편입, Project("이슈" 절)
-- Notion 티켓 필수 값: 개발 티켓은 Epic, Sprint, GitHub Issue 링크. 개발이 아닌 티켓은 Epic, Sprint, Project, 우선순위
+- Notion 티켓 필수 값: `process/dev-cycle.md` "Notion 티켓 형식"의 속성 표. 개발 티켓의 Project·우선순위는 GitHub 값 복사
+- Notion Epic의 우선순위는 `1 - 높음`, `2 - 중간`, `3 - 낮음` 3단계이며, 이슈 Priority 4단계와 따로 운영함. 서로 값을 맞추지 않음
 - 누락 점검: 스프린트 시작 때 PM이 확인함
   - 핵심: 저장소별 `is:issue is:open no:project` 검색. 보드 밖 이슈는 보드 안 빈 값 뷰에 보이지 않고, 자동 편입 규칙은 1개 저장소만 대상이므로 이 검색이 필요함
   - 보드 안: Project가 빈 항목 뷰. Priority는 조직 이슈 필드라 보드 밖 이슈도 저장소 이슈 검색으로 빈 값을 찾음
@@ -268,7 +270,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 
 | GitHub | Notion | 기준 | 처리 | 예 |
 |---|---|---|---|---|
-| `Urgent` | 긴급 | 심각도 높음 장애, 모집·운영이 막힘(`process/incident.md` 심각도 기준과 같음) | 즉시 착수, 다른 일보다 먼저 | 접수 기간 중 지원서 제출 오류, 운영 서버 다운 |
+| `Urgent` | 긴급 | 심각도 높음 장애, 모집·운영이 막힘(`process/incident.md` 심각도 기준과 같음) | 즉시 착수, 다른 일보다 먼저 | 접수 기간 중 지원서 제출 오류, 운영 서버 다운, 서류 평가 불가(평가 기간 평가 앱 사용 불가) |
 | `High` | 높음 | 이번 스프린트 목표 | 이번 스프린트 안에 끝냄 | 접수 시작 전 공고 반영, 스프린트 목표 기능 |
 | `Medium` | 중간 | 다음 스프린트 대상 | 다음 스프린트 계획 때 배정 | 운영에 영향 없는 버그, 개선 작업 |
 | `Low` | 낮음 | 여유가 있을 때 | 기한 없음 | 리팩터링, 문서 보완 |

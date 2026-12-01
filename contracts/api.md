@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-11-26
+> 최종 검토일: 2026-12-01
 > 적용 범위: backend, frontend, frontend_admin
 > 상태: 확정
 
@@ -21,10 +21,11 @@
 | 필드 | 설명 | 성공 | 실패 |
 |---|---|---|---|
 | `status` | 처리 결과 | 포함 | 포함 |
-| `data` | 응답 본문 | 포함 | 없음 |
+| `data` | 응답 본문 | 포함 | 포함(null) |
 | `errorCode` | 오류 코드 | 없음 | 포함 |
 | `message` | 오류 메시지 | 없음 | 포함 |
 
+- 실패 시에도 `data` 필드는 null로 포함됨. 프론트엔드가 `data` 존재 여부로 성공을 판별하지 않는지 확인함
 - 백엔드 타입 이름은 `ApiResponse<T>`
 - 오류는 `CustomException(ErrorCode)`를 던지면 전역 예외 처리기가 같은 형식으로 변환
 - 프론트엔드 호출 헬퍼가 `data`를 꺼내므로 호출부는 `data` 안쪽 타입만 다룸
@@ -47,11 +48,17 @@
 |---|---|
 | `schema.d.ts` | 직접 수정 금지. 재생성으로만 갱신 |
 
+## 명세 합의 단계와 변경 단계
+
+- 명세 합의 단계: 새 API의 명세를 backend-docs에서 협의해 `확정`함. 구현 전에 끝냄
+- 변경 단계: 구현 뒤 DTO를 바꾸는 단계. 아래 "DTO 변경 시 절차"를 따름
+- 두 API가 겹치면 선행 명세와 일치하는지 먼저 확인함
+
 ## DTO 변경 시 절차
 
 | 순서 | 작업 | 담당 |
 |---|---|---|
-| 1 | 백엔드 PR 본문에 "프론트엔드 타입 재생성 필요" 기재 | 백엔드 PR 작성자 |
+| 1 | 백엔드 PR 본문에 "프론트엔드 타입 재생성 필요" 기재. backend PR 템플릿에 체크 항목을 둠(시즌 뒤 backend 저장소에서 추가) | 백엔드 PR 작성자 |
 | 2 | 팀 Notion의 해당 Ticket에 알림 | 백엔드 PR 작성자 |
 | 3 | 백엔드 `dev` 머지 | 리뷰어 승인 후 PR 작성자 |
 | 4 | frontend에서 `pnpm generate:types` 실행 | Product Engineer |
@@ -60,7 +67,7 @@
 
 - 구현이 끝난 API의 현재 계약은 Swagger(OpenAPI 스펙)가 기준. 설계 근거와 프론트엔드 합의 기록은 backend-docs 명세서에 있음(`products/backend.md`)
 - 생성에는 OpenAPI 스펙 접근 인증 값(`SWAGGER_BASIC_AUTH`)이 필요. 값은 개별 보관하고 저장소에 적지 않음
-- 알림 자동화: 도입하지 않음. PR 작성자가 PR 본문에 "프론트엔드 타입 재생성 필요"를 적고 직접 알림. 놓치는 일이 반복되면 CI의 OpenAPI 차이 검출 도입을 검토
+- 알림 방식: backend-docs 반영 알림은 자동(`docs-sync-reminder`가 PR에 안내 댓글을 남기는 소프트 알림)이고, 타입 재생성 알림은 수동. PR 작성자가 PR 본문에 "프론트엔드 타입 재생성 필요"를 적고 티켓에도 알림. 놓치는 일이 반복되면 CI의 OpenAPI 차이 검출 도입을 검토
 - 호환되지 않는 변경은 `contracts/release-order.md`의 3단계 절차 적용
 
 ## 변경 종류별 영향
