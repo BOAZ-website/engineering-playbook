@@ -31,7 +31,7 @@
 
 연결 규칙
 
-- Ticket의 "분야"는 작업이 어떤 분야인지 구별하는 값이며, 담당 영역이나 담당자를 뜻하지 않음. 담당은 엔지니어가 돌아가며 맡음(`decisions/0002-team-structure.md`). 실제 값: Engineering 티켓은 BE, Infra, PM, PO, 운영, Tool, 디자인 & FE 티켓은 FE, System, Design
+- Ticket의 "분야"는 작업이 어떤 분야인지 구별하는 값이며, 담당 영역이나 담당자를 뜻하지 않음. 담당은 엔지니어가 돌아가며 맡음(`decisions/0002-team-structure.md`). 주요 값: 엔지니어링 티켓은 BE, Infra, PM, PO, 운영, Tool, 디자인 & FE 티켓은 FE, System, Design(그 밖에 소수 값 있음)
 - Ticket에는 Epic과 스프린트를 반드시 연결. 미연결 Ticket은 Notion에서 추적 불가
 - 개발 Ticket은 GitHub 이슈를 만들고 Ticket에 이슈 번호 기재
 - 브랜치·커밋·PR에 이슈 번호 포함(`conventions/git.md`, `conventions/issue-pr.md`)
@@ -64,9 +64,9 @@ Epic은 팀 Notion "EPIC 로드맵" DB에 `[영역] 이름` 제목으로 만듦.
 |---|---|---|
 | Epic(제목) | 필수 | `[영역] 이름`. 상시 Epic은 `[상시] 이름` |
 | Project | 필수 | `conventions/issue-pr.md` "Project 값 판정 기준" |
-| 진행 상태 | 필수 | 해야 할 일, 진행 중, 완료, 중단. 상시 Epic은 진행 중 |
+| 진행 상태 | 필수 | 해야 할 일, 진행 중, 완료, 중단. 상시 Epic은 진행 중. Notion 현재 값(해야 할 일, 진행 중, 개발 중, 개발 완료, 진행 완료)은 통일 전까지 개발 중 = 진행 중, 개발 완료·진행 완료 = 완료로 봄(아래 "미결") |
 | 우선순위 | 필수 | 1 - 높음, 2 - 중간, 3 - 낮음. 이슈 Priority와 값을 맞추지 않음 |
-| 주 분야(Notion 현재 이름: 담당 파트) | 필수 | Epic 작업의 가장 큰 부분이 속하는 분야 1개. Ticket "분야"와 같은 값 목록. 담당자나 담당 팀을 뜻하지 않음 |
+| 주 분야(Notion 현재 이름: 담당 파트) | 필수 | Epic 작업의 가장 큰 부분이 속하는 분야 1개. Ticket "분야"와 같은 체계의 값(공통 포함). 담당자나 담당 팀을 뜻하지 않음 |
 | 담당자 | 필수 | Epic 진행 상태와 본문·종료 회고를 챙기는 사람 1명을 맨 앞에 씀 |
 | 기간 | 필수 | 시작일 → 종료 예정일. 상시 Epic은 해당 기수 기간 |
 | 기획 문서, 엔지니어링 문서, 디자인 문서 | 있으면 연결 | 신규 개발 Epic은 기획 문서 필수. 문서 제목 앞에 종류(WBS, PRD, 계획서)를 붙임 |
@@ -126,10 +126,10 @@ Ticket DB는 두 개이고 속성 이름과 값이 다름. 엔지니어링·기�
 | Sprint (스프린트) / 스프린트 | 필수 | 필수 | 작업하는 스프린트. 이월하면 다음 스프린트로 바꿈 |
 | Project | 필수(이슈 값 복사) | 필수 | `conventions/issue-pr.md` "Project 값 판정 기준" |
 | 우선순위 | 필수(이슈 값 복사) | 필수 | 긴급·높음·중간·낮음(`org/pm-guide.md` "4. 티켓 우선순위") |
-| 분야 | 필수 | 필수 | 엔지니어링 DB: BE, Infra, PM, PO, 운영, Tool. 디자인 & FE DB: FE, System, Design. 담당자가 아니라 작업 분야 |
+| 분야 | 필수 | 필수 | 주요 값. 엔지니어링 DB: BE, Infra, PM, PO, 운영, Tool. 디자인 & FE DB: FE, System, Design. 담당자가 아니라 작업 분야 |
 | Issue | 필수 | 비움 | GitHub 이슈 제목의 Type(Feat, Fix, HotFix, Docs, Chore, Test, Release, Refactor) |
 | Github Issue | 필수 | 비움 | 이슈 주소 |
-| GitHub PR | PR을 올린 뒤 필수 | 비움 | PR 주소. PR이 여러 개면 모두 |
+| GitHub PR / Github PR | PR을 올린 뒤 필수 | 비움 | PR 주소. PR이 여러 개면 모두 |
 | 태그 | 선택 | 선택 | 기술·주제 구분 |
 | 기획 문서, 엔지니어링 문서 / 디자인 문서 | 있으면 연결 | 있으면 연결 | 관련 문서 페이지 |
 | 비고 | 선택 | 선택 | 짧은 보충 |
