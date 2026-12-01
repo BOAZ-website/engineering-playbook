@@ -115,7 +115,7 @@ Ticket DB는 두 개이고 속성 이름과 값이 다름. 엔지니어링·기�
 
 - 제목: `[분야] 작업 내용`. 분야가 둘이면 `/`로 이음(예: `[BE/Infra] 28기 시즌 전환 실행`). 개발 Ticket은 GitHub 이슈 제목의 내용 부분과 맞춤
 - 속성은 아래 표의 필수 값을 모두 채움. 본문은 자유롭게 씀. GitHub 이슈 본문을 그대로 붙여도 되고 짧게 요약해도 됨. 내용이 다르면 GitHub 이슈가 맞음
-- 개발 Ticket의 Project·우선순위는 GitHub 이슈 값을 복사함(`conventions/issue-pr.md` "분류 방식")
+- 개발 Ticket의 Project·우선순위는 GitHub 이슈 값을 복사함. 스프린트 도중 GitHub 값을 바꾼 사람은 같은 날 Notion 티켓도 고침(`conventions/issue-pr.md` "분류 방식")
 - 설계·조사 산출물의 정본은 `엔지니어링 문서`(또는 `기획 문서`) DB 행이고 Ticket은 관계 속성으로 가리킴. 그 Ticket에서만 쓰는 초안·버전·스터디 노트는 Ticket 하위 페이지에 둘 수 있음
 
 | 속성(엔지니어링 DB / 디자인 & FE DB) | 개발 Ticket | 개발이 아닌 Ticket | 값 |
@@ -184,7 +184,7 @@ Ticket DB는 두 개이고 속성 이름과 값이 다름. 엔지니어링·기�
 생성부터 종료까지 흐름(개발 작업)
 
 1. GitHub 이슈를 먼저 만듦. 필수 6값, `tools/new-issue.sh`, 원천은 `conventions/issue-pr.md` "이슈"와 "분류 방식"([링크](../conventions/issue-pr.md))
-2. Notion Ticket을 만들고 Epic, Sprint, 이슈 링크를 적음. Project·우선순위는 이슈가 원천이므로 GitHub 값을 그대로 복사해 둠(스프린트 시작 때 PM이 대조). 하위 이슈로 나뉜 작업은 상위 이슈 링크를 적음
+2. Notion Ticket을 만들고 Epic, Sprint, 이슈 링크를 적음. Project·우선순위는 이슈가 원천이므로 GitHub 값을 그대로 복사해 둠(스프린트 시작 때 PM이 대조, 도중에 바꾸면 바꾼 사람이 같은 날 고침). 하위 이슈로 나뉜 작업은 상위 이슈 링크를 적음
 3. PR을 올림. Assignee·Reviewer 지정, `Closes` 1개, 하위 이슈 분할은 `conventions/issue-pr.md` "PR"과 "PR 제목과 이슈 연결"을 따름. PR 링크를 Notion Ticket에 적음
 4. 머지·종료 때 PR 작성자가 Notion Ticket 상태를 완료 단계로 바꿈("Notion 티켓 형식"의 진행 상태 표. 엔지니어링 티켓은 운영 배포가 남았으면 `개발 완료`, 배포가 필요 없으면 `작업 완료`, 디자인 & FE 티켓은 `완료`. 운영 배포까지 끝나면 두 DB 모두 `배포 완료`). 연결 이슈가 실제로 닫히고 남은 하위 이슈가 없는지 확인한 뒤 함. 여러 저장소 PR로 끝나는 Ticket은 모든 이슈가 닫힌 뒤 완료. 여러 Ticket이 한 이슈를 가리키면 마지막 Ticket이 끝나고 이슈가 닫힌 뒤 모두 완료로 바꿈. 가능하면 Ticket마다 하위 이슈를 둠
 

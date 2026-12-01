@@ -5,14 +5,14 @@
 
 # 기록 위치
 
-상황별로 기록을 어디에 만드는지 한 표로 모은 문서. 근거는 `decisions/0010-notion-record-locations.md`. 팀 Notion 페이지 링크는 허용하며(워크스페이스가 웹 게시를 할 수 없다는 전제, `conventions/doc-writing.md`), 이 전제가 바뀌면 다시 검토함
+상황별로 기록을 어디에 만드는지 한 표로 모은 문서. 근거는 `decisions/0010-notion-record-locations.md`. 팀 Notion 페이지 링크는 DB·목록 페이지만 허용하며(장애 기록처럼 비공개 기록이 든 개별 페이지는 이름으로 가리킴. 워크스페이스가 웹 게시를 할 수 없다는 전제, `conventions/doc-writing.md`), 이 전제가 바뀌면 다시 검토함
 
 ## 원천 규칙
 
 | 대상 | 원천 |
 |---|---|
 | 규칙·절차 | engineering-playbook. Notion 컨벤션 DB는 이전 기록으로 보관 |
-| 개발 작업의 Project·우선순위 | GitHub 이슈. Notion 개발 티켓에는 같은 값을 복사해 두고 스프린트 시작 때 PM이 대조함(`conventions/issue-pr.md` "분류 방식") |
+| 개발 작업의 Project·우선순위 | GitHub 이슈. Notion 개발 티켓에는 같은 값을 복사해 두고 스프린트 시작 때 PM이 대조함. 도중에 GitHub 값을 바꾼 사람은 같은 날 Notion 티켓도 고침(`conventions/issue-pr.md` "분류 방식") |
 | Epic, Sprint, 개발이 아닌 티켓, 사람·역할 연결 | Notion |
 | 장애 공개 기록 | 주관 이슈(engineering-playbook). Notion은 속성, 본문 사본, 비공개 기록 |
 | 시크릿 | 비밀번호 관리자에만 둠(`org/access.md`). 어느 문서에도 적지 않음 |

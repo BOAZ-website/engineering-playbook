@@ -16,7 +16,7 @@
 | 결정자(역할) | PM |
 | 의견을 준 역할 | 없음 |
 
-- 관련 이슈: #139
+- 관련 이슈: #137(#139를 합침)
 
 ## 배경
 
@@ -36,9 +36,9 @@
 
 - 팀 Notion 페이지 링크를 playbook에 적을 수 있게 하고, 상황별 기록 위치를 `conventions/record-locations.md` 한 표에 모으며, Notion 개발 티켓의 Project·우선순위, 스프린트 회의와 회고, 티켓 "분야"를 아래 내용으로 정한다
 
-1. 팀 Notion 링크 허용: 전제는 워크스페이스가 웹 게시를 할 수 없다는 점이며, 이 전제가 바뀌면 다시 검토함. Google Drive, Figma, AWS 콘솔, Discord 링크는 계속 금지
+1. 팀 Notion 링크 허용: 전제는 워크스페이스가 웹 게시를 할 수 없다는 점이며, 이 전제가 바뀌면 다시 검토함. Google Drive, Figma, AWS 콘솔, Discord 링크는 계속 금지 링크는 DB·목록 페이지만 적고 비공개 기록이 든 개별 페이지는 이름으로 가리킴
 2. 기록 위치 표의 정본은 `conventions/record-locations.md`. 규칙·절차의 원천은 playbook, 개발 작업의 Project·우선순위 원천은 GitHub 이슈, Epic·Sprint·비개발 티켓·사람·역할 연결의 원천은 Notion, 장애 공개 기록의 원천은 주관 이슈, 시크릿은 비밀번호 관리자에만 둠
-3. Notion 개발 티켓에는 GitHub 이슈의 Project·우선순위를 그대로 복사해 둠. 스프린트를 시작할 때 PM이 대조하고, 값이 다르면 원천인 GitHub 값으로 고침
+3. Notion 개발 티켓에는 GitHub 이슈의 Project·우선순위를 그대로 복사해 둠. 스프린트를 시작할 때 PM이 대조하고, 값이 다르면 원천인 GitHub 값으로 고침 스프린트 도중 GitHub 값을 바꾼 사람은 같은 날 Notion 티켓도 고침
 4. 서비스운영팀 Sprint는 2주 단위이고, 정기 회의는 스프린트 회의로 2주마다 같은 날 Sprint Planning과 Sprint 회고를 함. 기록은 Notion "엔지니어링 회의 (Sprint 회의)" DB에 회의 1건당 페이지 1개(유형 Sprint Planning 또는 Sprint 회고)로 남기고, 스프린트 자체(기간, 티켓 연결, 진행률)는 "Sprint 관리" DB가 관리함
 5. 티켓의 "분야"는 작업이 어떤 분야인지 구별하는 값이며 담당 영역이나 담당자를 뜻하지 않음. 담당은 엔지니어가 돌아가며 맡음(0002와 같음)
 6. Notion Epic 형식: Epic 속성의 필수 값과 끝이 있는 Epic·`[상시]` Epic의 본문 절을 `process/dev-cycle.md` "Notion Epic 형식"에 둠. 진행 상태는 해야 할 일, 진행 중, 완료, 중단. 임팩트, 리소스, 리소스/임팩트 지표는 쓰지 않고 숨기며, 선행·후속 작업과 보고 대상은 남김. 주 분야는 현재 Notion 이름 "담당 파트"와 같은 속성임
