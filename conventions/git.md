@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-11-30
+> 최종 검토일: 2026-12-01
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -31,6 +31,7 @@
 | 작업 | 분기 | PR 대상 | 머지 후 |
 |---|---|---|---|
 | 일반 작업 | `dev` | `dev` | 브랜치 삭제 |
+| 앞 PR 위에 쌓은 작업(예외) | 앞 PR 브랜치 | 앞 PR 브랜치. 앞 PR 머지 뒤 `dev`로 자동 변경 | 브랜치 삭제 |
 | 릴리스 | `dev` | `main` | 없음. PR 제목은 `[Release] dev → main 릴리스 (#이슈, ...)` |
 | hotfix | `main`에서 `hotfix/*` | `main` | `dev`에 역머지 |
 
@@ -45,7 +46,7 @@
 - 대상 브랜치 규칙은 repo-rule-keeper가 검사함([issue-pr.md](issue-pr.md) "PR 검사")
 - 강제 방법: 저장소별 룰셋으로 `main` 직접 push를 막고, 필수 검사로 머지를 차단함. 커밋 상태 이름은 PR 대상이 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`이며, `dev`가 기본인 저장소의 `main` 룰셋은 `repo-rule-keeper (main)`을 필수로 지정함(`conventions/issue-pr.md` "PR 검사", `conventions/repos.md` "룰셋 표준"). 저장소별 적용 현황과 일정은 `conventions/repos.md`
 - hotfix 역머지 방법: 같은 `hotfix/*` 브랜치로 `dev` 대상 PR을 하나 더 올림(backend 선례: `main` 대상 PR과 `dev` 대상 PR을 한 쌍으로 올림)
-- 다른 작업 브랜치 위에 작업 브랜치를 만들지 않음
+- 작업 브랜치는 기본 브랜치에서 만드는 것이 기본임. 머지되지 않은 다른 작업에 기대는 작업은 앞 PR 머지를 기다리고, 기다릴 수 없으면 앞 PR 브랜치에서 만들어 앞 PR 브랜치를 대상으로 PR을 올림(앞 PR 위에 쌓아 올린 PR). 앞 PR 머지 전에는 대상 브랜치 검사가 실패하고, 머지 뒤에는 승인이 취소돼 재승인이 필요함. 올리는 방법과 앞 PR 머지 뒤 할 일은 `process/repo-rule-keeper.md` 3절 "앞 PR 위에 쌓아 올린 PR"
 - PR 1건에는 이슈 1건의 변경만 포함(연결 방법은 `conventions/issue-pr.md` "PR 제목과 이슈 연결")
 - `dev`에는 완성된 변경만 올림. 미완성 작업은 자기 브랜치에 유지
 - 충돌 시 최신 `dev`를 작업 브랜치에 머지. 강제 push 금지
