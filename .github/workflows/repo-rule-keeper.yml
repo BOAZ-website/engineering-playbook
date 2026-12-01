@@ -52,6 +52,33 @@ jobs:
               target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`,
             });
 
+            // 대상 브랜치를 바꾼 PR: 이전 대상 이름의 커밋 상태(실패·검사 중)가 같은 커밋에 남아 PR 화면에 실패로 보이므로 성공으로 덮어 정리함(#142)
+            // 이벤트의 변경 전 값 대신 커밋 상태 목록을 봄(대기 중 실행이 취소돼도 다음 실행이 정리함). 같은 PR의 실행은 호출 파일 concurrency로 차례로 돎
+            // 같은 커밋으로 그 대상에 열린 다른 PR이 있으면 그 PR의 결과이므로 건드리지 않음. 정리는 표시용이라 실패해도 검사를 멈추지 않음
+            if (first.state === 'open') {
+              try {
+                const cur = ctxOf(first), PRE = 'repo-rule-keeper';
+                const all = await github.paginate(github.rest.repos.listCommitStatusesForRef, { owner, repo, ref: first.head.sha, per_page: 100 });
+                const latest = new Map();
+                for (const s of all) if (!latest.has(s.context)) latest.set(s.context, s); // 목록은 최신순
+                const stale = [...latest.values()].filter(s => s.context !== cur && s.state !== 'success'
+                  && (s.context === PRE || (s.context.startsWith(`${PRE} (`) && s.context.endsWith(')'))));
+                if (stale.length) {
+                  const open = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 });
+                  for (const s of stale) {
+                    const base = s.context === PRE ? first.base.repo.default_branch : s.context.slice(PRE.length + 2, -1);
+                    if (open.some(x => x.number !== n && x.head.sha === first.head.sha && x.base.ref === base)) continue;
+                    await github.rest.repos.createCommitStatus({
+                      owner, repo, sha: first.head.sha, context: s.context, state: 'success',
+                      description: `대상 브랜치가 ${first.base.ref}로 바뀌어 쓰지 않는 기록. 판정은 ${cur}`.slice(0, 140),
+                      target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`,
+                    });
+                    core.notice(`이전 대상 브랜치 상태 ${s.context}(${s.state})를 정리함`);
+                  }
+                }
+              } catch (e) { core.warning(`이전 대상 브랜치 상태 정리 실패(검사는 계속함): ${e.message}`); }
+            }
+
             // 작업 종류 라벨: 제목 [Type]에 맞는 라벨 1개만 남김
             const LABELS = { feat: '⭐️ FEAT', fix: '🐛 FIX', hotfix: '🚑 HOTFIX', docs: '✏️ DOCS', refactor: '🛠️ REFACTOR',
                              style: '🧁 STYLE', test: '🔎 TEST', release: '🚀 RELEASE', chore: '🧹 CHORE' };
