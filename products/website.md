@@ -15,9 +15,9 @@
 | 상태 | 운영 중(2026-11-25 기준) |
 | 저장소 | https://github.com/BOAZ-website/frontend |
 | 사용자 | 지원자, 예비 지원자, 활동 중인 BOAZ 회원, 외부 방문자 |
-| 의존하는 Product | 백엔드 서버(데이터·로그인), 인프라(정적 호스팅·CDN), 디자인 시스템 |
+| 의존하는 Product | 백엔드 서버(데이터·로그인), 인프라(정적 호스팅·CDN), 디자인 시스템(적용 예정) |
 | 제공하는 API·산출물 | 공개 홈페이지(정적 번들) |
-| 사용하는 API·산출물 | 백엔드 `/api/v1/...` 공개 API, OpenAPI 스펙(타입 생성), 디자인 시스템 토큰·컴포넌트 |
+| 사용하는 API·산출물 | 백엔드 `/api/v1/...` 공개 API, OpenAPI 스펙(타입 생성), 디자인 시스템 토큰·컴포넌트(예정. ADOPT 미착수이며 2026-12-01 기준 `package.json`에 의존성 없음) |
 | 관련 계약 문서 | `contracts/api.md`, `contracts/auth.md`, `contracts/release-order.md`, `contracts/design-system-versioning.md` |
 
 ## Product 소개
@@ -54,7 +54,17 @@
 | 실행·빌드·린트 명령, 폴더 구조 | frontend 저장소 `README.md` |
 | 문서 작성 규칙 | frontend 저장소 `AGENTS.md` |
 | 커밋·브랜치·PR 규칙 | `conventions/git.md` |
-| 코드 스타일 | 팀 Notion 컨벤션 DB의 FE 문서(보관 중인 이전 기록, 링크는 `conventions/record-locations.md`). frontend_admin은 자체 문서(`docs/04-code-style.md`)가 우선 |
+| 코드 스타일 | 팀 Notion 컨벤션 DB의 FE 문서(현재 유효한 규칙이며 저장소로 옮기기 전까지 정본. 시즌이 끝난 뒤 frontend 저장소로 옮김. 위치는 `conventions/repos.md`) |
+
+## 접근성 최소 기준
+
+- 본문 글자 대비 4.5:1 이상
+- 포커스 표시 대비 3:1 이상이며 두께 2px 이상(예외는 저장소 명세)
+- 색만으로 상태(선택, 오류, 완료)를 구분하지 않음. 모양·굵기·아이콘·글자를 함께 씀
+- 오류는 글자로 알리고 `aria-invalid`로 표시하며, 빨강 단독으로 나타내지 않음
+- `prefers-reduced-motion`을 존중함
+
+구체적인 값과 예외의 정본은 design-system 저장소(`home/patterns/accessibility.md`, `dev` 기준. `main`은 `v0.2.0` 릴리스 뒤). 앱의 미달 현황은 ADOPT 이슈가 정본
 
 ## 첫 실행에 필요한 것
 

@@ -12,7 +12,7 @@
 | 항목 | 내용 |
 |---|---|
 | 담당 역할 | Product Engineer(영역 고정 없음), PM(우선순위·승인) |
-| 상태 | 개발 중. `v0.1.1` 릴리스 완료(2026-11-24 기준), 컴포넌트 구현 진행 중 |
+| 상태 | 개발 중. `v0.1.1` 릴리스 완료(2026-11-24 기준), 컴포넌트 구현 진행 중. 구현 컴포넌트 1종(Button), 명세 16종 `review`, 앱 적용 0건(2026-12-01 기준) |
 | 저장소 | https://github.com/BOAZ-website/design-system |
 | 사용자 | 웹사이트와 관리자 페이지를 개발하는 Product Engineer |
 | 의존하는 Product | 없음 |
@@ -31,7 +31,8 @@
 | 구현 | 명세를 구현한 React 컴포넌트. Storybook으로 미리보기 |
 
 - 이 저장소는 기준을 만들고, 두 앱 코드는 각 앱 저장소에서 고침(저장소 `AGENTS.md`)
-- `home/`은 웹사이트용, 관리자 페이지용 `admin/`은 2026-11-24 기준 내용이 없음
+- `home/`이 토큰·컴포넌트의 정본이며 관리자 페이지도 `home/` 토큰을 씀(패키지의 `home/tailwind-theme.css`(`@boaz/design-system/home/tailwind-theme.css`) 등). 관리자 전용 값은 앱의 `theme.css`에 둠
+- `admin/` 폴더(`dev`에 빈 구조만 있음)에는 내용을 채우지 않음. 범위는 관리자 콘솔 오픈 뒤 결정(결정 0010)
 - 토큰 이름 삭제·변경은 두 앱을 깨뜨리는 호환되지 않는 변경이라 버전 규칙이 중요(`contracts/design-system-versioning.md`)
 
 ## 역할과 범위
@@ -50,7 +51,19 @@
 | 구성, 설치, 사용법 | design-system 저장소 `README.md` |
 | 합류 순서, 권한, 개발 환경, 브랜치·리뷰·커밋 규약, PR 점검 항목 | 저장소 `CONTRIBUTING.md` |
 | 토큰 이름 규칙, 명세·구현 절차, 호환되지 않는 변경 정책 | 저장소 `AGENTS.md` |
-| 작업 목록과 완료 조건 | 저장소 `docs/wbs/` |
+| 작업 정의서(WBS), 작업 목록과 완료 조건 | 저장소 `docs/wbs/`가 정본. Notion의 작업 정의서 6건과 Design System 구축 WBS는 2026-10-31 스냅샷인 이전 기록 사본이며 이후 갱신하지 않음 |
+| 컴포넌트·패턴 명세, 스펙 | 저장소가 정본. Notion 사본 20건(컴포넌트 16, 패턴 4)은 이전 기록 |
+
+작업 정의서 약어 대응(Notion 약어와 저장소 키). Notion 사본의 접두어 `UI-`는 저장소에서 `COMPONENT-17`~`COMPONENT-33`으로 통합됨(저장소 WBS 진행 현황 2026-10-31 기준)
+
+| Notion 약어 | 저장소 키 |
+|---|---|
+| TOKEN | TOKEN |
+| CMP | COMPONENT |
+| PAT | PATTERN |
+| ADOPT | ADOPT |
+| REPO | REPO |
+| UI | COMPONENT(17~33) |
 
 ## 폴더 구성
 
@@ -58,9 +71,10 @@
 |---|---|
 | `core/tokens/` | 두 앱 공통 글꼴 토큰(글꼴 스택, 굵기) |
 | `home/tokens/` | 웹사이트 토큰(색, 타이포그래피, radius, spacing) |
-| `home/components/`, `home/patterns/` | 웹사이트 컴포넌트 명세, 패턴과 가이드라인 |
+| `home/components/`, `home/patterns/` | 웹사이트 컴포넌트 명세(파일 이름은 id 기준), 패턴과 가이드라인. 기준 브랜치는 `dev`이며 `main`은 `v0.2.0` 릴리스 전까지 옛 경로(`components/`, `tokens/`) |
+| `home/docs/` | `design-reference.md`(Foundations·Inventory·Assets·Audit 정본) |
 | `home/src/` | 명세를 구현한 React 컴포넌트 |
-| `admin/` | 관리자 페이지용. 2026-11-24 기준 폴더만 있고 내용은 미작성 |
+| `admin/` | 빈 구조만 있으며 내용을 채우지 않음. 관리자 콘솔도 `home/` 토큰을 씀 |
 | `dist/` | 빌드 결과. 직접 고치지 않고 커밋에 포함 |
 
 ## 로컬 개발과 미리보기
@@ -83,6 +97,8 @@
 | 단위 | 크기·행간·간격·radius 토큰은 px. 두 앱의 루트 글꼴 크기가 달라 rem을 쓰면 같은 토큰이 앱마다 다른 크기로 보임 |
 | 컴포넌트 구현 | 명세의 Variants·States·Behavior·Accessibility 절을 모두 구현. 값은 토큰 변수로만 작성. 상태별 story와 키보드·aria 테스트 포함 |
 | 명세 작성 | 저장소의 명세 양식을 따름. Figma에 없는 값은 추정이라고 표시. 대비 계산 근거 기재 |
+| 명세 `status` | `draft`, `review`, `stable`. `stable` 전환은 해당 컴포넌트 담당 Product Engineer가 하고 PM이 확인함. 운영상 `review`도 기준으로 인정하며 앱 적용이 끝나면 일괄 검토 |
+| 외부 자산 | 외부 자료의 출처·라이선스는 자산 목록 표(이름, 정본 위치 이름, 출처, 라이선스, 사용처)로 저장소 문서에 둠. 확인 전에는 자산 파일을 저장소에 넣지 않음 |
 | PR 점검 | 저장소 `CONTRIBUTING.md`의 "컴포넌트 PR 점검", "명세 PR 점검" |
 | 머지 후 | 이슈 종료 확인, 팀 Notion 티켓 상태 갱신, 저장소 `docs/wbs/`의 티켓 상태 확인 |
 
@@ -93,6 +109,20 @@
 | 버전 규칙, 릴리스 절차, 앱 반영 방법 | `contracts/design-system-versioning.md` |
 | 브랜치·PR | `dev` 기반 작업, `main` 대상 릴리스 PR(`conventions/git.md`) |
 | 머지 방식 | merge commit |
+
+## 디자인 변경 요청 흐름
+
+| 순서 | 작업 | 담당 |
+|---|---|---|
+| 1 | 요청 접수(접수 위치는 결정 0010 미결) | PM |
+| 2 | 우선순위 결정 | PM |
+| 3 | design-system 이슈(토큰·명세) 또는 앱 이슈(화면) 생성 | Product Engineer |
+| 4 | 릴리스 태그(`contracts/design-system-versioning.md`) | 릴리스를 맡은 Product Engineer |
+| 5 | 영향 앱별 반영 PR | Product Engineer |
+| 6 | 모든 영향 앱 반영 또는 제외 사유 기록 뒤에만 요청(접수 위치에 따라 Notion 행 또는 저장소 이슈)을 `완료`로. 접수 위치는 결정 0010 미결 | PM |
+
+- design-system 이슈·릴리스 태그와 앱별 PR은 서로 연결함
+- 결정 기록(`decisions/`)은 호환되지 않는 변경 가운데 토큰·컴포넌트 이름의 삭제·변경에만 남김. 그 밖은 저장소 이슈·PR 본문과 명세·WBS 결정 줄에 기록
 
 ## 변경이 다른 Product에 주는 영향
 
@@ -116,5 +146,5 @@
 
 | 질문 | 결정 필요 주체 | 필요 시점 |
 |---|---|---|
-| `admin/` 폴더 작성 시점과 관리자 페이지 반영 범위 | PM | 관리자 페이지 디자인 시스템 적용 착수 전 |
+| `admin/` 폴더의 범위(만들지 않기로 결정했으며 관리자 콘솔 오픈 뒤 재검토) | PM | 관리자 콘솔 오픈 뒤 |
 | 저장소 문서의 역할 이름을 새 체계로 바꾸는 시점 | PM | 27&28기 시작 전 |

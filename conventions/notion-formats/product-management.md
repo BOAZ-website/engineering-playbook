@@ -375,7 +375,7 @@ WBS
 
 ## 회의록 DB
 
-상태: 사용 중. 위치는 회의록 > 회의록 리스트. 파트·팀 회의를 회의 1건당 페이지 1개로 기록함. 전체 스프린트 회의는 `engineering.md` "엔지니어링 회의 (Sprint 회의) DB"에 기록함. 위치 규칙은 `conventions/record-locations.md`
+상태: 사용 중. 위치는 회의록 > 회의록 리스트. 파트·팀 회의를 회의 1건당 페이지 1개로 기록함. 전체 스프린트 회의는 `engineering.md` "엔지니어링 회의 (Sprint 회의) DB"에 기록함. FE 정기 회의는 두지 않고 스프린트 회의의 고정 안건 `FE·디자인`으로 다루며, 비정기 FE 회의만 이 DB에 `FE - N차 회의`로 기록함. 위치 규칙은 `conventions/record-locations.md`
 
 ### 속성
 

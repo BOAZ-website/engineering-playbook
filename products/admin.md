@@ -15,7 +15,7 @@
 | 상태 | 백엔드 미연동 UI 프로토타입(2026-10-31 기준, 저장소 `CLAUDE.md`) |
 | 저장소 | https://github.com/BOAZ-website/frontend_admin |
 | 사용자 | 운영진(`SUPER`, `TEAM`), 출결 입력 담당(`HOST`), 콘텐츠 관리 담당(`CONTENT_ADMIN`) |
-| 의존하는 Product | 백엔드 서버(연동 시), 인프라(정적 호스팅·CDN), 디자인 시스템(적용 예정) |
+| 의존하는 Product | 백엔드 서버(연동 시), 인프라(정적 호스팅·CDN), 디자인 시스템(적용 예정. ADOPT 미착수이며 2026-12-01 기준 `package.json`에 의존성 없음) |
 | 제공하는 API·산출물 | 관리자 콘솔(정적 번들) |
 | 사용하는 API·산출물 | 연동 전에는 브라우저 안 임시 API·임시 DB. 연동 후 백엔드 `/api/v1/admin/...` |
 | 관련 계약 문서 | `contracts/api.md`, `contracts/auth.md`, `contracts/design-system-versioning.md` |
@@ -53,6 +53,16 @@
 | 코드 작성 규칙 | `docs/04-code-style.md` |
 | 임시 API·임시 DB 목록 | `docs/frontend/01-mock-api.md`, `docs/frontend/02-mock-db.md` |
 | WBS와 진행 현황 | `docs/01-wbs.md`, `docs/03-wbs-fe.md` |
+
+## 접근성 최소 기준
+
+- 본문 글자 대비 4.5:1 이상
+- 포커스 표시 대비 3:1 이상이며 두께 2px 이상(예외는 저장소 명세)
+- 색만으로 상태(선택, 오류, 완료)를 구분하지 않음. 모양·굵기·아이콘·글자를 함께 씀
+- 오류는 글자로 알리고 `aria-invalid`로 표시하며, 빨강 단독으로 나타내지 않음
+- `prefers-reduced-motion`을 존중함
+
+구체적인 값과 예외의 정본은 design-system 저장소(`home/patterns/accessibility.md`, `dev` 기준. `main`은 `v0.2.0` 릴리스 뒤). 관리자 콘솔도 `home/` 토큰을 쓰며, 관리자 전용 값은 앱의 `theme.css`에 둠(`contracts/design-system-versioning.md`)
 
 ## 첫 실행
 

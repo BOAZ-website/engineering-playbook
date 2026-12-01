@@ -67,6 +67,15 @@
 29. 상시 Epic 점검은 스프린트 회고마다 PM이 함(`process/dev-cycle.md` "Notion Epic 형식")
 30. 컴포넌트 명세는 Notion에 사본을 만들지 않고 design-system 저장소 링크만 둠. 이전에 만든 11절 사본 형식은 이전 기록으로 절 이름만 남김(`conventions/notion-formats/product-design.md` "컴포넌트 명세")
 31. Epic 종료 회고는 Epic 담당이 마지막 스프린트 회고 전에 초안을 쓰고, 회고에서는 5분만 확인함(`process/dev-cycle.md` "Epic 종료 회고")
+32. 디자인 시스템 WBS의 정본은 design-system 저장소 `docs/wbs/`. Notion 작업 정의서와 Design System 구축 WBS는 이전 기록 사본으로 둠. 저장소 쪽 "Notion 기준" 문구를 바꾸는 일은 후속(`products/design-system.md`, `conventions/notion-formats/product-design.md`, `conventions/record-locations.md`)
+33. design-system `admin/` 폴더(빈 구조)에는 내용을 채우지 않음. 관리자 콘솔도 `home/` 토큰(패키지의 `home/tailwind-theme.css`(`@boaz/design-system/home/tailwind-theme.css`) 등)을 쓰고 관리자 전용 값은 앱의 `theme.css`에 둠. `admin/` 범위는 관리자 콘솔 오픈 뒤 결정(`products/design-system.md`, `products/admin.md`, `contracts/design-system-versioning.md`)
+34. "디자인 담당"이라는 역할을 따로 정의하지 않음. 표기는 "해당 티켓 담당"으로 통일하고 0002 체계(PM과 Product Engineer)를 유지함(`conventions/record-locations.md`)
+35. 디자인 & FE 진행 상태에 값(시안, 리뷰, 확정)을 추가하지 않음. 디자인 단계는 `conventions/notion-formats/product-design.md` "디자인 업무 흐름"과 티켓 `비고`로 표시함
+36. 구현과 같은 GitHub 이슈에서 디자인까지 하는 티켓은 그 이슈를 링크하고 Issue `Feat`로 적음. 디자인만 하는 티켓은 Issue와 Github Issue를 비움(`process/dev-cycle.md` "작업 단위와 연결", "Notion 티켓 형식")
+37. FE 정기 회의는 없애고 스프린트 회의의 고정 안건 `FE·디자인`으로 다룸. 비정기 FE 회의만 회의록 DB에 기록함(`conventions/notion-formats/engineering.md` "Sprint Planning 템플릿", `conventions/notion-formats/product-management.md` "회의록 DB")
+38. www 코드 스타일의 정본은 지금은 위치만 `conventions/repos.md`에 적고, 시즌이 끝난 뒤 frontend 저장소로 옮김(`products/website.md`)
+39. 디자인 변경 가운데 `decisions/`에 결정 기록을 남기는 것은 호환되지 않는 변경, 즉 토큰이나 컴포넌트 이름의 삭제·변경뿐임. 그 밖은 저장소 이슈·PR 본문과 명세·WBS 결정 줄에 기록함(`contracts/design-system-versioning.md`)
+40. 접근성 최소 기준 5줄(본문 대비 4.5:1 이상, 포커스 표시 3:1 이상·2px 이상, 색 단독 구분 금지, 오류 표시, `prefers-reduced-motion` 존중)을 `products/website.md`와 `products/admin.md`에 둠. 구체적인 값의 정본은 design-system 저장소
 
 ## 근거
 
@@ -75,6 +84,7 @@
 - 실제 운영 값(스프린트 회의 DB, 2주 주기, 분야 값)에 규칙을 맞추면 규칙과 운영이 어긋나 지적받는 일이 없어짐
 - 같은 PR의 부수 정리: 개발 티켓 `완료`의 실제 Notion 상태 값 명시(엔지니어링 `작업 완료`, 디자인 & FE `완료`), 장애 타임라인 구분 값 `배경`·`대응` 추가, Notion Epic 우선순위 3단계(`1 - 높음`, `2 - 중간`, `3 - 낮음`)와 이슈 Priority 4단계의 분리 운영, 협력 팀 QA 결과를 PM이 상위 이슈 댓글로 옮김
 - 0007 미결 "회고 기록 순번제" 해소: 25번이 회고 진행·기록을 PM으로 정하고 순번제를 하지 않기로 함
+- 32~40번 요약: 디자인 시스템 WBS 정본(32), `admin/` 미작성(33), 디자인 담당 역할 미정의(34), 디자인 상태 값 미추가(35), 디자인 티켓 이슈 연결(36), FE 회의의 스프린트 회의 통합(37), www 코드 스타일 위치(38), 디자인 변경의 결정 기록 조건(39), 접근성 최소 기준(40)
 - 24~31번 요약: Notion 형식의 정본을 playbook으로 두고(24), 스프린트 회고의 진행·기록, 각자 한 일 공유, 리스크 기록, 스프린트 보고, 상시 Epic 점검, Epic 종료 회고를 회고 한 곳에서 처리하며(25~29, 31), 컴포넌트 명세는 저장소 링크만 둠(30)
 
 ## 후속
@@ -96,3 +106,5 @@
 | 회의록 `회의 유형` 값 이관과 Runbook DB 사용 여부(Notion 형식의 "사용 여부 미정" 절) | PM | 시즌 뒤(2026-12-26 이후) |
 | 상시 Sprint 속성의 정의(상시 Epic을 어느 스프린트에 연결하는지) | PM | `process/dev-cycle.md` "Notion Epic 형식"을 적용하기 전 |
 | Epic 진행 상태 값 통일(해야 할 일, 진행 중, 완료, 중단) 적용 | PM | Epic 소급 입력 시작 전 |
+| 디자인 변경 요청의 접수 입구를 어디로 할지(Notion 변경 요청 DB 유지, design-system 저장소 이슈로 일원화, 값 변경은 저장소 이슈·화면 요청은 Notion 중 선택) | PM | 시즌 뒤 |
+| 비어 있는 디자인 양식(디자인 브리프, 크리에이티브 브리프, 디자인 RFC, 디자인 스펙, 무드 보드)을 쓰지 않음으로 확정할지, 일부만 남길지, 새로 정의할지 | PM | 시즌 뒤 |
