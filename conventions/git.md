@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-11-30
+> 최종 검토일: 2026-12-01
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -31,6 +31,7 @@
 | 작업 | 분기 | PR 대상 | 머지 후 |
 |---|---|---|---|
 | 일반 작업 | `dev` | `dev` | 브랜치 삭제 |
+| 앞 PR 위에 쌓은 작업(예외) | 앞 PR 브랜치 | 앞 PR 브랜치. 앞 PR 머지 뒤 `dev`로 자동 변경 | 브랜치 삭제 |
 | 릴리스 | `dev` | `main` | 없음. PR 제목은 `[Release] dev → main 릴리스 (#이슈, ...)` |
 | hotfix | `main`에서 `hotfix/*` | `main` | `dev`에 역머지 |
 
@@ -45,7 +46,7 @@
 - 대상 브랜치 규칙은 repo-rule-keeper가 검사함([issue-pr.md](issue-pr.md) "PR 검사")
 - 강제 방법: 저장소별 룰셋으로 `main` 직접 push를 막고, 필수 검사로 머지를 차단함. 커밋 상태 이름은 PR 대상이 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`이며, `dev`가 기본인 저장소의 `main` 룰셋은 `repo-rule-keeper (main)`을 필수로 지정함(`conventions/issue-pr.md` "PR 검사", `conventions/repos.md` "룰셋 표준"). 저장소별 적용 현황과 일정은 `conventions/repos.md`
 - hotfix 역머지 방법: 같은 `hotfix/*` 브랜치로 `dev` 대상 PR을 하나 더 올림(backend 선례: `main` 대상 PR과 `dev` 대상 PR을 한 쌍으로 올림)
-- 다른 작업 브랜치 위에 작업 브랜치를 만들지 않음
+- 작업 브랜치는 기본 브랜치에서 만드는 것이 기본임. 머지되지 않은 다른 작업에 기대는 작업은 앞 PR 머지를 기다리고, 기다릴 수 없으면 앞 PR 브랜치에서 만들어 앞 PR 브랜치를 대상으로 PR을 올림(앞 PR 위에 쌓아 올린 PR). 앞 PR 머지 전에는 대상 브랜치 검사가 실패하고, 머지 뒤에는 승인이 취소돼 재승인이 필요함. 올리는 방법과 앞 PR 머지 뒤 할 일은 `process/repo-rule-keeper.md` 3절 "앞 PR 위에 쌓아 올린 PR"
 - PR 1건에는 이슈 1건의 변경만 포함(연결 방법은 `conventions/issue-pr.md` "PR 제목과 이슈 연결")
 - `dev`에는 완성된 변경만 올림. 미완성 작업은 자기 브랜치에 유지
 - 충돌 시 최신 `dev`를 작업 브랜치에 머지. 강제 push 금지
@@ -69,6 +70,7 @@
   ```
 - 받기(`fetch`)와 다음 명령을 `&&`(Windows PowerShell 5.1은 `if ($LASTEXITCODE -eq 0)`)로 이음. 네트워크 오류 등으로 받기가 실패하면 오래된 `origin/dev`로 브랜치를 만들거나 병합하지 않고 멈춤
 - 저장소는 `--single-branch` 없이 클론함. 단일 브랜치 클론은 클론한 브랜치만 받도록 fetch 설정이 잡혀, 위 명령 밖에서 `git fetch`·`git switch <브랜치>`로 다른 브랜치(`dev`, 리뷰할 PR 브랜치)를 받거나 바꿀 수 없음
+- backend의 commit-msg 훅은 커밋 메시지 끝의 (#이슈번호)를 검사하며 브랜치 이름은 검사하지 않음
 - 브랜치 이름에 `#`가 있는 저장소(frontend_admin 등)는 두 셸 모두에서 브랜치 이름을 작은따옴표로 감쌈. 셸마다 `#`를 주석이나 특수 문자로 읽는 조건이 달라 따옴표로 감싸는 편이 안전함
 - 새 브랜치는 `--no-track`으로 만들고 첫 push를 `-u origin <브랜치>`로 함. 그냥 `switch -c ... origin/dev`로 만들면 업스트림이 `origin/dev`로 잡혀, 인자 없는 `git push`가 실패하거나(기본 `push.default=simple`) 보호 브랜치 `dev`로 push를 시도함(`push.default=upstream`)(2026-11-29 임시 저장소에서 확인)
 - 병합에는 `--ff`를 붙임. `git merge`도 개인 설정(`merge.ff`)을 따라, `merge.ff=only`이면 작업 브랜치와 `dev`가 갈라졌을 때 멈추고 `merge.ff=false`이면 뒤처지기만 해도 병합 커밋을 만듦. `--ff`는 이 설정보다 우선해, 뒤처지기만 했으면 fast-forward하고 갈라졌으면 병합 커밋을 만듦(2026-11-29 임시 저장소에서 확인)

@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-11-29
+> 최종 검토일: 2026-12-01
 > 적용 범위: product-infra 저장소
 > 상태: 확정
 
@@ -11,8 +11,8 @@
 
 | 항목 | 내용 |
 |---|---|
-| 담당 역할 | Product Engineer(영역 고정 없음, Terraform apply 권한 보유자), PM(다운타임·시즌 일정 승인) |
-| 상태 | 개발 중. 기존 AWS 자원을 Terraform으로 가져오는(import) 작업 진행 중. 2026-11-25 기준 9개 그룹 중 네트워크·권한·파라미터·스토리지·배포 5개 완료, 경보·서버 2개 작업 중, 데이터베이스·CDN 2개 대기. 데이터베이스·CDN은 시즌 뒤로 미룸 |
+| 담당 역할 | Product Engineer(영역 고정 없음, Terraform apply 권한 보유자 2명 이상), PM(다운타임·시즌 일정 승인) |
+| 상태 | 개발 중. 기존 AWS 자원을 Terraform으로 가져오는(import) 작업 진행 중. 2026-11-25 기준 9개 그룹 중 네트워크·권한·파라미터·스토리지·배포 5개 완료, 경보 1개 작업 중, 서버·데이터베이스·CDN 3개는 2027-02 착수 예정이며 운영에 반영되지 않음. 완료 판정(Phase 5)은 저장소 WBS의 OPS-07 기준 |
 | 저장소 | https://github.com/BOAZ-website/product-infra |
 | 사용자 | Product Engineer, PM |
 | 의존하는 Product | 다른 Product에 의존하지 않음. 반대로 백엔드 서버, 웹사이트, 관리자 페이지가 이 인프라 위에서 동작함 |
@@ -43,12 +43,13 @@
 | 저장소 | product-infra |
 | 범위 In | 네트워크, 서버, 데이터베이스, 정적 호스팅, CDN, 배포, 권한 설정, 시즌 전환 |
 | 범위 Out | 애플리케이션 코드(backend, frontend, frontend_admin) |
-| 현황 | 기존 자원을 Terraform으로 가져오는(import) 작업 진행 중. 2026-11-25 기준 9개 그룹 중 네트워크·권한·파라미터·스토리지·배포 5개 완료, 경보·서버 2개 작업 중, 데이터베이스·CDN 2개 대기. 데이터베이스·CDN은 시즌 뒤로 미룸 |
+| 현황 | 기존 자원을 Terraform으로 가져오는(import) 작업 진행 중. 2026-11-25 기준 9개 그룹 중 네트워크·권한·파라미터·스토리지·배포 5개 완료, 경보 1개 작업 중, 서버·데이터베이스·CDN 3개는 2027-02 착수 예정이며 운영에 반영되지 않음. 완료 판정(Phase 5)은 저장소 WBS의 OPS-07 기준 |
 
 | 자료 | 위치 |
 |---|---|
 | 사전 준비, 명령, 폴더 구조 | product-infra 저장소 `README.md` |
 | 문서 지도, 역할별 읽기 순서 | `docs/README.md` |
+| Terraform 이전 WBS(정본) | `docs/wbs/`. 팀 Notion의 WBS 기획 문서는 이전 기록이며 저장소 링크로 대체함 |
 | 그룹 import 공통 절차 | `docs/guides/import-procedure.md` |
 | 시즌 전환 런북 | `docs/guides/season-runbook.md` |
 | 운영 절차(hotfix, drift 점검, state 잠금·복구) | `docs/guides/operations.md` |
@@ -66,6 +67,9 @@
 
 - 시즌 전환은 Terraform 변수 2개로 관리 방향. 2026-11-25 기준 backend 저장소의 `infra/scripts/season-up.sh`, `season-down.sh`로 수행
 - 기존 구성과 이전 계획: `docs/overview/`
+- 백엔드 dev 서버는 없음. 백엔드 검증은 로컬, Testcontainers, PR CI로 함
+- 일회용 dev 환경은 제안·결정 대기 상태이며 채택하면 `decisions/`에 올림
+- "dev"는 브랜치 이름과 서버 환경 두 뜻으로 쓰임. 이 문서의 `dev`는 브랜치
 
 ## 변경 절차
 
@@ -78,12 +82,11 @@
 | 5 | plan 게이트 | 보호 자원의 삭제·교체 등 금지 변경을 plan에서 찾아 실패 처리 |
 | 6 | 리뷰 | 리뷰어 1명 이상에게 요청. import·보호 자원 변경은 리뷰 후 머지 |
 | 7 | 머지 | 필수 검사 `Apply Ready` 통과 필요 |
-| 8 | apply | 관리자만 실행. 한 번에 한 그룹. 실행 후 plan 변경 0건 확인 |
+| 8 | apply | apply 권한자(2명 이상, PM 포함 가능)가 실행. 실행과 확인은 다른 사람. 보호 자원 변경은 PM 사전 승인. 한 번에 한 그룹. 실행 후 plan 변경 0건 확인 |
 
-- 읽기 전용 권한자는 plan과 PR까지 수행. 머지·apply는 관리자에게 요청
+- 읽기 전용 권한자는 plan과 PR까지 수행. 머지·apply는 apply 권한자에게 요청
 - 관리자도 코드·Terraform·스크립트 변경은 PR로 머지
-- 문서만 바꾸는 변경은 관리자가 `dev`에 직접 push 가능(2026-11-24부터). 민감 정보 검사 통과와 강제 push 금지 조건
-- 리뷰 승인은 자동 강제하지 않음(승인 0명). 리뷰 요청은 규칙
+- 문서도 PR로만 머지함(직접 push 없음, 2026-11-29 폐지). 일반 경로는 룰셋이 승인 1명을 강제함. `master`는 문서 PR에 한해 승인 없이 머지할 수 있으며 `우회 사유:` 댓글을 남김(아래 "룰셋과 머지 게이트", product-infra `docs/guides/operations.md` 1절)
 
 ## 룰셋과 머지 게이트
 
@@ -99,7 +102,7 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `c
 - 동작: 팀원은 승인 1명 + `Apply Ready`. `master`는 승인 없이 머지할 수 있으나 `Apply Ready`는 통과해야 함. CI 장애로 `Apply Ready`가 돌지 못하면 누구도 머지할 수 없음
 - 인프라 코드·설정 PR(문서를 뺀 모든 파일): `master`도 우회하지 않고 엔지니어 팀 다른 구성원 승인 1명. 이유: `pull_request` 검사는 PR의 `ci.yml`·scripts로 실행되어 게이트를 약하게 고친 PR이 스스로 통과할 수 있음. 머지 뒤 감사 로그 확인. 신뢰된 실행 경로로 검사를 옮기는 기술적 강제는 시즌 뒤 후속 과제
 - 우회 머지는 `우회 사유:` 댓글, 사후 리뷰는 영업일 2일 안
-- 서비스운영팀장 부재 시 비상: 다른 Owner는 리뷰 룰셋만 잠시 고치고 plan 게이트 룰셋은 고치지 않음
+- `master` 구성원 2명이 모두 부재 시 비상: 다른 Owner는 리뷰 룰셋만 잠시 고치고 plan 게이트 룰셋은 고치지 않음
 
 ### 인프라 hotfix 경로
 
@@ -111,13 +114,13 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `c
 
 - CI 장애 시 우회하지 않고 기존 PR의 `pull_request` 실행을 전체 재실행(Re-run all jobs)하거나 CI 복구 뒤 PR 이벤트를 다시 일으킴. `workflow_dispatch`로는 필수 검사가 복구되지 않음. 복구 완료 기준은 대상 PR의 필수 검사 통과
 - 급한 복구는 콘솔·런북으로 먼저 조치하고 사후 PR. 기한과 CI 장애 때의 예외(동결 기간 포함, CI 복구 뒤 24시간, 사후 PR 머지 전 이슈 닫지 않음)는 product-infra `docs/guides/operations.md` 2절 CI 장애 행이 기준
-- 동결 기간 hotfix, drift 점검, state 잠금 해제·복구 상세는 product-infra `docs/guides/operations.md`가 기준
+- 동결 기간 hotfix, drift 점검, state 잠금 해제·복구 상세는 product-infra `docs/guides/operations.md`가 기준. drift 점검 주기는 같은 문서 4절
 
 ### 문서 반영 시점
 
 - 작업에 딸린 문서는 그 작업의 마지막 PR에 함께 넣음
 - 운영 문서(season-runbook, operations, 장애 회고)는 코드 머지 직후, 늦어도 시즌 전환 전. 급하면 문서만 담은 PR
-- apply 결과 기록(import-log, inventory)은 apply 뒤 후속 작은 PR, 코드 없는 문서는 모아서 한 PR
+- apply 결과 기록(import-log, inventory)처럼 기록만 바꾸는 PR은 따로 올리지 않고 다음 문서 PR에 함께 올림. 코드 없는 문서는 모아서 한 PR
 - 문서도 PR로만 머지함(직접 push 없음). 문서 PR의 plan 면제는 보류(2026-11-29). 상세: product-infra README "문서 반영 시점"
 
 ## 시즌 전환
@@ -125,14 +128,21 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `c
 | 항목 | 내용 |
 |---|---|
 | 시점 | 서류 모집 시작 전 season-up, 서류 모집 마감 직후 season-down |
-| 담당 | 인프라를 맡은 Product Engineer가 실행하고 PM이 감시와 원상 복구 판단. Terraform 전환 이전 후에는 인프라 apply 규칙(`org/pm-guide.md`)에 따라 PM이 실행 |
+| 담당 | 인프라를 맡은 Product Engineer가 실행하고 PM이 감시와 원상 복구 판단. Terraform 전환 이전 후에는 apply 권한자(PM 포함)가 실행하고 실행과 확인은 다른 사람이 함 |
 | 승인 수준 | PM이 일정과 다운타임 승인 |
+| Terraform 이전 조건 | 비시즌 리허설 2회 성공. 그 전까지는 스크립트가 기준이며 실행 전에 스크립트 버전을 확인함 |
 | 릴리스와의 관계 | 전환 작업이 릴리스보다 우선. 상세는 `process/release.md` |
 | 기록 | 전환 당일 이슈에 결과 댓글 |
 | 시즌 준비 점검 | 인프라 항목(INF, TF)의 통과 기준과 단계는 `process/recruiting-season.md`. 증빙은 저장소 `docs/records/`의 시즌 준비 기록 |
 
 - 전환 중 장애: `process/incident.md`
 - 절차 상세: 저장소 `docs/guides/season-runbook.md`
+
+## 동결
+
+- 동결 = 인프라(Terraform) apply 금지. 이 문서가 정의의 기준이고 다른 문서는 여기를 가리킴
+- 앱(backend, frontend, frontend_admin) 개발과 배포는 동결과 별개이며 `process/release.md`의 배포 금지 기간 규칙을 따름
+- 기간과 그룹별 apply 마감일은 시즌 이슈에 적음(2026-12 시즌 동결 시작 2026-12-07). 동결 중 예외 처리는 product-infra `docs/guides/operations.md`가 기준
 
 ## 보호 리소스 규칙
 
@@ -142,6 +152,7 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `c
 | plan의 delete·replace | 승인 없이 apply 금지 |
 | 확인되지 않은 식별자·설정 | 추정값으로 import·apply 금지 |
 | 시크릿 | 코드·변수 파일·plan·로그에 두지 않음. 조회하지 않음 |
+| 앱 시크릿 값·타입 변경 | 2인 확인. 값 비출력(타입·버전만 확인). 변경 직후 재시작과 동작 확인. 동결 기간에는 하지 않음. 단 시크릿 유출 대응의 교체는 예외이며 `process/incident.md` "시크릿 유출" 절차(시크릿 권한 보유자 대응, PM 보고)를 따름. 변경 이력에 기록. 명령과 경로는 비공개 위치에 둠 |
 | 서비스 중단이 있는 작업 | 다운타임 승인과 일정 확정은 PM |
 
 ## 경보와 대응 요약
