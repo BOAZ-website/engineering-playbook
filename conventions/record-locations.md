@@ -25,12 +25,12 @@
 
 | 상황 | 원천 | Notion 위치(링크) | 만들 것 | 담당 역할 | 규칙 문서 |
 |---|---|---|---|---|---|
-| 새 스프린트 시작 | Notion | [Sprint 관리](https://www.notion.so/aff6710199ab837cb11d810f411eea75) | `Sprint Week N` 행(기간, 진행 상태, Planning Page 연결). 일요일 시작·종료 | PM | `process/dev-cycle.md` "스프린트" |
+| 새 스프린트 시작 | Notion | [Sprint 관리](https://www.notion.so/aff6710199ab837cb11d810f411eea75) | `Sprint Week N` 행(기간, 진행 상태, Planning Page 연결) | PM | `process/dev-cycle.md` "스프린트" |
 | 스프린트 계획 회의 | Notion | [엔지니어링 회의 (Sprint 회의)](https://www.notion.so/c416710199ab82c39219011eccfda4ed) | `Sprint Week N Planning` 페이지(유형 Sprint Planning) | PM | `process/dev-cycle.md` "스프린트" |
 | 스프린트 종료·회고 | Notion | [엔지니어링 회의 (Sprint 회의)](https://www.notion.so/c416710199ab82c39219011eccfda4ed) | `Sprint Week N 회고` 페이지(유형 Sprint 회고) | PM(진행), Product Engineer(기록) | `process/dev-cycle.md` "스프린트 회고" |
 | 스프린트 도중 재계획 | Notion | [Sprint 관리](https://www.notion.so/aff6710199ab837cb11d810f411eea75)의 해당 Sprint 페이지 | `변경 기록` 표 한 줄 | PM | `process/dev-cycle.md` "스프린트 도중 재계획" |
-| 새 목표·큰 작업 착수 | Notion | [EPIC 로드맵](https://www.notion.so/1716710199ab83f598ec8126c369c13a) | `[영역] 이름` Epic 행. 신규는 사전 문서 4종 확정 뒤 | PM | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
-| 사전 문서(PRD, WBS, 기능 명세, 계획서) | Notion. 백엔드 기능 명세는 backend-docs | [Product Management 문서 (인수인계, 기획)](https://www.notion.so/3ab6710199ab8028bc0de97321df2863)의 [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) | 태그를 지정하고 작성 | PM, 담당 Product Engineer | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
+| 새 목표·큰 작업 착수 | Notion | [EPIC 로드맵](https://www.notion.so/1716710199ab83f598ec8126c369c13a) | `[영역] 이름` Epic 행. 신규 개발은 `해야 할 일`로 초안을 먼저 만들고 사전 문서 4종 확정 뒤 `진행 중` | PM | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
+| 사전 문서(PRD, WBS, 기능 명세, 계획서) | Notion. 백엔드 기능 명세는 backend-docs | [Product Management 문서 (인수인계, 기획)](https://www.notion.so/3ab6710199ab8028bc0de97321df2863)의 [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) | 문서 유형·Epic·확정일·확정 역할 속성과 태그를 채우고 작성 | PM, 담당 Product Engineer | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
 | 개발 작업 1건 | GitHub 이슈(Project·우선순위) | [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03) 또는 [디자인 & FE (Ticket) 작업](https://www.notion.so/ad46710199ab8303b925012f8c010a5e)(해당 Sprint 안) | GitHub 이슈를 먼저 만든 뒤 티켓 행(Epic, Sprint, 이슈 링크, GitHub 값을 복사한 Project·우선순위) | Product Engineer | `conventions/issue-pr.md` "분류 방식", `process/dev-cycle.md` "티켓 생성과 배정" |
 | 기획·운영·콘텐츠 작업 | Notion | [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03) | 티켓 행(Epic, Sprint, Project, 우선순위) | PM | `process/dev-cycle.md` "티켓 생성과 배정" |
 | 디자인 작업 | Notion | [디자인 & FE (Ticket) 작업](https://www.notion.so/ad46710199ab8303b925012f8c010a5e) | 티켓 행과 Figma 파일 첨부. GitHub 이슈는 만들지 않음 | 디자인 담당, PM | `process/dev-cycle.md` "작업 단위와 연결" |
