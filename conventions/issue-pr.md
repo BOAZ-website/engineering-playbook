@@ -33,7 +33,7 @@
 - `Refs #번호`는 쓰지 않음. Development에 연결되지 않아 PR과 이슈의 관계를 보드에서 찾을 수 없음. 예외: 릴리스(`dev` → `main`)와 hotfix PR은 `Closes`를 0~1개 허용함(보통 연결하지 않음)
 - 키워드는 `Closes`, `Fixes`, `Resolves`(대소문자 무관, 콜론 허용). `Closes`는 같은 저장소 이슈만 씀. 다른 저장소 이슈(`Closes BOAZ-website/frontend#209` 꼴)는 이슈 댓글·편집 때 PR 재검사가 되지 않아 검사가 실패 처리함
 - 키워드는 PR 본문이나 커밋 메시지에서만 동작함(PR 댓글은 동작하지 않음). PR을 올린 뒤 본문을 고쳐도 연결됨
-- 키워드는 PR 대상이 저장소 기본 브랜치일 때만 동작함. 기능 PR은 기본 브랜치로 보냄. hotfix·릴리스 PR(`main` 대상)은 `Closes`를 0~1개 허용하며 보통 연결하지 않음. 기본 브랜치 목록은 `conventions/repos.md`
+- 키워드는 PR 대상이 저장소 기본 브랜치일 때만 동작함. 기능 PR은 기본 브랜치로 보냄. 앞 PR 위에 쌓아 올린 PR은 앞 PR 머지 뒤 대상이 기본 브랜치로 바뀌므로 그때부터 동작함(`process/repo-rule-keeper.md` 3절 "앞 PR 위에 쌓아 올린 PR"). hotfix·릴리스 PR(`main` 대상)은 `Closes`를 0~1개 허용하며 보통 연결하지 않음. 기본 브랜치 목록은 `conventions/repos.md`
 
 ## 분류 방식
 
