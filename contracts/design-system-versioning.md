@@ -70,7 +70,7 @@
 - 2026-11-25 기준 frontend, frontend_admin 모두 `package.json`에 디자인 시스템 의존성 없음(미설치). 최신 태그는 `v0.1.1`
 - 관리자 페이지도 `home/` 토큰(패키지의 `home/tailwind-theme.css`(`@boaz/design-system/home/tailwind-theme.css`) 등)을 씀. 관리자 전용 값은 앱의 `theme.css`에 둠. `admin/` 폴더(빈 구조)에는 내용을 채우지 않으며 범위는 관리자 콘솔 오픈 뒤 결정(결정 0010)
 - 앱 점검 항목: `products/website.md`, `products/admin.md`
-- 디자인 변경 요청(`conventions/notion-formats/product-design.md` "디자인 변경 요청 DB")의 요청(접수 위치는 결정 0010 미결. Notion 행 또는 저장소 이슈)은 영향을 받는 모든 앱에 반영하거나 제외 사유를 기록한 뒤에만 `완료`로 바꿈. design-system 이슈·릴리스 태그와 앱별 반영 PR은 서로 연결함
+- 토큰·컴포넌트 값 변경 요청은 design-system 저장소 이슈로 받고(결정 0010 41번), 그 이슈는 영향을 받는 모든 앱에 반영하거나 제외 사유를 기록한 뒤에만 닫음. design-system 이슈·릴리스 태그와 앱별 반영 PR은 서로 연결함
 
 ## 호환되지 않는 변경의 순서
 

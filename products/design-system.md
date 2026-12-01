@@ -114,14 +114,15 @@
 
 | 순서 | 작업 | 담당 |
 |---|---|---|
-| 1 | 요청 접수(접수 위치는 결정 0010 미결) | PM |
+| 1 | 요청 접수. 토큰·컴포넌트 값 변경은 design-system 저장소 이슈, 화면 디자인 요청은 Notion `디자인 요청사항`(결정 0010 41번, `conventions/notion-formats/product-design.md` "디자인 변경 요청 DB") | PM |
 | 2 | 우선순위 결정 | PM |
-| 3 | design-system 이슈(토큰·명세) 또는 앱 이슈(화면) 생성 | Product Engineer |
+| 3 | 값 변경은 접수한 design-system 이슈를 그대로 씀. 화면 요청은 PM이 만든 티켓에 앱 이슈를 연결 | Product Engineer |
 | 4 | 릴리스 태그(`contracts/design-system-versioning.md`) | 릴리스를 맡은 Product Engineer |
 | 5 | 영향 앱별 반영 PR | Product Engineer |
-| 6 | 모든 영향 앱 반영 또는 제외 사유 기록 뒤에만 요청(접수 위치에 따라 Notion 행 또는 저장소 이슈)을 `완료`로. 접수 위치는 결정 0010 미결 | PM |
+| 6 | 값 변경은 모든 영향 앱 반영 또는 제외 사유 기록 뒤에만 design-system 이슈를 닫음. 화면 요청은 연결 티켓이 완료 단계가 된 뒤 `디자인 요청사항`의 `디자인 적용 여부`를 `완료`로 바꿈 | PM |
 
 - design-system 이슈·릴리스 태그와 앱별 PR은 서로 연결함
+- 값 변경 이슈 본문에 적을 것: 요청 내용, 요청자(역할), 영향 토큰·컴포넌트, 영향 앱, 버전 영향(호환되지 않는 변경 여부), 앱별 반영 상태 표(영향 앱, 반영 PR, 반영 또는 제외 사유)
 - 결정 기록(`decisions/`)은 호환되지 않는 변경 가운데 토큰·컴포넌트 이름의 삭제·변경에만 남김. 그 밖은 저장소 이슈·PR 본문과 명세·WBS 결정 줄에 기록
 
 ## 변경이 다른 Product에 주는 영향

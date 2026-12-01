@@ -83,11 +83,12 @@
 | 디자인 문서 > `Components - 이름`의 Notion 사본(11절 명세) | 이전에 만든 컴포넌트 명세 사본 | `product-design.md` "컴포넌트 명세", "이전 기록 형식" | 이전 기록 |
 | 디자인 문서 > `Patterns - 이름` | 패턴 명세로 가는 링크 페이지(정본은 design-system 저장소) | `product-design.md` "패턴 명세" | 사용 중 |
 | 디자인 문서 > `Components - 이름`·`Patterns - 이름`의 Notion 사본(컴포넌트 16, 패턴 4), Foundations·Inventory·Assets·Audit 사본, 작업 정의서 6건, Design System 구축 WBS | 이전에 만든 사본. 정본은 design-system 저장소 | `product-design.md` "컴포넌트 명세", "작업 정의서" | 이전 기록 |
-| 디자인 문서 > 디자인 스펙 | Notion 기본 제품 스펙 템플릿 | `product-design.md` "디자인 스펙" | 사용 여부 미정(결정 0010 미결) |
-| 디자인 문서 > [디자인 변경 요청 사항](https://www.notion.so/3a26710199ab800cb3ccea8caa88e19d) > 디자인 시스템 변경 추가 삭제, 디자인 요청사항 | 디자인 시스템 값 변경·추가 요청, 디자인 요청 | `product-design.md` "디자인 변경 요청 DB" | 사용 중(접수 입구는 결정 0010 미결) |
+| 디자인 문서 > 디자인 스펙 | Notion 기본 제품 스펙 템플릿 | `product-design.md` "디자인 스펙" | 이전 기록(숨김, 결정 0010 42번) |
+| 디자인 문서 > [디자인 변경 요청 사항](https://www.notion.so/3a26710199ab800cb3ccea8caa88e19d) > 디자인 요청사항 | 화면 디자인 요청(인하우스·외주 템플릿) | `product-design.md` "디자인 변경 요청 DB" | 사용 중(결정 0010 41번) |
+| 디자인 문서 > [디자인 변경 요청 사항](https://www.notion.so/3a26710199ab800cb3ccea8caa88e19d) > 디자인 시스템 변경 추가 삭제 | 디자인 시스템 값 변경·추가 요청 | `product-design.md` "디자인 변경 요청 DB" | 이전 기록(값 변경은 design-system 저장소 이슈, 결정 0010 41번) |
 | 디자인 문서 > 타 팀 간 협의 내용 | 타 팀과 협의한 내용 | `product-design.md` "타 팀 간 협의 내용" | 사용 중 |
 | 디자인 문서 > 인터렉션 세부사항, 피그마, BOAZ 로고 | TF 디자인팀 자료 | 정해진 양식 없음. 작성 규칙은 `conventions/doc-writing.md` | 사용 중 |
-| 디자인 문서 > 무드 보드, 디자인 브리프(인하우스), 크리에이티브 브리프(아웃소싱), 디자인 RFC | TF 디자인팀 양식 | 정해진 양식 없음 | 사용 여부 미정(결정 0010 미결) |
+| 디자인 문서 > 무드 보드, 디자인 브리프(인하우스), 크리에이티브 브리프(아웃소싱), 디자인 RFC | TF 디자인팀 양식 | `product-design.md` "디자인 양식 처리". 브리프 2종은 `디자인 요청사항` 템플릿으로 옮김 | 이전 기록(숨김, 결정 0010 42번) |
 | frontend_admin 코드 스타일 Notion 사본 | 코드 스타일 변경 안내 | 정본은 frontend_admin 저장소 `docs/04-code-style.md` | 이전 기록 |
 | FE(디자인)팀 회의록 > 서비스운영팀 - FE 회의록 | 회의록 리스트의 FE 회의 보기. 새 회의는 스프린트 회의의 고정 안건 `FE·디자인` | `product-design.md` "FE(디자인)팀 회의록" | 이전 기록 |
 | FE(디자인)팀 회의록 > Website Design - TF 회의록 | TF 디자인팀 회의 | `product-design.md` "FE(디자인)팀 회의록" | 이전 기록 |
