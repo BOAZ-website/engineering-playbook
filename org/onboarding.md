@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-01
+> 최종 검토일: 2026-12-02
 > 적용 범위: 서비스운영팀 신규 합류자
 > 상태: 확정
 
@@ -31,6 +31,7 @@
 | 항목 | 담당 | 완료 조건 |
 |---|---|---|
 | 맡은 Product의 로컬 실행 | 신규 합류자 | Product 문서의 "처음 하는 작업 순서" 완료 |
+| `org/ground-rules.md` 읽기 | 신규 합류자 | 응답 시간, 부재 공유, 막혔을 때 순서 숙지 |
 | `conventions/code-review.md` 읽기 | 신규 합류자 | 읽음 |
 | `process/dev-cycle.md` 읽기 | 신규 합류자 | 읽음 |
 | `process/release.md` 읽기 | 신규 합류자 | 읽음 |
