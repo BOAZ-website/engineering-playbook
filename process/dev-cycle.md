@@ -35,6 +35,7 @@
 - Ticket의 "분야"는 작업이 어떤 분야인지 구별하는 값이며, 담당 영역이나 담당자를 뜻하지 않음. 담당은 엔지니어가 돌아가며 맡음(`decisions/0002-team-structure.md`). 주요 값: 엔지니어링 티켓은 BE, Infra, PM, PO, 운영, Tool, 디자인 & FE 티켓은 FE, System, Design(그 밖에 소수 값 있음)
 - Ticket에는 Epic과 스프린트를 반드시 연결. 미연결 Ticket은 Notion에서 추적 불가
 - 개발 Ticket은 GitHub 이슈를 만들고 Ticket에 이슈 번호 기재
+- 하위 이슈를 PR 하나로 묶으면 상위 이슈 1개 = Ticket 1개이며 하위 이슈마다 Ticket을 만들지 않음. 이슈 링크 칸에 상위·하위 이슈를 함께 적어도 됨(`conventions/issue-pr.md` "PR 단위 판단")
 - 브랜치·커밋·PR에 이슈 번호 포함(`conventions/git.md`, `conventions/issue-pr.md`)
 - 기획 Ticket은 GitHub 이슈를 만들지 않음. README 등 저장소 문서 작업은 이슈 생성
 - 디자인 Ticket: 구현과 같은 GitHub 이슈에서 디자인까지 하면 그 이슈를 링크하고 Issue `Feat`(분야 FE)로 적음. 디자인만 하는 Ticket은 GitHub 이슈를 만들지 않고 Issue와 Github Issue를 비움
@@ -192,8 +193,8 @@ Ticket DB는 두 개이고 속성 이름과 값이 다름. 엔지니어링·기�
 
 1. GitHub 이슈를 먼저 만듦. 필수 6값, `tools/new-issue.sh`, 원천은 `conventions/issue-pr.md` "이슈"와 "분류 방식"([링크](../conventions/issue-pr.md))
 2. Notion Ticket을 만들고 Epic, Sprint, 이슈 링크를 적음. Project·우선순위는 이슈가 원천이므로 GitHub 값을 그대로 복사해 둠(스프린트 시작 때 PM이 대조, 도중에 바꾸면 바꾼 사람이 같은 날 고침). 하위 이슈로 나뉜 작업은 상위 이슈 링크를 적음
-3. PR을 올림. Assignee·Reviewer 지정, `Closes` 1개, 하위 이슈 분할은 `conventions/issue-pr.md` "PR"과 "PR 제목과 이슈 연결"을 따름. PR 링크를 Notion Ticket에 적음
-4. 머지·종료 때 PR 작성자가 Notion Ticket 상태를 완료 단계로 바꿈("Notion 티켓 형식"의 진행 상태 표. 엔지니어링 티켓은 운영 배포가 남았으면 `개발 완료`, 배포가 필요 없으면 `작업 완료`, 디자인 & FE 티켓은 `완료`. 운영 배포까지 끝나면 두 DB 모두 `배포 완료`). 연결 이슈가 실제로 닫히고 남은 하위 이슈가 없는지 확인한 뒤 함. 여러 저장소 PR로 끝나는 Ticket은 모든 이슈가 닫힌 뒤 완료. 여러 Ticket이 한 이슈를 가리키면 마지막 Ticket이 끝나고 이슈가 닫힌 뒤 모두 완료로 바꿈. 가능하면 Ticket마다 하위 이슈를 둠
+3. PR을 올림. Assignee·Reviewer 지정, `Closes` 1개, 하위 이슈 분할과 묶음 여부는 `conventions/issue-pr.md` "PR", "PR 제목과 이슈 연결", "PR 단위 판단"을 따름. 리뷰어를 지정하면 팀 소통 채널(카카오톡)로 리뷰를 요청함(`conventions/code-review.md` "응답 기준"). PR 링크를 Notion Ticket에 적음
+4. 머지·종료 때 PR 작성자가 Notion Ticket 상태를 완료 단계로 바꿈("Notion 티켓 형식"의 진행 상태 표. 엔지니어링 티켓은 운영 배포가 남았으면 `개발 완료`, 배포가 필요 없으면 `작업 완료`, 디자인 & FE 티켓은 `완료`. 운영 배포까지 끝나면 두 DB 모두 `배포 완료`). 연결 이슈가 실제로 닫히고 남은 하위 이슈가 없는지 확인한 뒤 함. 여러 저장소 PR로 끝나는 Ticket은 모든 이슈가 닫힌 뒤 완료. 여러 Ticket이 한 이슈를 가리키면 마지막 Ticket이 끝나고 이슈가 닫힌 뒤 모두 완료로 바꿈. 작업이 크면 Ticket마다 하위 이슈를 두고, PR 하나로 묶은 작업은 상위 이슈 1개 = Ticket 1개로 둠("PR 단위 판단")
 
 개발이 아닌 작업(기획, 디자인, 콘텐츠, 운영진 업무)은 Notion Ticket만 만듦
 
