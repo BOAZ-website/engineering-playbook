@@ -416,4 +416,4 @@ git push -u origin hotfix/130-revert-login
 - 앞 PR이 머지되면 대상이 기본 브랜치로 바뀌는지 확인하고, 필수 CI가 돌지 않았으면 PR을 닫았다 다시 열고, 취소된 승인은 리뷰어에게 재요청함. 빈 커밋을 push하지 않음
 - 앞 PR을 머지하지 않고 닫을 때는 앞 PR 브랜치를 지우기 전에 이 PR의 대상을 기본 브랜치로 바꿈
 
-원문은 [process/repo-rule-keeper.md](repo-rule-keeper.md) 3절 "앞 PR 위에 쌓아 올린 PR", 결정 기록은 [decisions/0010-stacked-pr-allowed-with-procedure.md](../decisions/0010-stacked-pr-allowed-with-procedure.md)
+원문은 [process/repo-rule-keeper.md](repo-rule-keeper.md) 3절 "앞 PR 위에 쌓아 올린 PR", 결정 기록은 [decisions/0011-stacked-pr-allowed-with-procedure.md](../decisions/0011-stacked-pr-allowed-with-procedure.md)
