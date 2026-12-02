@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-01
+> 최종 검토일: 2026-12-02
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -15,9 +15,10 @@
 
 | 항목 | 규칙 |
 |---|---|
-| 형식 | `type/이슈번호-짧은-설명` |
+| 형식 | `type/이슈번호-짧은-설명`. `type/#이슈번호-짧은-설명`도 허용 |
 | 예 | `feat/12-login-api` |
-| `#` | 쓰지 않음 |
+| `#` | 새 브랜치는 `#` 없는 형식을 권장. `#`가 든 기존 브랜치와 이름은 그대로 두며 repo-rule-keeper도 검사하지 않음(PM 결정 2026-12-02) |
+| 번호 없는 브랜치 | `dev`(릴리스 PR), `hotfix/back-merge-*`(역머지 PR), 이슈 없이 먼저 올리는 장애 hotfix의 `hotfix/짧은-설명`만 허용. 장애 hotfix는 복구 뒤 24시간 안에 이슈를 만들어 PR 본문에 번호를 적음(`process/release.md` "hotfix"). 그 밖의 작업 브랜치에는 번호를 붙임 |
 | 설명 | 영어 소문자와 하이픈만 사용 |
 | 보호 브랜치 | `main`, `dev`. 직접 커밋·push 금지 |
 | 삭제 | PR을 머지하거나 머지 없이 닫으면 그 작업 브랜치를 즉시 삭제. 저장소 설정 "Automatically delete head branches"를 켜서 원격 브랜치는 자동 삭제함. 로컬 브랜치는 작업자가 `git fetch --prune` 뒤 `git branch -d`로 지움. `main`, `dev`는 삭제하지 않음 |
@@ -45,11 +46,11 @@
 - `release/*` 브랜치는 쓰지 않음
 - 대상 브랜치 규칙은 repo-rule-keeper가 검사함([issue-pr.md](issue-pr.md) "PR 검사")
 - 강제 방법: 저장소별 룰셋으로 `main` 직접 push를 막고, 필수 검사로 머지를 차단함. 커밋 상태 이름은 PR 대상이 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`이며, `dev`가 기본인 저장소의 `main` 룰셋은 `repo-rule-keeper (main)`을 필수로 지정함(`conventions/issue-pr.md` "PR 검사", `conventions/repos.md` "룰셋 표준"). 저장소별 적용 현황과 일정은 `conventions/repos.md`
-- hotfix 역머지 방법: 같은 `hotfix/*` 브랜치로 `dev` 대상 PR을 하나 더 올림(backend 선례: `main` 대상 PR과 `dev` 대상 PR을 한 쌍으로 올림)
+- hotfix 역머지 방법: `main` 머지 뒤 최신 `dev`에서 `hotfix/back-merge-main-into-dev` 브랜치를 만들어 `dev` 대상 PR을 올림. `main` PR을 올리면서 같은 브랜치로 `dev` PR을 미리 함께 올려 둔 경우(backend 선례)에는 그 PR을 씀. 명령은 `process/release.md` "hotfix"
 - 작업 브랜치는 기본 브랜치에서 만드는 것이 기본임. 머지되지 않은 다른 작업에 기대는 작업은 앞 PR 머지를 기다리고, 기다릴 수 없으면 앞 PR 브랜치에서 만들어 앞 PR 브랜치를 대상으로 PR을 올림(앞 PR 위에 쌓아 올린 PR). 앞 PR 머지 전에는 대상 브랜치 검사가 실패하고, 머지 뒤에는 승인이 취소돼 재승인이 필요함. 올리는 방법과 앞 PR 머지 뒤 할 일은 `process/repo-rule-keeper.md` 3절 "앞 PR 위에 쌓아 올린 PR"
 - PR 1건에는 이슈 1건의 변경만 포함(연결 방법은 `conventions/issue-pr.md` "PR 제목과 이슈 연결")
 - `dev`에는 완성된 변경만 올림. 미완성 작업은 자기 브랜치에 유지
-- 충돌 시 최신 `dev`를 작업 브랜치에 머지. 강제 push 금지
+- 충돌 시 최신 `dev`를 작업 브랜치에 머지. rebase와 강제 push 금지. 머지 커밋 제목은 git 기본값(`Merge remote-tracking branch 'origin/dev' into …`)을 그대로 써도 됨(PM 결정 2026-12-02). 충돌 해결 절차는 `process/work-guide.md` 4절
 - 기준 브랜치의 최신 변경은 아래 명령으로 받음. 받을 브랜치를 refspec으로 적어, 저장소의 fetch 설정(`remote.origin.fetch`)과 관계없이 `origin/dev`가 갱신되게 함. `git pull`은 개인 설정(`pull.rebase`, `pull.ff`)에 따라 rebase되거나 멈추므로 쓰지 않음. `main`만 쓰는 저장소는 `dev`를 `main`으로 바꿔 씀. 저장소 문서와 스크립트도 이 명령을 씀
   ```bash
   # 새 작업 브랜치 만들기
@@ -71,9 +72,11 @@
 - 받기(`fetch`)와 다음 명령을 `&&`(Windows PowerShell 5.1은 `if ($LASTEXITCODE -eq 0)`)로 이음. 네트워크 오류 등으로 받기가 실패하면 오래된 `origin/dev`로 브랜치를 만들거나 병합하지 않고 멈춤
 - 저장소는 `--single-branch` 없이 클론함. 단일 브랜치 클론은 클론한 브랜치만 받도록 fetch 설정이 잡혀, 위 명령 밖에서 `git fetch`·`git switch <브랜치>`로 다른 브랜치(`dev`, 리뷰할 PR 브랜치)를 받거나 바꿀 수 없음
 - backend의 commit-msg 훅은 커밋 메시지 끝의 (#이슈번호)를 검사하며 브랜치 이름은 검사하지 않음
-- 브랜치 이름에 `#`가 있는 저장소(frontend_admin 등)는 두 셸 모두에서 브랜치 이름을 작은따옴표로 감쌈. 셸마다 `#`를 주석이나 특수 문자로 읽는 조건이 달라 따옴표로 감싸는 편이 안전함
-- 새 브랜치는 `--no-track`으로 만들고 첫 push를 `-u origin <브랜치>`로 함. 그냥 `switch -c ... origin/dev`로 만들면 업스트림이 `origin/dev`로 잡혀, 인자 없는 `git push`가 실패하거나(기본 `push.default=simple`) 보호 브랜치 `dev`로 push를 시도함(`push.default=upstream`)(2026-11-29 임시 저장소에서 확인)
-- 병합에는 `--ff`를 붙임. `git merge`도 개인 설정(`merge.ff`)을 따라, `merge.ff=only`이면 작업 브랜치와 `dev`가 갈라졌을 때 멈추고 `merge.ff=false`이면 뒤처지기만 해도 병합 커밋을 만듦. `--ff`는 이 설정보다 우선해, 뒤처지기만 했으면 fast-forward하고 갈라졌으면 병합 커밋을 만듦(2026-11-29 임시 저장소에서 확인)
+- 브랜치 이름에 `#`가 든 경우(`type/#12-설명`)에는 두 셸 모두에서 브랜치 이름을 작은따옴표로 감쌈. 셸마다 `#`를 주석이나 특수 문자로 읽는 조건이 달라 따옴표로 감싸는 편이 안전함
+- 새 브랜치는 `--no-track`으로 만들고 첫 push를 `-u origin <브랜치>`로 함. 그냥 `switch -c ... origin/dev`로 만들면 업스트림이 `origin/dev`로 잡혀, 인자 없는 `git push`가 실패하거나(기본 `push.default=simple`) 보호 브랜치 `dev`로 push를 시도함(`push.default=upstream`)
+- 병합에는 `--ff`를 붙임. `git merge`도 개인 설정(`merge.ff`)을 따라, `merge.ff=only`이면 작업 브랜치와 `dev`가 갈라졌을 때 멈추고 `merge.ff=false`이면 뒤처지기만 해도 병합 커밋을 만듦. `--ff`는 이 설정보다 우선해, 뒤처지기만 했으면 fast-forward하고 갈라졌으면 병합 커밋을 만듦
+- 위 두 동작은 2026-11-29 임시 저장소에서 확인함(`decisions/0013-work-guide-and-branch-rules.md`)
+- 이슈가 없는 작은 문서 수정(오탈자, 링크, 표기)은 따로 이슈·PR을 만들지 않고, 관련 작업이 끝나는 마지막 PR에 함께 넣음. 그 PR 본문에 `함께 넣은 수정: <내용>` 한 줄을 적음(PM 결정 2026-12-02). 관련 작업이 없거나 규칙·절차를 바꾸는 수정은 일반 흐름대로 이슈와 PR을 만듦
 
 왜 이렇게 하는지
 
@@ -83,20 +86,30 @@
 구체적으로 어떻게 하는지
 
 - 긴급 수정이 필요해도 `feat/*` 같은 브랜치로 `main`에 PR을 올리지 않고 `main`에서 `hotfix/*` 브랜치를 만듦
-- hotfix를 머지한 뒤에는 같은 브랜치로 `dev` 대상 PR을 올려 수정이 `dev`에도 들어가게 함
+- hotfix를 머지한 뒤에는 역머지 PR을 올려 수정이 `dev`에도 들어가게 함. 머지한 hotfix 원격 브랜치는 자동 삭제되므로 새 역머지 브랜치를 만듦
 
 ### 커밋
 
 | 항목 | 규칙 |
 |---|---|
 | 형식 | `type: 설명` 꼴. type 목록과 이슈 번호 필수 여부는 저장소별로 다름(`conventions/repos.md`) |
-| 이슈 번호 | `(#이슈번호)`를 끝에 적는 것을 권장. 훅이 강제하는 저장소는 반드시 적음 |
+| 이슈 번호 | `(#이슈번호)`를 끝에 적음. 필수 여부는 아래 표가 기준(`conventions/repos.md` "브랜치·커밋·PR 확인"과 같음) |
 | 예 | `feat: 로그인 API 구현 (#12)` |
 | 언어 | 설명은 한국어 |
 | 단위 | 커밋 1건에 변경 1가지 |
 
 - 왜: 커밋 메시지에 type과 이슈 번호가 있으면 기록만 보고 변경 종류와 관련 이슈를 알 수 있음
 - 방법: type, 한국어 설명, 이슈 번호 순서로 씀. 한 커밋에 서로 다른 변경을 섞지 않음
+- 이슈 번호의 필수 여부
+
+| 저장소 | 이슈 번호 | 강제 수단 |
+|---|---|---|
+| backend, product-infra, design-system, backend-docs | 필수 | `commit-msg` 훅(`git config core.hooksPath .githooks` 설정 필요) |
+| frontend_admin, engineering-playbook | 권장(적는 것이 규약) | 훅 없음. 규약으로만 관리 |
+| frontend | 선택 | lefthook commitlint는 번호를 요구하지 않음 |
+| frontend_recruiting_admin | 규약 없음 | 없음 |
+
+- merge 커밋(`Merge pull request …`, `Merge remote-tracking branch …`)과 자동 생성 revert 커밋에는 번호를 요구하지 않음(backend 훅은 통과시킴)
 - 커밋 형식은 저장소별로 유지하고 통일하지 않음. PR·이슈 제목 형식만 모든 저장소가 같음(`decisions/0005-title-type-unification.md`)
 - `hotfix`는 커밋 type이 아님. hotfix 브랜치의 커밋은 `fix` 등 그 저장소가 허용하는 type으로 쓰고, PR 제목만 `[Hotfix]`로 씀(backend 훅은 `hotfix:` 커밋을 거부함)
 - 기존 커밋 기록은 수정하지 않음

@@ -1,6 +1,6 @@
 # engineering-playbook
 
-> 최종 갱신: 2026-12-01  
+> 최종 갱신: 2026-12-02  
 > author: @daehyun-bigbread
 
 BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. 브랜치를 어떻게 만들고, PR을 어떻게 올리고, 누가 무엇을 결정하고, 운영에 어떻게 배포하는지를 한곳에서 찾을 수 있습니다.
@@ -34,7 +34,9 @@ BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. �
 | 저장소마다 다른 값: 기본 브랜치, 커밋 형식, 검사 적용 현황, 새 저장소 추가 | [conventions/repos.md](conventions/repos.md) |
 | 기록 위치: 상황별로 Notion 어느 위치에 무엇을 만드는지, 원천이 어디인지 | [conventions/record-locations.md](conventions/record-locations.md) |
 | Notion DB 속성, 기본 보기, 페이지 템플릿 형식 | [conventions/notion-formats/README.md](conventions/notion-formats/README.md) |
-| 팀에 처음 합류했다 | 아래 "처음 읽는 순서" |
+| 팀에 처음 합류했다 | 아래 "처음 읽는 순서". 작업 한 건을 따라 하려면 [process/work-guide.md](process/work-guide.md)부터 |
+| 이슈 받기부터 머지·정리, 충돌, 실수 복구까지 명령을 따라 한다 | [process/work-guide.md](process/work-guide.md) |
+| 모르는 용어(업스트림, 룰셋, 역머지 등)를 찾는다 | [conventions/glossary.md](conventions/glossary.md) |
 | 티켓을 만들고 진행 상태를 남긴다 | [process/dev-cycle.md](process/dev-cycle.md) |
 | 스프린트 회고·재계획, 개발 계획서, 큰 작업 QA | [process/dev-cycle.md](process/dev-cycle.md) |
 | 운영에 배포하거나 급한 수정(hotfix)을 한다 | [process/release.md](process/release.md) |
@@ -57,7 +59,7 @@ BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. �
 
 ### 처음 읽는 순서
 
-첫날에는 아래 다섯 개를 읽습니다.
+첫날에는 아래 다섯 개를 읽습니다. 신입은 읽은 뒤 [process/work-guide.md](process/work-guide.md)를 열어 두고 첫 작업을 따라 합니다. 모르는 용어는 [conventions/glossary.md](conventions/glossary.md)에서 찾습니다.
 
 1. 이 문서
 2. [conventions/doc-writing.md](conventions/doc-writing.md): 공개 저장소에 적으면 안 되는 것
