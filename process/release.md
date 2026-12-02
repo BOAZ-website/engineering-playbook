@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-01
+> 최종 검토일: 2026-12-02
 > 적용 범위: backend, frontend, frontend_admin, product-infra
 > 상태: 확정
 
@@ -33,6 +33,26 @@
 | frontend_recruiting_admin(임시) | 로그인, 평가 화면 새로고침, 권한별 화면. 종료일(2026-12-25) 뒤 이 행 삭제 |
 | product-infra | apply 후 plan이 변경 없음(No changes) |
 
+릴리스 PR 본문 예(저장소 PR 템플릿의 칸을 유지하고 아래처럼 채움)
+
+```text
+## 💡 개요
+* Issue Number: Closes #
+(릴리스 PR은 Closes를 0~1개 허용. 보통 비움)
+
+## 🪐 주요 변경 사항
+- 포함 이슈: #101, #108, #112
+- 로그인 오류 수정, 공고 목록 API 추가
+
+## ✅ 상세 내용
+- 검증: dev 환경에서 로그인·공고 조회 확인(2026-12-02)
+- DB 백필: 없음
+- 프론트엔드 타입 재생성: 필요 없음
+```
+
+- 릴리스 PR의 head는 `dev`이므로 번호 없는 브랜치 이름이 허용됨(`conventions/git.md` "브랜치")
+- 머지 커밋으로 `main`이 `dev`보다 한 커밋 앞서게 됨. 다음 릴리스 PR에 이 머지 커밋이 한 번 더 보이는 것은 정상임
+
 왜 이렇게 하는지
 
 - `main`에는 `dev`의 검토를 거친 변경만 들어가야 하므로 릴리스는 `dev` → `main` PR 한 경로로만 함(`conventions/git.md`)
@@ -60,6 +80,33 @@
 - hotfix도 머지 후 아래 "운영 배포 승인"을 거쳐야 운영에 반영됨
 - product-infra는 `products/infra.md` "룰셋과 머지 게이트"의 hotfix 경로를 따름
 
+hotfix 시작 명령(저장소 기본 브랜치가 `dev`인 저장소 기준. `main`을 받아 그 위에서 브랜치를 만듦)
+
+```bash
+git fetch origin +refs/heads/main:refs/remotes/origin/main && git switch --no-track -c hotfix/310-login-500 origin/main
+# 수정, 커밋(type은 fix 등. hotfix: 는 쓰지 않음)
+git push -u origin hotfix/310-login-500
+```
+
+- 이슈 없이 먼저 올리는 장애 hotfix는 브랜치 이름을 `hotfix/짧은-설명`(번호 없음)으로 해도 됨. 복구 뒤 24시간 안에 만든 이슈 번호를 PR 본문에 적음(`conventions/issue-pr.md` "이슈"의 장애 대응 예외, `conventions/git.md` "번호 없는 브랜치")
+
+dev 역머지 PR
+
+- hotfix가 `main`에 머지되면 바로 최신 `origin/dev`에서 `hotfix/back-merge-main-into-dev` 브랜치를 만들어 `dev` 대상 PR을 올림. hotfix가 1건이든 여러 건이든 이 방법을 기본으로 함(frontend 선례). 이 이름은 번호 없는 브랜치로 허용됨
+- hotfix 원격 브랜치는 머지할 때 자동 삭제되므로, 머지된 hotfix 브랜치로는 `dev` PR을 올릴 수 없음. `main` PR을 올리면서 같은 브랜치로 `dev` PR을 미리 함께 올려 둔 경우(backend 선례)에만 그 PR을 역머지로 씀
+- 역머지 명령
+
+```bash
+git fetch origin +refs/heads/dev:refs/remotes/origin/dev +refs/heads/main:refs/remotes/origin/main \
+  && git switch --no-track -c hotfix/back-merge-main-into-dev origin/dev \
+  && git merge --no-ff origin/main
+# 충돌이 나면 process/work-guide.md 4절 순서로 해결한 뒤 add, commit
+git push -u origin hotfix/back-merge-main-into-dev
+```
+
+- 역머지 PR 제목은 `[Hotfix] main 수정사항 dev 역머지 (#이슈, ...)`, 본문에 포함한 hotfix PR 번호를 적음. 같은 이름의 역머지 PR이 이미 열려 있으면 새로 만들지 않고 그 PR을 먼저 머지함. `dev`와 `main`의 같은 줄을 고친 충돌은 `main`(운영에 나간 쪽)의 수정을 살리되 `dev`의 새 변경을 지우지 않게 풀고, 모르면 hotfix 작성자와 PM에게 물음
+- 역머지 PR도 승인 1명과 필수 검사가 필요함
+
 왜 이렇게 하는지
 
 - 운영에 나간 코드(`main`)에서 바로 분기해야 아직 릴리스되지 않은 `dev`의 변경이 섞이지 않음
@@ -67,7 +114,7 @@
 
 구체적으로 어떻게 하는지
 
-- `main`에서 `hotfix/이슈번호-짧은-설명` 브랜치를 만들어 `main` 대상 PR을 올리고, 머지 직후 같은 브랜치로 `dev` 대상 PR을 하나 더 올림
+- `main`에서 `hotfix/이슈번호-짧은-설명` 브랜치를 만들어 `main` 대상 PR을 올리고, 머지 직후 위 "dev 역머지 PR" 명령으로 `dev` 대상 PR을 올림
 - hotfix PR의 첫 응답은 당일(`conventions/code-review.md`)
 
 ## 운영 배포 승인
