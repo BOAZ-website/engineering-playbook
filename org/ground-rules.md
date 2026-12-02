@@ -38,7 +38,7 @@
 
 ## 6. PM 부재 시 경로
 
-- PM이 부재하면 PM 대리(서비스운영팀장과 같은 기수의 Product Engineer)가 맡음. 맡는 범위와 보류 사항은 `org/roles-and-authority.md` "결정 권한"의 PM 대리 행을 따름
+- PM이 부재하면 PM 대리(서비스운영팀장과 같은 기수의 Product Engineer 1명. 따로 지정하지 않고 `master` 팀 구성을 따름, `org/access.md`)가 맡음. 맡는 범위와 보류 사항은 `org/roles-and-authority.md` "결정 권한"의 PM 대리 행을 따름
 - 장애 대응과 전달은 PM 대리보다 `process/incident.md`의 경로(PM 무응답 시 먼저 본 사람)가 우선함
 
 ## 7. 다른 문서에 있는 규칙

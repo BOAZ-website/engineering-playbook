@@ -57,7 +57,7 @@
 |---|---|---|---|
 | [EPIC 로드맵](https://www.notion.so/1716710199ab83f598ec8126c369c13a) | 목표·큰 작업(Epic) | 속성은 `process/dev-cycle.md` "Notion Epic 형식". 보기와 템플릿은 `product-management.md` "EPIC 로드맵" | 사용 중 |
 | [Sprint 관리](https://www.notion.so/aff6710199ab837cb11d810f411eea75) | 스프린트(기간, 티켓 연결, 진행률) | `product-management.md` "Sprint 관리" | 사용 중 |
-| [Product Management 문서 (인수인계, 기획)](https://www.notion.so/3ab6710199ab8028bc0de97321df2863) > [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) | 외부 요구 합의(`요구사항` 유형). 개발 기획 문서는 규모별로 저장소 `docs/`에 작성하며, PRD·WBS·기능 명세서·계획서 유형은 이전 기록 | 속성은 `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서". 보기와 템플릿은 `product-management.md` "기획 문서 DB" | 사용 중 |
+| [Product Management 문서 (인수인계, 기획)](https://www.notion.so/3ab6710199ab8028bc0de97321df2863) > [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) | 외부 요구 합의(`요구사항` 유형). 개발 기획 문서는 규모별로 저장소 `docs/`에 작성(유형별 상태는 `product-management.md` "기획 문서 DB") | 속성은 `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서". 보기와 템플릿은 `product-management.md` "기획 문서 DB" | 사용 중 |
 | [Product Management DB](https://www.notion.so/3ab6710199ab800a9f28e092d95c889d) | 웹사이트 데이터 정리·업로드 가이드 | `product-management.md` "Product Management DB" | 사용 중 |
 | [PRD - TF](https://www.notion.so/3a26710199ab808ea341c8250686f431)(대표진의 요구사항, IA) | TF 시절 요구사항 수집 | `product-management.md` "Product Backlog와 PRD - TF" | 이전 기록 |
 | EPIC 로드맵의 이전 템플릿 `프로덕트 스펙` | 이전 Epic 템플릿 | 새 템플릿 `Epic - 끝이 있는`, `Epic - 상시`로 대체. `product-management.md` "EPIC 로드맵" | 이전 기록 |

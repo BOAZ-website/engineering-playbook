@@ -9,7 +9,7 @@
 
 ## 0. 읽는 법과 저장소별 기본값
 
-각 절은 상황, 명령, 확인, 막힐 때 순서로 구성됨. 명령은 bash(macOS·Linux 터미널, Git Bash)와 PowerShell 7 이상에서 씀. Windows PowerShell 5.1은 `&&` 대신 [conventions/git.md](../conventions/git.md) "브랜치 흐름"의 PowerShell 명령을 씀
+각 절은 상황, 명령, 확인, 막힐 때 순서로 구성됨. 명령은 bash(macOS·Linux 터미널, Git Bash)에서 씀. `\`로 줄을 잇는 여러 줄 명령은 bash·Git Bash 전용이며 PowerShell에서는 동작하지 않음. Windows는 Git Bash(Git for Windows에 포함)를 씀. 한 줄 명령의 PowerShell 대응은 [conventions/git.md](../conventions/git.md) "브랜치 흐름"을 참고함
 
 예시의 `dev`는 저장소 기본 브랜치로 바꿔 읽음. 기본 브랜치가 `main`인 저장소는 `dev`를 `main`으로 바꿈
 
@@ -116,6 +116,7 @@ git show --stat                    # 방금 커밋의 파일 목록 확인
 
 막힐 때
 - 커밋 메시지 훅 실패: 9절
+- 새 파일은 `git add -p`에 나타나지 않으므로 먼저 `git add <파일>`(또는 `git add -N <파일>`)로 추가함
 - 한 파일에 서로 다른 변경이 섞였으면 `git add -p`에서 `s`로 덩어리를 더 쪼갬
 
 원문은 [conventions/git.md](../conventions/git.md) "커밋"
@@ -310,19 +311,24 @@ git switch dev \
 상황: 새 브랜치를 만들지 않고 다른 작업 브랜치에서 커밋함(push 전)
 
 1. `git status --short`의 출력이 비어 있는지 확인함. 비어 있지 않으면 먼저 커밋하거나 `git stash`함(`reset --hard`는 커밋하지 않은 변경을 지움)
-2. 아래 명령을 한 번에 실행함. 한 단계라도 실패하면 리셋은 실행되지 않음
+2. `git log --oneline`으로 옮길 내 커밋 해시를 확인함. 잘못된 브랜치에는 머지되지 않은 남의 커밋이 있을 수 있으므로 내 커밋만 고름
+3. 최신 `origin/dev`에서 새 브랜치를 만들고 내 커밋만 옮김. `&&`로 이어 한 단계라도 실패하면 멈추게 함
 
 ```bash
-git branch feat/12-login-api \
-  && git fetch origin \
-  && git log --oneline origin/잘못된브랜치..feat/12-login-api \
-  && git reset --hard origin/잘못된브랜치 \
-  && git switch feat/12-login-api
-# 현재 커밋에 새 브랜치 생성 → 원격 정보 갱신 → 옮길 내 커밋 목록 출력 → 잘못된 브랜치를 원격 상태로 되돌림 → 새 브랜치로 이동
+git fetch origin +refs/heads/dev:refs/remotes/origin/dev \
+  && git switch --no-track -c feat/12-login-api origin/dev \
+  && git cherry-pick <내 커밋 해시들>
 ```
 
-- `git branch`가 "already exists"로 실패하면 그 이름의 브랜치가 이미 있다는 뜻임. 기존 브랜치를 건드리지 말고 다른 이름(예: `feat/12-login-api-2`)으로 다시 실행함
+4. 새 브랜치에 내 커밋이 모두 옮겨졌는지 확인한 뒤에만 잘못된 브랜치를 원격 상태로 되돌림
+
+```bash
+git switch 잘못된브랜치 && git reset --hard origin/잘못된브랜치
+```
+
+- `git switch -c`가 "already exists"로 실패하면 그 이름의 브랜치가 이미 있다는 뜻임. 기존 브랜치를 건드리지 말고 다른 이름(예: `feat/12-login-api-2`)으로 다시 실행함
 - 잘못된 브랜치를 한 번도 push하지 않았다면 `origin/잘못된브랜치`가 없음. `git log --oneline`에서 내 첫 커밋 바로 아래 해시를 찾아 `origin/잘못된브랜치` 대신 씀
+- 옮긴 작업이 앞 작업(머지되지 않은 커밋)에 실제로 의존하면 `origin/dev`가 아니라 앞 브랜치 위에 쌓음(이 문서 10절 "쌓아 올린 PR")
 - 커밋하지 않은 변경만 있다면 `git stash`, 올바른 브랜치로 이동, `git stash pop` 순서로 옮김
 
 ### 로컬 main·dev에 커밋함
@@ -390,7 +396,7 @@ git push -u origin hotfix/130-revert-login
 - 운영에서 되돌렸다면 [process/release.md](release.md) "hotfix"의 역머지 PR까지 올려 `dev`에도 되돌림이 들어가게 함. 역머지하지 않으면 다음 릴리스에서 되돌린 변경이 운영에 다시 나감
 - `git revert`가 "empty" 또는 충돌로 멈추면 시작 브랜치가 맞는지 다시 확인함. 되돌릴 변경이 그 브랜치에 없으면 비어 있음. `git revert --abort`로 취소하고 2단계부터 다시 함
 
-4. PR 제목은 되돌리는 목적에 맞게 `[Fix] 로그인 변경 되돌리기`로 씀. 단순 정리면 `[Chore]`. 본문에 되돌리는 PR 번호와 이유를 적고 `Closes #130`으로 새 이슈를 연결함
+4. PR 제목은 대상 브랜치에 따라 씀. `dev` 대상은 `[Fix] 로그인 변경 되돌리기`(단순 정리면 `[Chore]`), 운영 `main` 대상(`hotfix/*`)은 `[Hotfix]`. 본문에 되돌리는 PR 번호와 이유를 적고 `Closes #130`으로 새 이슈를 연결함
 5. 원래 이슈는 이미 닫혔으므로 다시 열어 두지 않고, 다시 작업할 때 새 이슈를 만듦
 6. `main`에 머지하면 운영 배포 승인을 다시 거침([process/release.md](release.md) "운영 배포 승인")
 
