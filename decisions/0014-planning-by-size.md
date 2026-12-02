@@ -64,7 +64,7 @@
 
 | 항목 | 담당 | 기한 | 완료 조건 |
 |---|---|---|---|
-| product-infra README의 "Notion WBS가 기준" 문구를 저장소 정본으로 정리(product-infra 저장소 별도 이슈) | Product Engineer | 2026-12-31 | README가 `products/infra.md`와 같은 정본을 가리킴 |
+| product-infra README의 "Notion WBS가 기준" 문구를 저장소 정본으로 정리(product-infra#165) | Product Engineer | 2026-12-31 | README가 `products/infra.md`와 같은 정본을 가리킴 |
 
 - 되돌림 조건: 규모 분류가 자주 어긋나 소·중 작업에서 설계 합의가 빠져 재작업이 반복되면 재검토함
 
