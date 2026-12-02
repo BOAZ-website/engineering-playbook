@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-01
+> 최종 검토일: 2026-12-02
 > 적용 범위: 팀 Notion "26 & 27기 서비스운영팀" 아래의 모든 DB와 페이지 템플릿
 > 상태: 확정(문서 전체의 상태. 개별 항목의 미확정은 "(제안)" 표기로 구분함)
 
@@ -45,7 +45,7 @@
 
 | 파일 | 다루는 것 |
 |---|---|
-| [product-management.md](product-management.md) | EPIC 로드맵, Sprint 관리, 기획 문서 DB(사전 문서 템플릿), Product Management DB, Product Backlog·PRD-TF, 회의록 DB |
+| [product-management.md](product-management.md) | EPIC 로드맵, Sprint 관리, 기획 문서 DB(요구사항 템플릿), Product Management DB, Product Backlog·PRD-TF, 회의록 DB |
 | [engineering.md](engineering.md) | 엔지니어링 (Ticket) 작업, 엔지니어링 회의 (Sprint 회의)(Planning·회고 템플릿), 엔지니어링 문서 (문서화) DB, API 명세(BE) |
 | [sre.md](sre.md) | SRE & 장애대응 상위 페이지, 장애 기록, 서비스 및 SLO, 변경 이력, Runbook |
 | [product-design.md](product-design.md) | 디자인 & FE (Ticket) 작업 본문, 디자인 업무 흐름, 디자인 문서 DB, 컴포넌트·패턴 명세, 작업 정의서, 디자인 스펙, 디자인 변경 요청, 타 팀 협의, FE(디자인)팀 회의록, 웹 페이지 DS |
@@ -57,7 +57,7 @@
 |---|---|---|---|
 | [EPIC 로드맵](https://www.notion.so/1716710199ab83f598ec8126c369c13a) | 목표·큰 작업(Epic) | 속성은 `process/dev-cycle.md` "Notion Epic 형식". 보기와 템플릿은 `product-management.md` "EPIC 로드맵" | 사용 중 |
 | [Sprint 관리](https://www.notion.so/aff6710199ab837cb11d810f411eea75) | 스프린트(기간, 티켓 연결, 진행률) | `product-management.md` "Sprint 관리" | 사용 중 |
-| [Product Management 문서 (인수인계, 기획)](https://www.notion.so/3ab6710199ab8028bc0de97321df2863) > [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) | 사전 문서(PRD, WBS, 기능 명세서, 개발(구축) 계획서, 요구사항) | 속성은 `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서". 보기와 템플릿은 `product-management.md` "기획 문서 DB" | 사용 중 |
+| [Product Management 문서 (인수인계, 기획)](https://www.notion.so/3ab6710199ab8028bc0de97321df2863) > [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) | 외부 요구 합의(`요구사항` 유형). 개발 기획 문서는 규모별로 저장소 `docs/`에 작성(유형별 상태는 `product-management.md` "기획 문서 DB") | 속성은 `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서". 보기와 템플릿은 `product-management.md` "기획 문서 DB" | 사용 중 |
 | [Product Management DB](https://www.notion.so/3ab6710199ab800a9f28e092d95c889d) | 웹사이트 데이터 정리·업로드 가이드 | `product-management.md` "Product Management DB" | 사용 중 |
 | [PRD - TF](https://www.notion.so/3a26710199ab808ea341c8250686f431)(대표진의 요구사항, IA) | TF 시절 요구사항 수집 | `product-management.md` "Product Backlog와 PRD - TF" | 이전 기록 |
 | EPIC 로드맵의 이전 템플릿 `프로덕트 스펙` | 이전 Epic 템플릿 | 새 템플릿 `Epic - 끝이 있는`, `Epic - 상시`로 대체. `product-management.md` "EPIC 로드맵" | 이전 기록 |

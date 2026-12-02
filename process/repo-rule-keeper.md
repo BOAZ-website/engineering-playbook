@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-01
+> 최종 검토일: 2026-12-02
 > 적용 범위: repo-rule-keeper를 적용한 BOAZ-website 조직 저장소
 > 상태: 확정
 
@@ -40,10 +40,11 @@ PR을 만들거나 고치면 아래 잡이 차례로 실행됨. 규칙 원문은
 1. 이슈를 만듦. AI나 명령줄은 `tools/new-issue.sh`를 씀([conventions/issue-pr.md](../conventions/issue-pr.md) "이슈")
 2. 기준 브랜치(기본 브랜치)에서 작업 브랜치를 만듦. 받기 명령은 [conventions/git.md](../conventions/git.md) "브랜치 흐름"의 명령을 그대로 씀. 머지되지 않은 앞 PR 위에 쌓는 경우는 아래 "앞 PR 위에 쌓아 올린 PR"
 3. PR 제목을 `[Type] 내용`으로 씀
-4. 본문의 이슈 줄에 `Closes #번호`를 1개만 씀(같은 저장소 이슈)
+4. 본문의 이슈 줄에 `Closes #번호`를 1개만 씀(같은 저장소 이슈). 검사는 이 이슈의 체크리스트만 보고 하위 이슈 본문은 보지 않음(묶음 PR의 하위 이슈 처리는 `conventions/issue-pr.md` "PR 단위 판단")
 5. 템플릿 체크리스트를 체크함. 체크하지 못한 항목은 항목마다 사유 댓글을 남김(5절)
 6. 작성자가 아닌 리뷰어를 지정함
-7. PR 화면 검사 목록에서 `repo-rule-keeper` 상태가 성공인지 확인함. 실패면 4절 표로 고침
+7. 지정 직후 리뷰어에게 카카오톡으로 리뷰 요청함. 검사 결과를 기다리지 않음(`conventions/code-review.md` "응답 기준")
+8. PR 화면 검사 목록에서 `repo-rule-keeper` 상태가 성공인지 확인함. 실패면 4절 표로 고침
 
 하지 말 것
 - fork에서 PR 올리기: fork PR은 커밋 상태를 기록하지 못해 필수 검사를 통과할 수 없음([conventions/repos.md](../conventions/repos.md) "룰셋 표준"). 저장소 브랜치로 올림
@@ -72,7 +73,7 @@ PR을 만들거나 고치면 아래 잡이 차례로 실행됨. 규칙 원문은
 | 제목 | `제목은 [Feat]·[Fix]·[Hotfix]·[Docs]·[Refactor]·[Style]·[Test]·[Release]·[Chore] 중 하나로 시작` | Type 오타, 대괄호 없음(`Feat: 내용`), `[Type]` 뒤에 내용이 없음 | PR 제목을 `[Type] 내용`으로 고침. 고치면 자동으로 재검사됨 |
 | 대상 브랜치 | `대상 브랜치는 <기본 브랜치>(기능 PR). <대상>는 릴리스(dev)·hotfix/*만` | 기능 PR을 `main`으로 보냄, 앞 PR 위에 쌓아 올린 PR(앞 PR 머지 전에는 정상) | PR 화면 Edit에서 대상을 기본 브랜치로 바꿈. 릴리스는 `dev`, 긴급 수정은 `hotfix/*` 브랜치에서 올림. 쌓아 올린 PR은 앞 PR 머지를 기다리고 3절 "앞 PR 위에 쌓아 올린 PR"의 머지 뒤 절차를 따름. 바꾼 뒤 이전 대상 이름의 실패 기록은 재검사가 정리함(6절) |
 | 이슈 연결 | `Closes 이슈 1개 필요` | 본문에 `Closes #번호`가 없음, 주석 안에 씀(주석은 무시됨) | 이슈 줄에 `Closes #번호`를 씀 |
-| 이슈 연결 | `Closes 이슈는 정확히 1개(현재 N개)` | `Closes`가 2개 이상 | 1개만 남기고, 작업을 나눠야 하면 하위 이슈로 나눔 |
+| 이슈 연결 | `Closes 이슈는 정확히 1개(현재 N개)` | `Closes`가 2개 이상 | 1개만 남기고, 작업을 나눠야 하면 하위 이슈로 나눔. 또는 상위 이슈 하나로 묶음(`conventions/issue-pr.md` "PR 단위 판단") |
 | 이슈 연결 | `Closes 이슈는 0~1개(현재 N개)` | 릴리스·hotfix PR에 `Closes`가 2개 이상 | 0~1개로 줄임 |
 | 이슈 연결 | `Closes는 같은 저장소 이슈만` | `Closes 조직/저장소#번호`처럼 다른 저장소 이슈를 씀 | 그 저장소에서 이슈를 따로 만들고 상위 이슈로 묶음(`conventions/issue-pr.md` "PR 제목과 이슈 연결") |
 | 이슈 연결 | `Closes 이슈 #N 없음` | 없는 번호, 오타 | 이슈 번호를 바로잡음 |
@@ -164,7 +165,7 @@ PR을 만들거나 고치면 아래 잡이 차례로 실행됨. 규칙 원문은
 ## 8. 우회와 비상
 
 - 우회는 `master` 팀만 PR 머지 때 할 수 있음. 승인과 필수 검사 없이 머지할 수 있으며, 기준과 사후 절차는 [conventions/repos.md](../conventions/repos.md) "룰셋 표준"(우회 사용 기준, 비상)
-- 우회해 머지하면 PR에 `우회 사유: <이유>` 댓글을 남기고, 리뷰어가 사후 리뷰함. 기한은 일반 우회와 장애 hotfix가 다름(작성자가 곧 우회 머지자인 장애 hotfix는 복구 뒤 첫 업무일. `conventions/repos.md` "룰셋 표준")
+- 우회해 머지하면 PR에 `우회 사유: <이유>` 댓글을 남기고, 리뷰어가 사후 리뷰함. 기한은 장애 hotfix와 그 밖의 우회가 다름(장애 hotfix는 누가 머지했든 복구 뒤 첫 업무일, 그 밖은 영업일 2일 안. `conventions/repos.md` "룰셋 표준")
 - `master` 구성원 2명이 모두 부재 시: 다른 Owner가 해당 룰셋을 잠시 고쳐 머지하고 바로 되돌림. PR과 이슈에 사유·변경 내용·되돌린 시각을 기록함(같은 절)
 - 예외: product-infra의 plan 게이트(`Apply Ready`)는 우회가 없음
 - `main`에 호출 파일이 없는 저장소의 `main` 대상 hotfix PR은 `repo-rule-keeper (main)` 상태가 생기지 않아 우회로 머지함. 대상 저장소와 사유 댓글은 [conventions/repos.md](../conventions/repos.md) "저장소 현황"의 표 아래 설명을 따름

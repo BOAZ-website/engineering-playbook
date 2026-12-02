@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-01
+> 최종 검토일: 2026-12-02
 > 적용 범위: BOAZ-website 조직의 모든 저장소와 팀 Notion
 > 상태: 확정
 
@@ -32,8 +32,8 @@ Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/n
 | 스프린트 계획 회의 | Notion | [엔지니어링 회의 (Sprint 회의)](https://www.notion.so/c416710199ab82c39219011eccfda4ed) | `Sprint Week N Planning` 페이지(유형 Sprint Planning) | PM | `process/dev-cycle.md` "스프린트" |
 | 스프린트 종료·회고 | Notion | [엔지니어링 회의 (Sprint 회의)](https://www.notion.so/c416710199ab82c39219011eccfda4ed) | `Sprint Week N 회고` 페이지(유형 Sprint 회고). 스프린트 보고와 상시 Epic 점검도 이 페이지에서 함 | PM(진행·기록) | `process/dev-cycle.md` "스프린트 회고" |
 | 스프린트 도중 재계획 | Notion | [Sprint 관리](https://www.notion.so/aff6710199ab837cb11d810f411eea75)의 해당 Sprint 페이지 | `변경 기록` 표 한 줄 | PM | `process/dev-cycle.md` "스프린트 도중 재계획" |
-| 새 목표·큰 작업 착수 | Notion | [EPIC 로드맵](https://www.notion.so/1716710199ab83f598ec8126c369c13a) | `[영역] 이름` Epic 행. 신규 개발은 `해야 할 일`로 초안을 먼저 만들고 사전 문서 4종 확정 뒤 `진행 중` | PM | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
-| 사전 문서(PRD, WBS, 기능 명세, 계획서) | Notion. 백엔드 기능 명세는 backend-docs. Terraform WBS는 product-infra 저장소 `docs/wbs/`가 정본이고 Notion WBS 기획 문서는 이전 기록(링크로 대체). 디자인 시스템 WBS는 design-system 저장소 `docs/wbs/`가 정본이고 Notion 작업 정의서와 Design System 구축 WBS는 이전 기록 사본 | [Product Management 문서 (인수인계, 기획)](https://www.notion.so/3ab6710199ab8028bc0de97321df2863)의 [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) | 문서 유형·Epic·확정일·확정 역할 속성과 태그를 채우고 작성 | PM, 담당 Product Engineer | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
+| 새 목표·큰 작업 착수 | Notion | [EPIC 로드맵](https://www.notion.so/1716710199ab83f598ec8126c369c13a) | `[영역] 이름` Epic 행. 신규 개발은 `해야 할 일`로 초안을 먼저 만들고 PM(부재 시 PM 대리)이 요구사항 합의와 규모 분류를 보고 승인하면 `진행 중`. 개발 이슈 생성 시점은 규모별로 다름(`process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서") | PM | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
+| 사전 문서(규모별: 이슈 본문, 개편 계획서, 요구사항·WBS·기능 명세·개발(구축) 계획서) | 주 저장소 하나의 `docs/`가 정본이고 다른 저장소는 링크만 둠. 백엔드 기능 명세는 backend-docs. 외부 요구 합의(`요구사항` 유형)는 Notion 기획 문서 DB. Terraform WBS는 product-infra `docs/wbs/`, 디자인 시스템 WBS는 design-system `docs/wbs/`가 정본임. Notion 사본은 PM이 필요할 때 저장소 내용을 옮겨 갱신하며, 내용이 다르면 저장소가 맞음 | [Product Management 문서 (인수인계, 기획)](https://www.notion.so/3ab6710199ab8028bc0de97321df2863)의 [기획 문서](https://www.notion.so/3ab6710199ab80c49384c29ef66954b5) | 저장소 문서는 머리말 상태·기준일을 채우고, Notion `요구사항` 문서는 문서 유형·Epic·확정일·확정 역할 속성을 채움 | PM, 담당 Product Engineer | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |
 | 개발 작업 1건 | GitHub 이슈(Project·우선순위) | [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03) 또는 [디자인 & FE (Ticket) 작업](https://www.notion.so/ad46710199ab8303b925012f8c010a5e)(해당 Sprint 안) | GitHub 이슈를 먼저 만든 뒤 티켓 행(Epic, Sprint, 이슈 링크, GitHub 값을 복사한 Project·우선순위) | Product Engineer | `conventions/issue-pr.md` "분류 방식", `process/dev-cycle.md` "티켓 생성과 배정" |
 | 기획·운영·콘텐츠 작업 | Notion | [엔지니어링 (Ticket) 작업](https://www.notion.so/d556710199ab8258b1e001c54848eb03) | 티켓 행(Epic, Sprint, Project, 우선순위) | PM | `process/dev-cycle.md` "티켓 생성과 배정" |
 | 디자인 작업 | Notion | [디자인 & FE (Ticket) 작업](https://www.notion.so/ad46710199ab8303b925012f8c010a5e) | 티켓 행과 Figma 파일 첨부. 디자인만 하는 티켓은 GitHub 이슈를 만들지 않고, 구현과 같은 이슈에서 디자인까지 하면 그 이슈를 링크함 | 해당 티켓 담당, PM | `process/dev-cycle.md` "작업 단위와 연결" |

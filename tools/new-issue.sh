@@ -14,7 +14,7 @@
 #   [Incident] 제목은 engineering-playbook 이슈 전용(장애 주관 이슈, process/incident.md "장애 이슈")
 #     예: tools/new-issue.sh -R engineering-playbook -t "[Incident] 2026-12-01 키" -P Urgent -j "SRE & 장애 대응" -b .github/ISSUE_TEMPLATE/incident.md   # 주관 이슈
 #   -b 파일이 ---로 시작하면 front matter(첫 --- ~ 두 번째 ---)를 떼고 본문만 보냄
-#   -p 상위 이슈(같은 저장소는 번호, 다른 저장소는 저장소#번호). 작업이 PR 여러 개로 나뉘면 하위 이슈로 만듦(PR 하나 = 이슈 하나)
+#   -p 상위 이슈(같은 저장소는 번호, 다른 저장소는 저장소#번호). PR 여러 개로 나뉘면 하위 이슈로 만듦(PR 단위는 issue-pr.md "PR 단위 판단")
 # 필요: gh(project 권한: gh auth refresh -s project), jq
 set -euo pipefail
 command -v jq >/dev/null || { echo "중단: jq 필요" >&2; exit 1; }
