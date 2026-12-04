@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-01
+> 최종 검토일: 2026-12-04
 > 적용 범위: design-system, frontend, frontend_admin
 > 상태: 확정
 
@@ -17,7 +17,7 @@
 | 릴리스 | `dev` → `main` 릴리스 PR 머지 후 태그 생성 |
 | 앱 반영 | 두 앱이 태그 버전을 올리는 PR을 각각 생성 |
 
-- 근거: 두 앱이 같은 토큰과 컴포넌트를 쓰므로 반영 시점이 어긋나면 화면이 달라짐
+- 근거: 두 앱이 함께 쓰는 `core/` 글꼴은 반영 시점이 어긋나면 두 앱의 글꼴이 달라짐. `home/`·`admin/` 변경은 해당 앱만 받음(결정 0017)
 
 ## 버전 이력
 
@@ -68,7 +68,7 @@
 - `home/` 경로와 `home/components/`는 2026-12-01 기준 `dev`에만 있음. `v0.1.1` 태그와 `main`은 옛 경로(`components/`, `tokens/`)이며 `v0.2.0` 릴리스 때 `main`에 들어감
 - 두 앱의 스타일 방식이 다름. 웹사이트는 CSS 변수와 토큰 참조 객체, 관리자 페이지는 Tailwind 테마를 사용
 - 2026-11-25 기준 frontend, frontend_admin 모두 `package.json`에 디자인 시스템 의존성 없음(미설치). 최신 태그는 `v0.1.1`
-- 관리자 페이지도 `home/` 토큰(패키지의 `home/tailwind-theme.css`(`@boaz/design-system/home/tailwind-theme.css`) 등)을 씀. 관리자 전용 값은 앱의 `theme.css`에 둠. `admin/` 폴더(빈 구조)에는 내용을 채우지 않으며 범위는 관리자 콘솔 오픈 뒤 결정(결정 0010)
+- 관리자 페이지는 design-system에서 `core/` 글꼴만 씀. 관리자 값·조각은 확정 전까지 `frontend_admin`이 정하고, `admin/`에 옮긴 것이 생기면 그때 사용 범위를 적음(결정 0017)
 - 앱 점검 항목: `products/website.md`, `products/admin.md`
 - 토큰·컴포넌트 값 변경 요청은 design-system 저장소 이슈로 받고(결정 0010 41번), 그 이슈는 영향을 받는 모든 앱에 반영하거나 제외 사유를 기록한 뒤에만 닫음. design-system 이슈·릴리스 태그와 앱별 반영 PR은 서로 연결함
 
