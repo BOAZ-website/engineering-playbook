@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-04
+> 최종 검토일: 2026-12-05
 > 적용 범위: design-system 저장소
 > 상태: 확정
 
@@ -33,7 +33,7 @@
 - 이 저장소는 기준을 만들고, 두 앱 코드는 각 앱 저장소에서 고침(저장소 `AGENTS.md`)
 - `core/`는 두 앱 공통 글꼴(글꼴 스택, 굵기)만 둠. `home/`은 웹사이트, `admin/`은 관리자 콘솔의 정본이며 서로 참조하지 않음(결정 0017)
 - 관리자 콘솔 값과 화면 조각은 확정 전까지 `frontend_admin`(`docs/05-design-system.md`, `theme.css`, `src/shared/ui/`)이 정하고, 확정된 것부터 `admin/`으로 옮김
-- 토큰 이름 삭제·변경은 두 앱을 깨뜨리는 호환되지 않는 변경이라 버전 규칙이 중요(`contracts/design-system-versioning.md`)
+- 토큰 이름 삭제·변경은 그 폴더를 쓰는 앱(`core/`는 두 앱, `home/`은 웹사이트, `admin/`은 관리자 콘솔)을 깨뜨리는 호환되지 않는 변경이라 버전 규칙이 중요(`contracts/design-system-versioning.md`)
 
 ## 역할과 범위
 
@@ -157,9 +157,9 @@
 
 | 변경 | 영향받는 Product | 조치 |
 |---|---|---|
-| 토큰 이름 변경·삭제, 컴포넌트 속성·이름 변경 | 웹사이트, 관리자 페이지 | 호환되지 않는 변경. 저장소 `AGENTS.md`의 정책과 `contracts/design-system-versioning.md`를 따름 |
+| 토큰 이름 변경·삭제, 컴포넌트 속성·이름 변경 | `home/`은 웹사이트, `core/` 글꼴은 웹사이트·관리자 페이지, `admin/`은 관리자 페이지 | 호환되지 않는 변경. 저장소 `AGENTS.md`의 정책과 `contracts/design-system-versioning.md`를 따름 |
 | 토큰 값 변경 | `home/`은 웹사이트, `core/` 글꼴은 웹사이트·관리자 페이지, `admin/`은 관리자 페이지 | 새 버전을 올려 쓸 때 영향 앱 화면 확인 |
-| 불러오는 경로 변경 | 웹사이트, 관리자 페이지 | `v0.2.0`부터 경로에 앱 이름(`home`)이 들어감. 앱의 import 경로 수정 필요 |
+| 불러오는 경로 변경 | 바뀐 경로를 쓰는 앱 | `v0.2.0`부터 경로에 앱 이름(`home`)이 들어감. `home/`을 쓰는 웹사이트의 import 경로 수정 필요 |
 
 ## 저장소별 규칙 현황
 
