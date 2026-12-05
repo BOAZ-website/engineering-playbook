@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-01
+> 최종 검토일: 2026-12-04
 > 적용 범위: frontend_admin 저장소(관리자 페이지)
 > 상태: 초안 (백엔드 연동 범위·시즌 중 운영·타입 생성 방식은 연동 시작 후 확정)
 
@@ -62,7 +62,7 @@
 - 오류는 글자로 알리고 `aria-invalid`로 표시하며, 빨강 단독으로 나타내지 않음
 - `prefers-reduced-motion`을 존중함
 
-구체적인 값과 예외의 정본은 design-system 저장소(`home/patterns/accessibility.md`, `dev` 기준. `main`은 `v0.2.0` 릴리스 뒤). 관리자 콘솔도 `home/` 토큰을 쓰며, 관리자 전용 값은 앱의 `theme.css`에 둠(`contracts/design-system-versioning.md`)
+위 5줄이 관리자 콘솔의 접근성 원칙임. 구체적인 값과 예외의 정본은 확정 전까지 앱 `docs/05-design-system.md`, 확정된 것은 design-system `admin/`임. design-system `home/patterns/accessibility.md`는 웹사이트 기준이라 관리자 값의 정본으로 쓰지 않음(결정 0017, `contracts/design-system-versioning.md`)
 
 ## 첫 실행
 
