@@ -60,7 +60,7 @@
 | 저장소 | 할 일 | 이슈 |
 |---|---|---|
 | design-system | WBS(`docs/wbs/`)와 `README.md`·`AGENTS.md`·`admin/README.md`를 이 결정에 맞춤. `home/`에 남은 관리자 콘솔용 명세(`home/components/text-field.md`, `select.md`, `home/patterns/accessibility.md`, `form.md`)에서 관리자 콘솔 내용만 `admin/` 또는 `frontend_admin`으로 옮기거나 지움. 웹사이트 기준은 `home/`에 그대로 둠(`home/patterns/accessibility.md`는 웹사이트 접근성 정본, `products/website.md`) | BOAZ-website/design-system#113 |
-| design-system | `core/`만 따로 받을 수 있게 `./core/*` export를 추가함(호환되는 추가). 그 전까지 관리자 콘솔은 글꼴 값(Pretendard, 굵기 4종)을 앱에 직접 적음. 이 기간에 `core/` 글꼴을 바꾸면 그 design-system 이슈에서 frontend_admin 값을 고치는 이슈를 함께 만들고, 두 앱 반영 전에는 닫지 않음(결정 0010 41번) | 새 이슈 |
+| design-system | `core/`만 따로 받을 수 있게 `./core/*` export를 추가함(호환되는 추가). 관리자 콘솔은 `core/` 글꼴 스택 정정(`Pretendard Variable` 포함)이 들어간 릴리스 뒤에 바꿈. 관리자 콘솔이 패키지를 설치하기 전까지는 글꼴 값(Pretendard, 굵기 4종)을 앱에 직접 적음(export가 생긴 뒤에도 설치 전이면 같음). 이 기간에 `core/` 글꼴을 바꾸면 그 design-system 이슈에서 frontend_admin 값을 고치는 이슈를 함께 만들고, 두 앱 반영 전에는 닫지 않음(결정 0010 41번) | 새 이슈 |
 | frontend_admin | `docs/05-design-system.md` 5절과 색 출처("ADOPT-05 정본")를 이 결정에 맞춤 | 새 이슈 |
 | frontend | 바뀌는 것 없음 | - |
 

@@ -68,7 +68,7 @@
 - `home/` 경로와 `home/components/`는 2026-12-01 기준 `dev`에만 있음. `v0.1.1` 태그와 `main`은 옛 경로(`components/`, `tokens/`)이며 `v0.2.0` 릴리스 때 `main`에 들어감
 - 두 앱의 스타일 방식이 다름. 웹사이트는 CSS 변수와 토큰 참조 객체, 관리자 페이지는 Tailwind 테마를 사용
 - 2026-11-25 기준 frontend, frontend_admin 모두 `package.json`에 디자인 시스템 의존성 없음(미설치). 최신 태그는 `v0.1.1`
-- 관리자 페이지가 design-system에서 받는 것은 `core/` 글꼴뿐임(목표). 패키지에 `./core/*` export가 생기고 관리자 페이지가 패키지를 설치하기 전까지는 글꼴 값(Pretendard, 굵기 4종)을 앱에 직접 적음. 관리자 값·조각은 확정 전까지 `frontend_admin`이 정하고, `admin/`에 옮긴 것이 생기면 그때 사용 범위를 적음(결정 0017)
+- 관리자 페이지가 design-system에서 받는 것은 `core/` 글꼴뿐임(목표). 패키지에 `./core/*` export가 생기고 관리자 페이지가 패키지를 설치하기 전까지는 글꼴 값(Pretendard, 굵기 4종)을 앱에 직접 적음. 관리자 페이지를 `core/` 글꼴로 바꾸는 것은 `core/` 글꼴 스택을 앱의 실제 스택(`Pretendard Variable` 포함)으로 정정한 릴리스가 나온 뒤에 함(정정 전 `core/` 스택은 `Pretendard, sans-serif`). 관리자 값·조각은 확정 전까지 `frontend_admin`이 정하고, `admin/`에 옮긴 것이 생기면 그때 사용 범위를 적음(결정 0017)
 - 앱 점검 항목: `products/website.md`, `products/admin.md`
 - 토큰·컴포넌트 값 변경 요청은 design-system 저장소 이슈로 받고(결정 0010 41번), 그 이슈는 영향을 받는 모든 앱에 반영하거나 제외 사유를 기록한 뒤에만 닫음. design-system 이슈·릴리스 태그와 앱별 반영 PR은 서로 연결함
 
