@@ -5,7 +5,7 @@
 
 # 기록 위치
 
-상황별로 기록을 어디에 만드는지 한 표로 모은 문서. 근거는 `decisions/0010-notion-record-locations.md`. 팀 Notion 페이지 링크는 DB·목록 페이지만 허용하며(장애 기록처럼 비공개 기록이 든 개별 페이지는 이름으로 가리킴. 워크스페이스가 웹 게시를 할 수 없다는 전제, `conventions/doc-writing.md`), 이 전제가 바뀌면 다시 검토함
+상황별로 기록을 어디에 만드는지 한 표로 모은 문서. 근거는 `decisions/0010-notion-record-locations.md`. 팀 Notion 페이지 링크는 DB·목록 페이지만 허용하며(장애 기록처럼 비공개 기록이 든 개별 페이지는 이름으로 가리킴. 워크스페이스가 웹 게시를 할 수 없다는 전제, `conventions/doc-writing.md`), 이 전제가 바뀌면 다시 검토함. 이 표에 적었던 링크는 열리지 않아 2026-12-06에 빼고 Notion 이름으로만 적음
 
 Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/notion-formats/README.md`의 색인이 가리키는 영역별 문서에 있음. 형식을 바꿀 때는 그 문서를 먼저 고치고 Notion을 그다음에 바꿈
 
@@ -22,7 +22,7 @@ Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/n
 
 ## 기록 위치 표
 
-- Notion 위치 칸은 Notion 실제 이름임. 문서에 적었던 Notion 링크가 열리지 않아 2026-12-06에 모두 빼고 이름으로만 가리킴
+- Notion 위치 칸은 Notion 실제 이름임
 - export에서 찾지 못한 페이지는 링크 대신 "(Notion에서 확인 필요)", ID를 찾지 못한 페이지는 "(링크 확인 필요)"로 표시
 - 장애 기록 DB와 변경 이력 DB는 playbook 이름(`장애 기록`, `변경 이력`)을 씀
 
