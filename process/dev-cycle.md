@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-02
+> 최종 검토일: 2026-12-06
 > 적용 범위: 5개 Product 전체
 > 상태: 확정
 
@@ -225,7 +225,7 @@ Ticket 생성 체크리스트
 
 ## 이슈 TO-DO 관리
 
-체크 시점, 하지 않기로 한 항목의 사유 댓글, 머지·종료 조건, 자동 검사는 `conventions/issue-pr.md` "체크리스트 완료와 머지·종료"와 "PR 검사 `repo-rule-keeper`"를 따름([링크](../conventions/issue-pr.md))
+체크 시점, 끝내지 못한 항목의 처리, 머지·종료 조건, 자동 검사는 `conventions/issue-pr.md` "체크리스트 완료와 머지·종료"와 "PR 검사 `repo-rule-keeper`"를 따름([링크](../conventions/issue-pr.md))
 
 dev-cycle에서 추가로 지키는 것
 

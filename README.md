@@ -40,7 +40,7 @@ BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. �
 | 티켓을 만들고 진행 상태를 남긴다 | [process/dev-cycle.md](process/dev-cycle.md) |
 | 스프린트 회고·재계획, 개발 계획서, 큰 작업 QA | [process/dev-cycle.md](process/dev-cycle.md) |
 | 운영에 배포하거나 급한 수정(hotfix)을 한다 | [process/release.md](process/release.md) |
-| PR 검사(repo-rule-keeper)가 실패했다, 사유 댓글을 쓴다, 검사를 운영한다 | [process/repo-rule-keeper.md](process/repo-rule-keeper.md) |
+| PR 검사(repo-rule-keeper)가 실패했다, 체크리스트를 처리한다, 검사를 운영한다 | [process/repo-rule-keeper.md](process/repo-rule-keeper.md) |
 | 누가 결정하는지, 어떤 권한이 필요한지 알고 싶다 | [org/roles-and-authority.md](org/roles-and-authority.md) |
 | PM으로서 우선순위·결정·보고를 판단한다 | [org/pm-guide.md](org/pm-guide.md) |
 | 응답 시간, 부재 공유, 막혔을 때 순서 등 팀 기본 규칙을 확인한다 | [org/ground-rules.md](org/ground-rules.md) |
