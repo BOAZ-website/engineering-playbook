@@ -5,7 +5,7 @@
 
 # 기록 위치
 
-상황별로 기록을 어디에 만드는지 한 표로 모은 문서. 근거는 `decisions/0010-notion-record-locations.md`. 팀 Notion 페이지 링크는 DB·목록 페이지만 허용하며(장애 기록처럼 비공개 기록이 든 개별 페이지는 이름으로 가리킴. 워크스페이스가 웹 게시를 할 수 없다는 전제, `conventions/doc-writing.md`), 이 전제가 바뀌면 다시 검토함. 이 표에 적었던 링크는 열리지 않아 2026-12-06에 빼고 Notion 이름으로만 적음
+상황별로 기록을 어디에 만드는지 한 표로 모은 문서. 근거는 `decisions/0010-notion-record-locations.md`. 팀 Notion 페이지는 링크하지 않고 Notion 이름으로만 적음(결정 0018. 이 표에 있던 링크는 열리지 않아 2026-12-06에 뺌)
 
 Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/notion-formats/README.md`의 색인이 가리키는 영역별 문서에 있음. 형식을 바꿀 때는 그 문서를 먼저 고치고 Notion을 그다음에 바꿈
 
@@ -23,10 +23,10 @@ Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/n
 ## 기록 위치 표
 
 - Notion 위치 칸은 Notion 실제 이름임
-- export에서 찾지 못한 페이지는 링크 대신 "(Notion에서 확인 필요)", ID를 찾지 못한 페이지는 "(링크 확인 필요)"로 표시
+- export에서 찾지 못한 페이지는 "(Notion에서 확인 필요)"로 표시
 - 장애 기록 DB와 변경 이력 DB는 playbook 이름(`장애 기록`, `변경 이력`)을 씀
 
-| 상황 | 원천 | Notion 위치(링크) | 만들 것 | 담당 역할 | 규칙 문서 |
+| 상황 | 원천 | Notion 위치 | 만들 것 | 담당 역할 | 규칙 문서 |
 |---|---|---|---|---|---|
 | 새 스프린트 시작 | Notion | Sprint 관리 | `Sprint Week N` 행(기간, 진행 상태, Planning Page 연결) | PM | `process/dev-cycle.md` "스프린트" |
 | 스프린트 계획 회의 | Notion | 엔지니어링 회의 (Sprint 회의) | `Sprint Week N Planning` 페이지(유형 Sprint Planning) | PM | `process/dev-cycle.md` "스프린트" |
@@ -53,8 +53,8 @@ Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/n
 | 복구·운영 절차(비공개 상세) | Notion | Runbook | Runbook 행. 사용 여부는 시즌 뒤(2026-12-26 이후) 정함 | Infra 담당 | `process/incident.md` |
 | 계획된 운영 시험(경보, 부하) | GitHub 시험 이슈 | Notion `테스트` DB는 이전 기록(링크만 둠) | 시험 이슈 1건: 종류·등급, 시작·종료, 결과는 댓글 | 시험 담당 | `process/incident.md` "계획된 운영 시험" |
 | 큰 작업의 완료 QA | GitHub 상위 이슈 댓글 | QA 현황은 이전 기록 | 확인 항목 표와 결과. 협력 팀·운영진·대표진 확인은 팀이 필요할 때 요청하고 결과를 모아 댓글로 올림(운영진 요청 창구로 접수하지 않음) | PM, 작성자가 아닌 확인자 | `process/dev-cycle.md` "큰 작업의 완료 QA" |
-| 테스트·리서치 결과 문서 | Notion | `테스트, 리서치 문서 (자료 공유)` DB(링크 확인 필요) | 문서 행(유형 문서화, 개발 분야 Test). 설계·조사 산출물은 `엔지니어링 문서 (문서화)`에 둠 | 담당 Product Engineer | `conventions/notion-formats/test-qa.md` "테스트, 리서치 문서 (자료 공유) DB", `process/dev-cycle.md` "Notion 티켓 형식" |
-| 모집 시즌 준비 | GitHub 시즌 이슈(정본은 playbook). 기획 문서 `28기 리크루팅`의 PDF는 이전 기록, 정본은 시즌 이슈 | 비공개 시즌 페이지(Notion에서 확인 필요). `Recruiting 시즌 체크리스트`는 엔지니어링 문서 (문서화)의 사본(링크 확인 필요) | P0~P10 게이트 체크와 단계별 댓글(GitHub). 증빙·역할 연결(Notion) | PM | `process/recruiting-season.md` |
+| 테스트·리서치 결과 문서 | Notion | `테스트, 리서치 문서 (자료 공유)` DB | 문서 행(유형 문서화, 개발 분야 Test). 설계·조사 산출물은 `엔지니어링 문서 (문서화)`에 둠 | 담당 Product Engineer | `conventions/notion-formats/test-qa.md` "테스트, 리서치 문서 (자료 공유) DB", `process/dev-cycle.md` "Notion 티켓 형식" |
+| 모집 시즌 준비 | GitHub 시즌 이슈(정본은 playbook). 기획 문서 `28기 리크루팅`의 PDF는 이전 기록, 정본은 시즌 이슈 | 비공개 시즌 페이지(Notion에서 확인 필요). `Recruiting 시즌 체크리스트`는 엔지니어링 문서 (문서화)의 사본 | P0~P10 게이트 체크와 단계별 댓글(GitHub). 증빙·역할 연결(Notion) | PM | `process/recruiting-season.md` |
 | 기수 교체 | GitHub 인수인계 이슈 | 인수인계 노트(Notion에서 확인 필요) | 7항목 노트 | 퇴임 PM, 신임 PM | `org/handover.md` "인수인계 노트" |
 | 신규 합류 | `org/onboarding.md` 체크리스트 | 엔지니어링 (Ticket) 작업(Project `온보딩`), 회의록 리스트의 `{파트} - 온보딩 N차` | 합류 첫날·첫 주 항목 | PM | `org/onboarding.md` |
 | 웹사이트 데이터 업로드(아카이빙, 수료자후기) | Notion | 엔지니어링 (Ticket) 작업의 `[운영]` 티켓, Product Management DB 가이드 | 정리 가이드 뒤 업로드 가이드 순서. 관리자 콘솔 콘텐츠 탭이 운영에 반영되면 Swagger 업로드 가이드는 이전 기록 | 운영 담당 | `process/dev-cycle.md` "티켓 생성과 배정" |

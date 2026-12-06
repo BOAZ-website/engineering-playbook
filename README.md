@@ -1,6 +1,6 @@
 # engineering-playbook
 
-> 최종 갱신: 2026-12-02  
+> 최종 갱신: 2026-12-06  
 > author: @daehyun-bigbread
 
 BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. 브랜치를 어떻게 만들고, PR을 어떻게 올리고, 누가 무엇을 결정하고, 운영에 어떻게 배포하는지를 한곳에서 찾을 수 있습니다.
@@ -134,7 +134,7 @@ BOAZ-website 조직의 저장소 8개 전부임. 앞의 5개는 Product, 나머�
 이 저장소는 누구나 볼 수 있습니다. 문서를 쓸 때 아래를 지킵니다.
 
 - 사람은 실명이나 계정명 대신 역할명(PM, Product Engineer)으로 적습니다. 예외: README 맨 위의 author 표기는 작성자 계정명을 그대로 둡니다.
-- 팀 Notion DB·목록 페이지 링크는 적을 수 있습니다. 링크하기 전에 대상 페이지가 외부·게스트 공유 없이 워크스페이스 멤버에게만 열리는지 확인합니다. 장애 기록처럼 비공개 기록이 든 개별 페이지는 이름으로 가리킵니다(워크스페이스가 웹 게시를 할 수 없다는 전제이며, 이 전제가 바뀌면 다시 검토합니다). Google Drive, Figma, AWS 콘솔, Discord 링크는 적지 않습니다.
+- 팀 Notion 페이지는 링크하지 않고 이름으로만 가리킵니다(결정 0018). Google Drive, Figma, AWS 콘솔, Discord 링크는 적지 않습니다.
 - 시크릿, 계정 ID, 자원 ID, IP, 호스트명을 적지 않습니다.
 
 전체 목록은 [conventions/doc-writing.md](conventions/doc-writing.md)에 있습니다.
