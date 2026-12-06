@@ -54,7 +54,7 @@
 | 시즌 전환 런북 | `docs/guides/season-runbook.md` |
 | 운영 절차(hotfix, drift 점검, state 잠금·복구) | `docs/guides/operations.md` |
 | 작업 규칙 | `CLAUDE.md` |
-| 조사·결정·import 기록 | 저장소 `docs/records/`. 식별자가 있어 이 문서에서 요약하지 않음 |
+| 조사·결정·import 기록 | 저장소 `docs/records/`. 식별자가 있어 이 문서에서 요약하지 않음. 읽기 전용 조사는 이슈 댓글이 원천(`process/dev-cycle.md` "읽기 전용 조사")이고, 재사용할 조사(결정·변경의 근거, 재발 대비)만 다음 문서 PR에서 `docs/records/`로 옮긴 뒤 원본 댓글에 기록 파일 링크를 붙임 |
 
 ## 환경 구성 개요
 
