@@ -62,7 +62,9 @@
 - 오류는 글자로 알리고 `aria-invalid`로 표시하며, 빨강 단독으로 나타내지 않음
 - `prefers-reduced-motion`을 존중함
 
-위 5줄이 관리자 콘솔의 접근성 원칙임. 구체적인 값과 예외의 정본은 확정 전까지 앱 `docs/05-design-system.md`, 확정된 것은 design-system `admin/`임. design-system `home/patterns/accessibility.md`는 웹사이트 기준이라 관리자 값의 정본으로 쓰지 않음(결정 0017, `contracts/design-system-versioning.md`) 저장소 명세 예외는 playbook 결정 기록으로 허용한 것만 인정하고, 항목과 이유를 frontend_admin `docs/05-design-system.md` 6-7절(확정 뒤에는 design-system `admin/`의 해당 문서)에 적음. 새 예외는 새 결정 기록이 필요함. 2026-12-07 기준 예외: 포커스 표시를 서류 평가 앱과 같은 `slate-400` 1px(흰 바탕 2.56:1, 주 버튼만 바깥 2px)로 둠(대비·두께 모두 예외), 서류 평가 탭 보조 글자가 마우스 올림 바탕 위에 놓이는 동안 4.23:1(평소 흰 바탕 4.61:1)(결정 0020)
+위 5줄이 관리자 콘솔의 접근성 원칙임. 구체적인 값과 예외의 정본은 확정 전까지 앱 `docs/05-design-system.md`, 확정된 것은 design-system `admin/`임. design-system `home/patterns/accessibility.md`는 웹사이트 기준이라 관리자 값의 정본으로 쓰지 않음(결정 0017, `contracts/design-system-versioning.md`)
+
+- 저장소 명세 예외는 playbook 결정 기록으로 허용한 것만 인정하고, 항목과 이유를 frontend_admin `docs/05-design-system.md` 6-7절(확정 뒤에는 design-system `admin/`의 해당 문서)에 적음. 새 예외는 새 결정 기록이 필요함. 2026-12-07 기준 예외: 포커스 표시를 서류 평가 앱과 같은 `slate-400` 1px(흰 바탕 2.56:1, 주 버튼만 바깥 2px)로 둠(대비·두께 모두 예외), 서류 평가 탭 보조 글자가 마우스 올림 바탕 위에 놓이는 동안 4.23:1(평소 흰 바탕 4.61:1)(결정 0020)
 
 ## 첫 실행
 
