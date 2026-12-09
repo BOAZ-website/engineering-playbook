@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-02
+> 최종 검토일: 2026-12-09
 > 적용 범위: 서비스운영팀 신규 합류자
 > 상태: 확정
 
@@ -53,16 +53,20 @@
 - 이슈에 연결된 PR을 올리고 `conventions/git.md`의 브랜치·커밋·PR 제목 형식을 따름
 - Product 문서의 "처음 하는 작업 순서"를 그대로 실행하고, 어긋난 부분은 수정 PR로 올림
 
-## Product별 시작 문서
+## 저장소와 시작 문서
 
-| Product | 저장소 | 저장소 링크 | 시작 문서 |
+| 저장소 | 역할 | 주요 스택 | 시작 문서 |
 |---|---|---|---|
-| 웹사이트 | frontend | https://github.com/BOAZ-website/frontend | `products/website.md` |
-| 관리자 페이지 | frontend_admin | https://github.com/BOAZ-website/frontend_admin | `products/admin.md` |
-| 백엔드 서버 | backend | https://github.com/BOAZ-website/backend | `products/backend.md` |
-| 인프라 | product-infra | https://github.com/BOAZ-website/product-infra | `products/infra.md` |
-| 디자인 시스템 | design-system | https://github.com/BOAZ-website/design-system | `products/design-system.md` |
+| [frontend](https://github.com/BOAZ-website/frontend) | 웹사이트(공개 홈페이지) | React 19, Vite, Vanilla Extract, TanStack Query, pnpm | `products/website.md` |
+| [frontend_admin](https://github.com/BOAZ-website/frontend_admin) | 관리자 페이지(관리자 콘솔). 백엔드와 아직 연동되지 않은 프로토타입 | React 19, Vite, Tailwind v4, npm | `products/admin.md` |
+| [backend](https://github.com/BOAZ-website/backend) | 백엔드 서버(사용자·관리자 API) | Java 21, Spring Boot 3.4, JPA, MySQL, Spring Security + JWT + OAuth2 | `products/backend.md` |
+| [product-infra](https://github.com/BOAZ-website/product-infra) | 인프라(AWS 인프라의 Terraform 이전) | Terraform | `products/infra.md` |
+| [design-system](https://github.com/BOAZ-website/design-system) | 디자인 시스템(토큰과 공용 컴포넌트, `v*` 태그로 배포) | 토큰(DTCG), React 컴포넌트, Storybook | `products/design-system.md` |
+| [frontend_recruiting_admin](https://github.com/BOAZ-website/frontend_recruiting_admin) | 28기 서류 평가용 임시 관리자 화면. 서류 평가 기간(~2026-12-25) 뒤 보관 | React 19 | 저장소 `AGENTS.md` |
+| [backend-docs](https://github.com/BOAZ-website/backend-docs)(비공개) | API·DB 명세 문서 | 문서와 생성 스크립트 | 저장소 `AGENTS.md` |
+| [engineering-playbook](https://github.com/BOAZ-website/engineering-playbook) | 조직 공통 규칙. 다른 저장소 지침과 다르면 이 저장소가 우선 | 문서, 재사용 워크플로, `tools/new-issue.sh` | 이 문서와 `AGENTS.md` |
 
+- 기본 브랜치, 커밋 형식, 훅, 필수 검사는 저장소마다 다르므로 `conventions/repos.md`를 봄
 - Product 간 약속: `contracts/api.md`, `contracts/auth.md`, `contracts/release-order.md`, `contracts/design-system-versioning.md`
 - Product Engineer는 5개 Product를 모두 다루므로 첫 달 안에 각 Product 문서를 한 번씩 읽음
 
