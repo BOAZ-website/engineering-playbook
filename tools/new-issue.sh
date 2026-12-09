@@ -115,4 +115,4 @@ if [ -n "$parent_id" ]; then
 fi
 
 echo "$url"
-echo "다음: Notion 티켓을 만들고 Epic·Sprint와 이 이슈 링크를 적음(Project·우선순위는 이슈 값을 그대로 복사하고, 다르면 스프린트 시작 때 PM이 이슈 값으로 고침)"
+echo "다음: Notion 티켓을 만들고 Epic·Sprint와 이 이슈 링크를 적음(Project는 같은 이름의 Projects DB 행을 연결(관계 전환 전에는 기존 선택 속성에 같은 이름을 적음)하고 우선순위는 이슈 값을 그대로 복사하며, 다르면 스프린트 시작 때 PM이 이슈 값으로 고침)"

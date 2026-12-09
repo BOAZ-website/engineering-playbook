@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-06
+> 최종 검토일: 2026-12-09
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -76,10 +76,10 @@ PM 결정(2026-12-02, `decisions/0016-bundled-pr-and-review-notice.md`). 하위 
 | 기능 영역 | 저장소 기능 라벨 | 저장소가 정함(예: backend의 `auth`, `recruitment`) | 선택 |
 
 - 이유: 한 프로젝트가 여러 저장소에 걸침(예: 관리자 페이지 개발 = frontend_admin, backend, backend-docs). 저장소별 라벨로는 저장소마다 같은 라벨을 맞춰야 하고 한 곳에서 빠뜨리면 필터에서 빠지므로, 프로젝트는 조직 Project 필드 한 곳에서 정의함
-- Project 필드 값은 Notion 티켓의 Project 속성과 같은 이름을 씀. 값을 추가·변경할 때 Notion과 함께 바꿈
+- Project 필드 값은 Notion Projects DB의 행 제목과 글자까지 같은 이름을 씀. 값을 추가·종료할 때 GitHub 옵션과 Projects DB 행을 함께 바꿈(`conventions/notion-formats/README.md` "Project 값 관리")
 - 조직 이슈 필드 중 Start date, Target date, Effort와 보드의 Size·Estimate·Iteration 필드는 쓰지 않음. 관리할 값이 늘어나 누락만 생기므로 Priority 하나만 씀
 - 작업 순서와 원천
-  - 개발 작업(코드·설정 변경): GitHub 이슈를 먼저 만들고 Notion 티켓을 만듦. Project·우선순위의 원천은 GitHub 이슈. Notion 티켓에는 Epic·Sprint와 이슈 링크를 적고, Project·우선순위는 GitHub 값을 그대로 복사해 둠. 스프린트를 시작할 때 PM이 대조하고, 값이 다르면 원천인 GitHub 값으로 고침
+  - 개발 작업(코드·설정 변경): GitHub 이슈를 먼저 만들고 Notion 티켓을 만듦. Project·우선순위의 원천은 GitHub 이슈. Notion 티켓에는 Epic·Sprint와 이슈 링크를 적고, Project는 GitHub 값과 같은 이름의 Projects DB 행을 연결하며(관계 전환 전에는 `conventions/notion-formats/README.md` "Project 값 관리"를 따름) 우선순위는 GitHub 값을 그대로 복사해 둠. 스프린트를 시작할 때 PM이 대조하고, 값이 다르면 원천인 GitHub 값으로 고침
   - 개발이 아닌 작업(기획, 디자인, 콘텐츠, 운영진 업무): Notion 티켓만 만듦. 원천은 Notion
   - 두 값이 다르면 원천 쪽 값으로 다른 쪽을 고침. 스프린트 시작 때 PM이 대조함
   - 스프린트 도중 GitHub 이슈의 Project·Priority를 바꾼 사람은 연결된 Notion 티켓도 같은 날 고침
@@ -219,7 +219,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   1. 제안 이슈(Type `Task`, Project 값 Product Management)에 값의 정의 한 줄과 판정 표에 넣을 행을 적음
   2. PM이 승인함
   3. 변경 전 기존 배정을 내보냄(이슈 번호와 Project 값 목록을 저장)
-  4. Notion 두 DB(`엔지니어링 (Ticket) 작업`, `디자인 & FE (Ticket) 작업`)와 GitHub 조직 Project에 같은 이름으로 옵션을 추가함. GitHub 옵션은 웹 화면에서만 추가하고, 기존 옵션은 지우거나 이름을 바꾸지 않음
+  4. GitHub 조직 Project 필드에 옵션을 추가하고, Notion Projects DB에 같은 이름의 행을 추가함. GitHub 옵션은 웹 화면에서만 추가하고, 기존 옵션과 행은 지우거나 이름을 바꾸지 않음
   5. 세 곳에 옵션이 생긴 것을 확인한 뒤 이 문서의 판정 표와 정의를 고치는 PR을 머지함
   6. 기존 티켓을 판정 표로 다시 분류함
 - 중간에 멈추면 어디까지 했는지 제안 이슈 댓글에 기록함
@@ -234,14 +234,14 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 ### 필수 값과 누락 점검
 
 - 이슈 작성자 필수 값은 Assignee, 작업 종류 라벨, Type, Priority, 보드 편입, Project("이슈" 절)
-- Notion 티켓 필수 값: `process/dev-cycle.md` "Notion 티켓 형식"의 속성 표. 개발 티켓의 Project·우선순위는 GitHub 값 복사
+- Notion 티켓 필수 값: `process/dev-cycle.md` "Notion 티켓 형식"의 속성 표. 개발 티켓의 Project는 GitHub 값과 같은 이름의 행 연결, 우선순위는 GitHub 값 복사
 - Notion Epic의 우선순위는 `1 - 높음`, `2 - 중간`, `3 - 낮음` 3단계이며, 이슈 Priority 4단계와 따로 운영함. 서로 값을 맞추지 않음
 - 누락 점검: 스프린트 시작 때 PM이 확인함
   - 핵심: 저장소별 `is:issue is:open no:project` 검색. 보드 밖 이슈는 보드 안 빈 값 뷰에 보이지 않고, 자동 편입 규칙은 1개 저장소만 대상이므로 이 검색이 필요함
   - 보드 안: Project가 빈 항목 뷰. Priority는 조직 이슈 필드라 보드 밖 이슈도 저장소 이슈 검색으로 빈 값을 찾음
   - Notion 두 DB: 개발 티켓 중 GitHub 링크가 없는 것, 개발이 아닌 티켓 중 Project가 빈 것
   - 반대 방향: 이번 스프린트에 열린 GitHub 이슈 중 Notion 티켓에 링크되지 않은 것(이슈만 만들고 티켓을 빠뜨린 경우)
-  - 대조: 이번 스프린트 Notion Ticket의 Project·우선순위와 연결 이슈의 GitHub 값을 대조하고, 다르면 원천 쪽 값으로 고침(개발 작업은 GitHub, 그 밖은 Notion)
+  - 대조: 이번 스프린트 Notion Ticket의 Project(연결한 행의 이름)·우선순위와 연결 이슈의 GitHub 값을 대조하고, 다르면 원천 쪽 값으로 고침(개발 작업은 GitHub, 그 밖은 Notion)
   - repo-rule-keeper의 누락 알림 댓글이 달린 이슈
 - 빈 값 필터는 저장 뷰로 만들어 둠
 - 이유: Project 값이 비면 프로젝트 필터 화면에서 빠져 누락을 알아채기 어려움

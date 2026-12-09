@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-02
+> 최종 검토일: 2026-12-09
 > 적용 범위: product-infra 저장소
 > 상태: 확정
 
@@ -49,7 +49,7 @@
 |---|---|
 | 사전 준비, 명령, 폴더 구조 | product-infra 저장소 `README.md` |
 | 문서 지도, 역할별 읽기 순서 | `docs/README.md` |
-| Terraform 이전 WBS(정본) | `docs/wbs/`. 개발 기획 문서는 저장소가 정본이라는 결정 0014에 따르며, 팀 Notion의 WBS·명세서는 PM이 필요할 때 저장소 내용을 옮겨 갱신하는 사본이며, 내용이 다르면 저장소가 맞음 |
+| Terraform 이전 WBS(정본) | `docs/wbs/`. 개발 기획 문서는 저장소가 정본이라는 결정 0014에 따르며, 팀 Notion의 WBS·명세서 사본은 `[보관]` 처리하고 갱신하지 않으며 정본은 저장소임(결정 0021) |
 | 그룹 import 공통 절차 | `docs/guides/import-procedure.md` |
 | 시즌 전환 런북 | `docs/guides/season-runbook.md` |
 | 운영 절차(hotfix, drift 점검, state 잠금·복구) | `docs/guides/operations.md` |

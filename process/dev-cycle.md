@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-06
+> 최종 검토일: 2026-12-09
 > 적용 범위: 5개 Product 전체
 > 상태: 확정
 
@@ -67,7 +67,7 @@ Epic은 팀 Notion "EPIC 로드맵" DB에 `[영역] 이름` 제목으로 만듦.
 | 속성 | 구분 | 값 |
 |---|---|---|
 | Epic(제목) | 필수 | `[영역] 이름`. 상시 Epic은 `[상시] 이름` |
-| Project | 필수 | `conventions/issue-pr.md` "Project 값 판정 기준" |
+| Project | 필수 | `conventions/issue-pr.md` "Project 값 판정 기준". 관계(Projects DB)로 전환하며 행 이름은 GitHub 옵션과 같음(`conventions/notion-formats/README.md` "Project 값 관리") |
 | 진행 상태 | 필수 | 해야 할 일, 진행 중, 완료, 중단. 상시 Epic은 진행 중. Notion 현재 값(해야 할 일, 진행 중, 개발 중, 개발 완료, 진행 완료)은 통일 전까지 개발 중 = 진행 중, 개발 완료·진행 완료 = 완료로 봄(아래 "미결") |
 | 우선순위 | 필수 | 1 - 높음, 2 - 중간, 3 - 낮음. 이슈 Priority와 값을 맞추지 않음 |
 | 주 분야(Notion 현재 이름: 담당 파트) | 필수 | Epic 작업의 가장 큰 부분이 속하는 분야 1개. Ticket "분야"와 같은 체계의 값(공통 포함). 담당자나 담당 팀을 뜻하지 않음 |
@@ -119,7 +119,7 @@ Ticket DB는 두 개이고 속성 이름과 값이 다름. 엔지니어링·기�
 
 - 제목: `[분야] 작업 내용`. 분야가 둘이면 `/`로 이음(예: `[BE/Infra] 28기 시즌 전환 실행`). 디자인 시스템 Ticket은 `[DS]` 접두어를 허용하며(분야 System), 접두어와 분야가 달라도 됨(예: `[DS]`와 분야 PM·Tool). 개발 Ticket은 GitHub 이슈 제목의 내용 부분과 맞춤
 - 속성은 아래 표의 필수 값을 모두 채움. 본문은 자유롭게 씀. GitHub 이슈·PR 본문을 그대로 붙여도 되고 짧게 요약해도 됨. 이슈와 내용이 다르면 GitHub 이슈가 맞음. 새 FE 기능형 Ticket은 작업 중에 `작업 기록`을 채우는 것이 원칙
-- 개발 Ticket의 Project·우선순위는 GitHub 이슈 값을 복사함. 스프린트 도중 GitHub 값을 바꾼 사람은 같은 날 Notion 티켓도 고침(`conventions/issue-pr.md` "분류 방식")
+- 개발 Ticket의 Project는 GitHub 이슈 값과 같은 이름의 Projects DB 행을 연결하고(관계 전환 전에는 `conventions/notion-formats/README.md` "Project 값 관리"를 따름), 우선순위는 GitHub 이슈 값을 복사함. 스프린트 도중 GitHub 값을 바꾼 사람은 같은 날 Notion 티켓도 고침(`conventions/issue-pr.md` "분류 방식")
 - 설계·조사 산출물의 정본은 `엔지니어링 문서`(또는 `기획 문서`) DB 행이고 Ticket은 관계 속성으로 가리킴. 예외로 테스트·리서치 결과 문서는 `테스트, 리서치 문서 (자료 공유)` DB에 둠(`conventions/notion-formats/test-qa.md`). 그 Ticket에서만 쓰는 초안·버전·스터디 노트는 Ticket 하위 페이지에 둘 수 있음
 
 | 속성(엔지니어링 DB / 디자인 & FE DB) | 개발 Ticket | 개발이 아닌 Ticket | 값 |
@@ -129,9 +129,9 @@ Ticket DB는 두 개이고 속성 이름과 값이 다름. 엔지니어링·기�
 | 기간 | 필수 | 필수 | 시작일 → 마감 예정일. 작업을 끝낸 뒤 만드는 사후 기록형 Ticket의 기간은 커밋 기준 추정값. 스프린트(14일)보다 길면 설계·합의 Ticket만 허용하고, 그 밖의 Ticket은 스프린트 안에 끝나도록 나눔 |
 | Epic / EPIC | 필수 | 필수 | EPIC 로드맵의 Epic |
 | Sprint (스프린트) / 스프린트 | 필수 | 필수 | 작업하는 스프린트. 이월하면 다음 스프린트로 바꾸고, 사유는 Ticket `비고`에 `이월(N→N+1): 사유`로 남기며, 회고 페이지의 이월 목록은 `비고`로 거른 보기가 보여 주므로 따로 입력하지 않음 |
-| Project | 필수(이슈 값 복사) | 필수 | `conventions/issue-pr.md` "Project 값 판정 기준" |
+| Project | 필수(이슈 값과 같은 이름의 행 연결) | 필수 | `conventions/issue-pr.md` "Project 값 판정 기준" |
 | 우선순위 | 필수(이슈 값 복사) | 필수 | 긴급·높음·중간·낮음(`org/pm-guide.md` "4. 티켓 우선순위") |
-| 분야 | 필수 | 필수 | 주요 값. 엔지니어링 DB: BE, Infra, PM, PO, 운영, Tool. 디자인 & FE DB: FE, System, Design. 담당자가 아니라 작업 분야. `Lead`는 이전 체계 값이라 정리 대상 |
+| 분야 | 필수 | 필수 | 주요 값. 엔지니어링 DB: BE, Infra, PM, PO, 운영, Tool. 디자인 & FE DB: FE, System, Design. 담당자가 아니라 작업 분야. 문서 DB의 `분야`와 별개 속성이며 같은 이름의 값은 같은 뜻으로 씀(`conventions/notion-formats/README.md` "문서 DB 공통 속성"). `Lead`는 이전 체계 값이라 정리 대상 |
 | Issue | 필수 | 비움 | GitHub 이슈 제목의 Type(Feat, Fix, HotFix, Docs, Chore, Test, Release, Refactor). Notion 옵션 이름은 `HotFix`이고 GitHub Type과 제목은 `Hotfix`임(Notion 옵션은 필터가 깨지므로 바꾸지 않음) |
 | Github Issue | 필수 | 비움 | 이슈 주소. `Release` Ticket을 만드는 경우 Github Issue는 비우고 GitHub PR(릴리스 PR)만 필수. 릴리스마다 Ticket을 만드는 것은 의무가 아님 |
 | GitHub PR / Github PR | PR을 올린 뒤 필수 | 비움 | PR 주소. PR이 여러 개면 모두 |
@@ -192,7 +192,7 @@ Ticket DB는 두 개이고 속성 이름과 값이 다름. 엔지니어링·기�
 생성부터 종료까지 흐름(개발 작업)
 
 1. GitHub 이슈를 먼저 만듦. 필수 6값, `tools/new-issue.sh`, 원천은 `conventions/issue-pr.md` "이슈"와 "분류 방식"([링크](../conventions/issue-pr.md))
-2. Notion Ticket을 만들고 Epic, Sprint, 이슈 링크를 적음. Project·우선순위는 이슈가 원천이므로 GitHub 값을 그대로 복사해 둠(스프린트 시작 때 PM이 대조, 도중에 바꾸면 바꾼 사람이 같은 날 고침). 하위 이슈로 나뉜 작업은 상위 이슈 링크를 적음
+2. Notion Ticket을 만들고 Epic, Sprint, 이슈 링크를 적음. Project·우선순위는 이슈가 원천이므로 Project는 GitHub 값과 같은 이름의 Projects DB 행을 연결하고(관계 전환 전에는 `conventions/notion-formats/README.md` "Project 값 관리"를 따름) 우선순위는 GitHub 값을 그대로 복사해 둠(스프린트 시작 때 PM이 대조, 도중에 바꾸면 바꾼 사람이 같은 날 고침). 하위 이슈로 나뉜 작업은 상위 이슈 링크를 적음
 3. PR을 올림. Assignee·Reviewer 지정, `Closes` 1개, 하위 이슈 분할과 묶음 여부는 `conventions/issue-pr.md` "PR", "PR 제목과 이슈 연결", "PR 단위 판단"을 따름. 리뷰어를 지정하면 팀 소통 채널(카카오톡)로 리뷰를 요청함(`conventions/code-review.md` "응답 기준"). PR 링크를 Notion Ticket에 적음
 4. 머지·종료 때 PR 작성자가 Notion Ticket 상태를 완료 단계로 바꿈("Notion 티켓 형식"의 진행 상태 표. 엔지니어링 티켓은 운영 배포가 남았으면 `개발 완료`, 배포가 필요 없으면 `작업 완료`, 디자인 & FE 티켓은 `완료`. 운영 배포까지 끝나면 두 DB 모두 `배포 완료`). 연결 이슈가 실제로 닫히고 남은 하위 이슈가 없는지 확인한 뒤 함. 여러 저장소 PR로 끝나는 Ticket은 모든 이슈가 닫힌 뒤 완료. 여러 Ticket이 한 이슈를 가리키면 마지막 Ticket이 끝나고 이슈가 닫힌 뒤 모두 완료로 바꿈. 작업이 크면 Ticket마다 하위 이슈를 두고, PR 하나로 묶은 작업은 상위 이슈 1개 = Ticket 1개로 둠("PR 단위 판단")
 
@@ -353,8 +353,8 @@ Epic 종료 회고
 
 확정과 정본
 
-- 정본: 개발 기획 문서는 주 저장소 한 곳의 `docs/`이며, 다른 저장소는 링크만 둠. 작업자는 저장소 문서를 먼저 고침. Notion에는 티켓과 저장소 문서 이름을 적고, Notion 사본은 PM이 필요할 때 저장소 내용을 옮겨 갱신하며, 내용이 다르면 저장소가 맞음. 산출물별 위치는 `conventions/record-locations.md`
-- 예외 1: 외부 요구 합의(대표진, 운영지원팀)는 Notion 기획 문서 DB의 `요구사항` 유형 문서에 그대로 기록함
+- 정본: 개발 기획 문서는 주 저장소 한 곳의 `docs/`이며, 다른 저장소는 링크만 둠. 작업자는 저장소 문서를 먼저 고침. Notion에는 티켓과 저장소 문서 이름을 적음. 이미 만든 Notion 사본은 `[보관]` 처리하고 갱신하지 않으며 새 사본을 만들지 않음(`conventions/notion-formats/README.md` "정본과 보관"). 산출물별 위치는 `conventions/record-locations.md`
+- 예외 1: 외부 요구 합의(대표진, 운영지원팀)는 Notion 기획 문서 DB의 `요구사항` 유형 문서에 그대로 기록함. 기획 문서 DB에 두는 문서 범위는 `conventions/notion-formats/README.md` "정본과 보관"을 따름
 - 예외 2: 백엔드 기능 명세는 비공개 명세 저장소(backend-docs)이며 작성·검토·협의 절차는 그 저장소 README를 따름
 - 확정: 아래 확정 승인자의 승인이 PR에 기록된 머지가 확정임(일반 리뷰 승인만으로는 확정이 아님). 문서 머리말에 상태(초안, 검토, 확정)와 기준일을 적고, 본문 결정은 끝에 "(YYYY-MM-DD 결정)"을 붙임
 - 확정 승인자: 요구사항과 WBS는 PM(부재 시 PM 대리), 기능 명세는 상대 파트 담당(backend-docs의 agreement 방식), 개발(구축) 계획서는 `org/pm-guide.md` 3절 대상이면 PM이고 그 밖에는 리뷰 승인자, 개편 계획서는 리뷰 승인자 1명
@@ -378,12 +378,10 @@ Epic 종료 회고
 - 남은 티켓은 이월 또는 폐기를 판단함
 - 엔지니어링 문서 DB에 등록함(`conventions/record-locations.md`)
 
-Notion 기획 문서 DB 속성(`요구사항` 유형에 적용. 기존 문서는 소급하지 않음)
+Notion 기획 문서 DB 속성(`요구사항` 유형에 적용. 기존 문서는 소급하지 않음). 유형·분야·Epic·Project는 `conventions/notion-formats/README.md` "문서 DB 공통 속성"을 따르고, 아래는 `요구사항`에만 더하는 속성
 
 | 속성 | 형식 | 값 |
 |---|---|---|
-| 문서 유형 | 선택 | 요구사항, 기타(기존 값 WBS, PRD, 기능 명세서, 개발(구축) 계획서는 이전 기록) |
-| Epic | 관계 | EPIC 로드맵의 Epic |
 | 확정일 | 날짜 | 합의한 날. 초안이면 비움 |
 | 확정 역할 | 선택 | PM, PM + 대표진, PM + 운영지원팀 |
 
