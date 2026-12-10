@@ -7,7 +7,8 @@
 #   tools/new-issue.sh -R backend -t "[Feat] 출결 조회 API" -T Feature -P High \
 #     -j "관리자 페이지 개발" -b body.md [-a 로그인]
 #   -R 저장소 이름(BOAZ-website 조직 안)   -t 제목([Type] 내용)
-#   -T (생략 가능) 제목 접두어로 정함. 주면 접두어와 맞아야 함                    -P Urgent|High|Medium|Low(Notion 긴급·높음·중간·낮음)
+#   -T Type(생략하면 제목 접두어로 정함. 주면 접두어와 맞아야 함)
+#   -P Priority: Urgent|High|Medium|Low(Notion 긴급·높음·중간·낮음)
 #   -j 보드 Project 값                      -b 본문 파일(이슈 템플릿 형식)
 #   -a 담당자(기본: 실행한 사람)
 #   -r 이슈 번호: 이전 실행이 이슈 생성 뒤 실패했을 때 새로 만들지 않고 그 이슈에 다시 지정함(재개). 빈 값만 채우지 않고 입력한 값으로 담당자·라벨·Type·보드·Project·Priority를 모두 다시 지정하므로, 처음 실행과 같은 인자를 그대로 씀
@@ -115,4 +116,4 @@ if [ -n "$parent_id" ]; then
 fi
 
 echo "$url"
-echo "다음: Notion 티켓을 만들고 Epic·Sprint와 이 이슈 링크를 적음(Project는 같은 이름의 Projects DB 행을 연결(관계 전환 전에는 기존 선택 속성에 같은 이름을 적음)하고 우선순위는 이슈 값을 그대로 복사하며, 다르면 스프린트 시작 때 PM이 이슈 값으로 고침)"
+echo "다음: Notion 티켓을 만들고 Epic·Sprint와 이 이슈 링크를 적음. Project는 같은 이름의 Projects DB 행을 연결함(관계 전환 전에는 기존 선택 속성에 같은 이름을 적음). 우선순위는 이슈 값을 그대로 복사하고, 다르면 스프린트 시작 때 PM이 이슈 값으로 고침"
