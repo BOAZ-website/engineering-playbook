@@ -39,7 +39,7 @@ PM의 판단 기준: `org/pm-guide.md`
 |---|---|---|
 | 기수 팀 | 그 기수 PM과 Product Engineer 전원 | `n`th-engineer. 번호는 PM 팀과 같음 |
 | PM 팀 | 그 기수 PM | `process/release.md`의 "기수별 승인 팀" 참조 |
-| `master`(고정, 기수 번호 없음) | 서비스운영팀장과 같은 기수 서비스운영팀원 1명, 2명 | 이름 고정. 기수마다 구성원만 교체(repo-rule-keeper 호출 파일 code owner) |
+| `master`(고정, 기수 번호 없음) | 서비스운영팀장과 같은 기수 서비스운영팀원 1명(총 2명) | 이름 고정. 기수마다 구성원만 교체(repo-rule-keeper 호출 파일 code owner) |
 
 | 항목 | 규칙 |
 |---|---|

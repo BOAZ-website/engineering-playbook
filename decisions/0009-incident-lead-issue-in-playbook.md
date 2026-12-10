@@ -59,7 +59,7 @@
 |---|---|---|---|
 | 이 변경 머지 | PM | 2026-12-01 | PR 머지 |
 | engineering-playbook에서 `[Incident]` 시험 이슈를 만들어 라벨 `🚨 INCIDENT`와 Type `Incident` 지정을 확인하고 닫음 | PM | 2026-12-02 | 시험 이슈의 라벨·Type이 기대값이고 다른 저장소에서는 `[Incident]`가 거절됨 |
-| repo-rule-keeper `v2` 태그를 이 변경 커밋으로 이동하고 `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`의 태그 이력 표에 기록 | PM | 2026-12-07 | 태그 이동 뒤 다른 저장소의 `[Chore] 장애 ` 제목 이슈가 Task로 되돌아가지 않고 `[Incident]` 이슈가 playbook에서 Incident로 지정됨 |
+| repo-rule-keeper `v2` 태그를 이 변경 커밋으로 이동하고 `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`의 "마지막 정상 커밋" 표에 기록 | PM | 2026-12-07 | 태그 이동 뒤 다른 저장소의 `[Chore] 장애 ` 제목 이슈가 Task로 되돌아가지 않고 `[Incident]` 이슈가 playbook에서 Incident로 지정됨 |
 | 2026-11-29 장애(frontend#242, product-infra#163)를 새 구조에 맞게 정리하고 구조 검증 | PM | 2026-12-31 | 주관 이슈 닫힘까지 진행하며 맞지 않는 규칙을 이 문서와 `process/incident.md`에 반영 |
 | 호환 규칙 삭제(#131, 2026-11-30): `[Chore] 장애 ` 제목 호환 규칙을 `tools/new-issue.sh`와 `repo-rule-keeper-issue`에서 삭제하고 `process/incident.md`, `conventions/issue-pr.md`의 관련 문구를 정리. 기존 이슈 정리 완료: BOAZ-website/frontend#242는 BOAZ-website/engineering-playbook#130으로 이전, BOAZ-website/product-infra#163은 닫음, BOAZ-website/backend#268은 제목 변경 | PM | 2026-11-30 | 호환 규칙 없이 `[Incident]`만 Incident로 판정됨 |
 

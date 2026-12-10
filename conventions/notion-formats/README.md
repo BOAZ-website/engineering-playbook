@@ -101,9 +101,9 @@
 
 ### 정본과 보관
 
-- 정본은 규칙·절차는 playbook, 개발 기획은 주 저장소 `docs/`, 백엔드 명세는 backend-docs, 디자인 시스템은 design-system
+- 정본은 규칙·절차가 playbook, 개발 기획이 주 저장소 `docs/`, 백엔드 명세가 backend-docs, 디자인 시스템이 design-system
 - 저장소로 옮긴 Notion 문서는 지우지 않고 제목에 `[보관]`을 붙이고, 본문 맨 위에 "정본은 <저장소> <경로>"를 적고, 페이지를 잠금. 갱신하지 않으며 새 사본을 만들지 않음
-- 보관 위치는 backend-docs·product-infra 문서는 엔지니어링 문서 DB, playbook 문서는 기획 문서 DB, design-system 문서는 디자인 문서 DB
+- 보관 위치는 backend-docs·product-infra 문서가 엔지니어링 문서 DB, playbook 문서가 기획 문서 DB, design-system 문서가 디자인 문서 DB
 - 기획 문서 DB에는 외부 요구 합의, 비개발 기획(콘텐츠·운영), 운영 가이드, playbook 문서의 `[보관]` 사본을 둠. 노션의 `정책` 행은 `[보관]` 사본이거나 playbook PR 전의 초안이며, 팀을 구속하는 정책의 정본은 playbook임. 개발 기획 문서(WBS·기능 명세·계획서)는 Notion에 새로 쓰지 않음
 - 테스트, 리서치 문서 DB는 이 공통 체계 밖이며 `test-qa.md`를 따름(결정 0010)
 

@@ -70,7 +70,7 @@ QA 현황 DB(회차 목록)
 
 상태: 이전 기록. 정본은 backend-docs(`templates/test-spec.md`, `engineering.md` "API 명세(BE)")
 
-- Notion 페이지는 `Test Code 명세서 양식` 링크와 `TF팀 백엔드 테스트 명세서` 표로 이룸. 표 열: 화면, ID, domain, 기능, 상태, 우선순위, 담당자
+- Notion 페이지는 `Test Code 명세서 양식` 링크와 `TF팀 백엔드 테스트 명세서` 표로 구성됨. 표 열: 화면, ID, domain, 기능, 상태, 우선순위, 담당자
 - 옛 ID와 backend-docs의 기능 ID는 대응 표를 만들지 않음
 
 ## 테스트, 리서치 문서 (자료 공유) DB

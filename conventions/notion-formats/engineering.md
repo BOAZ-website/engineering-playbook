@@ -129,7 +129,7 @@ DB의 새 페이지 템플릿 이름은 `Sprint Planning`. 속성은 `유형` = 
 - 확정한 Ticket 수:
 
 ## 점검 항목
-> 회의 전 PM 작업(Notion·GitHub 값 대조, 사전 문서 확정 점검)은 회의 전에 끝내고 결과만 체크함
+> PM 작업(Notion·GitHub 값 대조, 사전 문서 확정 점검)은 회의 전에 끝내고 결과만 체크함
 - [ ] 누락 점검: 모든 Ticket에 Epic, Sprint, 담당자, 기간, Project, 우선순위가 있음(`conventions/issue-pr.md` "필수 값과 누락 점검")
 - [ ] Notion·GitHub 값 대조(회의 전 PM 작업): GitHub 이슈 번호가 있는 개발 Ticket의 Project·우선순위가 이슈 값과 같음. 다르면 GitHub 값으로 고치고 불일치 건수를 Sprint 관리 페이지의 `메모`에 적음
 - [ ] 고정 안건 `FE·디자인`: 디자인 요청 미처리 목록, 디자인 시스템 변경 요청, 디자인 티켓 이월을 확인함(FE 정기 회의는 두지 않음)
@@ -295,7 +295,7 @@ DB의 새 페이지 템플릿 이름은 `Sprint 회고`. 속성은 `유형` = Sp
 - 협의 상태(`확정`, `협의 중`)와 합의 절차는 `contracts/api.md` "명세 합의 단계"를 따름
 - Notion "API 명세서 (BE)"는 TF 시절 이전 기록. 새로 쓰지 않음. 표 열만 기록함: 화면, ID, domain, HTTP method, 기능, 상태, 우선순위, 담당자
 - 엔지니어링 문서 > 기능 명세서(TF팀 백엔드 기능 명세서)도 같은 열의 이전 기록. 엔지니어링 문서 > API 레퍼런스 - 예시는 Notion 샘플(열: 내용, URL, 설명, 유형, 카테고리)이며 사용하지 않음
-- 이 DB의 옛 유형 `API` 행은 유형 `명세`, 분야 `BE`로 옮김(`conventions/notion-formats/README.md` "옛 유형 매핑")
+- 엔지니어링 문서 DB의 옛 유형 `API` 행은 유형 `명세`, 분야 `BE`로 옮김(`conventions/notion-formats/README.md` "옛 유형 매핑")
 
 ## 확인 필요
 

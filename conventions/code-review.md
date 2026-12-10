@@ -136,7 +136,7 @@
 | 5(응답 없음) | 대체 리뷰어 | `[필수]` 반영을 확인해 Approve |
 | 6(응답 없음) | PM(부재 시 `master` 팀의 다른 구성원) | 원 리뷰를 dismiss하고 `dismiss 사유: <원 리뷰어 응답 없음, 대체 리뷰어 확인>` 댓글을 남김 |
 
-- dismiss 권한은 `master` 팀 구성원(서비스운영팀장인 PM과 같은 기수 서비스운영팀원 1명, 2명)에게 있음
+- dismiss 권한은 `master` 팀 구성원(서비스운영팀장인 PM과 같은 기수 서비스운영팀원 1명(총 2명))에게 있음
 - 장애 hotfix에서 PM과 `master` 팀의 다른 구성원 모두 연락이 안 되면 `master` 팀 구성원 누구나 위 순서를 진행할 수 있음
 - 풀리지 않은 Request changes가 있으면 머지하지 않음. 룰셋 우회도 같음
 
@@ -186,7 +186,7 @@
 
 | 변경 | 기준 |
 |---|---|
-| 테스트가 없거나 CI에서 돌지 않는 저장소(frontend, frontend_admin 등. `conventions/repos.md` 필수 CI 열 참조) | PR 본문 "상세 내용"에 수동 확인 절차와 결과를 적음 |
+| 테스트가 없거나 CI에서 돌지 않는 저장소(frontend, frontend_admin 등. `conventions/repos.md` 필수 검사 열 참조) | PR 본문 "상세 내용"에 수동 확인 절차와 결과를 적음 |
 | backend의 인증·권한·지원서 제출 경로 변경 | 통합 테스트 1건 이상 추가 |
 | 버그 수정 | 재현 테스트 또는 재현 절차를 적음(Fix PR 규칙: `conventions/issue-pr.md` "PR") |
 

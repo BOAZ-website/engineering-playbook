@@ -71,7 +71,7 @@ git push -u origin feat/12-login-api   # 첫 push. 이후에는 git push만 씀
 
 확인
 - `git branch -vv`에서 현재 브랜치의 업스트림이 `origin/feat/12-login-api`임(`origin/dev`가 아님)
-- 기능 작업 브랜치에서 시작했는지: `git log --oneline -3`이 `origin/dev`의 최신 커밋을 포함함
+- 기능 작업 브랜치를 최신 `origin/dev`에서 시작했는지: `git log --oneline -3`이 `origin/dev`의 최신 커밋을 포함함
 
 막힐 때
 
@@ -177,7 +177,7 @@ git push
 3. 제목을 `[Type] 내용`으로 씀. 예: `[Feat] 로그인 API 구현`
 4. 템플릿 칸을 채움(아래 표)
 5. 오른쪽 사이드바에서 Assignees(나)와 Reviewers(내가 아닌 사람)를 지정함
-6. 리뷰어를 지정한 바로 뒤 그 리뷰어에게 팀 소통 채널(카카오톡)로 리뷰를 요청함. 검사 결과를 기다리지 않음. 메시지에 PR 링크와 한 줄 요약을 적고, 급하면 기한을 적음(hotfix는 당일). GitHub 알림만으로 끝내지 않음
+6. 리뷰어를 지정한 바로 뒤에 그 리뷰어에게 팀 소통 채널(카카오톡)로 리뷰를 요청함. 검사 결과를 기다리지 않음. 메시지에 PR 링크와 한 줄 요약을 적고, 급하면 기한을 적음(hotfix는 당일). GitHub 알림만으로 끝내지 않음
 7. PR 화면 검사 목록에서 `repo-rule-keeper` 상태가 성공인지 확인함. 실패를 고치는 동안에도 리뷰는 진행될 수 있음
 
 템플릿 칸별 쓰는 법
@@ -281,7 +281,7 @@ git switch dev \
 ```
 
 4. `Closes`로 연결한 이슈가 자동으로 닫혔는지 이슈 화면에서 확인함. 닫히지 않았으면 이슈 본문 체크리스트와 `Closes` 줄을 확인함
-5. 팀 Notion Ticket의 상태를 바꿈. 엔지니어링 Ticket은 운영 배포가 남았으면 `개발 완료`, 배포가 필요 없으면 `작업 완료`, 디자인 & FE Ticket은 `완료`이며 운영 배포까지 끝나면 `배포 완료`. 이슈가 닫히고 남은 하위 이슈가 없는지 확인한 뒤 바꿈. 원문은 [process/dev-cycle.md](dev-cycle.md)의 티켓 닫기
+5. 팀 Notion Ticket의 상태를 바꿈. 엔지니어링 Ticket은 운영 배포가 남았으면 `개발 완료`, 배포가 필요 없으면 `작업 완료`, 디자인 & FE Ticket은 `완료`이며 운영 배포까지 끝나면 `배포 완료`. 이슈가 닫히고 남은 하위 이슈가 없는지 확인한 뒤 바꿈. 원문은 [process/dev-cycle.md](dev-cycle.md)의 "티켓 생성과 배정" 절 "생성부터 종료까지 흐름"
 
 확인
 - `git branch -a`에 머지한 브랜치가 없음
@@ -322,7 +322,7 @@ git switch 잘못된브랜치 && git reset --hard origin/잘못된브랜치
 
 - `git switch -c`가 "already exists"로 실패하면 그 이름의 브랜치가 이미 있다는 뜻임. 기존 브랜치를 건드리지 말고 다른 이름(예: `feat/12-login-api-2`)으로 다시 실행함
 - 잘못된 브랜치를 한 번도 push하지 않았다면 `origin/잘못된브랜치`가 없음. `git log --oneline`에서 내 첫 커밋 바로 아래 해시를 찾아 `origin/잘못된브랜치` 대신 씀
-- 옮긴 작업이 앞 작업(머지되지 않은 커밋)에 실제로 의존하면 `origin/dev`가 아니라 앞 브랜치 위에 쌓음(이 문서 10절 "쌓아 올린 PR")
+- 옮긴 작업이 앞 작업(머지되지 않은 커밋)에 실제로 의존하면 `origin/dev`가 아니라 앞 브랜치 위에 쌓음(이 문서 10절 "앞 PR 위에 쌓아야 할 때")
 - 커밋하지 않은 변경만 있다면 `git stash`, 올바른 브랜치로 이동, `git stash pop` 순서로 옮김
 
 ### 로컬 main·dev에 커밋함
@@ -349,7 +349,7 @@ git switch -c feat/12-login-api \
 ### push가 룰셋에 거부됨
 
 - `main`·`dev` 직접 push는 룰셋이 거부함(`GH013`, "Repository rule violations"). 관리자도 같음
-- 위 "로컬 main·dev에 커밋함"으로 작업 브랜치로 옮긴 뒤 PR을 올림
+- 위 "로컬 main·dev에 커밋함"의 방법으로 작업 브랜치에 옮긴 뒤 PR을 올림
 - 룰셋 우회는 `master` 팀만 PR 머지 때 하며 평소 쓰지 않음. 원문은 [conventions/repos.md](../conventions/repos.md) "룰셋 표준"
 - 시크릿이 든 커밋이 push protection에 막혔으면 그 커밋을 지우고 다시 만듦. 이미 push됐다면 [process/incident.md](incident.md) "시크릿 유출"을 따름
 
@@ -401,7 +401,7 @@ git push -u origin hotfix/130-revert-login
 | 증상 | 조치 |
 |---|---|
 | 이슈 번호가 없다는 오류 | 메시지 끝에 `(#번호)`를 붙여 다시 커밋 |
-| type이 허용 목록에 없다는 오류 | 0절 표의 저장소별 type을 확인해 바꿈. `hotfix:`는 `fix:`로 씀 |
+| type이 허용 목록에 없다는 오류 | 허용 type 목록(0절의 `conventions/repos.md` 링크)을 확인해 바꿈. `hotfix:`는 `fix:`로 씀 |
 | 훅이 아예 실행되지 않음 | 0절의 훅 설치 명령을 실행함. 설치했는데 안 되면 `git config core.hooksPath`가 `.githooks`인지 확인 |
 | 커밋이 만들어지지 않음 | 훅이 실패하면 커밋이 생성되지 않고 변경은 담긴 채로 남음. 메시지만 고쳐 `git commit`을 다시 실행 |
 | `--no-verify`로 우회하고 싶음 | 우회하지 않음. 훅이 막는 것은 PR 단계에서도 막힘 |

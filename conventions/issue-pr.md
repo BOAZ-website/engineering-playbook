@@ -187,7 +187,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 - 원본은 playbook의 재사용 워크플로 `.github/workflows/repo-rule-keeper.yml`(PR용)과 `.github/workflows/repo-rule-keeper-issue.yml`(이슈·댓글용). 화면 이름은 호출 파일의 이름과 원본 잡 이름이 합쳐져 보임(PR용 "🛡️ repo-rule-keeper (PR)", 이슈용 "🛡️ repo-rule-keeper (Issue)"). 필수 검사는 커밋 상태 `repo-rule-keeper`이며 화면 이름과 무관함. 저장소는 [`tools/callers/repo-rule-keeper.yml`](../tools/callers/repo-rule-keeper.yml), [`tools/callers/repo-rule-keeper-issue.yml`](../tools/callers/repo-rule-keeper-issue.yml)을 `.github/workflows/`에 같은 이름으로 복사해 `@v2`로 고정함
 - 결과는 커밋 상태로 기록됨. 이름은 PR 대상이 저장소 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`. 예: `dev`가 기본 브랜치인 저장소에서 `main` 대상 릴리스·hotfix PR은 `repo-rule-keeper (main)`. 같은 커밋으로 `main`·`dev` PR을 함께 열어도 결과가 서로 덮어쓰이지 않게 하기 위함
 - 이 워크플로가 제목 검사(title-guard), 자동 라벨(auto-label), 작성자 자동 지정(auto-assign), 대상 브랜치 경고(pr-base-guard)를 모두 맡으므로 저장소에 이 기능의 별도 워크플로를 두지 않음
-- 검사를 잡별로 나눠 PR 검사 목록에서 어느 규칙을 어겼는지 잡 이름으로 바로 보임. PR 검사 목록에는 아래 잡 7줄과 커밋 상태 1줄(`repo-rule-keeper` 또는 `repo-rule-keeper (<대상>)`)이 보임
+- 검사를 잡별로 나눴으므로 PR 검사 목록에서 어느 규칙을 어겼는지 잡 이름으로 바로 보임. PR 검사 목록에는 아래 잡 7줄과 커밋 상태 1줄(`repo-rule-keeper` 또는 `repo-rule-keeper (<대상>)`)이 보임
 - 실행 시점: PR을 만들거나 고칠 때, 리뷰가 달릴 때. 이슈나 PR에 댓글이 달리거나 연결된 이슈를 고칠 때는 이슈용 호출 파일이 연결된 열린 PR을 찾아 PR 검사를 다시 실행함("PR 재검사" 잡). 기본 브랜치가 아닌 곳을 향한 열린 PR은 Development 연결에 잡히지 않으므로 본문의 `Closes #번호`로 찾음
 
 | 잡 화면 이름 | 하는 일 | 자동 수정·검사 |

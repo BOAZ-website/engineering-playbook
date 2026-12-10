@@ -103,10 +103,10 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 브랜치 삭제 | 금지 |
 | 강제 push | 금지 |
 | PR | 필수. 승인 1명, 새 커밋이 올라오면 이전 승인 무효화, 리뷰 대화 모두 해결 |
-| 필수 검사 | `repo-rule-keeper`(`main` 룰셋은 `repo-rule-keeper (main)`)와 저장소 CI 검사(위 "필수 CI 검사" 열) |
+| 필수 검사 | `repo-rule-keeper`(`main` 룰셋은 `repo-rule-keeper (main)`)와 저장소 CI 검사(위 "필수 검사" 열) |
 | 필수 검사 출처 | GitHub Actions로 고정함. 아무나 커밋 상태를 써서 검사를 통과시키지 못하게 하기 위함 |
 | 머지 방식 | merge commit만 허용. squash·rebase는 저장소 설정에서 끔 |
-| 우회 | 고정 팀 `master`(서비스운영팀장과 같은 기수 서비스운영팀원 1명, 2명)만 PR 머지 때 우회 가능(bypass actor: Team `master`, bypass mode: pull_request). 승인·필수 검사 없이 머지할 수 있으나 `main` 직접 push·강제 push·삭제는 우회로도 막힘. 조직 Owner(각 기수 PM 팀 구성원)는 우회 주체가 아니며 저장소 Admin으로 시크릿·룰셋·배포 설정을 관리함(`org/access.md` "GitHub 조직 설정"). 기수가 바뀌면 `master` 구성원 교체가 우회 권한 이전이므로 비워 두지 않음(`org/handover.md` "GitHub 팀 교체") |
+| 우회 | 고정 팀 `master`(서비스운영팀장과 같은 기수 서비스운영팀원 1명(총 2명))만 PR 머지 때 우회 가능(bypass actor: Team `master`, bypass mode: pull_request). 승인·필수 검사 없이 머지할 수 있으나 `main` 직접 push·강제 push·삭제는 우회로도 막힘. 조직 Owner(각 기수 PM 팀 구성원)는 우회 주체가 아니며 저장소 Admin으로 시크릿·룰셋·배포 설정을 관리함(`org/access.md` "GitHub 조직 설정"). 기수가 바뀌면 `master` 구성원 교체가 우회 권한 이전이므로 비워 두지 않음(`org/handover.md` "GitHub 팀 교체") |
 | 워크플로 파일 리뷰 | `.github/workflows/` 전체와 `.github/CODEOWNERS` 변경은 code owner(고정 팀 `master`) 승인 필수(룰셋 "Require review from Code Owners"). 저장소에 `.github/CODEOWNERS`를 두고 견본 `tools/templates/CODEOWNERS`의 줄을 넣음. 이유: 필수 검사는 이름과 출처(GitHub Actions)만 확인하므로, 쓰기 권한자가 PR에서 워크플로를 새로 넣거나 고치면 같은 출처로 `repo-rule-keeper` 통과 상태를 기록할 수 있음. CODEOWNERS 자체를 보호하지 않으면 PR로 보호 줄을 지울 수 있음. `master`는 기수 번호 없는 고정 팀으로 기수마다 구성원만 바꾸며, 룰셋 우회와 code owner를 함께 맡음. `master` 구성원이 작성한 워크플로 PR은 다른 구성원이 승인함. 다른 구성원이 응답할 수 없을 때만 작성자가 우회 머지하고 사유 댓글을 남김. 예외: product-infra는 문서(`/docs/`, `*.md`)를 뺀 모든 파일과 `/.github/`(md 포함)의 code owner가 현 기수 엔지니어 팀이고, plan 게이트 룰셋(우회 없음)이 code owner 리뷰를 강제하므로 서비스운영팀장의 워크플로·인프라 코드 PR도 그 팀의 다른 구성원이 승인함(`products/infra.md` "룰셋과 머지 게이트") |
 | 태그 | engineering-playbook은 `v*` 태그 보호 룰셋을 둠(조직 Owner만 태그 이동). design-system의 `v*` 태그 보호는 유지 |
 
