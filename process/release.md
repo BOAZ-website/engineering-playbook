@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-02
+> 최종 검토일: 2026-12-10
 > 적용 범위: backend, frontend, frontend_admin, product-infra
 > 상태: 확정
 
@@ -168,7 +168,7 @@ git push -u origin hotfix/back-merge-main-into-dev
 | 31&32기 | `7th-PM` 팀 + Product 담당자 1명 |
 | 이후 | `8th-PM`, `9th-PM`, … 순서로 계속 증가 + Product 담당자 1명 |
 
-- PM 팀 번호 계산식(27&28기부터): 번호 = 앞 기수 번호 − 24. 예: 35&36기는 `11th-PM`
+- PM 팀 번호 계산식(27&28기부터): 번호 = 기수 쌍의 앞 숫자 − 24. 예: 35&36기는 35 − 24 = 11이므로 `11th-PM`
 - 기존 GitHub 조직 팀 이름 규칙(`1st-pm`, `2nd-backend` 등)을 따름
 - 교체 절차: `org/handover.md`의 "승인 팀 교체"
 
@@ -207,7 +207,7 @@ git push -u origin hotfix/back-merge-main-into-dev
 | 작성자·머지한 사람 | 승인자가 PR 작성자나 머지한 사람이 아님. 해당하면 승인하지 않고 다른 승인자에게 넘김 |
 | 더 최신 배포 | 이 실행보다 나중에 시작된 같은 저장소의 운영 배포가 이미 성공했으면 승인하지 않음. 이 실행은 Reject하고, 필요하면 최신 `main`에서 다시 배포 |
 | 시기 | 모집 시즌 전환 금지 기간이 아님. 금지 기간에는 hotfix만 승인 |
-| DB 스키마 변경 | 포함 시 RDS 유지보수·백업 시간대를 피함(위 "DB 스키마 변경") |
+| DB 스키마 변경 | 포함 시 RDS 유지보수·백업 시간대를 피함(아래 "DB 스키마 변경") |
 | 인프라 | product-infra는 plan 결과에 보호 자원 삭제·교체(`delete`/`replace`)가 없음. 있으면 `products/infra.md` 절차를 따름 |
 | QA | QA 대상 릴리스(`process/dev-cycle.md` "큰 작업의 완료 QA")는 승인 요청에 QA 결과 링크가 있고 출시 차단 결함이 0건. 없으면 승인하지 않음. 단 dev 환경이 없는 신규 앱 예외의 선배포는 QA 결과 링크 대신 PM 승인 댓글 링크로 승인하고, QA 결과 링크는 사용 개시 승인에서 확인함(`process/dev-cycle.md` "큰 작업의 완료 QA") |
 | 롤백 방법 | DB 스키마 변경 PR과 인프라 변경 PR은 승인 요청에 롤백 방법이 적혀 있어야 함. 없으면 승인하지 않음 |

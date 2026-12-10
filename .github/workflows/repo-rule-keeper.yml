@@ -70,7 +70,7 @@ jobs:
                     if (open.some(x => x.number !== n && x.head.sha === first.head.sha && x.base.ref === base)) continue;
                     await github.rest.repos.createCommitStatus({
                       owner, repo, sha: first.head.sha, context: s.context, state: 'success',
-                      description: `대상 브랜치가 ${first.base.ref}로 바뀌어 쓰지 않는 기록. 판정은 ${cur}`.slice(0, 140),
+                      description: `대상 브랜치가 바뀌어(${first.base.ref}) 쓰지 않는 기록. 판정은 ${cur}`.slice(0, 140),
                       target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`,
                     });
                     core.notice(`이전 대상 브랜치 상태 ${s.context}(${s.state})를 정리함`);
@@ -155,7 +155,7 @@ jobs:
             const fails = [];
             // 대상 브랜치: 기본 브랜치가 아닌 곳으로 보내는 PR은 dev(릴리스), hotfix/*에서만(release/* 브랜치는 쓰지 않음, conventions/git.md)
             if (pr.baseRef !== pr.defaultBranch && !(pr.headRef === 'dev' || /^hotfix\//i.test(pr.headRef))) {
-              fails.push(`대상 브랜치는 ${pr.defaultBranch}(기능 PR). ${pr.baseRef}는 릴리스(dev)·hotfix/*만`);
+              fails.push(`대상 브랜치는 ${pr.defaultBranch}(기능 PR). 다른 대상(${pr.baseRef})은 릴리스(dev)·hotfix/*만 허용`);
             }
             const msg = fails.join(', ');
             core.setOutput('fail', msg);
@@ -188,12 +188,12 @@ jobs:
             // 같은 저장소 이슈만 허용(owner/repo#n 형식이 현재 저장소가 아니면 실패)
             const { owner, repo } = context.repo;
             const same = ([, o, r]) => !(o || r) || `${o}/${r}`.toLowerCase() === `${owner}/${repo}`.toLowerCase();
-            if (!closes.every(same)) fails.push('Closes는 같은 저장소 이슈만');
+            if (!closes.every(same)) fails.push('Closes는 같은 저장소 이슈만 허용');
             // Closes 번호가 실제 이슈인지 확인(PR 번호나 없는 번호면 실패)
             for (const num of new Set(closes.filter(same).map(m => Number(m[3])))) {
               const issue = await github.rest.issues.get({ owner, repo, issue_number: num }).then(r => r.data, e => { if (e.status === 404) return null; throw e; });
               if (!issue) fails.push(`Closes 이슈 #${num} 없음`);
-              else if (issue.pull_request) fails.push(`Closes는 이슈 번호만(#${num}은 PR)`);
+              else if (issue.pull_request) fails.push(`Closes는 이슈 번호만 허용(#${num}은 PR)`);
             }
             const msg = fails.join(', ');
             core.setOutput('fail', msg);
@@ -339,9 +339,9 @@ jobs:
             // 검사 중에 판정 입력(커밋, 대상, 제목·본문, 담당자·리뷰어, 연결 이슈 본문)이 바뀌었으면 오래된 결과로 최신 결과를 덮지 않음. 바뀐 이벤트의 새 실행이 기록함
             const { data: now } = await github.rest.pulls.get({ owner, repo, pull_number: pr.number });
             if (now.state !== 'open') {
-              core.notice(`PR #${pr.number}이 닫혀 상태를 기록하지 않음(같은 커밋의 열린 PR 결과를 덮지 않음)`);
+              core.notice(`PR #${pr.number} 닫힘: 상태를 기록하지 않음(같은 커밋의 열린 PR 결과를 덮지 않음)`);
             } else if (await fpOf(now) !== pr.fp) {
-              core.notice(`PR #${pr.number}이 검사 중에 바뀌어 상태를 기록하지 않음(새 실행이 기록)`);
+              core.notice(`PR #${pr.number} 검사 중 변경: 상태를 기록하지 않음(새 실행이 기록)`);
             } else {
               // 같은 커밋·대상 PR 중복은 기록 직전에 다시 확인함. 조회에 실패하면 성공으로 기록하지 않음
               const dupNow = async () => (await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 }))

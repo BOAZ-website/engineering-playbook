@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-06
+> 최종 검토일: 2026-12-10
 > 적용 범위: 팀 Notion "26 & 27기 서비스운영팀" 아래의 모든 DB와 페이지 템플릿
 > 상태: 확정(문서 전체의 상태. 개별 항목의 미확정은 "(제안)" 표기로 구분함)
 
@@ -11,7 +11,7 @@
 
 - 형식의 정본은 playbook. Notion 템플릿과 보기는 이 문서대로 만듦
 - 형식을 바꿀 때는 playbook PR을 먼저 올리고 Notion을 그다음에 바꿈. Notion만 바뀌어 이 문서와 다르면 이 문서가 맞음
-- 이미 다른 문서가 정의한 형식(Epic, 티켓, 장애 기록, 서비스 목록, 변경 이력, 기획 문서 속성)은 속성 정의를 다시 쓰지 않고 그 문서의 절을 가리킴. 이 묶음에는 그 형식의 기본 보기, 숨김 속성, 페이지 템플릿 원문만 둠
+- 이미 다른 문서가 정의한 형식(Epic, 티켓, 장애 기록, 서비스 목록, 변경 이력)은 속성 정의를 다시 쓰지 않고 그 문서의 절을 가리킴. 이 묶음에는 그 형식의 기본 보기, 숨김 속성, 페이지 템플릿 원문만 둠
 - 규칙 문서와 계산식·절 목록이 겹치면 이 묶음은 규칙 문서를 가리키고 다시 쓰지 않음. 페이지 템플릿 원문은 Notion에 붙여 넣을 수 있게 이 묶음에 한 벌 둠
 - 공개 저장소이므로 실명, URL(Notion 링크 포함), 자원 ID, 시크릿은 적지 않음. Notion은 `conventions/record-locations.md`의 Notion 이름으로 가리킴(결정 0018). Notion 표의 담당 칸에는 사람 멘션을 쓸 수 있고, 이 묶음에는 역할만 적음
 - 문체와 날짜 표기는 `conventions/doc-writing.md`를 따름. 템플릿 원문 안의 `>` 인용문은 작성 안내이므로 채운 뒤 지움. 안내문 첫머리의 "(선택)"은 그 절을 필요할 때만 쓴다는 뜻이며 제목에는 넣지 않음
@@ -41,11 +41,86 @@
 
 보기는 "기본 보기" 표로 정의함. 열은 이름, 형식(표, 보드, 캘린더, 타임라인), 필터, 정렬, 그룹이며 표의 첫 행이 기본 보기
 
+## 문서 DB 공통 속성
+
+기획 문서 DB, 엔지니어링 문서 (문서화) DB, 디자인 문서 DB는 아래 속성을 같은 이름·같은 옵션으로 씀. 이 절이 정의의 유일한 위치이며 다른 문서는 이 절을 가리키기만 함. 티켓 DB의 `분야`는 이 절의 `분야`와 별개 속성이며 값은 `process/dev-cycle.md` "Notion 티켓 형식"을 따름. 같은 이름의 값은 같은 뜻으로 씀
+
+| 속성 | 형식 | 필수/선택 | 값 |
+|---|---|---|---|
+| 제목 | 제목 | 필수 | 보관 사본은 `[보관] ` 접두어 |
+| 유형 (종류) | 단일 선택 | 필수 | 요구사항, 기획, 정책, 설계, 명세, 결정, 절차, 가이드, 제안 & 조사, 참고 |
+| 분야 | 단일 선택 | 필수 | BE, FE, Infra, Design System, Design, PM, 공통 |
+| Epic | 관계(EPIC 로드맵) | Epic에서 나온 신규 행은 필수. 정책·가이드·`[보관]` 행은 비워도 됨 | |
+| Project | 관계(Projects DB) | 선택 | 연결하는 행의 이름이 GitHub 조직 Project 필드 옵션과 같음 |
+| 비고 | 텍스트 | 선택 | 이관 예정 등. `상태` 속성은 쓰지 않음 |
+
+엔지니어링 문서 (문서화) DB의 `Project 진행 List` 속성은 `Project`로 이름을 바꿈
+
+### 유형 정의
+
+| 유형 | 뜻 |
+|---|---|
+| 요구사항 | 외부 요구 합의 |
+| 기획 | 범위·일정을 정한 문서(WBS·계획서 사본, 작업 정의서) |
+| 정책 | 팀 규칙(정본은 playbook) |
+| 설계 | 구조·흐름·데이터 모델 |
+| 명세 | 동작·값·인터페이스의 기준 사양(API, 기능 명세, 컴포넌트, 토큰) |
+| 결정 | 결정 요약(정본은 `decisions/` 또는 저장소) |
+| 절차 | 순서대로 실행하는 단계 |
+| 가이드 | 사용법·설정·체크리스트 |
+| 제안 & 조사 | 결정 전 제안, 현황 조사, 점검 |
+| 참고 | 자료·샘플·기타 |
+
+### DB별 허용 유형
+
+옵션은 세 DB 모두 10개를 두고, 허용 여부는 이 표의 규칙으로 정함
+
+| DB | 쓰는 유형 | 쓰지 않는 유형 |
+|---|---|---|
+| 엔지니어링 문서 (문서화) | 기획(`[보관]`만), 설계, 명세, 결정, 절차, 가이드, 제안 & 조사, 참고 | 요구사항, 정책(기획 문서 DB에 둠) |
+| 기획 문서 | 요구사항, 기획, 정책, 결정, 절차, 가이드, 제안 & 조사, 참고 | 설계, 명세(엔지니어링·디자인 문서 DB에 둠) |
+| 디자인 문서 | 기획, 설계, 명세, 결정, 가이드, 제안 & 조사, 참고 | 요구사항(기획 문서 DB에 둠), 정책, 절차 |
+
+### 옛 유형 매핑
+
+옛 유형은 이전 기록이며, 아래 표대로 한 번 옮김. 다중 선택이던 행은 첫 성격 값 하나를 고름
+
+| DB | 옛 유형 | 새 값 |
+|---|---|---|
+| 기획 문서 | 요구사항 | 유형 요구사항 |
+| | 기타 | 유형은 내용대로(자료·샘플은 참고) |
+| 엔지니어링 문서 | 문서, 설정 | 유형 가이드 |
+| | 설계 | 유형 설계 |
+| | 스펙 | 유형 명세 |
+| | API | 유형 명세, 분야 BE |
+| | 제안 | 유형 제안 & 조사 |
+| | Infra | 분야 Infra, 유형은 내용대로 |
+| | Data | 분야 BE, 유형은 내용대로 |
+| 디자인 문서 | 명세서 | 유형 명세 |
+| | 스펙 | 유형 명세(Audit는 제안 & 조사) |
+| | 제안 | 작업 정의서는 기획, 규칙 제안은 제안 & 조사 |
+| | 업데이트 | 유형 참고(코드 스타일 사본은 `[보관]`) |
+
+### 정본과 보관
+
+- 정본은 규칙·절차가 playbook, 개발 기획이 주 저장소 `docs/`, 백엔드 명세가 backend-docs, 디자인 시스템이 design-system
+- 저장소로 옮긴 Notion 문서는 지우지 않고 제목에 `[보관]`을 붙이고, 본문 맨 위에 "정본은 <저장소> <경로>"를 적고, 페이지를 잠금. 갱신하지 않으며 새 사본을 만들지 않음. 이전 컴포넌트·패턴 명세 사본 20건은 지금 정본 위치와 보관 표시 한 줄을 붙이고, 정본 경로 갱신만 시즌 뒤에 함(`product-design.md` "이전 기록 형식")
+- 보관 위치는 backend-docs·product-infra 문서가 엔지니어링 문서 DB, playbook 문서가 기획 문서 DB, design-system 문서가 디자인 문서 DB
+- 기획 문서 DB에는 외부 요구 합의, 비개발 기획(콘텐츠·운영), 운영 가이드, playbook 문서의 `[보관]` 사본을 둠. 노션의 `정책` 행은 `[보관]` 사본이거나 playbook PR 전의 초안이며, 팀을 구속하는 정책의 정본은 playbook임. 개발 기획 문서(WBS·기능 명세·계획서)는 Notion에 새로 쓰지 않음
+- 테스트, 리서치 문서 DB는 이 공통 체계 밖이며 `test-qa.md`를 따름(결정 0010)
+
+### Project 값 관리
+
+- Notion `Project` 관계의 대상 Projects DB 행 제목은 GitHub 조직 Project 필드 옵션과 글자까지 같음
+- 값을 추가하거나 종료할 때 GitHub 옵션과 Projects DB 행을 함께 만들거나 종료로 표시함. 행은 지우거나 이름을 바꾸지 않음
+- 개발 티켓은 GitHub 값과 같은 이름의 행을 연결하며, 스프린트 시작 때 PM이 대조함
+- 티켓 DB는 DB마다 관계 전환 검증이 끝날 때까지 기존 선택 속성 `Project`에 같은 이름의 값을 적음. 전환할 때는 기존 선택 속성을 `Project (구)`로 이름을 바꿔 남기고, 값을 관계로 옮긴 뒤 행마다 대조함(개발 티켓은 GitHub 값, 그 밖의 티켓은 `Project (구)` 값). 대조가 끝난 뒤 입력 절차와 보기를 관계로 바꿈
+
 ## 영역별 파일
 
 | 파일 | 다루는 것 |
 |---|---|
-| [product-management.md](product-management.md) | EPIC 로드맵, Sprint 관리, 기획 문서 DB(요구사항 템플릿), Product Management DB, Product Backlog·PRD-TF, 회의록 DB |
+| [product-management.md](product-management.md) | EPIC 로드맵, Sprint 관리, 기획 문서 DB(요구사항 템플릿), Product Backlog·PRD-TF, Product Management DB(이전 기록), 회의록 DB |
 | [engineering.md](engineering.md) | 엔지니어링 (Ticket) 작업, 엔지니어링 회의 (Sprint 회의)(Planning·회고 템플릿), 엔지니어링 문서 (문서화) DB, API 명세(BE) |
 | [sre.md](sre.md) | SRE & 장애대응 상위 페이지, 장애 기록, 서비스 및 SLO, 변경 이력, Runbook |
 | [product-design.md](product-design.md) | 디자인 & FE (Ticket) 작업 본문, 디자인 업무 흐름, 디자인 문서 DB, 컴포넌트·패턴 명세, 작업 정의서, 디자인 스펙, 디자인 변경 요청, 타 팀 협의, FE(디자인)팀 회의록, 웹 페이지 DS |
@@ -57,8 +132,8 @@
 |---|---|---|---|
 | EPIC 로드맵 | 목표·큰 작업(Epic) | 속성은 `process/dev-cycle.md` "Notion Epic 형식". 보기와 템플릿은 `product-management.md` "EPIC 로드맵" | 사용 중 |
 | Sprint 관리 | 스프린트(기간, 티켓 연결, 진행률) | `product-management.md` "Sprint 관리" | 사용 중 |
-| Product Management 문서 (인수인계, 기획) > 기획 문서 | 외부 요구 합의(`요구사항` 유형). 개발 기획 문서는 규모별로 저장소 `docs/`에 작성(유형별 상태는 `product-management.md` "기획 문서 DB") | 속성은 `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서". 보기와 템플릿은 `product-management.md` "기획 문서 DB" | 사용 중 |
-| Product Management DB | 웹사이트 데이터 정리·업로드 가이드 | `product-management.md` "Product Management DB" | 사용 중 |
+| Product Management 문서 (인수인계, 기획) > 기획 문서 | 외부 요구 합의, 비개발 기획, 운영 가이드(웹사이트 데이터 정리·업로드 가이드 포함), playbook 문서의 `[보관]` 사본. 개발 기획 문서는 규모별로 저장소 `docs/`에 작성 | 속성은 이 문서 "문서 DB 공통 속성". 보기와 템플릿은 `product-management.md` "기획 문서 DB" | 사용 중 |
+| Product Management DB | 웹사이트 데이터 정리·업로드 가이드(기획 문서 DB로 옮김) | `product-management.md` "Product Management DB" | 이전 기록 |
 | PRD - TF(대표진의 요구사항, IA) | TF 시절 요구사항 수집 | `product-management.md` "Product Backlog와 PRD - TF" | 이전 기록 |
 | EPIC 로드맵의 이전 템플릿 `프로덕트 스펙` | 이전 Epic 템플릿 | 새 템플릿 `Epic - 끝이 있는`, `Epic - 상시`로 대체. `product-management.md` "EPIC 로드맵" | 이전 기록 |
 | Product Backlog | 애자일 참고 자료 | `product-management.md` "Product Backlog와 PRD - TF" | 이전 기록 |
@@ -67,7 +142,7 @@
 | 회의록 > 회의록 리스트 | 파트·팀 회의. `회의 유형` 값 이관은 시즌 뒤 결정 | `product-management.md` "회의록 DB" | 사용 중 |
 | 엔지니어링 (Ticket) 작업 | 엔지니어링·기획·운영 티켓 | 속성은 `process/dev-cycle.md` "Notion 티켓 형식". 보기와 본문은 `engineering.md` "엔지니어링 (Ticket) 작업" | 사용 중 |
 | 엔지니어링 회의 (Sprint 회의) | Sprint Planning과 Sprint 회고(스프린트 보고 포함) | `engineering.md` "엔지니어링 회의 (Sprint 회의) DB" | 사용 중 |
-| 엔지니어링 문서 (개발 문서 Only) > 엔지니어링 문서 (문서화) | Epic 완료 뒤 설계·스펙·가이드 | `engineering.md` "엔지니어링 문서 (문서화) DB" | 사용 중 |
+| 엔지니어링 문서 (개발 문서 Only) > 엔지니어링 문서 (문서화) | Epic 완료 뒤 설계·명세·가이드와 backend-docs·product-infra 문서의 `[보관]` 사본 | `engineering.md` "엔지니어링 문서 (문서화) DB" | 사용 중 |
 | 엔지니어링 문서 > 기능 명세서(TF팀 백엔드 기능 명세서), API 레퍼런스 - 예시 | TF 시절 명세 표, Notion 샘플 | `engineering.md` "API 명세(BE)" | 이전 기록 |
 | API 명세서 (BE) | TF 시절 API 명세 표 | `engineering.md` "API 명세(BE)" | 이전 기록 |
 | 문서(BOAZ 웹 백엔드 온보딩, 웹사이트TF팀 백엔드 DB) | TF 시절 온보딩·백엔드 문서 | 새 형식은 `org/onboarding.md`, `engineering.md` "엔지니어링 문서 (문서화) DB" | 이전 기록 |
@@ -78,7 +153,7 @@
 | SRE & 장애대응 > Runbook | 복구·운영 절차 | `sre.md` "Runbook" | 사용 여부 미정(시즌 뒤 결정) |
 | 인수인계 노트(만들 예정) | 기수 교체 | `org/handover.md` "인수인계 노트" | 신설 |
 | 디자인 & FE (Ticket) 작업 | FE·디자인·디자인 시스템 티켓 | 속성은 `process/dev-cycle.md` "Notion 티켓 형식". 보기와 본문은 `product-design.md` "디자인 & FE (Ticket) 작업" | 사용 중 |
-| 디자인 문서 | 디자인 시스템 명세, 스펙, 제안 | `product-design.md` "디자인 문서 DB" | 사용 중 |
+| 디자인 문서 | 디자인 시스템 명세, 제안, design-system 문서의 `[보관]` 사본 | `product-design.md` "디자인 문서 DB" | 사용 중 |
 | 디자인 문서 > `Components - 이름` | 컴포넌트 명세로 가는 링크 페이지(정본은 design-system 저장소) | `product-design.md` "컴포넌트 명세" | 사용 중 |
 | 디자인 문서 > `Components - 이름`의 Notion 사본(11절 명세) | 이전에 만든 컴포넌트 명세 사본 | `product-design.md` "컴포넌트 명세", "이전 기록 형식" | 이전 기록 |
 | 디자인 문서 > `Patterns - 이름` | 패턴 명세로 가는 링크 페이지(정본은 design-system 저장소) | `product-design.md` "패턴 명세" | 사용 중 |

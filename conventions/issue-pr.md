@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-06
+> 최종 검토일: 2026-12-10
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -76,10 +76,10 @@ PM 결정(2026-12-02, `decisions/0016-bundled-pr-and-review-notice.md`). 하위 
 | 기능 영역 | 저장소 기능 라벨 | 저장소가 정함(예: backend의 `auth`, `recruitment`) | 선택 |
 
 - 이유: 한 프로젝트가 여러 저장소에 걸침(예: 관리자 페이지 개발 = frontend_admin, backend, backend-docs). 저장소별 라벨로는 저장소마다 같은 라벨을 맞춰야 하고 한 곳에서 빠뜨리면 필터에서 빠지므로, 프로젝트는 조직 Project 필드 한 곳에서 정의함
-- Project 필드 값은 Notion 티켓의 Project 속성과 같은 이름을 씀. 값을 추가·변경할 때 Notion과 함께 바꿈
+- Project 필드 값은 Notion Projects DB의 행 제목과 글자까지 같은 이름을 씀. 값을 추가·종료할 때 GitHub 옵션과 Projects DB 행을 함께 바꿈(`conventions/notion-formats/README.md` "Project 값 관리")
 - 조직 이슈 필드 중 Start date, Target date, Effort와 보드의 Size·Estimate·Iteration 필드는 쓰지 않음. 관리할 값이 늘어나 누락만 생기므로 Priority 하나만 씀
 - 작업 순서와 원천
-  - 개발 작업(코드·설정 변경): GitHub 이슈를 먼저 만들고 Notion 티켓을 만듦. Project·우선순위의 원천은 GitHub 이슈. Notion 티켓에는 Epic·Sprint와 이슈 링크를 적고, Project·우선순위는 GitHub 값을 그대로 복사해 둠. 스프린트를 시작할 때 PM이 대조하고, 값이 다르면 원천인 GitHub 값으로 고침
+  - 개발 작업(코드·설정 변경): GitHub 이슈를 먼저 만들고 Notion 티켓을 만듦. Project·우선순위의 원천은 GitHub 이슈. Notion 티켓에는 Epic·Sprint와 이슈 링크를 적음. Project는 GitHub 값과 같은 이름의 Projects DB 행을 연결함(관계 전환 전에는 `conventions/notion-formats/README.md` "Project 값 관리"를 따름). 우선순위는 GitHub 값을 그대로 복사해 둠. 스프린트를 시작할 때 PM이 대조하고 값이 다르면 원천인 GitHub 값으로 고침
   - 개발이 아닌 작업(기획, 디자인, 콘텐츠, 운영진 업무): Notion 티켓만 만듦. 원천은 Notion
   - 두 값이 다르면 원천 쪽 값으로 다른 쪽을 고침. 스프린트 시작 때 PM이 대조함
   - 스프린트 도중 GitHub 이슈의 Project·Priority를 바꾼 사람은 연결된 Notion 티켓도 같은 날 고침
@@ -133,8 +133,8 @@ Project 값 판정 기준(위에서부터 먼저 맞는 것)
 | 본문 | 이슈 폼 `task.yml`("템플릿") 사용. `[Incident]`는 `incident.md` 템플릿 사용. 체크리스트(`- [ ]`)로 머지 전에 확인할 수 있는 완료 조건만 적음(머지 뒤 확인은 상위 이슈) |
 
 - 이유: 담당자가 없는 이슈는 진행하는 사람 없이 남고, 유형·우선순위·프로젝트가 없으면 보드에서 급한 일을 고를 수 없음. Project 밖의 이슈는 우선순위 목록에서 보이지 않음
-- GitHub은 필수 값 없이도 이슈를 만들 수 있어 생성 자체를 막지 못함. 생성 뒤 repo-rule-keeper가 검사함. 원본은 playbook의 재사용 워크플로 2개(PR용 `.github/workflows/repo-rule-keeper.yml`, 이슈·댓글용 `.github/workflows/repo-rule-keeper-issue.yml`)이고, 화면 표시 이름은 PR용 호출 파일 "🛡️ repo-rule-keeper (PR)", 이슈용 호출 파일 "🛡️ repo-rule-keeper (Issue)"임("PR 검사 `repo-rule-keeper`"). 이벤트 종류가 달라 실행이 따로 잡히므로 Actions 목록에서 구분되게 이름을 나눔. 저장소는 호출 파일 견본 [`tools/callers/repo-rule-keeper.yml`](../tools/callers/repo-rule-keeper.yml)(PR용)과 [`tools/callers/repo-rule-keeper-issue.yml`](../tools/callers/repo-rule-keeper-issue.yml)(이슈용)을 `.github/workflows/`에 같은 이름으로 복사해 두며 `@v2` 태그로 고정함. 호출 파일은 이 2개이고 playbook은 로컬 호출 파일 `.github/workflows/repo-rule-keeper-run.yml`(PR용), `.github/workflows/repo-rule-keeper-issue-run.yml`(이슈용)을 씀. 원본을 고치면 `v2` 태그를 옮겨 모든 저장소에 반영함. 태그 이동은 PM이 하고, 이동 전후 커밋을 `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`의 표에 남김
-- 동작: 이슈를 만들거나 고치거나 라벨·담당자를 바꿀 때마다 "이슈 자동 정리" 잡이 담당자가 비었으면 작성자로 채움. 이벤트마다 제목에 맞게 작업 종류 라벨을 교정함(작업 종류 라벨이 아닌 라벨은 그대로 둠). Type이 기대값과 다르면 변경을 시도하고, 실패하면 "Type 불일치(기대 X, 현재 Y)"로 알림. 생성 직후 2분 대기는 이슈를 처음 열 때(opened)만 함. 이어서 "이슈 필수 값 알림" 잡이 비어 있는 값(라벨·Type 실패, Priority)을 마커가 붙은 댓글 1개로 갱신해 알림하고, 모두 채워지면 그 댓글을 "해결됨"으로 바꾸고 접음
+- GitHub은 필수 값 없이도 이슈를 만들 수 있어 생성 자체를 막지 못함. 생성 뒤 repo-rule-keeper가 검사함. 원본은 playbook의 재사용 워크플로 2개(PR용 `.github/workflows/repo-rule-keeper.yml`, 이슈·댓글용 `.github/workflows/repo-rule-keeper-issue.yml`)임. 화면 표시 이름은 PR용 호출 파일 "🛡️ repo-rule-keeper (PR)", 이슈용 호출 파일 "🛡️ repo-rule-keeper (Issue)"임("PR 검사 `repo-rule-keeper`"). 이벤트 종류가 달라 실행이 따로 잡히므로 Actions 목록에서 구분되게 이름을 나눔. 저장소는 호출 파일 견본 [`tools/callers/repo-rule-keeper.yml`](../tools/callers/repo-rule-keeper.yml)(PR용)과 [`tools/callers/repo-rule-keeper-issue.yml`](../tools/callers/repo-rule-keeper-issue.yml)(이슈용)을 `.github/workflows/`에 같은 이름으로 복사해 두며 `@v2` 태그로 고정함. 호출 파일은 이 2개임. playbook은 로컬 호출 파일 `.github/workflows/repo-rule-keeper-run.yml`(PR용), `.github/workflows/repo-rule-keeper-issue-run.yml`(이슈용)을 씀. 원본을 고치면 `v2` 태그를 옮겨 모든 저장소에 반영함. 태그 이동은 PM이 하고, 이동 전후 커밋을 `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`의 표에 남김
+- 동작: 이슈를 만들거나 고치거나 라벨·담당자를 바꿀 때마다 "이슈 자동 정리" 잡이 담당자가 비었으면 작성자로 채움. 이벤트마다 제목에 맞게 작업 종류 라벨을 교정함(작업 종류 라벨이 아닌 라벨은 그대로 둠). Type이 기대값과 다르면 변경을 시도하고 실패하면 "Type 불일치(기대 X, 현재 Y)"로 알림. 생성 직후 2분 대기는 이슈를 처음 열 때(opened)만 함. 이어서 "이슈 필수 값 알림" 잡이 비어 있는 값(라벨·Type 실패, Priority)을 마커가 붙은 댓글 1개로 갱신해 알림하고, 모두 채워지면 그 댓글을 "해결됨"으로 바꾸고 접음
 - Priority 조회에 실패하면 누락으로 보고 "이슈 필수 값 알림" 잡을 실패시킴(조용히 통과하지 않음). 보드 편입·Project는 저장소 권한으로 확인할 수 없어 PM 스프린트 점검에서 확인함
 - 이슈를 대신 만들어 준 경우(예: 회의 결정을 PM이 이슈로 옮김)에도 만든 사람을 먼저 지정하고, 작업자가 정해지면 작업자를 추가함
 - 장애 대응 예외: 운영 장애로 바로 고쳐야 하면 이슈 없이 hotfix PR을 먼저 올리고 머지할 수 있음. 복구 뒤 24시간 안에 이슈(`[Hotfix]`, Type Bug, Priority Urgent, Project SRE & 장애 대응 또는 해당 제품)를 만들어 PR 링크를 적고 닫음. 이 이슈는 장애 주관 이슈의 하위 이슈로 연결함(`process/incident.md` "장애 이슈"). 장애 절차는 `process/incident.md`. 배포 금지 기간의 장애 아닌 필수 기능 변경 hotfix는 장애 주관 이슈를 만들지 않음(`process/release.md` "hotfix")
@@ -187,7 +187,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 - 원본은 playbook의 재사용 워크플로 `.github/workflows/repo-rule-keeper.yml`(PR용)과 `.github/workflows/repo-rule-keeper-issue.yml`(이슈·댓글용). 화면 이름은 호출 파일의 이름과 원본 잡 이름이 합쳐져 보임(PR용 "🛡️ repo-rule-keeper (PR)", 이슈용 "🛡️ repo-rule-keeper (Issue)"). 필수 검사는 커밋 상태 `repo-rule-keeper`이며 화면 이름과 무관함. 저장소는 [`tools/callers/repo-rule-keeper.yml`](../tools/callers/repo-rule-keeper.yml), [`tools/callers/repo-rule-keeper-issue.yml`](../tools/callers/repo-rule-keeper-issue.yml)을 `.github/workflows/`에 같은 이름으로 복사해 `@v2`로 고정함
 - 결과는 커밋 상태로 기록됨. 이름은 PR 대상이 저장소 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`. 예: `dev`가 기본 브랜치인 저장소에서 `main` 대상 릴리스·hotfix PR은 `repo-rule-keeper (main)`. 같은 커밋으로 `main`·`dev` PR을 함께 열어도 결과가 서로 덮어쓰이지 않게 하기 위함
 - 이 워크플로가 제목 검사(title-guard), 자동 라벨(auto-label), 작성자 자동 지정(auto-assign), 대상 브랜치 경고(pr-base-guard)를 모두 맡으므로 저장소에 이 기능의 별도 워크플로를 두지 않음
-- 검사를 잡별로 나눠 PR 검사 목록에서 어느 규칙을 어겼는지 잡 이름으로 바로 보임. PR 검사 목록에는 아래 잡 7줄과 커밋 상태 1줄(`repo-rule-keeper` 또는 `repo-rule-keeper (<대상>)`)이 보임
+- 검사를 잡별로 나눴으므로 PR 검사 목록에서 어느 규칙을 어겼는지 잡 이름으로 바로 보임. PR 검사 목록에는 아래 잡 7줄과 커밋 상태 1줄(`repo-rule-keeper` 또는 `repo-rule-keeper (<대상>)`)이 보임
 - 실행 시점: PR을 만들거나 고칠 때, 리뷰가 달릴 때. 이슈나 PR에 댓글이 달리거나 연결된 이슈를 고칠 때는 이슈용 호출 파일이 연결된 열린 PR을 찾아 PR 검사를 다시 실행함("PR 재검사" 잡). 기본 브랜치가 아닌 곳을 향한 열린 PR은 Development 연결에 잡히지 않으므로 본문의 `Closes #번호`로 찾음
 
 | 잡 화면 이름 | 하는 일 | 자동 수정·검사 |
@@ -219,8 +219,8 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   1. 제안 이슈(Type `Task`, Project 값 Product Management)에 값의 정의 한 줄과 판정 표에 넣을 행을 적음
   2. PM이 승인함
   3. 변경 전 기존 배정을 내보냄(이슈 번호와 Project 값 목록을 저장)
-  4. Notion 두 DB(`엔지니어링 (Ticket) 작업`, `디자인 & FE (Ticket) 작업`)와 GitHub 조직 Project에 같은 이름으로 옵션을 추가함. GitHub 옵션은 웹 화면에서만 추가하고, 기존 옵션은 지우거나 이름을 바꾸지 않음
-  5. 세 곳에 옵션이 생긴 것을 확인한 뒤 이 문서의 판정 표와 정의를 고치는 PR을 머지함
+  4. GitHub 조직 Project 필드에 옵션을 추가하고, Notion Projects DB에 같은 이름의 행을 추가하며, 관계 전환 전인 티켓 DB는 `Project` 선택 속성에도 같은 이름의 옵션을 추가함. GitHub 옵션은 웹 화면에서만 추가하고, 기존 옵션과 행은 지우거나 이름을 바꾸지 않음
+  5. 세 곳(GitHub Project 필드, Projects DB, 관계 전환 전인 티켓 DB의 `Project` 선택 속성)에 옵션이 생긴 것을 확인한 뒤 이 문서의 판정 표와 정의를 고치는 PR을 머지함
   6. 기존 티켓을 판정 표로 다시 분류함
 - 중간에 멈추면 어디까지 했는지 제안 이슈 댓글에 기록함
 - 이유: API로 옵션 목록을 덮어쓰면 기존 값이 지워질 수 있음(2026-11 실제로 발생). 그래서 3단계에서 배정을 내보내 둠
@@ -234,14 +234,14 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 ### 필수 값과 누락 점검
 
 - 이슈 작성자 필수 값은 Assignee, 작업 종류 라벨, Type, Priority, 보드 편입, Project("이슈" 절)
-- Notion 티켓 필수 값: `process/dev-cycle.md` "Notion 티켓 형식"의 속성 표. 개발 티켓의 Project·우선순위는 GitHub 값 복사
+- Notion 티켓 필수 값: `process/dev-cycle.md` "Notion 티켓 형식"의 속성 표. 개발 티켓의 Project는 GitHub 값과 같은 이름의 행 연결, 우선순위는 GitHub 값 복사
 - Notion Epic의 우선순위는 `1 - 높음`, `2 - 중간`, `3 - 낮음` 3단계이며, 이슈 Priority 4단계와 따로 운영함. 서로 값을 맞추지 않음
 - 누락 점검: 스프린트 시작 때 PM이 확인함
   - 핵심: 저장소별 `is:issue is:open no:project` 검색. 보드 밖 이슈는 보드 안 빈 값 뷰에 보이지 않고, 자동 편입 규칙은 1개 저장소만 대상이므로 이 검색이 필요함
   - 보드 안: Project가 빈 항목 뷰. Priority는 조직 이슈 필드라 보드 밖 이슈도 저장소 이슈 검색으로 빈 값을 찾음
   - Notion 두 DB: 개발 티켓 중 GitHub 링크가 없는 것, 개발이 아닌 티켓 중 Project가 빈 것
   - 반대 방향: 이번 스프린트에 열린 GitHub 이슈 중 Notion 티켓에 링크되지 않은 것(이슈만 만들고 티켓을 빠뜨린 경우)
-  - 대조: 이번 스프린트 Notion Ticket의 Project·우선순위와 연결 이슈의 GitHub 값을 대조하고, 다르면 원천 쪽 값으로 고침(개발 작업은 GitHub, 그 밖은 Notion)
+  - 대조: 이번 스프린트 Notion Ticket의 Project(연결한 행의 이름)·우선순위와 연결 이슈의 GitHub 값을 대조하고, 다르면 원천 쪽 값으로 고침(개발 작업은 GitHub, 그 밖은 Notion)
   - repo-rule-keeper의 누락 알림 댓글이 달린 이슈
 - 빈 값 필터는 저장 뷰로 만들어 둠
 - 이유: Project 값이 비면 프로젝트 필터 화면에서 빠져 누락을 알아채기 어려움

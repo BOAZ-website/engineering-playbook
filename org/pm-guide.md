@@ -1,5 +1,5 @@
 > 담당 역할: PM
-> 최종 검토일: 2026-12-02
+> 최종 검토일: 2026-12-09
 > 적용 범위: 서비스운영팀 PM(서비스운영팀장)
 > 상태: 확정
 
@@ -41,7 +41,7 @@
 | 여러 Product에 영향을 주는 변경 | |
 | 시크릿 교체 | |
 | 외부·유료 서비스 도입(비용 발생, 개인정보가 외부로 나가는 서비스·외부 API·AI 도구) | 결정 기록(`decisions/`) 필수. 계정은 개인이 아니라 팀 공용 계정으로 만들고 소유자 2명 이상(`org/access.md`). 기수 교체 때 인계 대상(`org/handover.md` "접근 권한 이전과 회수") |
-| 새 Project 값 추가·보관 승인 | 절차는 `conventions/issue-pr.md` "새 Project 값 추가"([링크](../conventions/issue-pr.md)) |
+| 새 Project 값 추가·보관 승인 | 절차는 `conventions/issue-pr.md` "새 Project 값 추가"([링크](../conventions/issue-pr.md)). 승인하면 GitHub 옵션과 Notion Projects DB 행을 함께 추가·종료 표시함 |
 
 - 판단 질문: "되돌리는 데 드는 비용이 큰가?" 크면 PM이 결정하고, 작으면(UI 문구, 라이브러리 버전 등) Product Engineer가 빠르게 결정 (참고: 되돌릴 수 있는 결정과 없는 결정의 구분)
 - PM 결정은 결정 기록(`decisions/`)에 남김
@@ -58,7 +58,7 @@
 
 - 기준 상세와 GitHub 값 대응은 `conventions/issue-pr.md` "분류 기준"
 - 2절 우선순위와 같은 기준. 심각도 높음 장애는 모집·운영이 계속되더라도 긴급
-- 개발 작업의 Project·우선순위는 GitHub 보드에서 봄(Notion 개발 티켓에는 GitHub 값을 복사해 두고, 스프린트 시작 때 PM이 대조함. `conventions/issue-pr.md` "분류 방식")
+- 개발 작업의 Project·우선순위는 GitHub 보드에서 봄(Notion 개발 티켓에는 Project는 같은 이름의 Projects DB 행을 연결하고 우선순위는 GitHub 값을 복사해 두며, 스프린트 시작 때 PM이 대조함. `conventions/issue-pr.md` "분류 방식")
 
 ## 5. 기술 결정 범위
 

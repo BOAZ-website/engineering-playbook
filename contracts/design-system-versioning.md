@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-05
+> 최종 검토일: 2026-12-10
 > 적용 범위: design-system, frontend, frontend_admin
 > 상태: 확정
 
@@ -49,7 +49,7 @@
 | 4 | 리뷰어 승인과 검사 통과 후 merge commit으로 머지 | Product Engineer(PR 작성자) |
 | 5 | 릴리스 태그 생성 | PM 승인 아래 릴리스를 맡은 Product Engineer(디자인 시스템 저장소 문서에는 디자인 시스템 리드로 적혀 있어 저장소 쪽을 맞추는 일은 후속) |
 
-- 태그를 push하면 Release Check가 실행됨. 실패해도 `v*` 태그는 삭제·이동할 수 없으므로 고친 뒤 patch 버전을 올려 새 태그를 만듦
+- 태그를 push하면 Release Check가 실행됨. 실패해도 `v*` 태그는 삭제·이동할 수 없으므로 고친 뒤 수 자리 버전을 올려 새 태그를 만듦
 - 순서 2와 3은 `v0.1.1` 릴리스의 선례(버전 지정 PR, 릴리스 PR)를 따름
 - 빌드 결과(`dist/`)는 커밋에 포함되어 있어 태그만으로 설치 가능
 - 릴리스 PR 제목: 9종 Type 기준에 따라 `[Release] 내용`(작업 종류 라벨 `🚀 RELEASE`). 통일 전 선례 `[Chore] v0.1.1 릴리스`는 따르지 않음

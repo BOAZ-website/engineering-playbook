@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-02
+> 최종 검토일: 2026-12-10
 > 적용 범위: product-infra 저장소
 > 상태: 확정
 
@@ -49,7 +49,7 @@
 |---|---|
 | 사전 준비, 명령, 폴더 구조 | product-infra 저장소 `README.md` |
 | 문서 지도, 역할별 읽기 순서 | `docs/README.md` |
-| Terraform 이전 WBS(정본) | `docs/wbs/`. 개발 기획 문서는 저장소가 정본이라는 결정 0014에 따르며, 팀 Notion의 WBS·명세서는 PM이 필요할 때 저장소 내용을 옮겨 갱신하는 사본이며, 내용이 다르면 저장소가 맞음 |
+| Terraform 이전 WBS(정본) | `docs/wbs/`. 개발 기획 문서는 저장소가 정본이라는 결정 0014에 따르며, 팀 Notion의 WBS·명세서 사본은 `[보관]` 처리하고 갱신하지 않음(결정 0021) |
 | 그룹 import 공통 절차 | `docs/guides/import-procedure.md` |
 | 시즌 전환 런북 | `docs/guides/season-runbook.md` |
 | 운영 절차(hotfix, drift 점검, state 잠금·복구) | `docs/guides/operations.md` |
@@ -114,7 +114,7 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `c
 
 - CI 장애 시 우회하지 않고 기존 PR의 `pull_request` 실행을 전체 재실행(Re-run all jobs)하거나 CI 복구 뒤 PR 이벤트를 다시 일으킴. `workflow_dispatch`로는 필수 검사가 복구되지 않음. 복구 완료 기준은 대상 PR의 필수 검사 통과
 - 급한 복구는 콘솔·런북으로 먼저 조치하고 사후 PR. 기한과 CI 장애 때의 예외(동결 기간 포함, CI 복구 뒤 24시간, 사후 PR 머지 전 이슈 닫지 않음)는 product-infra `docs/guides/operations.md` 2절 CI 장애 행이 기준
-- 동결 기간 hotfix, drift 점검, state 잠금 해제·복구 상세는 product-infra `docs/guides/operations.md`가 기준. drift 점검 주기는 같은 문서 4절
+- 동결 기간 hotfix, drift 점검, state 잠금 해제·복구 상세는 product-infra `docs/guides/operations.md`가 기준. drift 점검 주기는 `docs/guides/operations.md` 4절
 
 ### 문서 반영 시점
 
@@ -128,7 +128,7 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `c
 | 항목 | 내용 |
 |---|---|
 | 시점 | 서류 모집 시작 전 season-up, 서류 모집 마감 직후 season-down |
-| 담당 | 인프라를 맡은 Product Engineer가 실행하고 PM이 감시와 원상 복구 판단. Terraform 전환 이전 후에는 apply 권한자(PM 포함)가 실행하고 실행과 확인은 다른 사람이 함 |
+| 담당 | 인프라를 맡은 Product Engineer가 실행하고 PM이 감시와 원상 복구 판단. Terraform으로 이전한 뒤에는 apply 권한자(PM 포함)가 실행하고 실행과 확인은 다른 사람이 함 |
 | 승인 수준 | PM이 일정과 다운타임 승인 |
 | Terraform 이전 조건 | 비시즌 리허설 2회 성공. 그 전까지는 스크립트가 기준이며 실행 전에 스크립트 버전을 확인함 |
 | 릴리스와의 관계 | 전환 작업이 릴리스보다 우선. 상세는 `process/release.md` |
