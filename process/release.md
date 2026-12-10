@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-02
+> 최종 검토일: 2026-12-10
 > 적용 범위: backend, frontend, frontend_admin, product-infra
 > 상태: 확정
 

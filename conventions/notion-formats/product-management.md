@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-09
+> 최종 검토일: 2026-12-10
 > 적용 범위: 팀 Notion의 EPIC 로드맵, Sprint 관리, 기획 문서, 회의록 DB(Product Management DB는 이전 기록)
 > 상태: 확정
 
