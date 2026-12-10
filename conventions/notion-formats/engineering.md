@@ -276,7 +276,7 @@ DB의 새 페이지 템플릿 이름은 `Sprint 회고`. 속성은 `유형` = Sp
 > 이 문서의 원천(저장소 경로, backend-docs, 비밀번호 관리자 등). 이 문서가 사본이면 사본이라고 적음
 ```
 
-- 옛 유형 Infra, Data는 이제 `분야` 값이며, 유형은 내용이 설명이면 설계, 절차이면 절차나 가이드로 고름
+- 옛 유형 Infra는 `분야` Infra로, Data는 `분야` BE로 옮기고(`README.md` "옛 유형 매핑"), 유형은 내용이 설명이면 설계, 절차이면 절차나 가이드로 고름
 - 비공개 Notion 문서에는 자원 ID, IP, AWS 콘솔 링크를 적을 수 있음. 시크릿 값과 개인정보는 적지 않으며, 게스트 공유가 없는 페이지에만 적음(`decisions/0010-notion-record-locations.md` 23번, `conventions/doc-writing.md`)
 - 다른 문서에 있는 내용은 다시 쓰지 않고 이름으로 가리킴(`process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서"의 공통 원칙)
 
