@@ -219,8 +219,8 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   1. 제안 이슈(Type `Task`, Project 값 Product Management)에 값의 정의 한 줄과 판정 표에 넣을 행을 적음
   2. PM이 승인함
   3. 변경 전 기존 배정을 내보냄(이슈 번호와 Project 값 목록을 저장)
-  4. GitHub 조직 Project 필드에 옵션을 추가하고, Notion Projects DB에 같은 이름의 행을 추가함. GitHub 옵션은 웹 화면에서만 추가하고, 기존 옵션과 행은 지우거나 이름을 바꾸지 않음
-  5. 세 곳에 옵션이 생긴 것을 확인한 뒤 이 문서의 판정 표와 정의를 고치는 PR을 머지함
+  4. GitHub 조직 Project 필드에 옵션을 추가하고, Notion Projects DB에 같은 이름의 행을 추가하며, 관계 전환 전인 티켓 DB는 `Project` 선택 속성에도 같은 이름의 옵션을 추가함. GitHub 옵션은 웹 화면에서만 추가하고, 기존 옵션과 행은 지우거나 이름을 바꾸지 않음
+  5. 세 곳(GitHub Project 필드, Projects DB, 관계 전환 전인 티켓 DB의 `Project` 선택 속성)에 옵션이 생긴 것을 확인한 뒤 이 문서의 판정 표와 정의를 고치는 PR을 머지함
   6. 기존 티켓을 판정 표로 다시 분류함
 - 중간에 멈추면 어디까지 했는지 제안 이슈 댓글에 기록함
 - 이유: API로 옵션 목록을 덮어쓰면 기존 값이 지워질 수 있음(2026-11 실제로 발생). 그래서 3단계에서 배정을 내보내 둠
