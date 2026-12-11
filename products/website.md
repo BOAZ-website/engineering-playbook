@@ -17,8 +17,10 @@
 | 사용자 | 지원자, 예비 지원자, 활동 중인 BOAZ 회원, 외부 방문자 |
 | 의존하는 Product | 백엔드 서버(데이터·로그인), 인프라(정적 호스팅·CDN), 디자인 시스템(적용 예정) |
 | 제공하는 API·산출물 | 공개 홈페이지(정적 번들) |
-| 사용하는 API·산출물 | 백엔드 `/api/v1/...` 공개 API, OpenAPI 스펙(타입 생성), 디자인 시스템 토큰·컴포넌트(예정. ADOPT 미착수이며 2026-12-01 기준 `package.json`에 의존성 없음) |
+| 사용하는 API·산출물 | 백엔드 `/api/v1/...` 공개 API, OpenAPI 스펙(타입 생성), 디자인 시스템 토큰·컴포넌트(예정) |
 | 관련 계약 문서 | `contracts/api.md`, `contracts/auth.md`, `contracts/release-order.md`, `contracts/design-system-versioning.md` |
+
+- 디자인 시스템 적용은 ADOPT 미착수이며, 2026-12-01 기준 `package.json`에 의존성이 없음
 
 ## Product 소개
 
@@ -54,7 +56,10 @@
 | 실행·빌드·린트 명령, 폴더 구조 | frontend 저장소 `README.md` |
 | 문서 작성 규칙 | frontend 저장소 `AGENTS.md` |
 | 커밋·브랜치·PR 규칙 | `conventions/git.md` |
-| 코드 스타일 | 팀 Notion 컨벤션 DB의 FE 문서(현재 유효한 규칙이며 저장소로 옮기기 전까지 정본. 시즌이 끝난 뒤 frontend 저장소로 옮김. 위치는 `conventions/repos.md`) |
+| 코드 스타일 | 팀 Notion 컨벤션 DB의 FE 문서 |
+
+- 코드 스타일 문서는 현재 유효한 규칙이며, 저장소로 옮기기 전까지 정본임
+- 시즌이 끝난 뒤 frontend 저장소로 옮김. 위치는 `conventions/repos.md`
 
 ## 접근성 최소 기준
 
@@ -64,7 +69,7 @@
 - 오류는 글자로 알리고 `aria-invalid`로 표시하며, 빨강 단독으로 나타내지 않음
 - `prefers-reduced-motion`을 존중함
 
-구체적인 값과 예외의 정본은 design-system 저장소(`home/patterns/accessibility.md`, `dev` 기준. `main`은 `v0.2.0` 릴리스 뒤). 앱의 미달 현황은 ADOPT 이슈가 정본
+구체적인 값과 예외의 정본은 design-system 저장소의 `home/patterns/accessibility.md`임. `dev` 기준이며 `main`에는 `v0.2.0` 릴리스 뒤 반영됨. 앱의 미달 현황은 ADOPT 이슈가 정본
 
 ## 첫 실행에 필요한 것
 
@@ -88,7 +93,8 @@
 | 스타일 | Vanilla Extract. `pnpm lint:css`로 Stylelint 검사 |
 | React Compiler | Babel 플러그인으로 활성화 |
 
-- 하위 레이어가 상위 레이어를 import하지 않음 (2026-11-25 기준 `eslint.config.js`에 레이어 간 import를 막는 규칙 없음. ESLint로 강제되지 않음)
+- 하위 레이어가 상위 레이어를 import하지 않음
+  - 2026-11-25 기준 `eslint.config.js`에 레이어 간 import를 막는 규칙이 없어 ESLint로 강제되지 않음
 
 ## API 타입 생성
 
@@ -132,26 +138,49 @@
 
 | 항목 | 내용 |
 |---|---|
-| 배포 경로 | `main` push → 워크플로 `deploy-www.yml`: 빌드 → S3 동기화 → `index.html`을 no-cache로 마지막에 교체 → CloudFront 캐시 무효화. 해시가 붙은 이전 파일은 지우지 않고 나머지만 삭제 반영함. 실행 중인 배포는 취소하지 않음 |
+| 배포 경로 | `main` push → 워크플로 `deploy-www.yml`: 빌드 → S3 동기화 → `index.html`을 no-cache로 마지막에 교체 → CloudFront 캐시 무효화 |
 | 빌드 환경 변수 | `VITE_API_BASE_URL`, `VITE_APP_URL`(GitHub 저장소 변수) |
 | 승인 | 배포 job이 `production` 환경을 사용. 2026-11-25 기준 환경 승인자는 서비스운영팀(`2nd-PMO` 팀)으로 설정됨. 본인 승인 금지, 관리자 우회 금지, 배포 브랜치는 `main`만 허용 |
-| 확인 방법 | 배포 후 고정 체크리스트: 메인 페이지와 모집 페이지 열림, 브라우저 콘솔 오류 없음, `index.html` no-cache, 참조 JS·CSS가 200과 올바른 MIME 유형, 없는 정적 파일 요청이 404(`process/release.md`) |
-| 되돌리는 방법 | 되돌리기(revert) PR을 `main`에 머지해 재배포하는 것이 정식 절차. 워크플로에 롤백 전용 절차는 없으며, 배포가 `main` push마다 빌드해 S3를 덮어쓰고 캐시를 무효화함. 되돌리기 전용 워크플로(Rollback WWW)는 `dev`에만 있고 운영에는 반영되지 않음 |
+| 확인 방법 | 배포 후 고정 체크리스트(`process/release.md`)로 확인 |
+| 되돌리는 방법 | 되돌리기(revert) PR을 `main`에 머지해 재배포하는 것이 정식 절차. 워크플로에 롤백 전용 절차는 없음 |
 | 되돌리기 승인 | 평소대로 운영 배포 승인 규칙(`process/release.md`) 적용. 긴급해도 승인 생략 불가. 관리자 우회 금지 설정이고 승인 팀 인원이 3명이라 빠르게 승인 가능 |
+
+- 배포 경로
+  - 해시가 붙은 이전 파일은 지우지 않고 나머지만 삭제 반영함
+  - 실행 중인 배포는 취소하지 않음
+- 확인 방법
+  - 메인 페이지와 모집 페이지가 열림
+  - 브라우저 콘솔 오류가 없음
+  - `index.html`이 no-cache임
+  - 참조 JS·CSS가 200과 올바른 MIME 유형으로 응답함
+  - 없는 정적 파일 요청이 404임
+- 되돌리는 방법
+  - 배포가 `main` push마다 빌드해 S3를 덮어쓰고 캐시를 무효화함
+  - 되돌리기 전용 워크플로(Rollback WWW)는 `dev`에만 있고 운영에는 반영되지 않음
 
 - 백엔드 변경과 함께 배포할 때 순서: `contracts/release-order.md`
 
 ### 새 배포 방식(운영 반영 뒤 적용)
 
-위 표는 지금 운영(`main`)의 예전 방식임. 새 방식(BOAZ-website/frontend#212: S3 잠금, 배포 기록, 공개 파일 체크섬 이력, 빌드 없는 되돌리기)은 `dev` → `main` 릴리스(BOAZ-website/frontend#225)로 운영에 반영되며, 그 뒤 위 표의 "배포 경로", "되돌리는 방법"을 대신함. 버킷 상태, 평소 절차, 실패 단계별 조치, 잠금 수동 삭제의 정본은 frontend [`.github/www-deploy-runbook.md`](https://github.com/BOAZ-website/frontend/blob/dev/.github/www-deploy-runbook.md)이며 이 절은 사람이 판단할 기준만 둠
+위 표는 지금 운영(`main`)의 예전 방식임. 새 방식은 BOAZ-website/frontend#212에서 만든 것으로, S3 잠금, 배포 기록, 공개 파일 체크섬 이력, 빌드 없는 되돌리기를 포함함
+
+- 새 방식은 `dev` → `main` 릴리스(BOAZ-website/frontend#225)로 운영에 반영됨. 그 뒤 위 표의 "배포 경로", "되돌리는 방법"을 대신함
+- 버킷 상태, 평소 절차, 실패 단계별 조치, 잠금 수동 삭제의 정본은 frontend [`.github/www-deploy-runbook.md`](https://github.com/BOAZ-website/frontend/blob/dev/.github/www-deploy-runbook.md)임
+- 이 절은 사람이 판단할 기준만 둠
 
 | 항목 | 기준 |
 |---|---|
-| 첫 운영 배포 | `dev` 전체 릴리스로 2026-12-26~27에 함(결정 2026-12-10). #212만 먼저 내는 경로는 릴리스 규칙에 없고, 함께 나가는 화면 변경은 BOAZ-website/frontend#254뿐임. 배포 금지 기간이 끝난 뒤 서류·최종 발표일을 피한 날짜임 |
-| 첫 운영 배포를 되돌릴 때 | 되돌리기 워크플로를 쓸 수 없어 revert PR로 되돌림. 화면 변경만 되돌리고 배포 방식 파일(`deploy-www.yml`, `rollback-www.yml`, `scripts/www-*.sh`)은 남기는 것이 기본. 릴리스를 통째로 revert하면 예전 워크플로의 `sync --delete`가 배포 기록(`_deploys/`)을 지움. 세부는 frontend 런북 |
-| 되돌릴지 판단 | 배포 후 점검에서 참조 파일 오류가 계속되면 되돌리고, 캐시 헤더만 틀리면 고쳐서 다시 배포함. 화면이 계속 깨지면 `process/incident.md` 기준으로 장애 판단 |
+| 첫 운영 배포 | `dev` 전체 릴리스로 2026-12-26~27에 함(결정 2026-12-10) |
+| 첫 운영 배포를 되돌릴 때 | 되돌리기 워크플로를 쓸 수 없어 revert PR로 되돌림. 화면 변경만 되돌리고 배포 방식 파일(`deploy-www.yml`, `rollback-www.yml`, `scripts/www-*.sh`)은 남기는 것이 기본 |
+| 되돌릴지 판단 | 배포 후 점검 결과에 따라 판단함. 참조 파일 오류가 계속되면 되돌리고, 캐시 헤더만 틀리면 고쳐서 다시 배포함. 화면이 계속 깨지면 `process/incident.md` 기준으로 장애 판단 |
 | 되돌리기 승인 | 위 표 "되돌리기 승인"과 같음. 승인자가 응답하지 않으면 `process/release.md` "운영 배포 승인"의 무응답 규칙을 따르며 따로 대리자를 두지 않음 |
 | 변수 두 개 | `BOOTSTRAP_PUBLIC_SUMS`(첫 운영 배포 기준선), `ALLOW_PUBLIC_OVERWRITE`(공개 파일 내용 변경)는 `production` 환경 변수로 두고 저장소 관리자가 설정·삭제함. 쓰고 나면 바로 지우고 지웠는지 확인함 |
+
+- 첫 운영 배포
+  - #212만 먼저 내는 경로는 릴리스 규칙에 없음
+  - 함께 나가는 화면 변경은 BOAZ-website/frontend#254뿐임
+  - 배포일(2026-12-26~27)은 배포 금지 기간이 끝난 뒤 서류·최종 발표일을 피해 잡은 날짜임
+- 첫 운영 배포를 되돌릴 때: 릴리스를 통째로 revert하면 예전 워크플로의 `sync --delete`가 배포 기록(`_deploys/`)을 지움. 세부는 frontend 런북
 
 - 운영 버킷 이름과 CloudFront 배포 ID는 공개 저장소에 적지 않음(`conventions/doc-writing.md`). 비공개 위치는 `conventions/record-locations.md`
 

@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-10
+> 최종 검토일: 2026-12-11
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -9,7 +9,12 @@
 
 ## 0. 읽는 법과 저장소별 기본값
 
-각 절은 상황, 명령, 확인, 막힐 때 순서로 구성됨. 명령은 bash(macOS·Linux 터미널, Git Bash)에서 씀. `\`로 줄을 잇는 여러 줄 명령은 bash·Git Bash 전용이며 PowerShell에서는 동작하지 않음. Windows는 Git Bash(Git for Windows에 포함)를 씀. 한 줄 명령의 PowerShell 대응은 [conventions/git.md](../conventions/git.md) "브랜치 흐름"을 참고함
+각 절은 상황, 명령, 확인, 막힐 때 순서로 구성됨
+
+- 명령은 bash(macOS·Linux 터미널, Git Bash)에서 씀
+- `\`로 줄을 잇는 여러 줄 명령은 bash·Git Bash 전용이며 PowerShell에서는 동작하지 않음
+- Windows는 Git Bash(Git for Windows에 포함)를 씀
+- 한 줄 명령의 PowerShell 대응은 [conventions/git.md](../conventions/git.md) "브랜치 흐름"을 참고함
 
 예시의 `dev`는 저장소 기본 브랜치로 바꿔 읽음. 기본 브랜치가 `main`인 저장소는 `dev`를 `main`으로 바꿈
 
@@ -25,7 +30,8 @@
 | frontend_recruiting_admin | `main` | 규약 없음 | 훅 없음 |
 
 - 훅 설치는 클론한 뒤 한 번만 함. 설치하지 않으면 커밋 메시지 검사가 동작하지 않고 PR 단계에서야 실수를 알게 됨
-- frontend는 `pre-commit` 훅이 `pnpm format`을 실행하고 결과를 자동으로 스테이징함. 내가 고치지 않은 파일의 포맷 변경이 커밋에 섞일 수 있으므로 커밋 뒤 `git show --stat`으로 파일 목록을 확인함
+- frontend는 `pre-commit` 훅이 `pnpm format`을 실행하고 결과를 자동으로 스테이징함
+  - 작업자가 고치지 않은 파일의 포맷 변경이 커밋에 섞일 수 있으므로 커밋 뒤 `git show --stat`으로 파일 목록을 확인함
 - 허용 type 목록과 저장소별 PR 확인 항목의 원문은 [conventions/repos.md](../conventions/repos.md) "브랜치·커밋·PR 확인"
 - 처음 작업하기 전에 engineering-playbook을 최신으로 받음. 원문은 각 저장소 `AGENTS.md`의 "필수: engineering-playbook 먼저 받기"
 
@@ -50,7 +56,9 @@ tools/new-issue.sh -R backend -t "[Feat] 출결 조회 API" -P High \
 
 막힐 때
 - 보드에 넣을 권한이 없으면 PM에게 알림
-- 작업이 PR 여러 개로 나뉠 것 같으면 `-p 상위번호`로 하위 이슈를 만들고, PR을 하위 이슈마다 올릴지 하나로 묶을지는 [conventions/issue-pr.md](../conventions/issue-pr.md) "PR 단위 판단" 표로 정함. 처음부터 작은 작업이면 하위 이슈 없이 체크리스트로 적음
+- 작업이 PR 여러 개로 나뉠 것 같으면 `-p 상위번호`로 하위 이슈를 만듦
+  - PR을 하위 이슈마다 올릴지 하나로 묶을지는 [conventions/issue-pr.md](../conventions/issue-pr.md) "PR 단위 판단" 표로 정함
+  - 처음부터 작은 작업이면 하위 이슈 없이 체크리스트로 적음
 
 원문은 [conventions/issue-pr.md](../conventions/issue-pr.md) "이슈", "분류 방식", "분류 기준"
 
@@ -149,7 +157,7 @@ dev에서 들어온 내용
 
 3. 두 내용을 읽고 남길 최종 내용으로 고침. 한쪽만 고르거나 둘을 합침. `<<<<<<<`, `=======`, `>>>>>>>` 줄은 모두 지움
 4. 표식이 남지 않았는지 확인함: `git grep -n -E '^(<<<<<<<|=======|>>>>>>>)'`
-5. 빌드와 테스트를 다시 실행함(저장소 README의 명령, PR 전 필수 명령은 0절 링크의 저장소별 확인 항목)
+5. 빌드와 테스트를 다시 실행함. 명령은 저장소 README에 있음. PR 전 필수 명령은 "읽는 법과 저장소별 기본값" 절 링크의 저장소별 확인 항목에 있음
 6. 충돌 파일을 담고 머지를 마무리한 뒤 push함
 
 ```bash
@@ -177,7 +185,10 @@ git push
 3. 제목을 `[Type] 내용`으로 씀. 예: `[Feat] 로그인 API 구현`
 4. 템플릿 칸을 채움(아래 표)
 5. 오른쪽 사이드바에서 Assignees(나)와 Reviewers(내가 아닌 사람)를 지정함
-6. 리뷰어를 지정한 바로 뒤에 그 리뷰어에게 팀 소통 채널(카카오톡)로 리뷰를 요청함. 검사 결과를 기다리지 않음. 메시지에 PR 링크와 한 줄 요약을 적고, 급하면 기한을 적음(hotfix는 당일). GitHub 알림만으로 끝내지 않음
+6. 리뷰어를 지정한 바로 뒤에 그 리뷰어에게 팀 소통 채널(카카오톡)로 리뷰를 요청함
+   - 검사 결과를 기다리지 않음
+   - 메시지에 PR 링크와 한 줄 요약을 적고, 급하면 기한을 적음(hotfix는 당일)
+   - GitHub 알림만으로 끝내지 않음
 7. PR 화면 검사 목록에서 `repo-rule-keeper` 상태가 성공인지 확인함. 실패를 고치는 동안에도 리뷰는 진행될 수 있음
 
 템플릿 칸별 쓰는 법
@@ -187,11 +198,9 @@ git push
 | 개요 | `Closes #번호`를 1개만. 같은 저장소 이슈 | `* Issue Number: Closes #12` |
 | 주요 변경 사항 | 무엇이 바뀌었는지 한두 줄씩 | `- 로그인 API 추가` |
 | 상세 내용 | 문제, 해결 방식, 확인 방법. 테스트가 없는 저장소는 수동 확인 절차와 결과 | `- 확인: 로컬에서 로그인 후 토큰 발급 확인` |
-| 확인 | 항목을 모두 체크함(아래) | |
+| 확인 | 항목을 모두 체크함. 해당 없는 항목은 확인했으면 체크하고, 끝내지 못한 일은 하위 이슈로 나눈 뒤 체크함. 사유는 적지 않음(`conventions/issue-pr.md` "체크리스트 완료와 머지·종료") | |
 | 저장소별 확인 | 저장소 고유 항목을 체크 | backend: 엔티티 변경 시 마이그레이션 파일 |
 | 참고 | 리뷰어가 알아야 할 것. 없으면 칸을 삭제 | `앞 PR #11 위에 쌓음`, `함께 넣은 수정: README 오탈자` |
-
-체크리스트는 모두 체크함. 해당 없는 항목은 확인했으면 체크하고, 끝내지 못한 일은 하위 이슈로 나눈 뒤 체크함. 사유는 적지 않음([conventions/issue-pr.md](../conventions/issue-pr.md) "체크리스트 완료와 머지·종료")
 
 초안 PR
 - 작업 중에 방향을 확인하고 싶으면 PR을 만들 때 Create draft pull request를 선택함. 초안은 머지할 수 없고 리뷰 의무가 없음
@@ -203,7 +212,9 @@ git push
 
 막힐 때
 - 검사 실패: 6절
-- PR을 올렸는데 이슈가 없었음: 이슈를 먼저 만들고 PR 본문의 `Closes`를 고침. 이슈 없는 작은 문서 수정(오탈자·링크·표기)은 따로 이슈·PR을 만들지 않고 관련 작업의 마지막 PR에 넣음. 본문 참고 칸에 `함께 넣은 수정: <내용>`을 적음
+- PR을 올렸는데 이슈가 없었음: 이슈를 먼저 만들고 PR 본문의 `Closes`를 고침
+  - 이슈 없는 작은 문서 수정(오탈자·링크·표기)은 따로 이슈·PR을 만들지 않고 관련 작업의 마지막 PR에 넣음
+  - 본문 참고 칸에 `함께 넣은 수정: <내용>`을 적음
 
 원문은 [conventions/issue-pr.md](../conventions/issue-pr.md) "PR", "템플릿"
 
@@ -216,7 +227,9 @@ git push
 3. 고치면 자동으로 재검사됨. 안 되면 Actions의 실행에서 Re-run all jobs
 
 확인
-- `repo-rule-keeper` 커밋 상태가 성공임. 연결 이슈 항목을 체크해 성공이 돼도 이전 실행의 "체크리스트" 잡은 빨간 X로 남을 수 있음. 머지는 잡 표시가 아니라 상태로 판정함(같은 문서 6절)
+- `repo-rule-keeper` 커밋 상태가 성공임
+  - 연결 이슈 항목을 체크해 성공이 돼도 이전 실행의 "체크리스트" 잡은 빨간 X로 남을 수 있음
+  - 머지는 잡 표시가 아니라 상태로 판정함(같은 문서 6절)
 
 막힐 때
 - 저장소 CI(빌드·lint·테스트) 실패는 Actions 로그를 열어 첫 오류 줄을 확인하고 로컬에서 같은 명령으로 재현함
@@ -226,7 +239,9 @@ git push
 
 상황: 리뷰어를 지정했고 응답을 기다리거나 응답을 받음
 
-- 리뷰어의 첫 응답은 평일 기준 2일 이내(hotfix는 당일). 기한을 넘기면 PM에게 알려 리뷰어를 다시 지정함. 이때 카카오톡 리뷰 요청을 보냈는지 확인함. 셀프 머지는 하지 않음
+- 리뷰어의 첫 응답은 평일 기준 2일 이내(hotfix는 당일)
+  - 기한을 넘기면 PM에게 알려 리뷰어를 다시 지정함. 이때 카카오톡 리뷰 요청을 보냈는지 확인함
+  - 셀프 머지는 하지 않음
 - Re-request review를 할 때도 카카오톡으로 다시 알림
 - 코멘트의 `[필수]`는 머지 전에 반영하고 `[제안]`은 작성자가 판단함. 머리말이 없으면 `[제안]`임
 
@@ -236,7 +251,10 @@ Request changes를 받았을 때
 2. 반영한 커밋을 push함. 아직 승인 전이므로 나눠서 올려도 됨
 3. 해결한 대화는 Resolve conversation을 눌러 해결 처리함
 4. 사이드바 Reviewers 옆의 Re-request review(원형 화살표)를 눌러 재검토를 요청함
-5. 재요청 뒤 평일 2일 안에 응답이 없으면(장애 hotfix는 즉시) PM에게 알림. PM이 대체 리뷰어를 정하고, 대체 리뷰어가 `[필수]` 반영을 확인해 승인하면 PM 또는 `master` 팀원이 기존 Request changes를 해제(dismiss)함. 원문은 [conventions/code-review.md](../conventions/code-review.md) "Request changes 해제"
+5. 재요청 뒤 평일 2일 안에 응답이 없으면(장애 hotfix는 즉시) PM에게 알림
+   - PM이 대체 리뷰어를 정함
+   - 대체 리뷰어가 `[필수]` 반영을 확인해 승인하면 PM 또는 `master` 팀원이 기존 Request changes를 해제(dismiss)함
+   - 원문은 [conventions/code-review.md](../conventions/code-review.md) "Request changes 해제"
 
 CodeRabbit(자동 AI 리뷰) 코멘트
 - 사람 승인 수에 들어가지 않으며, 사람 승인 1명이 따로 필요함
@@ -281,7 +299,11 @@ git switch dev \
 ```
 
 4. `Closes`로 연결한 이슈가 자동으로 닫혔는지 이슈 화면에서 확인함. 닫히지 않았으면 이슈 본문 체크리스트와 `Closes` 줄을 확인함
-5. 팀 Notion Ticket의 상태를 바꿈. 엔지니어링 Ticket은 운영 배포가 남았으면 `개발 완료`, 배포가 필요 없으면 `작업 완료`. 디자인 & FE Ticket은 `완료`이며 운영 배포까지 끝나면 `배포 완료`. 이슈가 닫히고 남은 하위 이슈가 없는지 확인한 뒤 바꿈. 원문은 [process/dev-cycle.md](dev-cycle.md)의 "티켓 생성과 배정" 절 "생성부터 종료까지 흐름"
+5. 팀 Notion Ticket의 상태를 바꿈
+   - 엔지니어링 Ticket: 운영 배포가 남았으면 `개발 완료`, 배포가 필요 없으면 `작업 완료`
+   - 디자인 & FE Ticket: `완료`이며 운영 배포까지 끝나면 `배포 완료`
+   - 이슈가 닫히고 남은 하위 이슈가 없는지 확인한 뒤 바꿈
+   - 원문은 [process/dev-cycle.md](dev-cycle.md)의 "티켓 생성과 배정" 절 "생성부터 종료까지 흐름"
 
 확인
 - `git branch -a`에 머지한 브랜치가 없음
@@ -291,7 +313,9 @@ git switch dev \
 - `git branch -d`가 "not fully merged"라며 거부: 대상 브랜치에 없는 커밋이 로컬에 남았다는 뜻임. PR이 머지됐어도 마지막 push 뒤 로컬에서 만든 커밋은 대상 브랜치에 없음
   - `git log --oneline origin/dev..feat/12-login-api`로 남은 커밋을 확인함
   - 출력이 비어 있으면 `git branch -D feat/12-login-api`로 지워도 됨
-  - 출력에 커밋이 있으면 지우지 않음. 필요한 변경이면 새 이슈를 만들고 최신 `dev`에서 새 브랜치를 만들어 `git cherry-pick <해시>`로 옮김. 필요 없는 변경임을 확인한 뒤에만 `-D`로 지움
+  - 출력에 커밋이 있으면 지우지 않음
+  - 필요한 변경이면 새 이슈를 만들고 최신 `dev`에서 새 브랜치를 만들어 `git cherry-pick <해시>`로 옮김
+  - 필요 없는 변경임을 확인한 뒤에만 `-D`로 지움
 - 쌓아 올린 PR과 hotfix·릴리스 PR은 `Closes`가 동작하지 않을 수 있음. 10절과 [process/release.md](release.md)를 봄
 
 원문은 [conventions/code-review.md](../conventions/code-review.md) "규칙", [conventions/issue-pr.md](../conventions/issue-pr.md) "체크리스트 완료와 머지·종료"
@@ -320,7 +344,7 @@ git fetch origin +refs/heads/dev:refs/remotes/origin/dev \
 git switch 잘못된브랜치 && git reset --hard origin/잘못된브랜치
 ```
 
-- `git switch -c`가 "already exists"로 실패하면 그 이름의 브랜치가 이미 있다는 뜻임. 기존 브랜치를 건드리지 말고 다른 이름(예: `feat/12-login-api-2`)으로 다시 실행함
+- `git switch -c`가 "already exists"로 실패하면 그 이름의 브랜치가 이미 있다는 뜻임. 기존 브랜치는 건드리지 않고 다른 이름(예: `feat/12-login-api-2`)으로 다시 실행함
 - 잘못된 브랜치를 한 번도 push하지 않았다면 `origin/잘못된브랜치`가 없음. `git log --oneline`에서 내 첫 커밋 바로 아래 해시를 찾아 `origin/잘못된브랜치` 대신 씀
 - 옮긴 작업이 앞 작업(머지되지 않은 커밋)에 실제로 의존하면 `origin/dev`가 아니라 앞 브랜치 위에 쌓음(이 문서 10절 "앞 PR 위에 쌓아야 할 때")
 - 커밋하지 않은 변경만 있다면 `git stash`, 올바른 브랜치로 이동, `git stash pop` 순서로 옮김
@@ -390,7 +414,10 @@ git push -u origin hotfix/130-revert-login
 - 운영에서 되돌렸다면 [process/release.md](release.md) "hotfix"의 역머지 PR까지 올려 `dev`에도 되돌림이 들어가게 함. 역머지하지 않으면 다음 릴리스에서 되돌린 변경이 운영에 다시 나감
 - `git revert`가 "empty" 또는 충돌로 멈추면 시작 브랜치가 맞는지 다시 확인함. 되돌릴 변경이 그 브랜치에 없으면 비어 있음. `git revert --abort`로 취소하고 2단계부터 다시 함
 
-4. PR 제목은 대상 브랜치에 따라 씀. `dev` 대상은 `[Fix] 로그인 변경 되돌리기`(단순 정리면 `[Chore]`), 운영 `main` 대상(`hotfix/*`)은 `[Hotfix]`. 본문에 되돌리는 PR 번호와 이유를 적고 `Closes #130`으로 새 이슈를 연결함
+4. PR 제목은 대상 브랜치에 따라 씀
+   - `dev` 대상: `[Fix] 로그인 변경 되돌리기`. 단순 정리면 `[Chore]`
+   - 운영 `main` 대상(`hotfix/*`): `[Hotfix]`
+   - 본문에 되돌리는 PR 번호와 이유를 적고 `Closes #130`으로 새 이슈를 연결함
 5. 원래 이슈는 이미 닫혔으므로 다시 열어 두지 않고, 다시 작업할 때 새 이슈를 만듦
 6. `main`에 머지하면 운영 배포 승인을 다시 거침([process/release.md](release.md) "운영 배포 승인")
 
@@ -413,7 +440,10 @@ git push -u origin hotfix/130-revert-login
 - 기본은 앞 PR이 머지되길 기다린 뒤 기본 브랜치에서 브랜치를 만드는 것임. 기다릴 수 없을 때만 쌓음
 - 쌓는 방법: 앞 PR 브랜치에서 새 브랜치를 만들고, PR 대상을 앞 PR 브랜치로 지정함. 본문 참고 칸에 `앞 PR #번호 위에 쌓음`을 적음
 - 앞 PR 머지 전에는 대상 브랜치 검사가 실패함. 정상이며 리뷰는 이 상태로 받아도 됨
-- 앞 PR이 머지되면 대상이 기본 브랜치로 바뀌는지 확인하고, 필수 CI가 돌지 않았으면 PR을 닫았다 다시 열고, 취소된 승인은 리뷰어에게 재요청함. 빈 커밋을 push하지 않음
+- 앞 PR이 머지되면 대상이 기본 브랜치로 바뀌는지 확인함
+  - 필수 CI가 돌지 않았으면 PR을 닫았다 다시 엶
+  - CI 실행 여부와 관계없이, 대상 변경으로 취소된 승인은 리뷰어에게 재요청함
+  - 빈 커밋을 push하지 않음
 - 앞 PR을 머지하지 않고 닫을 때는 앞 PR 브랜치를 지우기 전에 이 PR의 대상을 기본 브랜치로 바꿈
 
 원문은 [process/repo-rule-keeper.md](repo-rule-keeper.md) 3절 "앞 PR 위에 쌓아 올린 PR", 결정 기록은 [decisions/0011-stacked-pr-allowed-with-procedure.md](../decisions/0011-stacked-pr-allowed-with-procedure.md)

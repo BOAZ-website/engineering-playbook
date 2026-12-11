@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-05
+> 최종 검토일: 2026-12-11
 > 적용 범위: design-system 저장소
 > 상태: 확정
 
@@ -33,7 +33,7 @@
 - 이 저장소는 기준을 만들고, 두 앱 코드는 각 앱 저장소에서 고침(저장소 `AGENTS.md`)
 - `core/`는 두 앱 공통 글꼴(글꼴 스택, 굵기)만 둠. `home/`은 웹사이트, `admin/`은 관리자 콘솔의 정본이며 서로 참조하지 않음(결정 0017)
 - 관리자 콘솔 값과 화면 조각은 확정 전까지 `frontend_admin`(`docs/05-design-system.md`, `theme.css`, `src/shared/ui/`)이 정하고, 확정된 것부터 `admin/`으로 옮김
-- 토큰 이름 삭제·변경은 그 폴더를 쓰는 앱(`core/`는 두 앱, `home/`은 웹사이트, `admin/`은 관리자 콘솔)을 깨뜨리는 호환되지 않는 변경이라 버전 규칙이 중요(`contracts/design-system-versioning.md`)
+- 토큰 이름 삭제·변경은 그 폴더를 쓰는 앱(`core/`는 두 앱, `home/`은 웹사이트, `admin/`은 관리자 콘솔)을 깨뜨리는 호환되지 않는 변경이라 버전 규칙이 중요함(`contracts/design-system-versioning.md`)
 
 ## 역할과 범위
 
@@ -71,11 +71,13 @@
 |---|---|
 | `core/tokens/` | 두 앱 공통 글꼴 토큰(글꼴 스택, 굵기) |
 | `home/tokens/` | 웹사이트 토큰(색, 타이포그래피, radius, spacing) |
-| `home/components/`, `home/patterns/` | 웹사이트 컴포넌트 명세(파일 이름은 id 기준), 패턴과 가이드라인. 기준 브랜치는 `dev`이며 `main`은 `v0.2.0` 릴리스 전까지 옛 경로(`components/`, `tokens/`) |
+| `home/components/`, `home/patterns/` | 웹사이트 컴포넌트 명세(파일 이름은 id 기준), 패턴과 가이드라인 |
 | `home/docs/` | `design-reference.md`(Foundations·Inventory·Assets·Audit 정본) |
 | `home/src/` | 명세를 구현한 React 컴포넌트 |
-| `admin/` | 관리자 콘솔 정본. 확정된 관리자 값·조각부터 옮김(그 전까지는 `frontend_admin`이 정함) |
+| `admin/` | 관리자 콘솔 정본. 확정된 관리자 값·조각부터 옮김. 그 전까지는 `frontend_admin`이 정함 |
 | `dist/` | 빌드 결과. 직접 고치지 않고 커밋에 포함 |
+
+- `home/components/`, `home/patterns/`의 기준 브랜치는 `dev`임. `main`은 `v0.2.0` 릴리스 전까지 옛 경로(`components/`, `tokens/`)를 씀
 
 ## 로컬 개발과 미리보기
 
@@ -114,21 +116,34 @@
 
 | 순서 | 작업 | 담당 |
 |---|---|---|
-| 1 | 요청 접수. 토큰·컴포넌트 값 변경은 design-system 저장소 이슈, 화면 디자인 요청은 Notion `디자인 요청사항`(결정 0010 41번, `conventions/notion-formats/product-design.md` "디자인 변경 요청 DB") | PM |
+| 1 | 요청 접수. 토큰·컴포넌트 값 변경은 design-system 저장소 이슈, 화면 디자인 요청은 Notion `디자인 요청사항` | PM |
 | 2 | 우선순위 결정 | PM |
 | 3 | 값 변경은 접수한 design-system 이슈를 그대로 씀. 화면 요청은 PM이 만든 티켓에 앱 이슈를 연결 | Product Engineer |
-| 4 | 릴리스 태그(design-system 변경이 있을 때만. 앱만 바꾸는 화면 이슈는 건너뜀, `contracts/design-system-versioning.md`) | 릴리스를 맡은 Product Engineer |
+| 4 | 릴리스 태그. design-system 변경이 있을 때만 하고, 앱만 바꾸는 화면 이슈는 건너뜀(`contracts/design-system-versioning.md`) | 릴리스를 맡은 Product Engineer |
 | 5 | 영향 앱별 반영 PR | Product Engineer |
 | 6 | 값 변경은 모든 영향 앱 반영 또는 제외 사유 기록 뒤에만 design-system 이슈를 닫음. 화면 요청은 연결 티켓이 완료 단계가 된 뒤 `디자인 요청사항`의 `디자인 적용 여부`를 `완료`로 바꿈 | PM |
 
+- 요청 접수(순서 1): 접수 위치의 근거는 결정 0010 41번과 `conventions/notion-formats/product-design.md` "디자인 변경 요청 DB"
+
 - design-system 변경이 있으면 design-system 이슈·릴리스 태그와 앱별 PR을 서로 연결함
-- 값 변경 이슈 본문에 적을 것: 요청 내용, 요청자(역할), 영향 토큰·컴포넌트, 영향 앱, 버전 영향(호환되지 않는 변경 여부), 앱별 반영 상태 표(영향 앱, 반영 PR, 반영 또는 제외 사유)
-- 이슈 폼은 공통 `task.yml`을 그대로 씀. 영향 앱·버전 영향 칸을 폼에 더하지 않고, 위 항목을 본문 `✨ 작업 내용`에 적고 `✅ 작업 상세 내용(check-list)`에 "모든 영향 앱 반영 또는 제외 사유 기록"을 완료 조건으로 넣음(저장소별로 다른 폼을 두면 통일 규칙(`conventions/repos.md`)과 어긋나고 다음 동기화 때 덮어써지기 때문)
+- 값 변경 이슈 본문에 적을 것
+  - 요청 내용
+  - 요청자(역할)
+  - 영향 토큰·컴포넌트
+  - 영향 앱
+  - 버전 영향(호환되지 않는 변경 여부)
+  - 앱별 반영 상태 표(열: 영향 앱, 반영 PR, 반영 또는 제외 사유)
+- 이슈 폼은 공통 `task.yml`을 그대로 씀
+  - 영향 앱·버전 영향 칸을 폼에 더하지 않음
+  - 위 항목을 본문 `✨ 작업 내용`에 적음
+  - `✅ 작업 상세 내용(check-list)`에 "모든 영향 앱 반영 또는 제외 사유 기록"을 완료 조건으로 넣음
+  - 이유: 저장소별로 다른 폼을 두면 통일 규칙과 어긋나고 다음 동기화 때 덮어써지기 때문(`conventions/repos.md`)
 - 결정 기록(`decisions/`)은 호환되지 않는 변경 가운데 토큰·컴포넌트 이름의 삭제·변경에만 남김. 그 밖은 저장소 이슈·PR 본문과 명세·WBS 결정 줄에 기록
 - 영향 앱은 Product Engineer가 코드에서 사용처를 찾아 확정함. 요청자(디자이너)는 변경 대상과 이유만 적어도 됨
 - 앱별 반영 표에는 영향이 없어 보이는 앱도 행을 남기고 제외 사유를 적음. 행이 빠진 채로 완료 조건을 체크하지 않음
 - 이슈를 닫기 전에 PM이 표의 행마다 반영 PR이 머지되었거나 제외 사유가 있는지 대조함(위 표 6번)
-- 토큰·컴포넌트 이름을 삭제·변경하면 릴리스 PR 본문에 대체 이름과 영향 앱을 적고 결정 기록 링크를 붙임(`contracts/design-system-versioning.md` "버전 규칙"). 앱 개발자는 태그를 올릴 때 이슈가 아니라 Releases 목록을 보기 때문
+- 토큰·컴포넌트 이름을 삭제·변경하면 릴리스 PR 본문에 대체 이름과 영향 앱을 적고 결정 기록 링크를 붙임(`contracts/design-system-versioning.md` "버전 규칙")
+  - 이유: 앱 개발자는 태그를 올릴 때 이슈가 아니라 Releases 목록을 보기 때문
 - 전용 이슈 폼은 두지 않음. 영향 앱 누락으로 닫은 이슈를 다시 연 일이 2회 이상 생기면 전용 폼(이슈 #149의 선택지 (a)·(b))을 다시 검토함
 
 값 변경 이슈 본문 견본(`✨ 작업 내용`과 `✅ 작업 상세 내용(check-list)`에 붙여 씀):

@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-07
+> 최종 검토일: 2026-12-11
 > 적용 범위: frontend_admin 저장소(관리자 페이지)
 > 상태: 초안 (백엔드 연동 범위·시즌 중 운영·타입 생성 방식은 연동 시작 후 확정)
 
@@ -43,7 +43,9 @@
 | 목적 | 운영진용 관리자 콘솔 |
 | 저장소 | frontend_admin |
 | 스택 | React 19, Vite, Tailwind v4, npm |
-| 기준일 확인 | 2026-11-25 기준 백엔드 미연동. `src/shared/api/client.ts`가 환경 변수 `VITE_API_BASE_URL`이 있으면 해당 서버로 요청하고, 비어 있으면 브라우저 안의 임시 API(`src/shared/api/mock`)가 응답함. `.env.example`에서 이 값은 비어 있음 |
+| 기준일 확인 | 2026-11-25 기준 백엔드 미연동. 환경 변수 `VITE_API_BASE_URL`이 있으면 해당 서버로 요청하고, 비어 있으면 브라우저 안의 임시 API가 응답함. `.env.example`에서 이 값은 비어 있음 |
+
+- 기준일 확인: 요청 분기는 `src/shared/api/client.ts`에, 임시 API는 `src/shared/api/mock`에 있음
 
 | 자료 | 위치 |
 |---|---|
@@ -62,9 +64,18 @@
 - 오류는 글자로 알리고 `aria-invalid`로 표시하며, 빨강 단독으로 나타내지 않음
 - `prefers-reduced-motion`을 존중함
 
-위 5줄이 관리자 콘솔의 접근성 원칙임. 구체적인 값과 예외의 정본은 확정 전까지 앱 `docs/05-design-system.md`, 확정된 것은 design-system `admin/`임. design-system `home/patterns/accessibility.md`는 웹사이트 기준이라 관리자 값의 정본으로 쓰지 않음(결정 0017, `contracts/design-system-versioning.md`)
+위 5줄이 관리자 콘솔의 접근성 원칙임. 구체적인 값과 예외의 정본은 다음과 같음
 
-- 저장소 명세 예외는 playbook 결정 기록으로 허용한 것만 인정하고, 항목과 이유를 frontend_admin `docs/05-design-system.md` 6-7절(확정 뒤에는 design-system `admin/`의 해당 문서)에 적음. 새 예외는 새 결정 기록이 필요함. 2026-12-07 기준 예외: 포커스 표시를 서류 평가 앱과 같은 `slate-400` 1px(흰 바탕 2.56:1, 주 버튼만 바깥 2px)로 둠(대비·두께 모두 예외), 서류 평가 탭 보조 글자가 마우스 올림 바탕 위에 놓이는 동안 4.23:1(평소 흰 바탕 4.61:1)(결정 0020)
+- 확정 전: 앱 `docs/05-design-system.md`
+- 확정된 것: design-system `admin/`
+- design-system `home/patterns/accessibility.md`는 웹사이트 기준이라 관리자 값의 정본으로 쓰지 않음(결정 0017, `contracts/design-system-versioning.md`)
+
+- 저장소 명세 예외는 playbook 결정 기록으로 허용한 것만 인정함
+  - 항목과 이유는 frontend_admin `docs/05-design-system.md` 6-7절에 적음. 확정 뒤에는 design-system `admin/`의 해당 문서에 적음
+  - 새 예외는 새 결정 기록이 필요함
+- 2026-12-07 기준 예외(결정 0020)
+  - 포커스 표시를 서류 평가 앱과 같은 `slate-400` 1px로 둠. 흰 바탕 2.56:1이고 주 버튼만 바깥 2px임. 대비와 두께 모두 예외임
+  - 서류 평가 탭 보조 글자가 마우스 올림 바탕 위에 놓이는 동안 4.23:1임. 평소 흰 바탕에서는 4.61:1임
 
 ## 첫 실행
 
@@ -148,13 +159,19 @@
 
 ## 서류 평가 앱(임시 저장소)
 
-- 목적: 28기 서류 평가(2026-12-21~25) 전용 임시 앱. 저장소는 frontend_recruiting_admin이고 종료일은 2026-12-25(종료 뒤 보관)
-- 배포 경로: 관리자 콘솔 버킷의 루트에 올려 관리자 도메인으로 서비스함(하위 경로 아님). 기존 정적 관리자 페이지는 백업한 뒤 지움. 결정 기록: product-infra `docs/records/decisions.md` "28기 서류 평가 앱 배포 경로"
+- 목적: 28기 서류 평가(2026-12-21~25) 전용 임시 앱. 저장소는 frontend_recruiting_admin이고 종료일은 2026-12-25이며, 종료 뒤 보관함
+- 배포 경로: 관리자 콘솔 버킷의 루트(하위 경로 아님)에 올려 관리자 도메인으로 서비스함
+  - 기존 정적 관리자 페이지는 백업한 뒤 지움
+  - 결정 기록: product-infra `docs/records/decisions.md` "28기 서류 평가 앱 배포 경로"
 - 평가 기간이 끝날 때까지 frontend_admin(관리자 콘솔)은 이 버킷에 배포하지 않음. 버킷 버전 관리가 꺼져 있어 루트를 덮어쓰기 전에 백업함
 - 백업 위치는 product-infra 비공개 기록에 적고 이 문서에는 적지 않음(`process/release.md` "저장소별 환경"의 수동 배포 최소 규칙)
 - 평가 종료(2026-12-25) 뒤 관리자 콘솔 복귀(평가 앱 제거와 콘솔 재배포) 여부는 미결. PM이 2026-12-25 전에 정하고 시즌 이슈 P10 항목으로 등록함
 - 검증: `npm test`(vitest 5개). 저장소 CI가 없으므로 PR 전에 로컬에서 실행함
-- 29기부터는 관리자 콘솔의 서류 평가 탭이 대체함. 이 탭은 dev(없으면 로컬)에서 역할별 쓰기 QA를 한 뒤 배포하며, "dev 환경이 없는 신규 앱" 예외를 적용하지 않음. 운영에서 쓰기 확인이 필요하면 평가 기능을 끈 채 배포한 뒤 별도 시험 이슈로 하고 PM이 사용 개시를 판정함(`process/dev-cycle.md` "큰 작업의 완료 QA")
+- 29기부터는 관리자 콘솔의 서류 평가 탭이 대체함(`process/dev-cycle.md` "큰 작업의 완료 QA")
+  - 이 탭은 dev(없으면 로컬)에서 역할별 쓰기 QA를 한 뒤 배포함
+  - "dev 환경이 없는 신규 앱" 예외를 적용하지 않음
+  - 운영에서 쓰기 확인이 필요하면 평가 기능을 끈 채 배포한 뒤 별도 시험 이슈로 진행함
+  - PM이 사용 개시를 판정함
 - 권한 구분의 정본은 그 저장소 README. 배포 규칙은 `process/release.md` "저장소별 환경"
 
 ## 자주 하는 실수

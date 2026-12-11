@@ -1,5 +1,5 @@
 > 담당 역할: PM
-> 최종 검토일: 2026-12-06
+> 최종 검토일: 2026-12-11
 > 적용 범위: 서비스운영팀 전체
 > 상태: 확정
 
@@ -41,7 +41,15 @@
 - 해당 없는 항목은 확인했으면 체크함. 끝내지 못한 일은 하위 이슈로 나눈 뒤 체크함
 - 검사 잡 이름을 "체크리스트 사유"에서 "체크리스트"로 바꿈. 룰셋 필수 검사는 커밋 상태 `repo-rule-keeper`라서 룰셋은 바꾸지 않음
 - 최종 판정 잡의 변경 확인 지문에서 사유 댓글을 뺌
-- 고친 문서: `.github/workflows/repo-rule-keeper.yml`, `conventions/issue-pr.md`, `conventions/glossary.md`, `process/repo-rule-keeper.md`, `process/work-guide.md`, `process/dev-cycle.md`, `README.md`, PR 템플릿 원본 2개(`.github/PULL_REQUEST_TEMPLATE.md`, `tools/templates/PULL_REQUEST_TEMPLATE.md`)
+- 고친 문서
+  - `.github/workflows/repo-rule-keeper.yml`
+  - `conventions/issue-pr.md`
+  - `conventions/glossary.md`
+  - `process/repo-rule-keeper.md`
+  - `process/work-guide.md`
+  - `process/dev-cycle.md`
+  - `README.md`
+  - PR 템플릿 원본 2개(`.github/PULL_REQUEST_TEMPLATE.md`, `tools/templates/PULL_REQUEST_TEMPLATE.md`)
 - 우회 머지의 `우회 사유:` 댓글(결정 0012)은 이 결정과 관계없이 그대로 유지함
 
 ## 후속

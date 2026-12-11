@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-01
+> 최종 검토일: 2026-12-11
 > 적용 범위: backend 저장소
 > 상태: 확정
 
@@ -33,7 +33,12 @@
 
 - 웹사이트는 `/api/v1/recruitment`, `/api/v1/reviews`, `/api/v1/curriculums`, `/api/v1/archiving` 등을 호출함(`frontend/src/shared/api/end-point.ts`)
 - 관리자 API 역할: main(운영)은 `SUPER`, `TEAM`, dev(다음 릴리스)는 `MASTER`, `SUPER`, `TEAM`, `HOST`. 관리자 페이지는 2026-10-31 기준 백엔드에 연결되지 않음
-- 권한 모델의 정본: 현재 동작은 코드(`Permission.java`)와 Swagger, 설계 근거와 결정 이력은 Notion 엔지니어링 문서, 기능 명세와 합의는 backend-docs. `Permission.java` 변경은 `docs-sync-reminder`가 감지함. 권한 규칙과 운영정책은 공개 backend 저장소가 아니라 backend-docs에 둠
+- 권한 모델의 정본은 내용에 따라 나뉨
+  - 현재 동작: 코드(`Permission.java`)와 Swagger
+  - 설계 근거와 결정 이력: Notion 엔지니어링 문서
+  - 기능 명세와 합의: backend-docs
+- `Permission.java` 변경은 `docs-sync-reminder`가 감지함
+- 권한 규칙과 운영정책은 공개 backend 저장소가 아니라 backend-docs에 둠
 - 응답은 `ApiResponse<T>`, JSON 필드는 snake_case. DTO가 바뀌면 웹사이트 타입 재생성이 필요(`contracts/api.md`)
 - 모집 시즌에는 로드밸런서 + 서버 2대 + 데이터베이스 Multi-AZ 구성으로 전환됨(`products/infra.md`)
 
@@ -87,7 +92,7 @@
 | 3 | 공개용과 관리자용 컨트롤러 분리 | 관리자용은 `/api/v1/admin/...` 경로 |
 | 4 | 응답은 `ApiResponse<T>`로 감쌈 | 성공·실패 형식 일치 |
 | 5 | 오류는 `ErrorCode` enum과 `CustomException` 사용 | `ErrorCode`에 코드 추가 |
-| 6 | 인증이 필요한 경로를 `SecurityConfig`에 추가 | main은 미등록 경로를 모두 허용하므로 누락 시 무인증 노출. dev는 공개 경로를 화이트리스트에 등록하지 않으면 403 |
+| 6 | 인증이 필요한 경로를 `SecurityConfig`에 추가 | main은 미등록 경로를 모두 허용하므로 무인증으로 노출됨. dev는 공개 경로를 화이트리스트에 등록하지 않으면 403 |
 | 7 | Swagger 어노테이션 | 모든 컨트롤러에 `@Tag`(관리자용은 `[Admin]` 접두사), 인증 필요 시 `@SecurityRequirement(name = "bearerAuth")` |
 | 8 | 엔티티 변경 시 마이그레이션 파일 추가 | `./gradlew test` 통과 |
 | 9 | 테스트 계층 작성 | 해당 도메인에 있는 계층마다 테스트 파일 존재. `@DisplayName`에 기능 ID·TC ID 표기 |
@@ -159,7 +164,9 @@ backend 작업자가 지켜야 할 규칙
 - 엔티티·API·에러 코드·권한을 바꾸는 backend PR이 `dev`에 머지되면, 그 PR 작성자가 같은 주 안에 backend-docs 반영 PR을 올림
 - `확정`된 API의 요청·응답·에러가 바뀌면 협의 상태를 `협의 중`으로 되돌리고 프론트엔드에 알림. 미리 합의한 변경의 예외는 backend-docs `README.md` 참조
 - 테스트 `@DisplayName`에 기능 ID와 TC ID(`TC-001` 형식)를 붙임. 규칙은 backend-docs `conventions/ids.md`
-- 신규·변경 테스트 명세는 backend-docs에 둠. Notion 테스트 코드 명세서 표는 옛 ID 체계의 참고용 이전 기록이며 이관 기한은 없고 변경할 때마다 옮김
+- 신규·변경 테스트 명세는 backend-docs에 둠
+  - Notion 테스트 코드 명세서 표는 옛 ID 체계의 참고용 이전 기록임
+  - 이관 기한은 없고 변경할 때마다 옮김
 - backend-docs는 배포하는 코드가 없어 `dev` 없이 `main`만 씀. 자동 생성 파일(`specs/INDEX.md`, `specs/index.csv`, `erd/schema.dbml`)은 직접 고치지 않음
 
 ## 미결
