@@ -1,5 +1,5 @@
 > 담당 역할: PM
-> 최종 검토일: 2026-12-06
+> 최종 검토일: 2026-12-11
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -39,7 +39,13 @@
 - 공개 저장소의 문서·이슈·PR에는 팀 Notion 링크를 적지 않음. Notion 페이지와 DB는 실제 이름으로 가리킴(예: "팀 Notion의 ○○ DB")
 - playbook에 있던 Notion 링크 61개는 이름만 남기고 지움(2026-12-06)
 - 비공개 Notion 안에서 다른 Notion 페이지를 링크하는 것은 이 결정과 상관없음
-- 고친 문서: `conventions/doc-writing.md`, `conventions/record-locations.md`, `conventions/notion-formats/README.md`, `README.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `decisions/0010-notion-record-locations.md`(1번과 후속 표 한 행)
+- 고친 문서
+  - `conventions/doc-writing.md`
+  - `conventions/record-locations.md`
+  - `conventions/notion-formats/README.md`
+  - `README.md`
+  - `.github/PULL_REQUEST_TEMPLATE.md`
+  - `decisions/0010-notion-record-locations.md`(1번과 후속 표 한 행)
 
 ## 후속
 

@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-10
+> 최종 검토일: 2026-12-11
 > 적용 범위: product-infra 저장소
 > 상태: 확정
 
@@ -12,13 +12,20 @@
 | 항목 | 내용 |
 |---|---|
 | 담당 역할 | Product Engineer(영역 고정 없음, Terraform apply 권한 보유자 2명 이상), PM(다운타임·시즌 일정 승인) |
-| 상태 | 개발 중. 기존 AWS 자원을 Terraform으로 가져오는(import) 작업 진행 중. 2026-11-25 기준 9개 그룹 중 네트워크·권한·파라미터·스토리지·배포 5개 완료, 경보 1개 작업 중, 서버·데이터베이스·CDN 3개는 2027-02 착수 예정이며 운영에 반영되지 않음. 완료 판정(Phase 5)은 저장소 WBS의 OPS-07 기준 |
+| 상태 | 개발 중. 기존 AWS 자원을 Terraform으로 가져오는(import) 작업 진행 중 |
 | 저장소 | https://github.com/BOAZ-website/product-infra |
 | 사용자 | Product Engineer, PM |
 | 의존하는 Product | 다른 Product에 의존하지 않음. 반대로 백엔드 서버, 웹사이트, 관리자 페이지가 이 인프라 위에서 동작함 |
 | 제공하는 API·산출물 | Terraform 코드(네트워크, 서버, 데이터베이스, 스토리지, CDN, 배포, 권한, 파라미터 모듈), 시즌 전환 런북 |
 | 사용하는 API·산출물 | AWS, GitHub Actions(읽기 전용 plan), 백엔드 저장소의 시즌 전환 스크립트(이전 전까지) |
 | 관련 계약 문서 | 해당 없음. 릴리스·시즌 충돌은 `process/release.md` |
+
+- 상태 상세(2026-11-25 기준): 9개 그룹 중 5개 완료, 1개 작업 중, 3개는 2027-02 착수 예정
+  - 완료: 네트워크·권한·파라미터·스토리지·배포
+  - 작업 중: 경보
+  - 착수 예정: 서버·데이터베이스·CDN
+  - 운영에 반영되지 않음
+  - 완료 판정(Phase 5)은 저장소 WBS의 OPS-07 기준
 
 ## Product 소개
 
@@ -33,7 +40,10 @@
 
 - 시즌 전환은 `season_capacity`, `api_origin` 두 Terraform 변수로 관리하는 방향. 2026-11-25 기준 전환은 backend 저장소의 `infra/scripts/season-up.sh`, `season-down.sh`가 수행함
 - 데이터베이스, 스토리지, CDN은 삭제·교체 시 데이터 손실 위험이 있어 보호 대상(아래 "보호 리소스 규칙")
-- 모집 시즌 시작과 종료가 가장 중요한 운영 시기. season-up은 서류 모집 시작 전, season-down은 서류 모집 마감 직후(면접 기간에는 시즌 구성을 유지하지 않음). 2026-12 시즌은 2026-11-27 season-up
+- 모집 시즌 시작과 종료가 가장 중요한 운영 시기
+  - season-up은 서류 모집 시작 전, season-down은 서류 모집 마감 직후에 함
+  - 면접 기간에는 시즌 구성을 유지하지 않음
+  - 2026-12 시즌은 2026-11-27 season-up
 
 ## 목적과 범위
 
@@ -43,18 +53,30 @@
 | 저장소 | product-infra |
 | 범위 In | 네트워크, 서버, 데이터베이스, 정적 호스팅, CDN, 배포, 권한 설정, 시즌 전환 |
 | 범위 Out | 애플리케이션 코드(backend, frontend, frontend_admin) |
-| 현황 | 기존 자원을 Terraform으로 가져오는(import) 작업 진행 중. 2026-11-25 기준 9개 그룹 중 네트워크·권한·파라미터·스토리지·배포 5개 완료, 경보 1개 작업 중, 서버·데이터베이스·CDN 3개는 2027-02 착수 예정이며 운영에 반영되지 않음. 완료 판정(Phase 5)은 저장소 WBS의 OPS-07 기준 |
+| 현황 | 기존 자원을 Terraform으로 가져오는(import) 작업 진행 중 |
+
+- 현황 상세(2026-11-25 기준): 9개 그룹 중 5개 완료, 1개 작업 중, 3개는 2027-02 착수 예정
+  - 완료: 네트워크·권한·파라미터·스토리지·배포
+  - 작업 중: 경보
+  - 착수 예정: 서버·데이터베이스·CDN
+  - 운영에 반영되지 않음
+  - 완료 판정(Phase 5)은 저장소 WBS의 OPS-07 기준
 
 | 자료 | 위치 |
 |---|---|
 | 사전 준비, 명령, 폴더 구조 | product-infra 저장소 `README.md` |
 | 문서 지도, 역할별 읽기 순서 | `docs/README.md` |
-| Terraform 이전 WBS(정본) | `docs/wbs/`. 개발 기획 문서는 저장소가 정본이라는 결정 0014에 따르며, 팀 Notion의 WBS·명세서 사본은 `[보관]` 처리하고 갱신하지 않음(결정 0021) |
+| Terraform 이전 WBS(정본) | `docs/wbs/` |
 | 그룹 import 공통 절차 | `docs/guides/import-procedure.md` |
 | 시즌 전환 런북 | `docs/guides/season-runbook.md` |
 | 운영 절차(hotfix, drift 점검, state 잠금·복구) | `docs/guides/operations.md` |
 | 작업 규칙 | `CLAUDE.md` |
-| 조사·결정·import 기록 | 저장소 `docs/records/`. 식별자가 있어 이 문서에서 요약하지 않음. 읽기 전용 조사는 이슈 댓글이 원천(`process/dev-cycle.md` "읽기 전용 조사")이고, 재사용할 조사(결정·변경의 근거, 재발 대비)만 다음 문서 PR에서 `docs/records/`로 옮긴 뒤 원본 댓글에 기록 파일 링크를 붙임 |
+| 조사·결정·import 기록 | 저장소 `docs/records/`. 식별자가 있어 이 문서에서 요약하지 않음 |
+
+- WBS 정본: 개발 기획 문서는 저장소가 정본이라는 결정 0014에 따름. 팀 Notion의 WBS·명세서 사본은 `[보관]` 처리하고 갱신하지 않음(결정 0021)
+- 읽기 전용 조사는 이슈 댓글이 원천임(`process/dev-cycle.md` "읽기 전용 조사")
+  - 재사용할 조사(결정·변경의 근거, 재발 대비)만 다음 문서 PR에서 `docs/records/`로 옮김
+  - 옮긴 뒤 원본 댓글에 기록 파일 링크를 붙임
 
 ## 환경 구성 개요
 
@@ -86,7 +108,10 @@
 
 - 읽기 전용 권한자는 plan과 PR까지 수행. 머지·apply는 apply 권한자에게 요청
 - 관리자도 코드·Terraform·스크립트 변경은 PR로 머지
-- 문서도 PR로만 머지함(직접 push 없음, 2026-11-29 폐지). 일반 경로는 룰셋이 승인 1명을 강제함. `master`는 문서 PR에 한해 승인 없이 머지할 수 있으며 `우회 사유:` 댓글을 남김(아래 "룰셋과 머지 게이트", product-infra `docs/guides/operations.md` 1절)
+- 문서도 PR로만 머지함. 직접 push는 2026-11-29에 폐지함
+  - 일반 경로는 룰셋이 승인 1명을 강제함
+  - `master`는 문서 PR에 한해 승인 없이 머지할 수 있으며 `우회 사유:` 댓글을 남김
+  - 근거: 아래 "룰셋과 머지 게이트", product-infra `docs/guides/operations.md` 1절
 
 ## 룰셋과 머지 게이트
 
@@ -96,11 +121,20 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `c
 |---|---|---|---|
 | 리뷰 | dev·main | 공통 표준과 같음(PR 필수, 승인 1명, 새 커밋 시 승인 무효화, code owner 리뷰, 대화 해결, merge commit만, 강제 push·삭제 금지). 필수 검사 `repo-rule-keeper`(`main`은 `repo-rule-keeper (main)`) | `master` 팀(PR 머지 때만) |
 | plan 게이트 | dev·main | 필수 검사 `Apply Ready`(plan + `plan_gate.py`, 출처 GitHub Actions), 강제 push·삭제 금지. strict는 `dev` 켬, `main` 끔(apply 직전 재plan과 게이트가 대신함) | 없음(`master`·Owner 포함) |
-| code owner 범위 | 문서를 뺀 모든 파일. CODEOWNERS: `*`는 현 기수 엔지니어 팀(26&27기 `2nd-infra`, 27&28기 `3rd-engineer`, 28&29기 `4th-engineer`), `/docs/`·`*.md`는 code owner 없음, `/.github/`는 md 포함 다시 보호. 다른 저장소의 `master`와 다른 예외 |
-| code owner 리뷰 | plan 게이트 룰셋(우회 없음)에 code owner 리뷰 필수(승인 수 0, code owner만)를 둠. 인프라 코드·설정 PR은 `master`도 팀 다른 구성원의 승인이 필요하고, 작성자 본인 승인은 인정되지 않음. `master` 우회는 문서만 바꾼 PR에서만 실질적으로 쓰임. 일반 팀원은 승인 1명 + `Apply Ready`. 이유: Terraform 코드(`data "external"`은 plan 때 임의 프로그램 실행 가능), `scripts/` 새 파일, `tests/`·`pyproject.toml`·`pytest.ini`·`.gitleaks.toml`·`.tflint.hcl`·lock 파일 변경으로도 `Apply Ready`를 무력화할 수 있음(2026-11-29, product-infra #144). 머지 뒤 감사 로그 확인은 유지. 시즌 뒤 후속: 게이트를 기준 브랜치 코드로 실행하는 신뢰된 실행 경로(완료돼도 Terraform 코드는 plan과 apply 때 직접 실행되므로 code owner 범위는 유지) |
+| code owner 범위 | 문서를 뺀 모든 파일 | CODEOWNERS의 `*`는 현 기수 엔지니어 팀, `/docs/`·`*.md`는 code owner 없음, `/.github/`는 md 포함 다시 보호 | - |
+| code owner 리뷰 | plan 게이트 룰셋 | code owner 리뷰 필수(승인 수 0, code owner만). 인프라 코드·설정 PR(문서를 뺀 모든 파일)은 `master`도 우회하지 않고 엔지니어 팀 다른 구성원 승인 1명이 필요하고, 작성자 본인 승인은 인정되지 않음 | 없음 |
 
+- code owner 범위
+  - `*`의 현 기수 엔지니어 팀: 26&27기 `2nd-infra`, 27&28기 `3rd-engineer`, 28&29기 `4th-engineer`
+  - 예외: 다른 저장소는 `master`가 code owner지만 product-infra는 현 기수 엔지니어 팀이 code owner임
+- code owner 리뷰
+  - `master` 우회는 문서만 바꾼 PR에서만 실질적으로 쓰임
+  - 일반 팀원은 승인 1명 + `Apply Ready`
+  - 이유: `pull_request` 검사는 PR의 `ci.yml`·scripts로 실행되어 게이트를 약하게 고친 PR이 스스로 통과할 수 있음
+  - `Apply Ready`를 무력화할 수 있는 변경(2026-11-29, product-infra #144): Terraform 코드(`data "external"`은 plan 때 임의 프로그램을 실행할 수 있음), `scripts/` 새 파일, `tests/`·`pyproject.toml`·`pytest.ini`·`.gitleaks.toml`·`.tflint.hcl`·lock 파일 변경
+  - 머지 뒤 감사 로그 확인은 유지함
+  - 시즌 뒤 후속 과제: 게이트를 기준 브랜치 코드로 실행하는 신뢰된 실행 경로로 검사를 옮겨 기술적으로 강제하는 일. 아직 하지 않았으며, 완료돼도 Terraform 코드는 plan과 apply 때 직접 실행되므로 code owner 범위는 유지함
 - 동작: 팀원은 승인 1명 + `Apply Ready`. `master`는 승인 없이 머지할 수 있으나 `Apply Ready`는 통과해야 함. CI 장애로 `Apply Ready`가 돌지 못하면 누구도 머지할 수 없음
-- 인프라 코드·설정 PR(문서를 뺀 모든 파일): `master`도 우회하지 않고 엔지니어 팀 다른 구성원 승인 1명. 이유: `pull_request` 검사는 PR의 `ci.yml`·scripts로 실행되어 게이트를 약하게 고친 PR이 스스로 통과할 수 있음. 머지 뒤 감사 로그 확인. 신뢰된 실행 경로로 검사를 옮기는 기술적 강제는 시즌 뒤 후속 과제
 - 우회 머지는 `우회 사유:` 댓글, 사후 리뷰는 영업일 2일 안
 - `master` 구성원 2명이 모두 부재 시 비상: 다른 Owner는 리뷰 룰셋만 잠시 고치고 plan 게이트 룰셋은 고치지 않음
 
@@ -112,8 +146,16 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `c
 | 2 | `main` 머지 후 `main`을 `dev`로 역머지 |
 | 3 | `dev`에서 apply(`scripts/apply-group.sh`). apply 직전 재plan·게이트를 거쳐 저장된 plan을 적용 |
 
-- CI 장애 시 우회하지 않고 기존 PR의 `pull_request` 실행을 전체 재실행(Re-run all jobs)하거나 CI 복구 뒤 PR 이벤트를 다시 일으킴. `workflow_dispatch`로는 필수 검사가 복구되지 않음. 복구 완료 기준은 대상 PR의 필수 검사 통과
-- 급한 복구는 콘솔·런북으로 먼저 조치하고 사후 PR. 기한과 CI 장애 때의 예외(동결 기간 포함, CI 복구 뒤 24시간, 사후 PR 머지 전 이슈 닫지 않음)는 product-infra `docs/guides/operations.md` 2절 CI 장애 행이 기준
+- CI 장애 시 우회하지 않음
+  - 기존 PR의 `pull_request` 실행을 전체 재실행(Re-run all jobs)하거나 CI 복구 뒤 PR 이벤트를 다시 일으킴
+  - `workflow_dispatch`로는 필수 검사가 복구되지 않음
+  - 복구 완료 기준은 대상 PR의 필수 검사 통과
+- 급한 복구는 콘솔·런북으로 먼저 조치하고 사후 PR을 올림
+  - 기한과 CI 장애 때의 예외는 product-infra `docs/guides/operations.md` 2절 CI 장애 행이 기준임
+  - 예외 내용:
+    - 동결 기간 포함
+    - CI 복구 뒤 24시간
+    - 사후 PR 머지 전 이슈 닫지 않음
 - 동결 기간 hotfix, drift 점검, state 잠금 해제·복구 상세는 product-infra `docs/guides/operations.md`가 기준. drift 점검 주기는 `docs/guides/operations.md` 4절
 
 ### 문서 반영 시점
@@ -152,8 +194,10 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `c
 | plan의 delete·replace | 승인 없이 apply 금지 |
 | 확인되지 않은 식별자·설정 | 추정값으로 import·apply 금지 |
 | 시크릿 | 코드·변수 파일·plan·로그에 두지 않음. 조회하지 않음 |
-| 앱 시크릿 값·타입 변경 | 2인 확인. 값 비출력(타입·버전만 확인). 변경 직후 재시작과 동작 확인. 동결 기간에는 하지 않음. 단 시크릿 유출 대응의 교체는 예외이며 `process/incident.md` "시크릿 유출" 절차(시크릿 권한 보유자 대응, PM 보고)를 따름. 변경 이력에 기록. 명령과 경로는 비공개 위치에 둠 |
+| 앱 시크릿 값·타입 변경 | 2인 확인. 값 비출력(타입·버전만 확인). 변경 직후 재시작과 동작 확인. 동결 기간에는 하지 않음(시크릿 유출 대응의 교체는 예외). 변경 이력에 기록. 명령과 경로는 비공개 위치에 둠 |
 | 서비스 중단이 있는 작업 | 다운타임 승인과 일정 확정은 PM |
+
+- 앱 시크릿 값·타입 변경: 시크릿 유출 대응의 교체는 `process/incident.md` "시크릿 유출" 절차를 따름(시크릿 권한 보유자 대응, PM 보고)
 
 ## 경보와 대응 요약
 

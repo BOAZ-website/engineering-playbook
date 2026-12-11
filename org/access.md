@@ -1,5 +1,5 @@
 > 담당 역할: PM
-> 최종 검토일: 2026-12-10
+> 최종 검토일: 2026-12-11
 > 적용 범위: 5개 Product 전체
 > 상태: 확정
 
@@ -41,11 +41,21 @@ PM 결정(2026-11-29). 설정 변경은 조직 소유자가 함
 
 | 항목 | 규칙 | 현황(2026-11-29) |
 |---|---|---|
-| 2단계 인증(2FA) | 조직 설정으로 강제하지 않음(PM 결정 2026-12-01, `decisions/0010-notion-record-locations.md`). 켜면 2FA가 없는 멤버가 조직에서 빠지고 기수마다 설정 안내·확인 절차가 필요해 운영 부담이 큼. 개인 계정 2FA는 권장. 단, 조직 Owner와 `master` 팀 권한은 주거나 넘기기 전에 권한을 주는 Owner가 받는 사람의 개인 2FA 설정 여부를 확인하고, 기수 교체 때 다시 확인함(켜지 않았으면 권한을 주지 않음) | 꺼짐 |
+| 2단계 인증(2FA) | 조직 설정으로 강제하지 않음(PM 결정 2026-12-01, `decisions/0010-notion-record-locations.md`) | 꺼짐 |
 | 멤버 기본 권한 | Read. 저장소 쓰기는 팀 단위로 줌(아래 "팀별 저장소 권한") | Read(2026-11-29 적용) |
-| 조직 소유자(Owner) | 각 기수 PM 팀(1st-pm, 2nd-pmo, 3rd-PM, …) 구성원만. 나머지 팀원은 Member(팀 권한으로 개발 작업을 함). Owner는 룰셋 우회 주체가 아님(우회는 `master` 팀, `conventions/repos.md` "룰셋 표준"). 저장소 Admin으로 시크릿·룰셋·배포 설정을 관리함 | 1st-pm·2nd-pmo 팀원만 Owner(2026-11-29 적용) |
+| 조직 소유자(Owner) | 각 기수 PM 팀(1st-pm, 2nd-pmo, 3rd-PM, …) 구성원만. 나머지 팀원은 Member | 1st-pm·2nd-pmo 팀원만 Owner(2026-11-29 적용) |
 | 저장소 생성 | 조직 소유자만. 새 저장소는 `conventions/repos.md` "새 저장소 추가" 절차를 따름 | 조직 소유자만(2026-11-29 적용) |
 | 외부 협력자(outside collaborator) | PM 승인 후 추가. 기한(절대 날짜)을 정하고 기한 후 회수 | 0명 |
+
+- 2단계 인증(2FA):
+  - 강제하지 않는 이유: 켜면 2FA가 없는 멤버가 조직에서 빠지고 기수마다 설정 안내·확인 절차가 필요해 운영 부담이 큼
+  - 개인 계정 2FA는 권장
+  - 조직 Owner 권한과 `master` 팀 권한을 주거나 넘기기 전에 권한을 주는 Owner가 받는 사람의 개인 2FA 설정 여부를 확인함. 기수 교체 때 다시 확인함
+  - 개인 2FA를 켜지 않았으면 권한을 주지 않음
+- 조직 소유자(Owner):
+  - 나머지 팀원은 Member이며 팀 권한으로 개발 작업을 함
+  - Owner는 룰셋 우회 주체가 아님(우회는 `master` 팀, `conventions/repos.md` "룰셋 표준")
+  - 저장소 Admin으로 시크릿·룰셋·배포 설정을 관리함
 
 ### 팀별 저장소 권한
 
@@ -68,11 +78,14 @@ PM 결정(2026-11-29). 기본 권한이 Read이므로 쓰기는 아래 팀 권�
 | 기수 팀(26&27기: backend·frontend·infra·design 팀별) | 그 팀에 할당된 저장소 전부(engineering-playbook 포함) | Maintain |
 | 기수 엔지니어 팀(27&28기부터 하나로 묶음) | Product 저장소 전부와 engineering-playbook | Maintain. 엔지니어는 담당 영역을 고정하지 않음(README "팀 구성") |
 | 기수 PM 팀 | 모든 저장소 | Maintain. 리뷰어 승인이 룰셋 승인 수에 들어가려면 쓰기 권한이 필요함 |
-| 고정 팀 `master`(서비스운영팀장과 같은 기수 서비스운영팀원 1명(총 2명)) | 모든 저장소 | Write. 룰셋 우회(PR 머지 때만)와 `.github/workflows/`·`.github/CODEOWNERS` code owner를 맡음. 구성원 2명이 모두 부재 시 비상: 다른 Owner가 해당 룰셋을 잠시 고쳐 머지하고 바로 되돌림(감사 로그에 남음). PR과 장애·작업 이슈에 사유·변경 내용·되돌린 시각을 기록 |
+| 고정 팀 `master`(서비스운영팀장과 같은 기수 서비스운영팀원 1명(총 2명)) | 모든 저장소 | Write. 룰셋 우회(PR 머지 때만)와 `.github/workflows/`·`.github/CODEOWNERS` code owner를 맡음 |
 | 기수 디자인 팀(`2nd-design`) | engineering-playbook | Triage(2026-11-30 부여) |
-| 이전 기수 팀 | 그때 할당된 저장소 | Write(기여는 PR로 함. 저장소 관리 권한인 Maintain은 주지 않음. 팀은 삭제하지 않음) |
+| 이전 기수 팀 | 그때 할당된 저장소 | Write. 기여는 PR로 함. 저장소 관리 권한인 Maintain은 주지 않음. 팀은 삭제하지 않음 |
 | 조직 Owner | 모든 저장소 | Admin(시크릿, 룰셋, 배포 환경 설정) |
 
+- `master` 팀 비상 절차: 구성원 2명이 모두 부재할 때 적용
+  - 다른 Owner가 해당 룰셋을 잠시 고쳐 머지하고 바로 되돌림. 이 변경은 감사 로그에 남음
+  - PR과 장애·작업 이슈에 사유·변경 내용·되돌린 시각을 기록
 - product-infra 예외: 문서(`/docs/`, `*.md`)를 뺀 모든 파일과 `/.github/`의 code owner는 `master`가 아닌 현 기수 엔지니어 팀이며, 새 팀에 product-infra 쓰기 권한이 있어야 함
 - `master`를 2명으로 두는 이유: 워크플로 파일을 고치는 `main` hotfix(예: 모집 기간 배포 설정 수정)는 code owner 승인이 필요함. 1명이면 그 사람이 작성자일 때 승인할 사람이 없어 우회로만 머지할 수 있음. 2명이면 작성자가 아닌 구성원이 승인해 우회 없이 머지함
 - 접수 기간 승인자 구성: `master` 구성원 중 한 명이 hotfix 작성자이면 다른 한 명이 code owner 승인을 함. 두 사람이 모두 응답할 수 없을 때만 `conventions/repos.md` "룰셋 표준"의 우회 기준과 비상 절차를 씀
@@ -116,10 +129,12 @@ for c in $(gh api 'repos/BOAZ-website/backend-docs/commits?sha=main&per_page=50'
 
 | 규칙 | 내용 |
 |---|---|
-| 승인자 | PR 작성자·머지한 사람이 아닌 사람. 26&27기는 `2nd-PMO` 팀, 27&28기부터는 그 기수의 PM 팀 + Product 담당자 1명. 머지 주체와 승인 짝은 `process/release.md` "운영 배포 승인" |
+| 승인자 | PR 작성자·머지한 사람이 아닌 사람. 26&27기는 `2nd-PMO` 팀, 27&28기부터는 그 기수의 PM 팀 + Product 담당자 1명 |
 | 작성자 단독 머지 | 금지. 리뷰 승인 후 작성자가 머지 |
 | hotfix | 리뷰어 1명 승인. 작성자는 승인 불가 |
 | 인프라 보호 자원 변경 | plan 검토 후 승인(`products/infra.md`) |
+
+- 머지 주체와 승인 짝: `process/release.md` "운영 배포 승인"
 
 ## 기수 교체 시 회수
 
