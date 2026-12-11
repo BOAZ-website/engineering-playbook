@@ -377,6 +377,7 @@ Epic 종료 회고
 | 담당자 과부하 | 담당자 과부하로 작업을 다른 사람에게 옮김(PM 결정) |
 | 모집 일정 변경 | 모집 일정이 바뀜(`process/release.md` "연간 운영 일정") |
 
+- 위 조건이 생기면 PM이 그날 Ticket을 추가·제외함
 - 단순 작업 추가("티켓 생성과 배정")는 재계획 대상이 아님
 - 빼는 순서: Low → Medium → High. Urgent는 제외할 수 없음
   - 개발 Ticket은 빼기 전에 연결된 GitHub 이슈의 Priority를 다시 확인함(원천은 GitHub)
