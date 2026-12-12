@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-06
+> 최종 검토일: 2026-12-12
 > 적용 범위: Notion 문서, PR·이슈 본문, 저장소 안 문서 전체
 > 상태: 확정
 
@@ -58,7 +58,7 @@ product-infra의 문서 작성 규칙과 공개 저장소 보안 규칙을 팀 �
 
 - 자원 ID와 계정 ID가 필요한 기록은 비공개 위치에 보관. 위치 이름만 안내
 - 비공개 Notion 티켓·문서에는 자원 ID, IP, AWS 콘솔 링크를 적을 수 있음. 시크릿 값과 개인정보는 적지 않으며, 게스트 공유가 없는 페이지에만 적음. 이 표의 금지는 공개 저장소의 이슈·PR·문서에 계속 적용함
-- 비공개 기록 위치: 팀 Notion의 "SRE & 장애 대응" 페이지. 장애별 기록은 그 아래 "장애 기록" DB(`process/incident.md` "공개와 비공개", "Notion 장애 기록"). 그 밖의 기록 위치는 `conventions/record-locations.md`
+- 비공개 기록 위치: 팀 Notion의 "SRE & 장애대응" 페이지. 장애별 기록은 그 아래 "장애 기록" DB(`process/incident.md` "공개와 비공개", "Notion 장애 기록"). 그 밖의 기록 위치는 `conventions/record-locations.md`
 - 위치: 팀 Notion의 비공개 페이지 또는 비공개 저장소. 공개 저장소에서는 위치의 이름으로만 가리킴(Notion 링크는 적지 않음, 결정 0018)
 
 ## 원문을 옮길 때

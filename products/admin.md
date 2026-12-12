@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-07
+> 최종 검토일: 2026-12-12
 > 적용 범위: frontend_admin 저장소(관리자 페이지)
 > 상태: 초안 (백엔드 연동 범위·시즌 중 운영·타입 생성 방식은 연동 시작 후 확정)
 
@@ -51,7 +51,7 @@
 | 협업 규칙, 검사, lint 억제 목록 | `CONTRIBUTING.md`, `README.md` |
 | 설계·명세·화면 문서 지도 | `docs/README.md` |
 | 코드 작성 규칙 | `docs/04-code-style.md` |
-| 임시 API·임시 DB 목록 | `docs/frontend/01-mock-api.md`, `docs/frontend/02-mock-db.md` |
+| 임시 API·임시 DB 정의 | 코드가 정본: `src/shared/api/mock/routes/`(임시 API), `db/schema.sql`·`db/seed.sql`(임시 DB) |
 | WBS와 진행 현황 | `docs/01-wbs.md`, `docs/03-wbs-fe.md` |
 
 ## 접근성 최소 기준
