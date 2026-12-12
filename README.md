@@ -1,6 +1,6 @@
 # engineering-playbook
 
-> 최종 갱신: 2026-12-06  
+> 최종 갱신: 2026-12-11  
 > author: @daehyun-bigbread
 
 BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. 브랜치를 어떻게 만들고, PR을 어떻게 올리고, 누가 무엇을 결정하고, 운영에 어떻게 배포하는지를 한곳에서 찾을 수 있습니다.
@@ -80,7 +80,7 @@ BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. �
 
 ### 팀 구성
 
-- 서비스운영팀은 서비스운영팀장(PM) 1명과 엔지니어 3명, 총 4명임. 팀장도 Product Engineer로 개발과 리뷰에 참여함(27&28기부터 적용, 26&27기 서비스운영팀은 이전 체계로 운영함)
+- 서비스운영팀은 서비스운영팀장(PM) 1명과 엔지니어 3명, 총 4명임. 팀장도 Product Engineer로 개발과 리뷰에 참여함. 이 구성은 27&28기부터 적용되고, 26&27기 서비스운영팀은 이전 체계로 운영함
 - Product Engineer는 담당 영역을 고정하지 않고 아래 저장소를 모두 다룸
 - 저장소마다 관리 주체가 있으며 기수가 바뀌면 새 기수의 담당자로 넘어감. 절차는 [org/handover.md](org/handover.md), 역할과 권한은 [org/roles-and-authority.md](org/roles-and-authority.md)에 있음
   - engineering-playbook: PM이 관리함. 관리 주체는 기수마다 새 PM 팀으로 교체함
@@ -97,12 +97,16 @@ BOAZ-website 조직의 저장소 8개 전부임. 앞의 5개는 Product, 나머�
 | [frontend_admin](https://github.com/BOAZ-website/frontend_admin) | 운영진용 관리자 콘솔(Product: 관리자 페이지) | 공개 | `dev` | Product Engineer | [products/admin.md](products/admin.md) |
 | [product-infra](https://github.com/BOAZ-website/product-infra) | AWS 인프라와 Terraform(Product: 인프라) | 공개 | `dev` | Product Engineer | [products/infra.md](products/infra.md) |
 | [design-system](https://github.com/BOAZ-website/design-system) | 공통 디자인 토큰과 컴포넌트(Product: 디자인 시스템) | 공개 | `dev` | Product Engineer | [products/design-system.md](products/design-system.md) |
-| [frontend_recruiting_admin](https://github.com/BOAZ-website/frontend_recruiting_admin) | 28기 서류 평가 앱. 관리자 콘솔과 분리함. 임시 저장소로 서류 평가 기간(~2026-12-25)이 끝나면 보관(archive)함 | 공개 | `main` | Product Engineer | [conventions/repos.md](conventions/repos.md) 행 |
-| [backend-docs](https://github.com/BOAZ-website/backend-docs) | 백엔드 기능 명세서, ERD, API 명세 저장소. backend 코드를 바꾸면 명세를 함께 동기화함(backend의 Docs Sync Reminder가 알림). 담당 Product는 backend(관리자·홈페이지 API) | 비공개 | `main` | Backend 담당 | [products/backend.md](products/backend.md) "비공개 저장소 참조", [conventions/repos.md](conventions/repos.md) 행 |
-| [engineering-playbook](https://github.com/BOAZ-website/engineering-playbook) | 모든 저장소의 공통 개발 규칙 원천: 브랜치·이슈·PR·리뷰·릴리스·장애 절차, 템플릿, repo-rule-keeper 재사용 워크플로, `tools/new-issue.sh`. 이 저장소 자체임 | 공개 | `main` | PM | 이 문서, [conventions/repos.md](conventions/repos.md) 행 |
+| [frontend_recruiting_admin](https://github.com/BOAZ-website/frontend_recruiting_admin) | 28기 서류 평가 앱. 관리자 콘솔과 분리함 | 공개 | `main` | Product Engineer | [conventions/repos.md](conventions/repos.md) 행 |
+| [backend-docs](https://github.com/BOAZ-website/backend-docs) | 백엔드 기능 명세서, ERD, API 명세 저장소 | 비공개 | `main` | Backend 담당 | [products/backend.md](products/backend.md) "비공개 저장소 참조", [conventions/repos.md](conventions/repos.md) 행 |
+| [engineering-playbook](https://github.com/BOAZ-website/engineering-playbook) | 모든 저장소의 공통 개발 규칙 원천. 이 저장소 자체임 | 공개 | `main` | PM | 이 문서, [conventions/repos.md](conventions/repos.md) 행 |
 
-- 저장소별 커밋 형식, 검사 적용 현황, AI 지침 파일은 [conventions/repos.md](conventions/repos.md)에 있음
+- frontend_recruiting_admin은 임시 저장소로, 서류 평가 기간(~2026-12-25)이 끝나면 보관(archive)함
+- backend-docs는 backend 코드를 바꾸면 명세를 함께 동기화함(backend의 Docs Sync Reminder가 알림). 담당 Product는 backend(관리자·홈페이지 API)
 - backend-docs는 비공개라 조직 멤버만 볼 수 있으며 접근 권한은 PM에게 요청함([org/access.md](org/access.md))
+- engineering-playbook이 담는 것: 브랜치·이슈·PR·리뷰·릴리스·장애 절차, 템플릿, repo-rule-keeper 재사용 워크플로, `tools/new-issue.sh`
+
+저장소별 커밋 형식, 검사 적용 현황, AI 지침 파일은 [conventions/repos.md](conventions/repos.md)에 있음
 
 ## 폴더 구성
 
@@ -127,7 +131,7 @@ BOAZ-website 조직의 저장소 8개 전부임. 앞의 5개는 Product, 나머�
 | 백엔드 기능 명세, API 명세, 테스트 명세, ERD | 비공개 저장소 backend-docs(작업 방법은 `products/backend.md`) |
 | 시크릿, 키, 계정 정보 | 어디에도 적지 않습니다 |
 
-상황별로 Notion의 어느 위치에 무엇을 만드는지는 [conventions/record-locations.md](conventions/record-locations.md)에, Notion DB 속성, 기본 보기, 페이지 템플릿의 형식은 [conventions/notion-formats/README.md](conventions/notion-formats/README.md)에서 시작하는 영역별 문서에 있습니다.
+상황별로 Notion의 어느 위치에 무엇을 만드는지는 [conventions/record-locations.md](conventions/record-locations.md)에 있습니다. Notion DB 속성, 기본 보기, 페이지 템플릿의 형식은 [conventions/notion-formats/README.md](conventions/notion-formats/README.md)에서 시작하는 영역별 문서에 있습니다.
 
 ## 공개 저장소 규칙
 

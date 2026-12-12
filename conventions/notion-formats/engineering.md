@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-10
+> 최종 검토일: 2026-12-11
 > 적용 범위: 팀 Notion의 엔지니어링 (Ticket) 작업, 엔지니어링 회의 (Sprint 회의), 엔지니어링 문서 (문서화) DB와 API 명세(BE)
 > 상태: 확정
 
@@ -48,7 +48,11 @@
 
 ### 새 페이지 템플릿
 
-본문 자유. 권장 구성만 둠. GitHub 이슈 본문을 그대로 붙이거나 짧게 요약해도 됨. 내용이 다르면 GitHub 이슈가 맞음. 템플릿 이름은 `작업`이며 버그도 이 템플릿으로 만들고 재현 방법은 `check-list`와 `참고`에 적음
+본문 자유. 권장 구성만 둠
+
+- GitHub 이슈 본문을 그대로 붙이거나 짧게 요약해도 됨. 내용이 다르면 GitHub 이슈가 맞음
+- 템플릿 이름은 `작업`임
+- 버그도 이 템플릿으로 만들고 재현 방법은 `check-list`와 `참고`에 적음
 
 ```markdown
 ## 작업 내용
@@ -87,7 +91,13 @@
 
 ### Sprint Planning 템플릿
 
-DB의 새 페이지 템플릿 이름은 `Sprint Planning`. 속성은 `유형` = Sprint Planning으로 시작함. 기록은 PM이 맡음. 용어는 `conventions/doc-writing.md`에 따라 PBI는 Epic·Ticket, SBI는 Ticket 목록으로 씀. Ticket 목록은 Sprint 관리 페이지의 연결 보기가 보여 주므로 본문에 다시 쓰지 않음. 표의 담당 칸은 사람 멘션을 쓸 수 있음
+DB의 새 페이지 템플릿 이름은 `Sprint Planning`
+
+- 속성은 `유형` = Sprint Planning으로 시작함
+- 기록은 PM이 맡음
+- 용어는 `conventions/doc-writing.md`에 따라 PBI는 Epic·Ticket, SBI는 Ticket 목록으로 씀
+- Ticket 목록은 Sprint 관리 페이지의 연결 보기가 보여 주므로 본문에 다시 쓰지 않음
+- 표의 담당 칸은 사람 멘션을 쓸 수 있음
 
 ```markdown
 ## 지난 스프린트 리뷰
@@ -141,7 +151,13 @@ DB의 새 페이지 템플릿 이름은 `Sprint Planning`. 속성은 `유형` = 
 
 ### Sprint 회고 템플릿
 
-DB의 새 페이지 템플릿 이름은 `Sprint 회고`. 속성은 `유형` = Sprint 회고로 시작함. 규칙의 원천은 `process/dev-cycle.md` "스프린트 회고"이며 진행과 기록은 PM, 절별 시간 배분도 그 절을 따름. 지표는 팀 단위로만 집계하고 개인별로 나누지 않음. 스프린트 보고(별도 페이지·DB 없음)는 아래 "보고" 절에서 함. 지난 개선 항목, 지표, 이월 보기는 PM이 회의 전에 채워 두고 회의에서는 확인만 함
+DB의 새 페이지 템플릿 이름은 `Sprint 회고`
+
+- 속성은 `유형` = Sprint 회고로 시작함
+- 규칙의 원천은 `process/dev-cycle.md` "스프린트 회고"이며 진행과 기록은 PM, 절별 시간 배분도 그 절을 따름
+- 지표는 팀 단위로만 집계하고 개인별로 나누지 않음
+- 스프린트 보고(별도 페이지·DB 없음)는 아래 "보고" 절에서 함
+- 지난 개선 항목, 지표, 이월 보기는 PM이 회의 전에 채워 두고 회의에서는 확인만 함
 
 ```markdown
 진행·기록: PM
@@ -229,7 +245,11 @@ DB의 새 페이지 템플릿 이름은 `Sprint 회고`. 속성은 `유형` = Sp
 
 ## 엔지니어링 문서 (문서화) DB
 
-상태: 사용 중. Epic 하나가 끝나거나 설계가 확정되면 설계·명세·가이드를 행으로 만들고, backend-docs·product-infra 문서의 `[보관]` 사본도 이 DB에 둠. 등록 시점은 설계 확정 또는 Epic 완료 중 이른 때(`conventions/record-locations.md`, `process/dev-cycle.md` "스프린트 회고"). 담당은 담당 Product Engineer
+상태: 사용 중
+
+- Epic 하나가 끝나거나 설계가 확정되면 설계·명세·가이드를 행으로 만듦. backend-docs·product-infra 문서의 `[보관]` 사본도 이 DB에 둠
+- 등록 시점은 설계 확정 또는 Epic 완료 중 이른 때(`conventions/record-locations.md`, `process/dev-cycle.md` "스프린트 회고")
+- 담당은 담당 Product Engineer
 
 ### 속성
 
@@ -276,7 +296,8 @@ DB의 새 페이지 템플릿 이름은 `Sprint 회고`. 속성은 `유형` = Sp
 > 이 문서의 원천(저장소 경로, backend-docs, 비밀번호 관리자 등). 이 문서가 사본이면 사본이라고 적음
 ```
 
-- 옛 유형 Infra는 `분야` Infra로, Data는 `분야` BE로 옮기고(`README.md` "옛 유형 매핑"), 유형은 내용이 설명이면 설계, 절차이면 절차나 가이드로 고름
+- 옛 유형 Infra는 `분야` Infra로, Data는 `분야` BE로 옮김(`README.md` "옛 유형 매핑")
+  - 유형은 내용이 설명이면 설계, 절차이면 절차나 가이드로 고름
 - 비공개 Notion 문서에는 자원 ID, IP, AWS 콘솔 링크를 적을 수 있음. 시크릿 값과 개인정보는 적지 않으며, 게스트 공유가 없는 페이지에만 적음(`decisions/0010-notion-record-locations.md` 23번, `conventions/doc-writing.md`)
 - 다른 문서에 있는 내용은 다시 쓰지 않고 이름으로 가리킴(`process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서"의 공통 원칙)
 
@@ -293,8 +314,12 @@ DB의 새 페이지 템플릿 이름은 `Sprint 회고`. 속성은 `유형` = Sp
 | 명세 목록 | `specs/INDEX.md` |
 
 - 협의 상태(`확정`, `협의 중`)와 합의 절차는 `contracts/api.md` "명세 합의 단계"를 따름
-- Notion "API 명세서 (BE)"는 TF 시절 이전 기록. 새로 쓰지 않음. 표 열만 기록함: 화면, ID, domain, HTTP method, 기능, 상태, 우선순위, 담당자
-- 엔지니어링 문서 > 기능 명세서(TF팀 백엔드 기능 명세서)도 같은 열의 이전 기록. 엔지니어링 문서 > API 레퍼런스 - 예시는 Notion 샘플(열: 내용, URL, 설명, 유형, 카테고리)이며 사용하지 않음
+- Notion "API 명세서 (BE)"는 TF 시절 이전 기록. 새로 쓰지 않음
+  - 표 열만 기록함
+  - 열: 화면, ID, domain, HTTP method, 기능, 상태, 우선순위, 담당자
+- 엔지니어링 문서 > 기능 명세서(TF팀 백엔드 기능 명세서)도 같은 열의 이전 기록
+- 엔지니어링 문서 > API 레퍼런스 - 예시는 Notion 샘플이며 사용하지 않음
+  - 열: 내용, URL, 설명, 유형, 카테고리
 - 엔지니어링 문서 DB의 옛 유형 `API` 행은 유형 `명세`, 분야 `BE`로 옮김(`conventions/notion-formats/README.md` "옛 유형 매핑")
 
 ## 확인 필요

@@ -1,5 +1,5 @@
 > 담당 역할: PM
-> 최종 검토일: 2026-12-02
+> 최종 검토일: 2026-12-11
 > 적용 범위: 서비스운영팀 전체
 > 상태: 확정
 
@@ -45,13 +45,30 @@
 
 ## 결정
 
-- 결정 A: 기본은 하위 이슈마다 PR 하나. `conventions/issue-pr.md` "PR 단위 판단" 표의 묶음 조건을 모두 만족하면 상위 이슈를 `Closes`하는 PR 하나로 묶을 수 있음. `Closes`는 묶어도 1개이므로 repo-rule-keeper 검사 로직은 바꾸지 않음
-- 묶음 PR의 하위 이슈 처리(체크리스트 등재, 리뷰어의 하위 이슈 대조, 머지 뒤 직접 닫기와 대신 닫을 사람, 끝나지 않은 하위 이슈가 있으면 묶지 않거나 다른 상위 이슈로 옮김, 이미 열린 PR의 통합)와 Notion Ticket(상위 이슈 1개 = Ticket 1개)은 같은 소절에 있음
+- 결정 A: 기본은 하위 이슈마다 PR 하나
+  - `conventions/issue-pr.md` "PR 단위 판단" 표의 묶음 조건을 모두 만족하면 상위 이슈를 `Closes`하는 PR 하나로 묶을 수 있음
+  - `Closes`는 묶어도 1개이므로 repo-rule-keeper 검사 로직은 바꾸지 않음
+- 묶음 PR의 하위 이슈 처리와 Notion Ticket 규칙은 `conventions/issue-pr.md` "PR 단위 판단"에 있음
+  - 묶음 PR의 하위 이슈 처리 항목: 체크리스트 등재, 리뷰어의 하위 이슈 대조, 머지 뒤 직접 닫기와 대신 닫을 사람, 이미 열린 PR의 통합
+  - 끝나지 않은 하위 이슈가 있으면 묶지 않거나 다른 상위 이슈로 옮김
+  - Notion Ticket: 상위 이슈 1개 = Ticket 1개
 - 머지 뒤 확인 항목이 있는 상위 이슈는 묶지 않음. 문서만 바꾸는 묶음은 400줄을 넘어도 묶을 수 있으나 PR 본문에 넘은 이유를 적음
-- 결정 B: PR을 올리고 리뷰어를 지정하면 작성자가 팀 소통 채널(카카오톡)에서 리뷰어에게 리뷰를 요청함. 메시지에 PR 링크와 한 줄 요약을 적고 급하면 기한을 적음(hotfix는 당일). Re-request review 때도 같은 채널로 다시 알림
-- 리뷰 응답 기한(평일 2일)은 그대로 리뷰어 지정 시점부터 셈. 카카오톡 알림을 안 보냈다고 기한이 늦춰지지는 않으나 기한을 넘겨 PM에게 알릴 때 알림을 보냈는지 확인함
+- 결정 B: PR을 올리고 리뷰어를 지정하면 작성자가 팀 소통 채널(카카오톡)에서 리뷰어에게 리뷰를 요청함
+  - 메시지에 PR 링크와 한 줄 요약을 적고, 급하면 기한을 적음(hotfix는 당일)
+  - Re-request review 때도 같은 채널로 다시 알림
+- 리뷰 응답 기한(평일 2일)은 그대로 리뷰어 지정 시점부터 셈
+  - 카카오톡 알림을 안 보냈다고 기한이 늦춰지지는 않음
+  - 기한을 넘겨 PM에게 알릴 때 알림을 보냈는지 확인함
 - 문서의 "팀 메신저"는 카카오톡과 같은 뜻임. 장애 경보 채널은 바꾸지 않으며 `process/incident.md`는 고치지 않음
-- 고친 문서: `conventions/issue-pr.md`, `conventions/code-review.md`, `process/repo-rule-keeper.md`, `process/dev-cycle.md`, `process/work-guide.md`, `org/ground-rules.md`, `tools/new-issue.sh`(주석만). PR 템플릿은 고치지 않음
+- 고친 문서
+  - `conventions/issue-pr.md`
+  - `conventions/code-review.md`
+  - `process/repo-rule-keeper.md`
+  - `process/dev-cycle.md`
+  - `process/work-guide.md`
+  - `org/ground-rules.md`
+  - `tools/new-issue.sh`(주석만)
+  - PR 템플릿은 고치지 않음
 
 ## 후속
 

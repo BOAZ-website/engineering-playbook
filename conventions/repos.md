@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-10
+> 최종 검토일: 2026-12-11
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -18,13 +18,15 @@
 | 저장소 | 기본 브랜치 | 커밋 형식·훅 | PR 저장소별 확인 |
 |---|---|---|---|
 | backend | `dev` | `type: 설명 (#번호)`. type은 feat fix docs style refactor test chore. `commit-msg` 훅이 이슈 번호를 필수로 검사함 | 엔티티 변경 시 마이그레이션 파일과 `./gradlew test` |
-| frontend | `dev` | `type: 설명`. 이슈 번호는 선택. type은 feat fix refactor docs init style chore test deploy add del types. lefthook 훅 있음(`pre-commit`: lint·format·stylelint, `pre-push`: check-types, `commit-msg`: commitlint) | lint·stylelint·check-types·build 통과, UI 변경 시 스크린샷(PR #211에서 통일 템플릿으로 교체) |
+| frontend | `dev` | `type: 설명`. 이슈 번호는 선택. type은 feat fix refactor docs init style chore test deploy add del types. lefthook 훅 있음 | lint·stylelint·check-types·build 통과, UI 변경 시 스크린샷(PR #211에서 통일 템플릿으로 교체함) |
 | frontend_admin | `dev` | `type: 설명 (#번호)`. type은 위 7종과 ci build perf revert. 훅 없음(CONTRIBUTING 규약으로만 관리) | lint·format·check-types·build 4종 통과, UI 변경 시 전후 화면 |
 | frontend_recruiting_admin | `main` | 규약 없음(혼재) | 없음 |
 | product-infra | `dev` | `type: 설명 (#번호)`. `commit-msg`·`pre-commit` 훅 있음 | 자기 그룹 파일만 수정, plan의 교체·삭제 0건, 보호 자원 `prevent_destroy`, 시크릿·계정 ID 없음, 계정·자원 ID는 `docs/records/`에만 |
 | backend-docs(비공개) | `main` | `type: 설명 (#번호)`. `commit-msg` 훅 있음 | `build_index`·`build_dbml --lint`, ErrorCode 동기화, 비고·`updated` 갱신 |
 | engineering-playbook | `main` | 규약 `type: 설명 (#번호)`. 훅 없음 | 최종 검토일, 결정 기록, 문서 간 어긋남, 공개 저장소 확인 |
 | design-system | `dev` | `type: 설명 (#번호)`. `commit-msg` 훅 있음 | 개인 정보 없음, 외부 자료 출처·라이선스 |
+
+- frontend: lefthook 훅은 `pre-commit`(lint·format·stylelint), `pre-push`(check-types), `commit-msg`(commitlint)
 
 ### 코드 스타일 문서
 
@@ -46,15 +48,19 @@
 | backend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`(`main`은 `repo-rule-keeper (main)`), `Gradle Build` | 표준 / 없음 | `AGENTS.md`(`CLAUDE.md`는 `@AGENTS.md`) | 사용 안 함 |
 | frontend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `Lint & Type Check`(`main`은 `repo-rule-keeper (main)`만) | 표준 / 표준(#217) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | frontend_admin | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `build`, `format`, `lint`, `typecheck` | 표준 / 없음 | `CLAUDE.md`, `CONTRIBUTING.md` | 사용 안 함 |
-| frontend_recruiting_admin(임시 저장소: 28기 서류 평가 기간(~2026-12-25)만 쓰고 끝나면 보관(archive)) | 있음 | 적용 | `main` 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
+| frontend_recruiting_admin(임시 저장소) | 있음 | 적용 | `main` 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | product-infra | 있음 | 적용(`dev`·`main`) | 리뷰 룰셋(`dev`·`main`, `master` 우회)과 plan 게이트 룰셋(`dev`·`main`, 우회 없음) | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰 | 문서 제외 전체를 현 기수 엔지니어 팀 / 같음(릴리스 PR #151로 반영) | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
 | backend-docs(비공개) | 있음(`docs_task.md` 유지) | 적용 | 없음(무료 플랜 비공개라 강제할 수 없음. `direct-push-alert` 감지 워크플로로 보완) | `Generated Files`(표시만) | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | engineering-playbook | 있음(`recruiting-season.md`, `incident.md` 유지) | 적용(로컬 호출 `repo-rule-keeper-run`, `repo-rule-keeper-issue-run`) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | design-system | 있음 | 적용(`dev`) | `dev`·`main` 보호, `v*` 태그 보호 | `repo-rule-keeper`(`main`은 `(main)`), `Tokens Build` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |
 
-- AI 지침 파일에는 견본의 표식 블록 2개(필수 받기 `2026-11-29f`, 작업별로 먼저 읽을 문서 `2026-11-29e`)와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣고 playbook 규칙 본문은 복사하지 않음. 8개 저장소 모두 같은 판으로 기본 브랜치에 반영됨(2026-11-29)
-- "필수 검사"의 값은 저장소 Actions 화면에 보이는 체크 이름임(워크플로 이름과 잡 이름이 합쳐져 보일 수 있음)
-- `main`에 repo-rule-keeper 호출 파일이 없는 저장소(backend, frontend_admin, design-system)는 다음 릴리스 전까지 `main` 대상 hotfix PR에서 `repo-rule-keeper (main)` 상태가 생기지 않아 `master` 우회로 머지함(PR에 사유 댓글)
+- frontend_recruiting_admin은 임시 저장소. 28기 서류 평가 기간(~2026-12-25)만 쓰고 끝나면 보관(archive)함
+- AI 지침 파일에는 견본의 표식 블록 2개와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣고 playbook 규칙 본문은 복사하지 않음
+  - 표식 블록 2개: 필수 받기 `2026-11-29f`, 작업별로 먼저 읽을 문서 `2026-11-29e`
+  - 8개 저장소 모두 같은 판으로 기본 브랜치에 반영됨(2026-11-29)
+- "필수 검사"의 값은 저장소 Actions 화면에 보이는 체크 이름임. 워크플로 이름과 잡 이름이 합쳐져 보일 수 있음
+- `main`에 repo-rule-keeper 호출 파일이 없는 저장소: backend, frontend_admin, design-system
+  - 다음 릴리스 전까지 `main` 대상 hotfix PR에서 `repo-rule-keeper (main)` 상태가 생기지 않으므로 `master` 우회로 머지하고 PR에 사유 댓글을 남김
 - 모든 저장소의 PR 머지 시 브랜치 자동 삭제가 켜져 있음(2026-11-28). 작업 종류 라벨 9종은 8개 저장소 모두 있음
 - 기본 브랜치가 `main`인 저장소(engineering-playbook, backend-docs, frontend_recruiting_admin)는 `dev`가 없음. `Closes`는 기본 브랜치를 향한 PR에서만 동작하므로 이 저장소의 일반 PR도 `main` 대상임(`conventions/git.md` "브랜치 흐름")
 - 커밋 훅은 로컬 설정(`git config core.hooksPath .githooks`)을 해야 동작함. backend 훅은 merge 커밋과 자동 생성 revert 커밋을 통과시킴
@@ -65,20 +71,25 @@
 
 | 저장소 | 차이 |
 |---|---|
-| backend | `main` 반영 대기(다음 릴리스). `main`에 남은 예전 워크플로: `auto-assign`, `pr-base-guard`, `title-guard`(`main` 대상 PR에서 실행) |
+| backend | `main` 반영 대기(다음 릴리스). `main`에 예전 워크플로 `auto-assign`, `pr-base-guard`, `title-guard`가 남음(`main` 대상 PR에서 실행) |
 | frontend | `main`에 통일 파일 반영됨(2026-11-30) |
 | frontend_admin | `main` 반영 대기(다음 릴리스) |
 | frontend_recruiting_admin | 없음. 임시 저장소라 CI 필수 검사는 도입하지 않음 |
 | product-infra | 없음(릴리스 PR #151로 `main` 반영, 2026-11-29) |
 | backend-docs | 룰셋은 비공개 무료 플랜 한계로 강제 불가(감지 워크플로로 보완) |
 | engineering-playbook | 없음 |
-| design-system | `main` 반영 대기(다음 릴리스). `main`에 남은 예전 워크플로: `auto-assign`, `pr-base-guard`, `title-guard`(`main` 대상 PR에서 실행), `auto-label`(실행되지 않음) |
+| design-system | `main` 반영 대기(다음 릴리스). `main`에 예전 워크플로 `auto-assign`, `pr-base-guard`, `title-guard`(`main` 대상 PR에서 실행), `auto-label`(실행되지 않음)이 남음 |
 
-- `main`에 남은 예전 워크플로는 `dev`에서 이미 지웠으므로 다음 릴리스(`dev` → `main`) 머지 때 함께 지워짐. 그전까지 `title-guard`·`pr-base-guard`는 `main` 대상 hotfix PR의 제목·대상 브랜치를 검사함. "실행되지 않음"은 `dev` 대상 PR·이슈·`dev` push에서만 도는 파일이라 `main`에 있어도 실행되지 않는 것임(2026-11-29 확인)
-
+- `main`에 남은 예전 워크플로는 `dev`에서 이미 지웠으므로 다음 릴리스(`dev` → `main`) 머지 때 함께 지워짐
+  - 그전까지 `title-guard`·`pr-base-guard`는 `main` 대상 hotfix PR의 제목·대상 브랜치를 검사함
+  - "실행되지 않음"은 `dev` 대상 PR·이슈·`dev` push에서만 도는 파일이라 `main`에 있어도 실행되지 않는 것임(2026-11-29 확인)
 - 제목 검사, 자동 라벨, 작성자 자동 지정, 대상 브랜치 경고는 모두 repo-rule-keeper에 들어 있으므로 저장소별 `title-guard.yml`, `auto-label.yml`, `auto-assign.yml`, `pr-base-guard.yml`은 삭제함. 빌드·테스트·배포 워크플로(ci, cd, deploy 등)는 저장소 고유라 유지함
 - 저장소 고유라 repo-rule-keeper로 대체하지 않고 유지하는 워크플로: backend의 `docs-sync-reminder`, backend-docs의 `generated-files`·`direct-push-alert`, design-system의 `release-check`, 각 저장소의 CI·배포 워크플로
-- frontend의 사람 이름 라벨(윤지·지선·태영)은 2026-11-28 삭제함(PM 결정, 담당자는 Assignee로 봄). frontend `🎉 INIT`(15건)·`🚀 Deploy`(9건), product-infra `🚀 DEPLOY`(3건)는 기존 이슈·PR에 `🧹 CHORE`·`🚀 RELEASE`를 붙인 뒤 삭제함(2026-11-28). GitHub 기본 라벨 9개(bug, documentation, enhancement 등)도 모든 저장소에서 삭제함. 남는 라벨은 작업 종류 9종과 backend 기능 라벨뿐
+- 라벨 정리
+  - frontend의 사람 이름 라벨(윤지·지선·태영)은 2026-11-28 삭제함. PM 결정이며 담당자는 Assignee로 봄
+  - frontend `🎉 INIT`(15건)·`🚀 Deploy`(9건), product-infra `🚀 DEPLOY`(3건)는 기존 이슈·PR에 `🧹 CHORE`·`🚀 RELEASE`를 붙인 뒤 2026-11-28 삭제함
+  - GitHub 기본 라벨 9개(bug, documentation, enhancement 등)도 모든 저장소에서 삭제함
+  - 남는 라벨은 작업 종류 9종과 backend 기능 라벨뿐
 - 저장소 PR이 머지되면 이 표를 같은 PR에서 고치고 "최종 검토일"을 갱신함
 
 ## 적용 일정
@@ -88,7 +99,7 @@
 | 1 | playbook 공개 | 2026-11-24 | PM | 저장소 공개 상태(완료) |
 | 2 | 재사용 워크플로 도입(경고만) | 2026-11-28 | PM | playbook 로컬 호출 적용(완료) |
 | 3 | 저장소별 전환 | 2026-11-29(PM 결정으로 앞당김) | PM | 위 표의 전환 PR 머지, 저장소 포인터 반영(완료, backend는 PR #260으로 2026-11-29 반영) |
-| 4 | 차단 전환 | 2026-11-29(룰셋 적용, PM 결정으로 앞당김) | PM | 공용 검사 실패 시 머지 차단 확인(공개 저장소 룰셋에 필수 검사 `repo-rule-keeper`, `dev`가 기본인 저장소의 `main` 룰셋에는 `repo-rule-keeper (main)`) |
+| 4 | 차단 전환 | 2026-11-29(룰셋 적용, PM 결정으로 앞당김) | PM | 공용 검사 실패 시 머지 차단 확인. 공개 저장소 룰셋에 필수 검사 `repo-rule-keeper`, `dev`가 기본인 저장소의 `main` 룰셋에는 `repo-rule-keeper (main)` |
 
 - 기존 커밋 기록은 수정하지 않음. 적용 기준일부터 적용
 - 단계 3은 다른 저장소 적용 기준. 2026-12 시즌 중에는 규칙 변경 작업 보류
@@ -106,14 +117,40 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 필수 검사 | `repo-rule-keeper`(`main` 룰셋은 `repo-rule-keeper (main)`)와 저장소 CI 검사(위 "필수 검사" 열) |
 | 필수 검사 출처 | GitHub Actions로 고정함. 아무나 커밋 상태를 써서 검사를 통과시키지 못하게 하기 위함 |
 | 머지 방식 | merge commit만 허용. squash·rebase는 저장소 설정에서 끔 |
-| 우회 | 고정 팀 `master`(서비스운영팀장과 같은 기수 서비스운영팀원 1명(총 2명))만 PR 머지 때 우회 가능(bypass actor: Team `master`, bypass mode: pull_request). 승인·필수 검사 없이 머지할 수 있으나 `main` 직접 push·강제 push·삭제는 우회로도 막힘. 조직 Owner(각 기수 PM 팀 구성원)는 우회 주체가 아니며 저장소 Admin으로 시크릿·룰셋·배포 설정을 관리함(`org/access.md` "GitHub 조직 설정"). 기수가 바뀌면 `master` 구성원 교체가 우회 권한 이전이므로 비워 두지 않음(`org/handover.md` "GitHub 팀 교체") |
-| 워크플로 파일 리뷰 | `.github/workflows/` 전체와 `.github/CODEOWNERS` 변경은 code owner(고정 팀 `master`) 승인 필수(룰셋 "Require review from Code Owners"). 저장소에 `.github/CODEOWNERS`를 두고 견본 `tools/templates/CODEOWNERS`의 줄을 넣음. 이유: 필수 검사는 이름과 출처(GitHub Actions)만 확인하므로, 쓰기 권한자가 PR에서 워크플로를 새로 넣거나 고치면 같은 출처로 `repo-rule-keeper` 통과 상태를 기록할 수 있음. CODEOWNERS 자체를 보호하지 않으면 PR로 보호 줄을 지울 수 있음. `master`는 기수 번호 없는 고정 팀으로 기수마다 구성원만 바꾸며, 룰셋 우회와 code owner를 함께 맡음. `master` 구성원이 작성한 워크플로 PR은 다른 구성원이 승인함. 다른 구성원이 응답할 수 없을 때만 작성자가 우회 머지하고 사유 댓글을 남김. 예외: product-infra는 문서(`/docs/`, `*.md`)를 뺀 모든 파일과 `/.github/`(md 포함)의 code owner가 현 기수 엔지니어 팀임. plan 게이트 룰셋(우회 없음)이 code owner 리뷰를 강제하므로 서비스운영팀장의 워크플로·인프라 코드 PR도 그 팀의 다른 구성원이 승인함(`products/infra.md` "룰셋과 머지 게이트") |
+| 우회 | 고정 팀 `master`만 PR 머지 때 우회 가능 |
+| 워크플로 파일 리뷰 | `.github/workflows/` 전체와 `.github/CODEOWNERS` 변경은 code owner(고정 팀 `master`) 승인 필수(룰셋 "Require review from Code Owners") |
 | 태그 | engineering-playbook은 `v*` 태그 보호 룰셋을 둠(조직 Owner만 태그 이동). design-system의 `v*` 태그 보호는 유지 |
 
-- 예외: product-infra는 룰셋을 리뷰 룰셋(`master` 우회)과 plan 게이트 룰셋(필수 검사 `Apply Ready`, 우회 없음)으로 나눔. plan 게이트 룰셋은 `main` strict 끔(`dev` strict 켬). 경로는 `products/infra.md` "룰셋과 머지 게이트". 문서를 뺀 모든 파일의 code owner는 `master`가 아닌 현 기수 엔지니어 팀이며 plan 게이트 룰셋이 code owner 리뷰를 강제함
-- 우회 사용 기준: 리뷰어가 응답할 수 없는데 머지를 미룰 수 없을 때(예: 규칙·자동화 자체를 고치는 PR, 시즌 일정상 급한 문서). 우회해 머지했으면 PR에 `우회 사유: <대상 규칙과 이유>` 댓글을 남기고 리뷰어를 멘션하며, 리뷰어가 사후 리뷰함. 사후 리뷰 기한은 장애 hotfix 우회는 누가 머지했든 복구 뒤 첫 업무일, 장애가 아닌 우회는 영업일 2일 안. 형식과 풀리지 않은 Request changes 금지는 `conventions/code-review.md` "우회 머지"
-- 우회 예외(engineering-playbook 저장소): 체계 정비 기간인 2027-01-15까지 PM(`master` 팀 구성원)이 기존 `master` 팀 우회 권한으로 우회 머지할 수 있으며 별도 권한은 추가하지 않음. 사유 댓글은 남기되 사후 리뷰는 선택임. 2027-01-15 뒤 첫 playbook PR부터 다른 저장소와 같은 기준(사유 댓글과 영업일 2일 안 사후 리뷰 필수)을 적용함. PM이 2027-01-16에 이 문구와 `conventions/code-review.md` "우회 머지"의 예외 문구를 지우는 PR을 올림(`decisions/0012-review-types-and-bypass.md`)
-- `master` 구성원 2명이 모두 부재 시 비상: 다른 Owner가 해당 룰셋을 잠시 고쳐(우회 대상 추가 또는 필수 조건 해제) 머지하고 바로 되돌림. 룰셋 변경은 감사 로그에 남음. PR과 장애·작업 이슈에 사유·변경 내용·되돌린 시각을 기록함
+- 우회
+  - 고정 팀 `master`의 구성원은 서비스운영팀장과 같은 기수 서비스운영팀원 1명, 총 2명
+  - 룰셋 설정은 bypass actor: Team `master`, bypass mode: pull_request
+  - 우회하면 승인·필수 검사 없이 머지할 수 있으나 `main` 직접 push·강제 push·삭제는 우회로도 막힘
+  - 조직 Owner(각 기수 PM 팀 구성원)는 우회 주체가 아님. 저장소 Admin으로 시크릿·룰셋·배포 설정을 관리함(`org/access.md` "GitHub 조직 설정")
+  - 기수가 바뀌면 `master` 구성원 교체가 우회 권한 이전이므로 비워 두지 않음(`org/handover.md` "GitHub 팀 교체")
+- 워크플로 파일 리뷰
+  - 저장소에 `.github/CODEOWNERS`를 두고 견본 `tools/templates/CODEOWNERS`의 줄을 넣음
+  - 이유 1: 필수 검사는 이름과 출처(GitHub Actions)만 확인하므로, 쓰기 권한자가 PR에서 워크플로를 새로 넣거나 고치면 같은 출처로 `repo-rule-keeper` 통과 상태를 기록할 수 있음
+  - 이유 2: CODEOWNERS 자체를 보호하지 않으면 PR로 보호 줄을 지울 수 있음
+  - `master`는 기수 번호 없는 고정 팀으로 기수마다 구성원만 바꾸며, 룰셋 우회와 code owner를 함께 맡음
+  - `master` 구성원이 작성한 워크플로 PR은 다른 구성원이 승인함. 다른 구성원이 응답할 수 없을 때만 작성자가 우회 머지하고 사유 댓글을 남김
+  - 예외: product-infra는 문서(`/docs/`, `*.md`)를 뺀 모든 파일과 `/.github/`(md 포함)의 code owner가 현 기수 엔지니어 팀임
+  - 이 예외에서는 plan 게이트 룰셋(우회 없음)이 code owner 리뷰를 강제하므로 서비스운영팀장의 워크플로·인프라 코드 PR도 그 팀의 다른 구성원이 승인함(`products/infra.md` "룰셋과 머지 게이트")
+- 예외: product-infra는 룰셋을 리뷰 룰셋(`master` 우회)과 plan 게이트 룰셋(필수 검사 `Apply Ready`, 우회 없음)으로 나눔
+  - plan 게이트 룰셋은 `main` strict 끔(`dev` strict 켬)
+  - 자세한 내용은 `products/infra.md` "룰셋과 머지 게이트"
+- 우회 사용 기준: 리뷰어가 응답할 수 없는데 머지를 미룰 수 없을 때. 예: 규칙·자동화 자체를 고치는 PR, 시즌 일정상 급한 문서
+  - 우회해 머지했으면 PR에 `우회 사유: <대상 규칙과 이유>` 댓글을 남기고 리뷰어를 멘션함. 리뷰어가 사후 리뷰함
+  - 사후 리뷰 기한: 장애 hotfix 우회는 누가 머지했든 복구 뒤 첫 업무일, 장애가 아닌 우회는 영업일 2일 안
+  - 형식과 풀리지 않은 Request changes 금지는 `conventions/code-review.md` "우회 머지"
+- 우회 예외(engineering-playbook 저장소): 체계 정비 기간인 2027-01-15까지 PM(`master` 팀 구성원)이 기존 `master` 팀 우회 권한으로 우회 머지할 수 있음
+  - 별도 권한은 추가하지 않음
+  - 사유 댓글은 남기되 사후 리뷰는 선택임
+  - 2027-01-15 뒤 첫 playbook PR부터 다른 저장소와 같은 기준을 적용함. 사유 댓글과 영업일 2일 안 사후 리뷰가 필수임
+  - PM이 2027-01-16에 이 문구와 `conventions/code-review.md` "우회 머지"의 예외 문구를 지우는 PR을 올림(`decisions/0012-review-types-and-bypass.md`)
+- `master` 구성원 2명이 모두 부재 시 비상: 다른 Owner가 해당 룰셋을 잠시 고쳐 머지하고 바로 되돌림
+  - 룰셋은 우회 대상을 추가하거나 필수 조건을 해제하는 방식으로 고침
+  - 룰셋 변경은 감사 로그에 남음
+  - PR과 장애·작업 이슈에 사유·변경 내용·되돌린 시각을 기록함
 - fork PR은 받지 않음. 팀원은 저장소 브랜치로 PR을 올림. fork PR은 `GITHUB_TOKEN`이 읽기 전용이라 repo-rule-keeper가 커밋 상태를 기록하지 못해 필수 검사를 통과할 수 없음
 - 커밋 상태 이름: PR 대상이 저장소 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`. 예: `dev`가 기본인 저장소의 `main` 대상 릴리스·hotfix PR은 `repo-rule-keeper (main)`
 - backend-docs는 비공개라 무료 플랜에서 룰셋·브랜치 보호를 강제할 수 없음. 쓰기 권한자는 `main`에 직접 push할 수 있으므로 아래로 보완함(완전한 차단은 유료 플랜 필요)
@@ -126,9 +163,9 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 
 ### 보안 설정
 
-- 공개 저장소 전부 secret scanning과 push protection을 켬(2026-11-29 현황: 7개 공개 저장소 모두 켜짐)
-- Actions `GITHUB_TOKEN` 기본 권한은 읽기 전용으로 둠. 쓰기가 필요한 워크플로는 파일의 `permissions:`에 직접 적음(2026-11-29 현황: 7개 공개 저장소 모두 읽기 전용)
-- Dependabot 보안 알림(alerts)은 켜고, 자동 보안 업데이트 PR은 켜지 않음(2026-11-29 현황: 7개 공개 저장소 모두 알림 켜짐, 자동 PR 꺼짐)
+- 공개 저장소 전부 secret scanning과 push protection을 켬. 2026-11-29 현황: 7개 공개 저장소 모두 켜짐
+- Actions `GITHUB_TOKEN` 기본 권한은 읽기 전용으로 둠. 쓰기가 필요한 워크플로는 파일의 `permissions:`에 직접 적음. 2026-11-29 현황: 7개 공개 저장소 모두 읽기 전용
+- Dependabot 보안 알림(alerts)은 켜고, 자동 보안 업데이트 PR은 켜지 않음. 2026-11-29 현황: 7개 공개 저장소 모두 알림 켜짐, 자동 PR 꺼짐
   - Critical·High 알림: 다음 스프린트 안에 `[Chore]` 이슈로 고치거나, "영향 없음" 사유를 적고 알림을 닫음(dismiss)
   - 그 밖의 알림: 스프린트 회고 때 한 번 훑음
   - 확인 담당은 저장소 담당 팀, 누락 점검은 PM
@@ -137,12 +174,18 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 ## 새 저장소 추가
 
 - [ ] 기존 이슈를 조직 Project에 넣고 Project 값을 지정함. 자동 추가 규칙은 무료 플랜이라 1개뿐이므로 PM이 일괄로 넣음
-- [ ] `tools/callers/`의 호출 파일 2개(`repo-rule-keeper.yml` PR용, `repo-rule-keeper-issue.yml` 이슈용)를 `.github/workflows/`에 같은 이름으로 복사함(`@v2` 고정). 제목 검사·자동 라벨·Assignee 자동 지정·대상 브랜치 경고는 repo-rule-keeper에 들어 있으므로 저장소별 파일(`title-guard.yml`, `auto-label.yml`, `auto-assign.yml`, `pr-base-guard.yml`)을 따로 두지 않음
+- [ ] `tools/callers/`의 호출 파일 2개를 `.github/workflows/`에 같은 이름으로 복사함(`@v2` 고정)
+  - 호출 파일 2개: `repo-rule-keeper.yml`(PR용), `repo-rule-keeper-issue.yml`(이슈용)
+  - 제목 검사·자동 라벨·Assignee 자동 지정·대상 브랜치 경고는 repo-rule-keeper에 들어 있으므로 저장소별 파일(`title-guard.yml`, `auto-label.yml`, `auto-assign.yml`, `pr-base-guard.yml`)을 따로 두지 않음
 - [ ] `tools/templates/`의 이슈 폼(`task.yml`, `config.yml`)과 PR 템플릿을 `.github/`에 복사하고 PR 템플릿의 저장소별 확인 칸을 채움
 - [ ] GitHub 기본 라벨을 지우고 작업 종류 라벨 9종을 이름·색·설명까지 같게 만듦(`conventions/issue-pr.md` "라벨")
-- [ ] 룰셋을 "룰셋 표준" 절대로 설정함(공개 저장소만. 필수 검사는 기본 브랜치 룰셋 `repo-rule-keeper`, `main` 룰셋 `repo-rule-keeper (main)`과 저장소 CI 검사)
+- [ ] 룰셋을 "룰셋 표준" 절대로 설정함
+  - 공개 저장소만 해당
+  - 필수 검사는 기본 브랜치 룰셋 `repo-rule-keeper`, `main` 룰셋 `repo-rule-keeper (main)`과 저장소 CI 검사
 - [ ] 공개 저장소면 secret scanning과 push protection을 켬("룰셋 표준" 절의 "보안 설정"). Dependabot 알림을 켜고 Actions 기본 권한이 읽기 전용인지 확인함
-- [ ] `tools/templates/CODEOWNERS`의 줄을 `.github/CODEOWNERS`에 넣음(파일이 있으면 끝에 덧붙임). `master` 팀에 저장소 push 권한을 줌(code owner가 되려면 쓰기 권한 필요)
+- [ ] `tools/templates/CODEOWNERS`의 줄을 `.github/CODEOWNERS`에 넣음
+  - 파일이 있으면 끝에 덧붙임
+  - `master` 팀에 저장소 push 권한을 줌. code owner가 되려면 쓰기 권한이 필요함
 - [ ] 저장소 설정에서 merge commit만 허용하고 squash·rebase는 끔
 - [ ] 저장소 설정 "Automatically delete head branches"를 켬(`conventions/git.md` "브랜치")
 - [ ] 커밋 훅을 설정하거나 커밋 형식을 이 문서의 표에 적음
@@ -155,23 +198,26 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 
 - 임시 저장소는 만들 때 종료일(절대 날짜)을 이 문서의 표에 적음. 예: frontend_recruiting_admin(2026-12-25 뒤)
 - 보관(archive) 전 체크리스트
-
-- [ ] 열린 이슈·PR을 정리함(이관 또는 닫기)
-- [ ] 시크릿, 배포 자격, AWS 연결(배포 롤 신뢰 조건)을 회수함
-- [ ] 팀 권한을 정리함
-- [ ] README 저장소 표와 이 문서의 표에서 빼거나 "보관"으로 표시함
-- [ ] 조직 Project 보드의 열린 항목을 정리함
-
+  - [ ] 열린 이슈·PR을 정리함(이관 또는 닫기)
+  - [ ] 시크릿, 배포 자격, AWS 연결(배포 롤 신뢰 조건)을 회수함
+  - [ ] 팀 권한을 정리함
+  - [ ] README 저장소 표와 이 문서의 표에서 빼거나 "보관"으로 표시함
+  - [ ] 조직 Project 보드의 열린 항목을 정리함
 - 보관 실행은 Owner
 
 ## 저장소 쪽 안내 문구 견본
 
-- 각 저장소의 `AGENTS.md`와 `CONTRIBUTING.md`에 아래 견본을 이 순서로 넣음: 필수 받기, 작업별로 먼저 읽을 문서(둘 다 표식 있음), 그 아래 협업 규칙(표식 없음). 표식 블록은 이 견본에서만 고침. playbook 규칙 본문만 고치면 저장소 파일은 고치지 않아도 됨. 견본 블록 내용을 고치면 표식 날짜를 새 판으로 바꾸고, 각 저장소 블록도 같은 판으로 바꿈
+- 각 저장소의 `AGENTS.md`와 `CONTRIBUTING.md`에 아래 견본을 이 순서로 넣음: 필수 받기, 작업별로 먼저 읽을 문서(둘 다 표식 있음), 그 아래 협업 규칙(표식 없음)
+  - 표식 블록은 이 견본에서만 고침
+  - playbook 규칙 본문만 고치면 저장소 파일은 고치지 않아도 됨
+  - 견본 블록 내용을 고치면 표식 날짜를 새 판으로 바꾸고, 각 저장소 블록도 같은 판으로 바꿈
 - 저장소 지침 파일에는 playbook 규칙 본문(문서 작성 규칙, 브랜치·커밋·이슈·PR 규칙 등)을 복사해 두지 않음. 저장소 고유 정보(스택, 명령어, 구조, 저장소 고유 절차·보안 값)만 둠
 - 협업 규칙은 저장소마다 값이 달라 표식 밖에 둠. 공통 문서 목록은 작업별 안내 표 한 곳에만 둠
 - 블록 앞뒤 표식 `<!-- playbook-block:start YYYY-MM-DD -->`·`<!-- playbook-block:end -->`의 날짜로 견본과 저장소 블록이 같은 판인지 확인함
 - `CLAUDE.md`는 `@AGENTS.md` 한 줄만 둠. `AGENTS.md`가 없는 저장소는 `CLAUDE.md`에 넣음
-- `<형식>`, `<있음/없음>`, `<항목>`은 위 "브랜치·커밋·PR 확인" 표의 "커밋 형식·훅"과 "PR 저장소별 확인" 값, `<이 저장소 Project 기본값>`은 `conventions/issue-pr.md` "분류 방식"의 저장소 기본값 표
+- 견본의 자리 표시 값은 아래에서 가져옴
+  - `<형식>`, `<있음/없음>`, `<항목>`: 위 "브랜치·커밋·PR 확인" 표의 "커밋 형식·훅"과 "PR 저장소별 확인" 값
+  - `<이 저장소 Project 기본값>`: `conventions/issue-pr.md` "분류 방식"의 저장소 기본값 표
 - 받기 블록은 macOS 기본 bash 3.2, Linux bash, Git Bash(Windows)에서 쓸 수 있음. `sh`로는 실행하지 않음
 
 `````

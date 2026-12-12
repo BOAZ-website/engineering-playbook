@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-11-29
+> 최종 검토일: 2026-12-11
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -53,7 +53,8 @@
 | playbook에 `v1` 태그 생성 | Product Engineer | 호출 파일 배포 전 | 태그가 원본 워크플로를 가리킴 |
 | 저장소별 호출 파일·템플릿 복사와 룰셋 설정 | 저장소별 담당 | [담당 미정] | `conventions/repos.md` "새 저장소 추가" 항목 완료 |
 
-- 되돌림 조건: 검사 오탐이 반복되면 `v1` 태그를 이전 커밋으로 옮김. 룰셋 필수 검사로 머지가 막히는 문제가 생기면 해당 룰셋을 Disabled로 바꿈
+- 되돌림 조건: 검사 오탐이 반복되면 `v1` 태그를 이전 커밋으로 옮김
+- 되돌림 조건: 룰셋 필수 검사로 머지가 막히는 문제가 생기면 해당 룰셋을 Disabled로 바꿈
 
 ## 미결
 
@@ -61,6 +62,8 @@
 |---|---|---|
 | 없음 | | |
 
-갱신(2026-11-28): issue-check·pr-check와 저장소별 auto-label·auto-assign·pr-base-guard·title-guard를 재사용 워크플로 `repo-rule-keeper.yml`("🛡️ repo-rule-keeper") 하나로 합침. 이유: 모든 저장소 공통 규칙이라 한 파일·한 이름으로 관리
+갱신(2026-11-28): issue-check·pr-check와 저장소별 auto-label·auto-assign·pr-base-guard·title-guard를 재사용 워크플로 `repo-rule-keeper.yml`("🛡️ repo-rule-keeper") 하나로 합침
+
+- 이유: 모든 저장소 공통 규칙이라 한 파일·한 이름으로 관리
 
 갱신(2026-11-29): 원본을 PR용·이슈용 2개로 나누고 잡을 규칙별로 분리해 `v2` 태그로 호출함(decisions 0006)
