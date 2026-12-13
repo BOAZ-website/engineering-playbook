@@ -181,7 +181,7 @@
 | 항목 | 현황 | 통일 기준과의 차이 |
 |---|---|---|
 | 브랜치 | `type/이슈번호-짧은-설명` | 없음 |
-| 커밋 | `type: 내용 (#이슈번호)`. 훅이 강제. type 7종 | type 4종 부족 |
+| 커밋 | `type: 내용 (#이슈번호)`. 훅이 강제. type 11종 | 없음 |
 | PR 제목 | `[Type] 내용` 하나로 통일. 티켓 키는 본문에 적음. `[Hotfix]`는 PR 제목과 `hotfix/*` 브랜치에만 사용 | `main`에 남은 예전 `title-guard`만 `[Release]`를 허용하지 않음. `dev`는 repo-rule-keeper가 허용함 |
 | 보호 | `dev`·`main` 보호 룰셋과 `v*` 태그 보호가 적용됨(2026-11-29 룰셋, `conventions/repos.md`). `main` 대상 PR은 repo-rule-keeper 호출 파일이 없어 `master` 우회로 머지하고 PR에 사유 댓글을 남김 | 없음 |
 | 역할 이름 | 저장소 문서는 디자인 시스템 리드, 구현 담당, 명세 담당, 리뷰어로 구분 | 27&28기 체계(PM, Product Engineer)에 맞춰 저장소 문서 수정 필요 |

@@ -113,7 +113,7 @@
 
 | 항목 | 규칙 |
 |---|---|
-| 형식 | `type: 설명` 꼴. type 목록과 이슈 번호 필수 여부는 저장소별로 다름(`conventions/repos.md`) |
+| 형식 | `type: 설명` 꼴. type은 결정 0022의 11종(feat fix docs style refactor test chore ci build perf revert). 예외는 frontend(기존 lefthook 목록)와 규약 없는 frontend_recruiting_admin이며 저장소별 값은 `conventions/repos.md` |
 | 이슈 번호 | `(#이슈번호)`를 끝에 적음. 필수 여부는 저장소마다 다르며 `conventions/repos.md` "브랜치·커밋·PR 확인"과 같음 |
 | 예 | `feat: 로그인 API 구현 (#12)` |
 | 언어 | 설명은 한국어 |

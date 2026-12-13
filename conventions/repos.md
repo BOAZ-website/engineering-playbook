@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-13
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -17,14 +17,14 @@
 
 | 저장소 | 기본 브랜치 | 커밋 형식·훅 | PR 저장소별 확인 |
 |---|---|---|---|
-| backend | `dev` | `type: 설명 (#번호)`. type은 feat fix docs style refactor test chore. `commit-msg` 훅이 이슈 번호를 필수로 검사함 | 엔티티 변경 시 마이그레이션 파일과 `./gradlew test` |
+| backend | `dev` | `type: 설명 (#번호)`. type은 결정 0022의 11종(feat fix docs style refactor test chore ci build perf revert). `commit-msg` 훅이 이슈 번호를 필수로 검사함 | 엔티티 변경 시 마이그레이션 파일과 `./gradlew test` |
 | frontend | `dev` | `type: 설명`. 이슈 번호는 선택. type은 feat fix refactor docs init style chore test deploy add del types. lefthook 훅 있음 | lint·stylelint·check-types·build 통과, UI 변경 시 스크린샷(PR #211에서 통일 템플릿으로 교체함) |
-| frontend_admin | `dev` | `type: 설명 (#번호)`. type은 위 7종과 ci build perf revert. 훅 없음(CONTRIBUTING 규약으로만 관리) | lint·format·check-types·build 4종 통과, UI 변경 시 전후 화면 |
+| frontend_admin | `dev` | `type: 설명 (#번호)`. type은 11종(backend와 같음). 훅 없음(CONTRIBUTING 규약으로만 관리) | lint·format·check-types·build 4종 통과, UI 변경 시 전후 화면 |
 | frontend_recruiting_admin | `main` | 규약 없음(혼재) | 없음 |
-| product-infra | `dev` | `type: 설명 (#번호)`. `commit-msg`·`pre-commit` 훅 있음 | 자기 그룹 파일만 수정, plan의 교체·삭제 0건, 보호 자원 `prevent_destroy`, 시크릿·계정 ID 없음, 계정·자원 ID는 `docs/records/`에만 |
-| backend-docs(비공개) | `main` | `type: 설명 (#번호)`. `commit-msg` 훅 있음 | `build_index`·`build_dbml --lint`, ErrorCode 동기화, 비고·`updated` 갱신 |
-| engineering-playbook | `main` | 규약 `type: 설명 (#번호)`. 훅 없음 | 최종 검토일, 결정 기록, 문서 간 어긋남, 공개 저장소 확인 |
-| design-system | `dev` | `type: 설명 (#번호)`. `commit-msg` 훅 있음 | 개인 정보 없음, 외부 자료 출처·라이선스 |
+| product-infra | `dev` | `type: 설명 (#번호)`. type은 11종. `commit-msg`·`pre-commit` 훅 있음 | 자기 그룹 파일만 수정, plan의 교체·삭제 0건, 보호 자원 `prevent_destroy`, 시크릿·계정 ID 없음, 계정·자원 ID는 `docs/records/`에만 |
+| backend-docs(비공개) | `main` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 있음 | `build_index`·`build_dbml --lint`, ErrorCode 동기화, 비고·`updated` 갱신 |
+| engineering-playbook | `main` | 규약 `type: 설명 (#번호)`. type은 11종. 훅 없음 | 최종 검토일, 결정 기록, 문서 간 어긋남, 공개 저장소 확인 |
+| design-system | `dev` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 있음 | 개인 정보 없음, 외부 자료 출처·라이선스 |
 
 - frontend: lefthook 훅은 `pre-commit`(lint·format·stylelint), `pre-push`(check-types), `commit-msg`(commitlint)
 
