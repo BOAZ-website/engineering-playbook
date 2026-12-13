@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-13
 > 적용 범위: backend 저장소
 > 상태: 확정
 
@@ -108,10 +108,11 @@
 | 변경 | 영향 | 조치 |
 |---|---|---|
 | 응답·요청 DTO 변경 | `frontend`의 `src/shared/api/schema.d.ts`가 구버전이 됨 | 프론트엔드에서 `pnpm generate:types` 재실행. PR 본문에 알림 |
-| 필드 삭제·이름 변경 | 프론트엔드 화면 오류 | 배포 순서 협의(`process/release.md`) |
+| 필드 삭제·이름 변경 | 프론트엔드 화면 오류 | 배포 순서는 `contracts/release-order.md` |
 | 오류 코드 변경 | 프론트엔드 오류 처리 변경 | `ErrorCode` 변경 내용을 PR에 기재 |
 | 인증이 필요한 경로 추가 | 프론트엔드 토큰 처리 확인 | `SecurityConfig` 변경 내용을 PR에 기재 |
 
+- 변경 종류별 영향과 조치의 정본은 `contracts/api.md` "변경 종류별 영향". 이 표와 다르면 그쪽을 따름
 - 운영 OpenAPI 스펙에는 Basic 인증이 있어 타입 재생성에 인증 값이 필요. 값은 비밀번호 관리자 팀 보관함에 둠
 - `frontend_admin`은 2026-10-31 기준 백엔드 미연동. 연동 시 영향 범위 재확인
 

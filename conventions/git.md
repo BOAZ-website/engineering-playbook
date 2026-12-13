@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-13
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -58,7 +58,7 @@
   - 기다릴 수 없으면 앞 PR 브랜치에서 만들어 앞 PR 브랜치를 대상으로 PR을 올림(앞 PR 위에 쌓아 올린 PR)
   - 앞 PR 머지 전에는 대상 브랜치 검사가 실패하고, 머지 뒤에는 승인이 취소돼 재승인이 필요함
   - 올리는 방법과 앞 PR 머지 뒤 할 일은 `process/repo-rule-keeper.md` 3절 "앞 PR 위에 쌓아 올린 PR"
-- PR 1건에는 이슈 1건의 변경만 포함(연결 방법은 `conventions/issue-pr.md` "PR 제목과 이슈 연결")
+- PR 1건에는 이슈 1건의 변경만 포함(연결 방법은 `conventions/issue-pr.md` "PR 제목과 이슈 연결"). 하위 이슈를 상위 이슈 PR 하나로 묶는 예외는 `conventions/issue-pr.md` "PR 단위 판단"(결정 0016)
 - `dev`에는 완성된 변경만 올림. 미완성 작업은 자기 브랜치에 유지
 - 충돌 시 최신 `dev`를 작업 브랜치에 머지. rebase와 강제 push 금지
   - 머지 커밋 제목은 git 기본값(`Merge remote-tracking branch 'origin/dev' into …`)을 그대로 써도 됨(PM 결정 2026-12-02)
