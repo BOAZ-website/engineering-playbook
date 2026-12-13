@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-13
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -22,7 +22,7 @@
 
 - 이유: 제목 형식을 맞춰 두면 어느 저장소에서든 목록만 보고 변경 종류를 알 수 있고, 라벨·Type 자동 지정이 제목의 `[Type]`에 의존함
 - 이전 type을 9종으로 정리함: `ci`·`build`는 Chore, `perf`는 Refactor, `revert`는 Chore로 씀. `hotfix`는 커밋 type이 아니라 PR 제목에만 씀
-- 커밋 메시지 형식은 저장소별로 유지함(`conventions/repos.md`, `decisions/0005-title-type-unification.md`)
+- 커밋 type은 결정 0022의 11종으로 통일하고, 이슈 번호 필수 여부와 훅 유무는 저장소별로 유지함(`conventions/repos.md`, `decisions/0005-title-type-unification.md`, `decisions/0022-commit-type-unification.md`)
 
 ### PR 제목과 이슈 연결
 

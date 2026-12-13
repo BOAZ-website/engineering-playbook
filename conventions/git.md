@@ -130,6 +130,6 @@
 | frontend_recruiting_admin | 규약 없음 | 없음 |
 
 - merge 커밋(`Merge pull request …`, `Merge remote-tracking branch …`)과 자동 생성 revert 커밋에는 번호를 요구하지 않음(backend 훅은 통과시킴)
-- 커밋 형식은 저장소별로 유지하고 통일하지 않음. PR·이슈 제목 형식만 모든 저장소가 같음(`decisions/0005-title-type-unification.md`)
+- 커밋 type은 결정 0022로 통일함. 이슈 번호 필수 여부와 훅 유무는 저장소별로 유지함. PR·이슈 제목 형식은 모든 저장소가 같음(`decisions/0005-title-type-unification.md`, `decisions/0022-commit-type-unification.md`)
 - `hotfix`는 커밋 type이 아님. hotfix 브랜치의 커밋은 `fix` 등 그 저장소가 허용하는 type으로 쓰고, PR 제목만 `[Hotfix]`로 씀(backend 훅은 `hotfix:` 커밋을 거부함)
 - 기존 커밋 기록은 수정하지 않음
