@@ -26,7 +26,7 @@
 | backend-docs | `main` | `type: 설명 (#번호)` | `git config core.hooksPath .githooks` |
 | frontend | `dev` | `type: 설명 (#번호)` | lefthook. `pnpm install` 때 설치됨 |
 | frontend_admin | `dev` | `type: 설명 (#번호)` | lefthook. `npm ci` 때 설치됨 |
-| engineering-playbook | `main` | `type: 설명 (#번호)` | 훅 없음 |
+| engineering-playbook | `main` | `type: 설명 (#번호)` | `git config core.hooksPath .githooks` |
 | frontend_recruiting_admin | `main` | 규약 없음 | 훅 없음 |
 
 - 훅 설치는 클론한 뒤 한 번만 함. 설치하지 않으면 커밋 메시지 검사가 동작하지 않고 PR 단계에서야 실수를 알게 됨
