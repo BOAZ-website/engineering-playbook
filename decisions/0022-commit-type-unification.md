@@ -54,6 +54,7 @@
 |---|---|---|---|
 | backend·product-infra·design-system·backend-docs의 `commit-msg` 훅을 11종으로 넓힘 | Product Engineer | 2026-12-20 | backend#297, product-infra#202, design-system#123, backend-docs#57 PR 머지 |
 | frontend `commitlint.config.ts`의 허용 type을 11종·소문자로 바꿈 | Product Engineer | 2026-12-20 | frontend#272 PR 머지 |
+| frontend_admin에 같은 기준의 lefthook `commit-msg` 훅을 추가(지금까지 규약으로만 관리) | Product Engineer | 2026-12-20 | frontend_admin#222 PR 머지 |
 
 - 되돌림 조건: 넓힌 type 때문에 커밋 분류가 흐려진다는 리뷰 지적이 반복되면 재검토
 

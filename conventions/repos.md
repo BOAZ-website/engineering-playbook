@@ -19,7 +19,7 @@
 |---|---|---|---|
 | backend | `dev` | `type: 설명 (#번호)`. type은 결정 0022의 11종(feat fix docs style refactor test chore ci build perf revert). `commit-msg` 훅이 이슈 번호를 필수로 검사함 | 엔티티 변경 시 마이그레이션 파일과 `./gradlew test` |
 | frontend | `dev` | `type: 설명`. 이슈 번호는 선택. type은 11종. lefthook 훅 있음 | lint·stylelint·check-types·build 통과, UI 변경 시 스크린샷(PR #211에서 통일 템플릿으로 교체함) |
-| frontend_admin | `dev` | `type: 설명 (#번호)`. type은 11종(backend와 같음). 훅 없음(CONTRIBUTING 규약으로만 관리) | lint·format·check-types·build 4종 통과, UI 변경 시 전후 화면 |
+| frontend_admin | `dev` | `type: 설명 (#번호)`. type은 11종(backend와 같음). lefthook `commit-msg` 훅 있음(`npm ci` 때 설치) | lint·format·check-types·build 4종 통과, UI 변경 시 전후 화면 |
 | frontend_recruiting_admin | `main` | 규약 없음(혼재) | 없음 |
 | product-infra | `dev` | `type: 설명 (#번호)`. type은 11종. `commit-msg`·`pre-commit` 훅 있음 | 자기 그룹 파일만 수정, plan의 교체·삭제 0건, 보호 자원 `prevent_destroy`, 시크릿·계정 ID 없음, 계정·자원 ID는 `docs/records/`에만 |
 | backend-docs(비공개) | `main` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 있음 | `build_index`·`build_dbml --lint`, ErrorCode 동기화, 비고·`updated` 갱신 |
