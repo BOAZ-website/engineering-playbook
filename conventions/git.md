@@ -113,7 +113,7 @@
 
 | 항목 | 규칙 |
 |---|---|
-| 형식 | `type: 설명` 꼴. type은 결정 0022의 11종(feat fix docs style refactor test chore ci build perf revert). 예외는 frontend(기존 lefthook 목록)와 규약 없는 frontend_recruiting_admin이며 저장소별 값은 `conventions/repos.md` |
+| 형식 | `type: 설명` 꼴. type은 결정 0022의 11종(feat fix docs style refactor test chore ci build perf revert). 소문자만 씀. 예외는 규약 없는 frontend_recruiting_admin뿐이며 저장소별 값은 `conventions/repos.md` |
 | 이슈 번호 | `(#이슈번호)`를 끝에 적음. 필수 여부는 저장소마다 다르며 `conventions/repos.md` "브랜치·커밋·PR 확인"과 같음 |
 | 예 | `feat: 로그인 API 구현 (#12)` |
 | 언어 | 설명은 한국어 |
@@ -126,7 +126,7 @@
 |---|---|---|
 | backend, product-infra, design-system, backend-docs | 필수 | `commit-msg` 훅(`git config core.hooksPath .githooks` 설정 필요) |
 | frontend_admin, engineering-playbook | 권장(적는 것이 규약) | 훅 없음. 규약으로만 관리 |
-| frontend | 선택 | lefthook commitlint는 번호를 요구하지 않음 |
+| frontend | 선택 | lefthook이 실행하는 `commitlint.config.ts`(자체 스크립트)는 번호를 요구하지 않음 |
 | frontend_recruiting_admin | 규약 없음 | 없음 |
 
 - merge 커밋(`Merge pull request …`, `Merge remote-tracking branch …`)과 자동 생성 revert 커밋에는 번호를 요구하지 않음(backend 훅은 통과시킴)

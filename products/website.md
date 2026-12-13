@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-13
 > 적용 범위: frontend 저장소(공개 홈페이지)
 > 상태: 확정
 
@@ -114,7 +114,7 @@
 | 훅 | 동작 | 주의 |
 |---|---|---|
 | pre-commit | `pnpm lint`, `pnpm format`, `pnpm lint:css` 병렬 실행 | `pnpm format`이 결과를 자동으로 스테이징(`stage_fixed`). 커밋에 포맷 변경이 섞일 수 있음 |
-| commit-msg | `commitlint.config.ts`로 `type: 설명` 검사 | 허용 type 12종(feat fix refactor docs init style chore test deploy add del types) |
+| commit-msg | `commitlint.config.ts`로 `type: 설명` 검사 | 허용 type은 결정 0022의 11종(feat fix docs style refactor test chore ci build perf revert), 소문자만 |
 | pre-push | `pnpm check-types` | 타입 오류 시 push 실패 |
 
 - 커밋 전 `git status`로 의도하지 않은 포맷 변경 포함 여부 확인
