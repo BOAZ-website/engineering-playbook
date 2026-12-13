@@ -124,9 +124,8 @@
 
 | 저장소 | 이슈 번호 | 강제 수단 |
 |---|---|---|
-| backend, product-infra, design-system, backend-docs | 필수 | `commit-msg` 훅(`git config core.hooksPath .githooks` 설정 필요) |
+| backend, product-infra, design-system, backend-docs, engineering-playbook | 필수 | `commit-msg` 훅(`git config core.hooksPath .githooks` 설정 필요) |
 | frontend_admin | 필수 | lefthook `commit-msg` 훅(`scripts/check-commit-msg.mjs`, `npm ci` 때 설치) |
-| engineering-playbook | 권장(적는 것이 규약) | 훅 없음. 규약으로만 관리 |
 | frontend | 필수(2026-12-13부터. 이전 커밋은 그대로) | lefthook이 실행하는 `commitlint.config.ts`(자체 스크립트) |
 | frontend_recruiting_admin | 규약 없음 | 없음 |
 

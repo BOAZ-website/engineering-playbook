@@ -18,7 +18,7 @@
 
 - 관련 이슈: #198
 - 대체하는 항목: 결정 0005의 "커밋 메시지 형식은 저장소별로 유지함" 중 type 목록 부분. 0005의 공통 원칙(한국어, 이슈 번호 권장)과 저장소별 형식을 `conventions/repos.md`에 두는 방식은 유지함
-- 결정 0001과의 관계: 0001이 정한 type 11종을 되살리고 적용 범위를 backend-docs·engineering-playbook까지 넓힘. 0001의 이슈 번호 필수는 저장소별로 둠(engineering-playbook은 규약상 권장, 나머지는 훅으로 필수). 0001은 대체하지 않으므로 상태를 바꾸지 않음
+- 결정 0001과의 관계: 0001이 정한 type 11종을 되살리고 적용 범위를 backend-docs·engineering-playbook까지 넓힘. 0001의 이슈 번호 필수는 frontend_recruiting_admin을 뺀 모든 저장소가 훅으로 지킴. 0001은 대체하지 않으므로 상태를 바꾸지 않음
 
 ## 배경
 
@@ -56,6 +56,7 @@
 | backend·product-infra·design-system·backend-docs의 `commit-msg` 훅을 11종으로 넓힘 | Product Engineer | 2026-12-20 | backend#297, product-infra#202, design-system#123, backend-docs#57 PR 머지 |
 | frontend `commitlint.config.ts`의 허용 type을 11종·소문자로 바꾸고 이슈 번호를 필수로 검사 | Product Engineer | 2026-12-20 | frontend#272 PR 머지 |
 | frontend_admin에 같은 기준의 lefthook `commit-msg` 훅을 추가(지금까지 규약으로만 관리) | Product Engineer | 2026-12-20 | frontend_admin#222 PR 머지 |
+| engineering-playbook에 backend와 같은 `commit-msg` 훅을 추가(지금까지 규약으로만 관리) | Product Engineer | 2026-12-20 | #202 PR 머지 |
 
 - 되돌림 조건: 넓힌 type 때문에 커밋 분류가 흐려진다는 리뷰 지적이 반복되면 재검토
 

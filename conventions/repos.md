@@ -23,7 +23,7 @@
 | frontend_recruiting_admin | `main` | 규약 없음(혼재) | 없음 |
 | product-infra | `dev` | `type: 설명 (#번호)`. type은 11종. `commit-msg`·`pre-commit` 훅 있음 | 자기 그룹 파일만 수정, plan의 교체·삭제 0건, 보호 자원 `prevent_destroy`, 시크릿·계정 ID 없음, 계정·자원 ID는 `docs/records/`에만 |
 | backend-docs(비공개) | `main` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 있음 | `build_index`·`build_dbml --lint`, ErrorCode 동기화, 비고·`updated` 갱신 |
-| engineering-playbook | `main` | 규약 `type: 설명 (#번호)`. type은 11종. 훅 없음 | 최종 검토일, 결정 기록, 문서 간 어긋남, 공개 저장소 확인 |
+| engineering-playbook | `main` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 있음 | 최종 검토일, 결정 기록, 문서 간 어긋남, 공개 저장소 확인 |
 | design-system | `dev` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 있음 | 개인 정보 없음, 외부 자료 출처·라이선스 |
 
 - frontend: lefthook 훅은 `pre-commit`(lint·format·stylelint), `pre-push`(check-types), `commit-msg`(`commitlint.config.ts` 자체 스크립트. commitlint 패키지 아님)
