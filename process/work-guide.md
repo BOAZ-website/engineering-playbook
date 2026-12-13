@@ -24,7 +24,7 @@
 | product-infra | `dev` | `type: 설명 (#번호)` | `git config core.hooksPath .githooks` |
 | design-system | `dev` | `type: 설명 (#번호)` | `git config core.hooksPath .githooks` |
 | backend-docs | `main` | `type: 설명 (#번호)` | `git config core.hooksPath .githooks` |
-| frontend | `dev` | `type: 설명`(번호 선택) | lefthook. `pnpm install` 때 설치됨 |
+| frontend | `dev` | `type: 설명 (#번호)` | lefthook. `pnpm install` 때 설치됨 |
 | frontend_admin | `dev` | `type: 설명 (#번호)` | lefthook. `npm ci` 때 설치됨 |
 | engineering-playbook | `main` | `type: 설명 (#번호)` | 훅 없음 |
 | frontend_recruiting_admin | `main` | 규약 없음 | 훅 없음 |

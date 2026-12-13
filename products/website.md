@@ -114,7 +114,7 @@
 | 훅 | 동작 | 주의 |
 |---|---|---|
 | pre-commit | `pnpm lint`, `pnpm format`, `pnpm lint:css` 병렬 실행 | `pnpm format`이 결과를 자동으로 스테이징(`stage_fixed`). 커밋에 포맷 변경이 섞일 수 있음 |
-| commit-msg | `commitlint.config.ts`로 `type: 설명` 검사 | 허용 type은 결정 0022의 11종(feat fix docs style refactor test chore ci build perf revert), 소문자만. merge 메시지, `git revert` 기본 메시지, `fixup!`·`squash!`·`amend!`는 검사 없이 통과 |
+| commit-msg | `commitlint.config.ts`로 `type: 설명 (#이슈번호)` 검사(이슈 번호는 2026-12-13부터 필수) | 허용 type은 결정 0022의 11종(feat fix docs style refactor test chore ci build perf revert), 소문자만. merge 메시지, `git revert` 기본 메시지, `fixup!`·`squash!`·`amend!`는 검사 없이 통과 |
 | pre-push | `pnpm check-types` | 타입 오류 시 push 실패 |
 
 - 커밋 전 `git status`로 의도하지 않은 포맷 변경 포함 여부 확인
