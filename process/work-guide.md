@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-13
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -24,8 +24,8 @@
 | product-infra | `dev` | `type: 설명 (#번호)` | `git config core.hooksPath .githooks` |
 | design-system | `dev` | `type: 설명 (#번호)` | `git config core.hooksPath .githooks` |
 | backend-docs | `main` | `type: 설명 (#번호)` | `git config core.hooksPath .githooks` |
-| frontend | `dev` | `type: 설명`(번호 선택) | lefthook. `pnpm install` 때 설치됨 |
-| frontend_admin | `dev` | `type: 설명 (#번호)` | 훅 없음 |
+| frontend | `dev` | `type: 설명 (#번호)` | lefthook. `pnpm install` 때 설치됨 |
+| frontend_admin | `dev` | `type: 설명 (#번호)` | lefthook. `npm ci` 때 설치됨 |
 | engineering-playbook | `main` | `type: 설명 (#번호)` | 훅 없음 |
 | frontend_recruiting_admin | `main` | 규약 없음 | 훅 없음 |
 

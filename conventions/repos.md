@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-13
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -17,16 +17,16 @@
 
 | 저장소 | 기본 브랜치 | 커밋 형식·훅 | PR 저장소별 확인 |
 |---|---|---|---|
-| backend | `dev` | `type: 설명 (#번호)`. type은 feat fix docs style refactor test chore. `commit-msg` 훅이 이슈 번호를 필수로 검사함 | 엔티티 변경 시 마이그레이션 파일과 `./gradlew test` |
-| frontend | `dev` | `type: 설명`. 이슈 번호는 선택. type은 feat fix refactor docs init style chore test deploy add del types. lefthook 훅 있음 | lint·stylelint·check-types·build 통과, UI 변경 시 스크린샷(PR #211에서 통일 템플릿으로 교체함) |
-| frontend_admin | `dev` | `type: 설명 (#번호)`. type은 위 7종과 ci build perf revert. 훅 없음(CONTRIBUTING 규약으로만 관리) | lint·format·check-types·build 4종 통과, UI 변경 시 전후 화면 |
+| backend | `dev` | `type: 설명 (#번호)`. type은 결정 0022의 11종(feat fix docs style refactor test chore ci build perf revert). `commit-msg` 훅이 이슈 번호를 필수로 검사함 | 엔티티 변경 시 마이그레이션 파일과 `./gradlew test` |
+| frontend | `dev` | `type: 설명 (#번호)`(2026-12-13부터 번호 필수). type은 11종. lefthook 훅 있음 | lint·stylelint·check-types·build 통과, UI 변경 시 스크린샷(PR #211에서 통일 템플릿으로 교체함) |
+| frontend_admin | `dev` | `type: 설명 (#번호)`. type은 11종(backend와 같음). lefthook `commit-msg` 훅 있음(`npm ci` 때 설치) | lint·format·check-types·build 4종 통과, UI 변경 시 전후 화면 |
 | frontend_recruiting_admin | `main` | 규약 없음(혼재) | 없음 |
-| product-infra | `dev` | `type: 설명 (#번호)`. `commit-msg`·`pre-commit` 훅 있음 | 자기 그룹 파일만 수정, plan의 교체·삭제 0건, 보호 자원 `prevent_destroy`, 시크릿·계정 ID 없음, 계정·자원 ID는 `docs/records/`에만 |
-| backend-docs(비공개) | `main` | `type: 설명 (#번호)`. `commit-msg` 훅 있음 | `build_index`·`build_dbml --lint`, ErrorCode 동기화, 비고·`updated` 갱신 |
-| engineering-playbook | `main` | 규약 `type: 설명 (#번호)`. 훅 없음 | 최종 검토일, 결정 기록, 문서 간 어긋남, 공개 저장소 확인 |
-| design-system | `dev` | `type: 설명 (#번호)`. `commit-msg` 훅 있음 | 개인 정보 없음, 외부 자료 출처·라이선스 |
+| product-infra | `dev` | `type: 설명 (#번호)`. type은 11종. `commit-msg`·`pre-commit` 훅 있음 | 자기 그룹 파일만 수정, plan의 교체·삭제 0건, 보호 자원 `prevent_destroy`, 시크릿·계정 ID 없음, 계정·자원 ID는 `docs/records/`에만 |
+| backend-docs(비공개) | `main` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 있음 | `build_index`·`build_dbml --lint`, ErrorCode 동기화, 비고·`updated` 갱신 |
+| engineering-playbook | `main` | 규약 `type: 설명 (#번호)`. type은 11종. 훅 없음 | 최종 검토일, 결정 기록, 문서 간 어긋남, 공개 저장소 확인 |
+| design-system | `dev` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 있음 | 개인 정보 없음, 외부 자료 출처·라이선스 |
 
-- frontend: lefthook 훅은 `pre-commit`(lint·format·stylelint), `pre-push`(check-types), `commit-msg`(commitlint)
+- frontend: lefthook 훅은 `pre-commit`(lint·format·stylelint), `pre-push`(check-types), `commit-msg`(`commitlint.config.ts` 자체 스크립트. commitlint 패키지 아님)
 
 ### 코드 스타일 문서
 
@@ -63,8 +63,8 @@
   - 다음 릴리스 전까지 `main` 대상 hotfix PR에서 `repo-rule-keeper (main)` 상태가 생기지 않으므로 `master` 우회로 머지하고 PR에 사유 댓글을 남김
 - 모든 저장소의 PR 머지 시 브랜치 자동 삭제가 켜져 있음(2026-11-28). 작업 종류 라벨 9종은 8개 저장소 모두 있음
 - 기본 브랜치가 `main`인 저장소(engineering-playbook, backend-docs, frontend_recruiting_admin)는 `dev`가 없음. `Closes`는 기본 브랜치를 향한 PR에서만 동작하므로 이 저장소의 일반 PR도 `main` 대상임(`conventions/git.md` "브랜치 흐름")
-- 커밋 훅은 로컬 설정(`git config core.hooksPath .githooks`)을 해야 동작함. backend 훅은 merge 커밋과 자동 생성 revert 커밋을 통과시킴
-- 커밋 형식은 저장소별로 유지함(`decisions/0005-title-type-unification.md`). PR·이슈 제목은 모든 저장소가 `[Type] 내용`으로 같음(`conventions/issue-pr.md` "제목")
+- 커밋 훅은 로컬 설정(`git config core.hooksPath .githooks`)을 해야 동작함. backend 훅은 merge 커밋과 자동 생성 revert 커밋을, frontend 검사 스크립트는 merge 메시지·`git revert` 기본 메시지·`fixup!`·`squash!`·`amend!`를 통과시킴
+- 커밋 type은 결정 0022의 11종으로 통일함(frontend_recruiting_admin 제외). 이슈 번호 필수 여부와 훅 유무는 저장소별로 유지함(`decisions/0005-title-type-unification.md`, `decisions/0022-commit-type-unification.md`). PR·이슈 제목은 모든 저장소가 `[Type] 내용`으로 같음(`conventions/issue-pr.md` "제목")
 - 조직의 그 밖의 저장소(`.github` 조직 프로필, `front_admin`, `backend-load-test`)는 이 표준 밖이며 그대로 둠(PM 결정 2026-11-29)
 
 ### 목표 상태와 차이
