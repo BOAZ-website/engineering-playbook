@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-15
 > 적용 범위: 서비스운영팀 신규 합류자
 > 상태: 확정
 
@@ -12,6 +12,7 @@
 | 저장소 쓰기, AWS 읽기 전용, Terraform `plan` 권한 요청 | 신규 합류자 | 권한 부여 확인(`org/access.md`) |
 | 팀 메신저 합류 | PM | 초대 수락 |
 | `README.md` 읽기 | 신규 합류자 | 읽음 |
+| `org/culture.md` 읽기 | 신규 합류자 | 팀 문화와 엔지니어링 가치관 숙지 |
 | `conventions/doc-writing.md` 읽기 | 신규 합류자 | 공개 저장소 금지 항목 숙지 |
 | `conventions/git.md` 읽기 | 신규 합류자 | 브랜치·커밋·PR 제목 형식 숙지 |
 | `org/roles-and-authority.md` 읽기 | 신규 합류자 | 역할과 결정 권한 숙지 |
