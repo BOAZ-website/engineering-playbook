@@ -43,7 +43,7 @@
   - 비난 없는 실패·장애 대응(Blameless)
   - 불편을 감수하는 솔직한 피드백과 코드 리뷰
   - 상반되는 가치 대비, 동료상, 학생 프로젝트 vs 프로덕트 조직 비교
-  - 수평적 관계와 Maker 중심, 기존 playbook 문서 연결
+  - 수평적 관계와 Maker 중심
 - 신규 합류자의 "처음 읽는 순서"(`README.md`), 합류 첫날 체크(`org/onboarding.md`), 기수 교체 인수 확인 조건(`org/handover.md`)에 `org/culture.md`를 추가함
 
 ## 근거
