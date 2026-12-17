@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-13
+> 최종 검토일: 2026-12-18
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -77,7 +77,7 @@ PM 결정(2026-12-02, `decisions/0016-bundled-pr-and-review-notice.md`). 하위 
   - 새 PR은 `Closes` 상위 1개를 쓰고, 참고에 기존 PR 링크를 적음
   - 기존 PR은 `통합: #새PR로 묶음` 댓글과 함께 닫음
   - 기존 승인은 넘어오지 않으므로 새 PR에서 다시 리뷰받음
-- Notion Ticket: 묶으면 상위 이슈 1개 = Ticket 1개(하위 이슈마다 Ticket을 만들지 않음). 이슈 링크 칸에 상위·하위 이슈를 함께 적어도 됨(`process/dev-cycle.md` "작업 단위와 연결")
+- Notion Ticket: 묶으면 상위 이슈 1개 = Ticket 1개(하위 이슈마다 Ticket을 만들지 않음). 이슈 링크 칸에 상위·하위 이슈를 함께 적어도 됨. 최상위·중간·하위 3단계 이슈는 중간 이슈마다 Ticket 1개(`process/dev-cycle.md` "작업 단위와 연결")
 
 ## 분류 방식
 

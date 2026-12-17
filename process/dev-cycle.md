@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-18
 > 적용 범위: 5개 Product 전체
 > 상태: 확정
 
@@ -39,8 +39,17 @@
   - 주요 값, 디자인 & FE 티켓: FE, System, Design. 그 밖에 소수 값이 있음
 - Ticket에는 Epic과 스프린트를 반드시 연결. 미연결 Ticket은 Notion에서 추적 불가
 - 개발 Ticket은 GitHub 이슈를 만들고 Ticket에 이슈 번호 기재
-- 하위 이슈를 PR 하나로 묶으면 상위 이슈 1개 = Ticket 1개이며 하위 이슈마다 Ticket을 만들지 않음(`conventions/issue-pr.md` "PR 단위 판단")
-  - 이슈 링크 칸에 상위·하위 이슈를 함께 적어도 됨
+- 이슈에 상위·하위 관계가 있으면 아래 표의 단위로 Ticket을 만듦(`decisions/0024-notion-ticket-unit-by-issue-depth.md`)
+
+| 이슈 구조 | Ticket을 만드는 이슈 | Github Issue·GitHub PR 칸 |
+|---|---|---|
+| 상위 이슈 없음(단독) | 그 이슈 | 그 이슈와 PR |
+| 상위 → 하위(2단계) | 하위 이슈마다. 상위 이슈에는 만들지 않음 | 하위 이슈와 그 PR |
+| 상위 → 하위(2단계), 하위 이슈를 PR 하나로 묶음 | 상위 이슈 1개(`conventions/issue-pr.md` "PR 단위 판단") | 상위·하위 이슈와 묶음 PR |
+| 최상위 → 중간 → 하위(3단계) | 중간 이슈마다. 최상위 이슈에는 만들지 않음 | 중간 이슈와 하위 이슈 전부, 하위 이슈의 PR 전부 |
+
+- 3단계의 최상위 이슈(예: 탭별 "작업 모음")는 Epic 역할만 함. Ticket은 Epic으로 그 묶음에 연결함
+- 3단계의 중간 이슈 Ticket은 하위 이슈마다 PR이 따로 있어도 하나로 둠. 하위 이슈가 모두 닫힌 뒤 완료로 바꾸고, 스프린트 안에 끝나지 않으면 이월 규칙("Notion 티켓 형식")을 따름
 - 브랜치·커밋·PR에 이슈 번호 포함(`conventions/git.md`, `conventions/issue-pr.md`)
 - 기획 Ticket은 GitHub 이슈를 만들지 않음. README 등 저장소 문서 작업은 이슈 생성
 - 디자인 Ticket: 구현과 같은 GitHub 이슈에서 디자인까지 하면 그 이슈를 링크하고 Issue `Feat`(분야 FE)로 적음. 디자인만 하는 Ticket은 GitHub 이슈를 만들지 않고 Issue와 Github Issue를 비움
@@ -237,7 +246,7 @@ Ticket DB는 두 개이고 속성 이름과 값이 다름. 엔지니어링·기�
    - 연결 이슈가 실제로 닫히고 남은 하위 이슈가 없는지 확인한 뒤 바꿈
    - 여러 저장소 PR로 끝나는 Ticket은 모든 이슈가 닫힌 뒤 완료
    - 여러 Ticket이 한 이슈를 가리키면 마지막 Ticket이 끝나고 이슈가 닫힌 뒤 모두 완료로 바꿈
-   - 작업이 크면 Ticket마다 하위 이슈를 두고, PR 하나로 묶은 작업은 상위 이슈 1개 = Ticket 1개로 둠("PR 단위 판단")
+   - 작업이 크면 Ticket마다 하위 이슈를 두고, PR 하나로 묶은 작업은 상위 이슈 1개 = Ticket 1개로 둠("PR 단위 판단"). 3단계 이슈의 Ticket 단위는 "작업 단위와 연결"의 표를 따름
 
 개발이 아닌 작업(기획, 디자인, 콘텐츠, 운영진 업무)은 Notion Ticket만 만듦
 
