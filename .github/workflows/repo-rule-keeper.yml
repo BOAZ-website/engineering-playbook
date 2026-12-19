@@ -164,7 +164,8 @@ jobs:
                 .sort((a, b) => a.number - b.number);
               if (parents.length) {
                 const refs = parents.map(p => `#${p.number}`).join('·');
-                fails.push(`앞 PR ${refs} 위에 쌓아 올린 PR. 앞 PR 머지 뒤 기본 브랜치(${pr.defaultBranch})로 바뀌면 다시 검사함. 재승인 필요(process/repo-rule-keeper.md 3절)`);
+                const nextTarget = parents.every(p => p.base?.ref === pr.defaultBranch) ? `기본 브랜치(${pr.defaultBranch})로` : '대상 브랜치가';
+                fails.push(`앞 PR ${refs} 위에 쌓아 올린 PR. 앞 PR 머지 뒤 ${nextTarget} 바뀌면 다시 검사함. 재승인 필요(process/repo-rule-keeper.md 3절)`);
               } else {
                 fails.push(`대상 브랜치는 ${pr.defaultBranch}(기능 PR). 다른 대상(${pr.baseRef})은 릴리스(dev)·hotfix/*만 허용`);
               }
