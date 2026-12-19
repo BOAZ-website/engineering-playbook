@@ -155,7 +155,19 @@ jobs:
             const fails = [];
             // 대상 브랜치: 기본 브랜치가 아닌 곳으로 보내는 PR은 dev(릴리스), hotfix/*에서만(release/* 브랜치는 쓰지 않음, conventions/git.md)
             if (pr.baseRef !== pr.defaultBranch && !(pr.headRef === 'dev' || /^hotfix\//i.test(pr.headRef))) {
-              fails.push(`대상 브랜치는 ${pr.defaultBranch}(기능 PR). 다른 대상(${pr.baseRef})은 릴리스(dev)·hotfix/*만 허용`);
+              const { owner, repo } = context.repo;
+              // 보호 브랜치(main·dev)를 대상으로 한 기능 PR은 쌓아 올린 PR이 아니라 대상 지정 오류로 본다
+              const isProtectedBase = pr.baseRef === 'main' || pr.baseRef === 'dev';
+              const parents = isProtectedBase ? [] : (await github.paginate(github.rest.pulls.list, {
+                owner, repo, state: 'open', head: `${owner}:${pr.baseRef}`, per_page: 100,
+              })).filter(p => p.number !== pr.number && p.head.repo?.full_name?.toLowerCase() === `${owner}/${repo}`.toLowerCase())
+                .sort((a, b) => a.number - b.number);
+              if (parents.length) {
+                const refs = parents.map(p => `#${p.number}`).join('·');
+                fails.push(`앞 PR ${refs} 위에 쌓아 올린 PR. 앞 PR 머지 뒤 기본 브랜치(${pr.defaultBranch})로 바뀌면 다시 검사함. 재승인 필요(process/repo-rule-keeper.md 3절)`);
+              } else {
+                fails.push(`대상 브랜치는 ${pr.defaultBranch}(기능 PR). 다른 대상(${pr.baseRef})은 릴리스(dev)·hotfix/*만 허용`);
+              }
             }
             const msg = fails.join(', ');
             core.setOutput('fail', msg);
