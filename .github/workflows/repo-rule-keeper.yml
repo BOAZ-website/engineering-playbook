@@ -173,7 +173,8 @@ jobs:
               if (parents.length) {
                 const refs = parents.map(p => `#${p.number}`).join('·');
                 const nextTarget = parents.every(p => p.base?.ref === pr.defaultBranch) ? `기본 브랜치(${pr.defaultBranch})로` : '대상 브랜치가';
-                fails.push(`앞 PR ${refs} 위에 쌓아 올린 PR. 앞 PR 머지 뒤 ${nextTarget} 바뀌면 다시 검사함. 재승인 필요(process/repo-rule-keeper.md 3절)`);
+                // 커밋 상태 설명은 140자에서 잘리므로 재승인 안내를 앞에 둠
+                fails.push(`재승인 필요(process/repo-rule-keeper.md 3절). 앞 PR ${refs} 위에 쌓아 올린 PR. 앞 PR 머지 뒤 ${nextTarget} 바뀌면 다시 검사함`);
               } else {
                 fails.push(`대상 브랜치는 ${pr.defaultBranch}(기능 PR). 다른 대상(${pr.baseRef})은 릴리스(dev)·hotfix/*만 허용`);
               }
