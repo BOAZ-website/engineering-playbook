@@ -156,12 +156,20 @@ jobs:
             // 대상 브랜치: 기본 브랜치가 아닌 곳으로 보내는 PR은 dev(릴리스), hotfix/*에서만(release/* 브랜치는 쓰지 않음, conventions/git.md)
             if (pr.baseRef !== pr.defaultBranch && !(pr.headRef === 'dev' || /^hotfix\//i.test(pr.headRef))) {
               const { owner, repo } = context.repo;
-              // 보호 브랜치(main·dev)를 대상으로 한 기능 PR은 쌓아 올린 PR이 아니라 대상 지정 오류로 본다
+              // 보호 브랜치(main·dev)를 대상으로 한 기능 PR은 쌓아 올린 PR이 아니라 대상 지정 오류로 봄
               const isProtectedBase = pr.baseRef === 'main' || pr.baseRef === 'dev';
-              const parents = isProtectedBase ? [] : (await github.paginate(github.rest.pulls.list, {
-                owner, repo, state: 'open', head: `${owner}:${pr.baseRef}`, per_page: 100,
-              })).filter(p => p.number !== pr.number && p.head.repo?.full_name?.toLowerCase() === `${owner}/${repo}`.toLowerCase())
-                .sort((a, b) => a.number - b.number);
+              let parents = [];
+              if (!isProtectedBase) {
+                try {
+                  parents = (await github.paginate(github.rest.pulls.list, {
+                    owner, repo, state: 'open', head: `${owner}:${pr.baseRef}`, per_page: 100,
+                  })).filter(p => p.number !== pr.number && p.head.repo?.full_name?.toLowerCase() === `${owner}/${repo}`.toLowerCase())
+                    .sort((a, b) => a.number - b.number);
+                } catch (e) {
+                  // 조회 실패는 판정을 바꾸지 않음(어차피 실패). 경고만 남기고 대상 지정 오류 문구로 안내함
+                  core.warning(`앞 PR 조회 실패, 대상 지정 오류 문구로 안내함: ${e.message}`);
+                }
+              }
               if (parents.length) {
                 const refs = parents.map(p => `#${p.number}`).join('·');
                 const nextTarget = parents.every(p => p.base?.ref === pr.defaultBranch) ? `기본 브랜치(${pr.defaultBranch})로` : '대상 브랜치가';
