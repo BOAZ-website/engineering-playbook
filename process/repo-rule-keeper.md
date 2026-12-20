@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-19
+> 최종 검토일: 2026-12-20
 > 적용 범위: repo-rule-keeper를 적용한 BOAZ-website 조직 저장소
 > 상태: 확정
 
@@ -33,6 +33,7 @@ PR을 만들거나 고치면 아래 잡이 차례로 실행됨. 규칙 원문은
 | 체크리스트 | PR 본문과 연결 이슈 본문에 미체크 항목이 없는지 |
 | 최종 판정 | 앞 잡의 결과를 모아 커밋 상태 `repo-rule-keeper`를 성공 또는 실패로 기록함 |
 
+- 비공개 저장소는 위 잡 대신 "규칙 검사" 잡 하나가 같은 검사를 차례로 실행함. 비공개 저장소는 Actions 사용 시간을 잡마다 1분 단위로 올림해 세고 조직 무료 사용량(월 2,000분)에서 빼므로 잡 수를 줄임(#213). 공개 저장소는 사용 시간을 세지 않음. 커밋 상태 이름·설명과 판정은 같음
 - 자동 수정은 PR 정리 잡이 함
   - 제목 `[Type]`에 맞는 작업 종류 라벨 1개만 남김
   - Assignee가 비면 PR 작성자를 지정함. 작성자가 봇이면 Assignee는 지정하지 않음
@@ -94,7 +95,7 @@ PR을 만들거나 고치면 아래 잡이 차례로 실행됨. 규칙 원문은
 | 최종 판정 | `<잡 이름> 잡 <결과>`(예: `제목 잡 failure`) | 규칙 위반이 아니라 API 오류·취소로 검사 잡이 끝나지 못함 | Re-run all jobs |
 | PR 정리 | `검사 중 새 커밋이 올라옴, 새 실행이 검사함` | 검사 중에 push가 들어옴 | 조치 없음. 새 커밋의 실행이 검사함 |
 
-출처(`.github/workflows/repo-rule-keeper.yml`): 제목 134행, 대상 브랜치 177·179행, 이슈 연결 208·213·217·218행, 담당자·리뷰어 254·255행, 체크리스트 293·294·296행, 최종 판정 341·348·349행, PR 정리 실패 331·333행, 새 커밋 안내 100행, 이전 대상 상태 정리 56~80행
+출처(`.github/scripts/repo-rule-keeper.js`): 제목 104행, 대상 브랜치 132·134행, 이슈 연결 146·151·155·156행, 담당자·리뷰어 178·179행, 체크리스트 201·202·204행, 최종 판정 239·245행, PR 정리 실패 230·232행, 새 커밋 안내 90행, 이전 대상 상태 정리 45~69행
 
 ## 5. 체크리스트 처리
 
@@ -173,11 +174,11 @@ PR 본문과 연결 이슈 본문의 체크리스트는 모두 체크해야 통�
 
 ## 9. 운영
 
-원본은 playbook의 `.github/workflows/repo-rule-keeper.yml`(PR용)과 `.github/workflows/repo-rule-keeper-issue.yml`(이슈·댓글용). 저장소의 호출 파일이 `@v2` 태그로 원본을 부르므로, 원본을 고치고 `v2` 태그를 옮기면 모든 저장소에 반영됨
+원본은 playbook의 `.github/workflows/repo-rule-keeper.yml`(PR용)과 `.github/workflows/repo-rule-keeper-issue.yml`(이슈·댓글용). PR 검사 코드는 `.github/scripts/repo-rule-keeper.js`에 있고, PR용 원본이 자기 저장소·커밋(`job.workflow_repository`·`job.workflow_sha`)에서 받아 씀. 저장소의 호출 파일이 `@v2` 태그로 원본을 부르므로, 원본을 고치고 `v2` 태그를 옮기면 모든 저장소에 반영됨
 
 원본을 고치는 순서
 1. 이슈를 만듦
-2. PR을 올림. `.github/workflows/` 변경은 `master` code owner의 승인이 필요함
+2. PR을 올림. `.github/workflows/`·`.github/scripts/` 변경은 `master` code owner의 승인이 필요함
 3. 머지함
 4. 시험함
    - playbook은 로컬 호출 파일(`repo-rule-keeper-run.yml`, `repo-rule-keeper-issue-run.yml`)을 쓰므로 머지 즉시 새 원본이 실행됨
