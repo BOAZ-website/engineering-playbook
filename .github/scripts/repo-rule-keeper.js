@@ -1,7 +1,7 @@
 // repo-rule-keeper PR 검사 코드. .github/workflows/repo-rule-keeper.yml이 job.workflow_sha의 이 파일을 받아 씀
 // 공개 저장소: 잡 7개(PR 정리, 검사 5개, 최종 판정)가 각자 아래 job* 함수 하나를 부름
 // 비공개 저장소: 잡 하나가 single()로 같은 함수를 차례로 부름. 비공개 저장소의 Actions 사용 시간은 잡마다 1분 단위로 올림해 세므로 잡 수를 줄임(#213)
-// 제목·본문은 신뢰할 수 없는 입력이므로 잡 사이에는 JSON 문자열(outputs.pr)로만 넘기고 env로 받음
+// 공개 저장소 경로: 제목·본문은 신뢰할 수 없는 입력이므로 잡 사이에는 JSON 문자열(outputs.pr)로만 넘기고 env로 받음
 'use strict';
 
 // 커밋 상태 context는 대상 브랜치별로 나눔(같은 SHA의 PR이 main·dev로 둘 있어도 서로 덮어쓰지 않음)
@@ -43,7 +43,7 @@ async function prep(d, inputPr, set) {
   });
 
   // 대상 브랜치를 바꾼 PR: 이전 대상 이름의 커밋 상태(실패·검사 중)가 같은 커밋에 남아 PR 화면에 실패로 보이므로 성공으로 덮어 정리함(#142)
-  // 이벤트의 변경 전 값 대신 커밋 상태 목록을 봄(대기 중 실행이 취소돼도 다음 실행이 정리함). 같은 PR의 실행은 호출 파일 concurrency로 차례로 돎
+  // 이벤트의 변경 전 값 대신 커밋 상태 목록을 봄(대기 중 실행이 취소돼도 다음 실행이 정리함). PR 이벤트 실행과 이슈·댓글 재검사 실행은 동시에 돌 수 있으나 같은 정리를 다시 써도 결과가 같음
   // 같은 커밋으로 그 대상에 열린 다른 PR이 있으면 그 PR의 결과이므로 건드리지 않음. 정리는 표시용이라 실패해도 검사를 멈추지 않음
   if (first.state === 'open') {
     try {
@@ -99,7 +99,7 @@ async function prep(d, inputPr, set) {
 const CHECKS = {
   async title(d, pr) {
     const fails = [];
-    // 제목 규칙: [Type] 내용, Type 9종(conventions/issue-pr.md "분류 기준")
+    // 제목 규칙: [Type] 내용, Type 9종(conventions/issue-pr.md "제목")
     if (!/^\[(Feat|Fix|Hotfix|Docs|Refactor|Style|Test|Release|Chore)\]\s+\S/i.test(pr.title)) {
       fails.push('제목은 [Feat]·[Fix]·[Hotfix]·[Docs]·[Refactor]·[Style]·[Test]·[Release]·[Chore] 중 하나로 시작');
     }
