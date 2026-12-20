@@ -227,16 +227,16 @@ async function verdict(d, { pr, sha: prepSha, number, ctx, results }) {
     const { data: cur } = await github.rest.pulls.get({ owner, repo, pull_number: Number(number) });
     if (cur.state === 'open' && cur.head.sha === sha) {
       await github.rest.repos.createCommitStatus({ owner, repo, sha, context: ctx || 'repo-rule-keeper', state: 'failure',
-        description: 'PR 정리 잡 실패(재실행 필요)', target_url: runUrl });
+        description: 'PR 정리 실패(재실행 필요)', target_url: runUrl });
     } else core.notice('검사 중 새 커밋이 올라와 상태를 기록하지 않음(새 실행이 기록)');
-    core.setFailed('PR 정리 잡 실패'); return ['PR 정리 잡 실패'];
+    core.setFailed('PR 정리 실패'); return ['PR 정리 실패'];
   }
   const fails = [];
   for (const [k, name] of Object.entries(NAMES)) {
     const r = results[k]?.result;
     if (r === 'success') continue;
-    // 검사가 위반으로 실패하면 그 실패 문구를 쓰고, 문구가 없으면(API 오류·취소 등) 잡 이름으로 표시
-    fails.push(results[k]?.fail || `${name} 잡 ${r || '결과 없음'}`);
+    // 위반이면 그 실패 문구를 쓰고, 문구 없이 실패하면 실행 오류(API 오류 등), 그 밖(취소·건너뜀)은 결과 이름으로 표시
+    fails.push(results[k]?.fail || (r === 'failure' ? `${name} 검사 오류(재실행 필요)` : `${name} 검사 ${r || '결과 없음'}`));
   }
   // 커밋 상태는 SHA·context(대상 브랜치) 단위로 공유됨. 같은 커밋으로 같은 대상에 열린 다른 PR이 있으면 한 PR의 성공이 다른 PR의 실패를 덮으므로 실패로 둠
   // 조회에 실패해도 pending으로 남기지 않고 실패로 기록함(재실행 안내)
@@ -284,7 +284,7 @@ async function verdict(d, { pr, sha: prepSha, number, ctx, results }) {
 
 // 공개 저장소: 잡마다 부르는 함수. 잡 사이 값은 outputs·env로 넘김
 async function jobPrep(d) {
-  await prep(d, process.env.INPUT_PR, (k, v) => d.core.setOutput(k, v));
+  await prep(d, process.env.RRK_PR, (k, v) => d.core.setOutput(k, v));
 }
 async function jobCheck(d, key) {
   const msg = await runCheck(d, key, JSON.parse(process.env.PR));
@@ -296,13 +296,15 @@ async function jobVerdict(d) {
   const results = Object.fromEntries(Object.keys(NAMES).map(k => [k, { result: needs[k]?.result, fail: needs[k]?.outputs?.fail }]));
   await verdict(d, { pr: process.env.PR ? JSON.parse(process.env.PR) : null,
     sha: process.env.SHA, number: process.env.NUMBER, ctx: process.env.CTX, results });
+  // 판정이 끝까지 돌았음을 알림. 없으면 워크플로의 대체 단계가 실패로 기록함
+  d.core.setOutput('done', 'true');
 }
 
 // 비공개 저장소: 잡 하나에서 PR 정리 → 검사 5개 → 최종 판정을 차례로 실행함. 판정 규칙과 커밋 상태는 공개 저장소와 같음
 async function single(d) {
   const out = {};
-  try { await prep(d, process.env.INPUT_PR, (k, v) => { out[k] = v; }); }
-  catch (e) { d.core.error(`PR 정리 실패: ${e.message}`); }
+  try { await prep(d, process.env.RRK_PR, (k, v) => { out[k] = v; }); }
+  catch (e) { d.core.error(`PR 정리 실패: ${e.status ?? ''} ${e.stack || e.message}`); }
   const pr = out.pr ? JSON.parse(out.pr) : null;
   const results = {};
   for (const key of Object.keys(NAMES)) {
@@ -311,11 +313,12 @@ async function single(d) {
       const fail = await runCheck(d, key, pr);
       results[key] = { result: fail ? 'failure' : 'success', fail };
     } catch (e) {
-      d.core.error(`${NAMES[key]} 검사 오류: ${e.message}`);
+      d.core.error(`${NAMES[key]} 검사 오류: ${e.status ?? ''} ${e.stack || e.message}`);
       results[key] = { result: 'failure' };
     }
   }
   const fails = await verdict(d, { pr, sha: out.sha, number: out.number, ctx: out.ctx, results });
+  d.core.setOutput('done', 'true');
   // 잡을 나눈 경로에서 검사 잡이 실패로 보이듯 위반이 있으면 이 잡도 실패로 표시함
   if (pr && fails.length) d.core.setFailed(fails.join(', '));
 }
