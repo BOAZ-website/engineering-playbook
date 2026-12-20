@@ -183,7 +183,7 @@ const CHECKS = {
   async checklist({ github, context }, pr) {
     const { owner, repo } = context.repo;
     const norm = s => s.replace(/[`*_]/g, '').replace(/\s+/g, ' ').trim();
-    // 미체크 항목만 뽑음. 사유 댓글은 보지 않음(결정 0019). 못 한 일은 하위 이슈로 나누고 항목은 모두 체크함
+    // 미체크 항목만 뽑음. 사유 댓글은 보지 않음(결정 0019). 못 한 일은 하위 이슈로 나누고 항목 뒤에 사유·후속 이슈를 적어 체크함(#222)
     const items = b => stripComments(b).replace(/```[\s\S]*?```/g, '').split('\n').map(l => l.match(/^\s*[-*] \[ \]\s+(\S.*)$/)).filter(Boolean).map(m => norm(m[1]));
     const closes = [...stripComments(pr.body).matchAll(CLOSES)];
     const fails = [];
@@ -201,7 +201,7 @@ const CHECKS = {
     if (prMiss.length) fails.push(`PR 미체크 항목 ${prMiss.length}개`);
     if (issueMiss.length) fails.push(`연결 이슈 미체크 항목 ${issueMiss.length}개`);
 
-    const msg = fails.length ? fails.join(', ') + ' (모두 체크하고 못 한 일은 하위 이슈로 나눔, conventions/issue-pr.md)' : '';
+    const msg = fails.length ? fails.join(', ') + ' (모두 체크함. 못 한 항목은 뒤에 → 후속 #번호(사유: …)를 적음, conventions/issue-pr.md)' : '';
     return { msg, fails, extra: [...prMiss.map(i => `PR 미체크: ${i}`), ...issueMiss.map(i => `이슈 미체크: ${i}`)] };
   },
 };
