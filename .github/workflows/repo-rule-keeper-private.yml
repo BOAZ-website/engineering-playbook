@@ -2,6 +2,7 @@
 # 비공개 저장소 호출 파일은 이 파일을 부름. "규칙 검사" 잡 하나만 있어 PR 체크 목록에 건너뛴 잡이 보이지 않음(#218)
 # 비공개 저장소는 Actions 사용 시간을 잡마다 1분 단위로 올림해 세므로 검사를 잡 하나로 실행함(#213)
 # 검사 코드와 판정은 공개 저장소용 원본(repo-rule-keeper.yml)과 같음(.github/scripts/repo-rule-keeper.js의 single)
+# 단계는 repo-rule-keeper.yml의 single 잡과 같음. 한쪽을 고치면 다른 쪽도 같이 고침
 # 코드를 받기 전에 "검사 중"(pending)을 먼저 기록하고, 받기·판정이 실패하거나 실행이 취소되어 끝나지 못하면 대체 단계가 실패로 기록함
 name: repo-rule-keeper PR 비공개 (reusable)
 
