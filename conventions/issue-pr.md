@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-18
+> 최종 검토일: 2026-12-20
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -166,13 +166,13 @@ Project 값 판정 기준(위에서부터 먼저 맞는 것)
   - 저장소는 호출 파일 견본을 `.github/workflows/`에 같은 이름으로 복사해 두며 `@v2` 태그로 고정함. 견본은 PR용 [`tools/callers/repo-rule-keeper.yml`](../tools/callers/repo-rule-keeper.yml)과 이슈용 [`tools/callers/repo-rule-keeper-issue.yml`](../tools/callers/repo-rule-keeper-issue.yml) 2개
   - playbook은 로컬 호출 파일을 씀. PR용은 `.github/workflows/repo-rule-keeper-run.yml`, 이슈용은 `.github/workflows/repo-rule-keeper-issue-run.yml`
   - 원본을 고치면 `v2` 태그를 옮겨 모든 저장소에 반영함. 태그 이동은 PM이 하고, 이동 전후 커밋을 `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`의 표에 남김
-- 동작: 이슈를 만들거나 고치거나 라벨·담당자를 바꿀 때마다 "이슈 자동 정리" 잡이 실행되어 다음을 수행함
+- 동작: 이슈를 만들거나 고치거나 라벨·담당자를 바꿀 때마다 "이슈 정리·연결 PR 찾기" 잡이 실행되어 다음을 수행함
   - 담당자가 비었으면 작성자로 채움
   - 이벤트마다 제목에 맞게 작업 종류 라벨을 교정함. 작업 종류 라벨이 아닌 라벨은 그대로 둠
   - Type이 기대값과 다르면 변경을 시도하고, 실패하면 "Type 불일치(기대 X, 현재 Y)"로 알림
-  - 이슈를 처음 열 때(opened)만 생성 직후 2분 대기함
-- "이슈 필수 값 알림" 잡은 비어 있는 값(라벨·Type 실패, Priority)을 마커가 붙은 댓글 1개로 갱신해 알림함. 모두 채워지면 그 댓글을 "해결됨"으로 바꾸고 접음
-- Priority 조회에 실패하면 누락으로 보고 "이슈 필수 값 알림" 잡을 실패시킴(조용히 통과하지 않음). 보드 편입·Project는 저장소 권한으로 확인할 수 없어 PM 스프린트 점검에서 확인함
+  - 이슈를 처음 열 때(opened)만 Priority가 채워질 때까지 기다림(15초 간격 확인, 최대 생성 2분 뒤까지)
+- 같은 잡이 비어 있는 값(라벨·Type 실패, Priority)을 마커가 붙은 댓글 1개로 갱신해 알림함. 모두 채워지면 그 댓글을 "해결됨"으로 바꾸고 접음
+- Priority 조회에 실패하면 누락으로 보고 잡을 실패시킴(조용히 통과하지 않음). 보드 편입·Project는 저장소 권한으로 확인할 수 없어 PM 스프린트 점검에서 확인함
 - 이슈를 대신 만들어 준 경우에도 만든 사람을 먼저 지정하고, 작업자가 정해지면 작업자를 추가함. 예: 회의 결정을 PM이 이슈로 옮김
 - 장애 대응 예외: 운영 장애로 바로 고쳐야 하면 이슈 없이 hotfix PR을 먼저 올리고 머지할 수 있음
   - 복구 뒤 24시간 안에 이슈를 만들어 PR 링크를 적고 닫음. 이슈 설정: 제목 접두어 `[Hotfix]`, Type Bug, Priority Urgent, Project SRE & 장애 대응 또는 해당 제품
