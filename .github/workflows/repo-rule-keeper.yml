@@ -38,7 +38,7 @@ jobs:
             const ctx = pr.base.ref === pr.base.repo.default_branch ? 'repo-rule-keeper' : `repo-rule-keeper (${pr.base.ref})`;
             core.setOutput('number', String(n)); core.setOutput('sha', pr.head.sha); core.setOutput('ctx', ctx);
             if (pr.state === 'open') await github.rest.repos.createCommitStatus({ owner, repo, sha: pr.head.sha, context: ctx, state: 'pending',
-              description: '검사 중', target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}` });
+              description: '규칙을 검사하고 있습니다.', target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}` });
       - uses: actions/checkout@v5
         with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
       - id: run
@@ -58,8 +58,8 @@ jobs:
           script: |
             // 코드 받기나 판정이 끝나지 못함: 같은 커밋이 아직 열린 PR의 head일 때만 실패로 기록(새 커밋은 새 실행이 기록)
             const { owner, repo } = context.repo;
-            if (!process.env.SHA || !process.env.NUMBER) { core.warning('PR을 찾지 못해 상태를 기록하지 않음'); return; }
+            if (!process.env.SHA || !process.env.NUMBER) { core.warning('PR을 찾지 못해 상태를 기록하지 않습니다.'); return; }
             const { data: cur } = await github.rest.pulls.get({ owner, repo, pull_number: Number(process.env.NUMBER) });
             if (cur.state !== 'open' || cur.head.sha !== process.env.SHA) return;
             await github.rest.repos.createCommitStatus({ owner, repo, sha: process.env.SHA, context: process.env.CTX, state: 'failure',
-              description: '검사 실행 오류(재실행 필요)', target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}` });
+              description: '검사를 끝내지 못했습니다. 검사를 다시 실행해 주세요.', target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}` });

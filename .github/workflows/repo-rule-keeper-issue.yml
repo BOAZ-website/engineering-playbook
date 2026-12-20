@@ -38,7 +38,7 @@ jobs:
                     issueFieldValues(first:10){nodes{... on IssueFieldSingleSelectValue{field{... on IssueFieldSingleSelect{name}}}}}}}}`,
                     { o: owner, r: repo, n: number });
                   return f.repository.issue.issueFieldValues.nodes.some(v => v.field?.name === 'Priority');
-                } catch (e) { core.warning('Priority 확인 실패(대기 생략): ' + e.message); return true; }
+                } catch (e) { core.warning('Priority를 확인하지 못해 기다리지 않고 진행합니다: ' + e.message); return true; }
               };
               while (Date.now() < deadline && !(await hasPriority()))
                 await new Promise(r => setTimeout(r, Math.min(15000, deadline - Date.now())));
@@ -72,8 +72,8 @@ jobs:
               }
               if (typeLabel && !have.includes(typeLabel)) await github.rest.issues.addLabels({ owner, repo, issue_number: number, labels: [typeLabel] });
               if (!typeLabel) missing.push(/^\[Incident\]/i.test(issue.title)
-                ? '`[Incident]`는 engineering-playbook에만 만듦(process/incident.md "장애 이슈")'
-                : '제목 접두어와 작업 종류 라벨(`[Feat]`·`[Fix]`·`[Docs]`·`[Chore]` 등)');
+                ? '`[Incident]` 이슈는 engineering-playbook에서만 만들 수 있습니다(process/incident.md "장애 이슈")'
+                : '제목 앞의 [Type]과 작업 종류 라벨(`[Feat]`·`[Fix]`·`[Docs]`·`[Chore]` 등)');
 
               // Type: 현재 Type이 기대 Type과 다르면 변경 시도, 실패하면 누락으로 알림
               // REST는 Type을 이름으로 받아 조직 조회가 필요 없음(GITHUB_TOKEN은 조직 Issue Type 목록을 읽지 못함). 실패하면 GraphQL로 한 번 더 시도
@@ -89,8 +89,8 @@ jobs:
                     const id = t.organization.issueTypes.nodes.find(x => x.name === wantType)?.id;
                     await github.graphql(`mutation($i:ID!,$t:ID!){updateIssue(input:{id:$i,issueTypeId:$t}){clientMutationId}}`, { i: issue.id, t: id });
                   } catch (gqlErr) {
-                    core.warning(`Type 지정 실패: REST ${restErr.status || ''} ${restErr.message} / GraphQL ${gqlErr.message}`);
-                    missing.push(`Type 불일치(기대 ${wantType}, 현재 ${issue.issueType?.name || '없음'})`);
+                    core.warning(`Type을 지정하지 못했습니다: REST ${restErr.status || ''} ${restErr.message} / GraphQL ${gqlErr.message}`);
+                    missing.push(`Type(${wantType}이어야 하는데 지금은 ${issue.issueType?.name || '비어 있음'})`);
                   }
                 }
               }
@@ -109,22 +109,23 @@ jobs:
               try {
                 const f = await github.graphql(`query($i:ID!){node(id:$i){... on Issue{issueFieldValues(first:10){nodes{
                   ... on IssueFieldSingleSelectValue{field{... on IssueFieldSingleSelect{name}}}}}}}}`, { i: issue.id });
-                if (!f.node.issueFieldValues.nodes.some(v => v.field?.name === 'Priority')) missing.push('Priority(사이드바 Fields)');
+                if (!f.node.issueFieldValues.nodes.some(v => v.field?.name === 'Priority')) missing.push('Priority(오른쪽 사이드바 Fields에서 지정)');
               } catch (e) {
                 priErr = e;
-                missing.push('Priority(조회 실패)');
+                missing.push('Priority(값을 확인하지 못함)');
               }
 
               // 봇 댓글은 마커로 찾아 하나만 갱신함
               const all = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: number });
               const existing = all.find(c => c.user?.type === 'Bot' && c.body.startsWith(MARK));
-              const RESOLVED = `${MARK}\n필수 값이 모두 채워졌습니다(해결됨).`;
+              const RESOLVED = `${MARK}\n빠져 있던 필수 값이 모두 채워졌습니다.`;
 
               if (missing.length) {
                 const body = `${MARK}\n` +
-                  `@${issue.author.login} 이슈 필수 값이 비어 있습니다: ${missing.join(', ')}.\n` +
-                  `보드 "BOAZ-website project" 편입과 Project 값도 확인해 주세요. ` +
-                  `AI로 만들 때는 engineering-playbook \`tools/new-issue.sh\`를 쓰면 한 번에 지정됩니다(\`conventions/issue-pr.md\` "이슈").`;
+                  `@${issue.author.login} 이 이슈에 꼭 필요한 값이 빠져 있습니다.\n` +
+                  missing.map(m => `- ${m}`).join('\n') + '\n\n' +
+                  `"BOAZ-website project" 보드에 이 이슈가 들어갔는지, Project 값이 맞는지도 확인해 주세요.\n` +
+                  `AI 도구로 이슈를 만들 때 engineering-playbook의 \`tools/new-issue.sh\`를 쓰면 이 값들이 한 번에 채워집니다(\`conventions/issue-pr.md\` "이슈").`;
                 if (!existing) {
                   await github.rest.issues.createComment({ owner, repo, issue_number: number, body });
                 } else {
@@ -132,13 +133,13 @@ jobs:
                   // 해결됨으로 접었던 댓글이 다시 필요해졌으면 펼침
                   try {
                     await github.graphql(`mutation($i:ID!){unminimizeComment(input:{subjectId:$i}){clientMutationId}}`, { i: existing.node_id });
-                  } catch (e) { core.warning('댓글 펼치기 실패: ' + e.message); }
+                  } catch (e) { core.warning('접어 둔 댓글을 펼치지 못했습니다: ' + e.message); }
                 }
               } else if (existing && existing.body !== RESOLVED) {
                 await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body: RESOLVED });
                 await github.graphql(`mutation($i:ID!){minimizeComment(input:{subjectId:$i,classifier:RESOLVED}){clientMutationId}}`, { i: existing.node_id });
               }
-              if (priErr) throw new Error('Priority 조회 실패: ' + priErr.message);
+              if (priErr) throw new Error('Priority를 조회하지 못했습니다: ' + priErr.message);
             }
 
             // 연결 PR 찾기: 재검사할 열린 PR 번호 목록을 돌려줌
@@ -173,13 +174,13 @@ jobs:
                 if (p.action === 'opened') await waitForPriority();
                 missing = await fixIssue();
               } catch (e) {
-                errors.push('이슈 자동 정리 실패: ' + e.message);
-                missing = ['자동 정리 실패(담당자·라벨·Type을 직접 확인)'];
+                errors.push('이슈를 자동으로 정리하지 못했습니다: ' + e.message);
+                missing = ['자동 정리가 실패해 담당자·라벨·Type을 확인하지 못함(직접 확인해 주세요)'];
               }
-              try { await notice(missing); } catch (e) { errors.push('이슈 필수 값 알림 실패: ' + e.message); }
+              try { await notice(missing); } catch (e) { errors.push('필수 값 알림 댓글을 달지 못했습니다: ' + e.message); }
             }
             try { core.setOutput('prs', JSON.stringify(await findPrs())); }
-            catch (e) { errors.push('연결 PR 찾기 실패: ' + e.message); }
+            catch (e) { errors.push('연결된 PR을 찾지 못했습니다: ' + e.message); }
             if (errors.length) core.setFailed(errors.join(' / '));
 
   recheck:
