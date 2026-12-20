@@ -252,7 +252,7 @@ git push -u origin hotfix/back-merge-main-into-dev
 
 | 저장소 | 배포 직후 확인 | 실패했을 때 | 되돌리는 방법 |
 |---|---|---|---|
-| backend | `https://api.bigdataboaz.com/actuator/health` 200. 서버가 2대면 CodeDeploy 배포 상세에서 서버별 결과 확인 | 헬스체크가 실패하면 CodeDeploy가 직전 버전을 다시 배포함. 마이그레이션 실패면 다음 배포 전에 실패 기록 복구 | revert PR을 `main`에 머지해 재배포. DB 복구가 필요하면 `products/backend.md` "복구 불가 시" |
+| backend | API 헬스체크 경로(`/actuator/health`) 200. 서버가 2대면 CodeDeploy 배포 상세에서 서버별 결과 확인 | 헬스체크가 실패하면 CodeDeploy가 직전 버전을 다시 배포함. 마이그레이션 실패면 다음 배포 전에 실패 기록 복구 | revert PR을 `main`에 머지해 재배포. DB 복구가 필요하면 `products/backend.md` "복구 불가 시" |
 | frontend | 메인·모집 페이지 열림, 브라우저 콘솔 오류 없음, `index.html` no-cache, 참조 JS·CSS 200 | 실행 중인 배포는 취소하지 않고 끝난 뒤 판단 | revert PR 머지로 재배포. 새 배포 방식이 운영에 반영된 뒤에는 되돌리기 workflow(frontend 런북) |
 | frontend_recruiting_admin | 관리자 도메인에서 평가 앱이 열리고 로그인됨 | 같은 실행을 재시도하지 않음(백업 보존). 새 수동 실행으로 다시 배포 | `restore.yml`(Restore admin)에 복구할 배포 실행 번호를 넣어 버킷 백업으로 복구. 미리 보기를 먼저 실행 |
 | frontend_admin | 캐시 무효화 완료 확인(수동 배포 최소 규칙) | 배포 전에 보관한 버킷 사본으로 복구 | 버킷 사본 복구 뒤 캐시 무효화 |
