@@ -3,184 +3,193 @@
 # 호출 파일 견본: tools/callers/repo-rule-keeper-issue.yml (저장소 .github/workflows/에 같은 이름으로 복사)
 # 규칙: conventions/issue-pr.md
 #
-# 이슈 이벤트: issue-fix(담당자=작성자, 작업 종류 라벨, Type 지정 시도) → issue-notice(필수 값 누락 마커 댓글 1개)
-# 이슈 댓글·이슈 편집: find-pr(연결된 열린 PR 찾기) → recheck(repo-rule-keeper.yml로 PR 재검사)
+# issue(잡 하나): 이슈 이벤트면 이슈 자동 정리(담당자=작성자, 작업 종류 라벨, Type 지정 시도) → 이슈 필수 값 알림(누락 마커 댓글 1개),
+#   이슈·댓글 이벤트 모두 연결 PR 찾기 → recheck(repo-rule-keeper.yml로 PR 재검사)
+# 비공개 저장소는 Actions 사용 시간을 잡마다 1분 단위로 올림해 세므로 세 단계를 잡 하나로 실행함(#213)
 name: repo-rule-keeper 이슈 (reusable)
 
 on:
   workflow_call:
 
 jobs:
-  issue-fix:
-    name: 이슈 자동 정리
-    if: github.event_name == 'issues' && !github.event.issue.pull_request
-    runs-on: ubuntu-latest
-    outputs:
-      missing: ${{ steps.fix.outputs.missing }}
-    steps:
-      - id: fix
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const { owner, repo } = context.repo;
-            const number = context.issue.number;
-            const LABELS = { feat: '⭐️ FEAT', fix: '🐛 FIX', hotfix: '🚑 HOTFIX', docs: '✏️ DOCS', refactor: '🛠️ REFACTOR',
-                             style: '🧁 STYLE', test: '🔎 TEST', release: '🚀 RELEASE', chore: '🧹 CHORE' };
-            // [Incident]는 engineering-playbook 이슈 전용(process/incident.md "장애 이슈")
-            if (repo === 'engineering-playbook') LABELS.incident = '🚨 INCIDENT';
-            const TYPE_OF = { '⭐️ FEAT': 'Feature', '🐛 FIX': 'Bug', '🚑 HOTFIX': 'Bug', '🚨 INCIDENT': 'Incident' };
-
-            // 생성 직후에는 new-issue.sh가 필드를 채우는 중이므로 opened 이벤트에서만 생성 2분 뒤까지 기다림(편집 등에서는 기다리지 않음)
-            const age = Date.now() - new Date(context.payload.issue.created_at);
-            if (context.payload.action === 'opened' && age < 120000) await new Promise(r => setTimeout(r, 120000 - age));
-
-            const q = await github.graphql(`query($o:String!,$r:String!,$n:Int!){
-              repository(owner:$o,name:$r){issue(number:$n){id title author{login}
-                assignees(first:5){totalCount} labels(first:20){nodes{name}} issueType{name}}}}`,
-              { o: owner, r: repo, n: number });
-            const issue = q.repository.issue;
-            const missing = [];
-
-            if (issue.assignees.totalCount === 0 && issue.author) {
-              await github.rest.issues.addAssignees({ owner, repo, issue_number: number, assignees: [issue.author.login] });
-            }
-
-            // 이벤트마다(제목 수정 포함) 제목에서 기대 라벨을 계산해, 작업 종류 라벨 중 기대값이 아닌 것은 떼고 기대값을 붙임(작업 종류 라벨이 아닌 라벨은 보존)
-            const m = issue.title.match(/^\[([A-Za-z]+)\]/);
-            const typeLabel = m && LABELS[m[1].toLowerCase()];
-            const have = issue.labels.nodes.map(l => l.name);
-            for (const l of have.filter(x => Object.values(LABELS).includes(x) && x !== typeLabel)) {
-              await github.rest.issues.removeLabel({ owner, repo, issue_number: number, name: l }).catch(() => {});
-            }
-            if (typeLabel && !have.includes(typeLabel)) await github.rest.issues.addLabels({ owner, repo, issue_number: number, labels: [typeLabel] });
-            if (!typeLabel) missing.push(/^\[Incident\]/i.test(issue.title)
-              ? '`[Incident]`는 engineering-playbook에만 만듦(process/incident.md "장애 이슈")'
-              : '제목 접두어와 작업 종류 라벨(`[Feat]`·`[Fix]`·`[Docs]`·`[Chore]` 등)');
-
-            // Type: 현재 Type이 기대 Type과 다르면 변경 시도, 실패하면 누락으로 알림
-            // REST는 Type을 이름으로 받아 조직 조회가 필요 없음(GITHUB_TOKEN은 조직 Issue Type 목록을 읽지 못함). 실패하면 GraphQL로 한 번 더 시도
-            const wantType = TYPE_OF[typeLabel] || 'Task';
-            if (issue.issueType?.name !== wantType) {
-              try {
-                // 권한이 부족하면 REST가 Type을 조용히 무시하고 200을 돌려주므로 응답의 Type으로 반영 여부를 확인
-                const r = await github.rest.issues.update({ owner, repo, issue_number: number, type: wantType });
-                if (r.data.type?.name !== wantType) throw new Error(`REST 응답 Type ${r.data.type?.name || '없음'}`);
-              } catch (restErr) {
-                try {
-                  const t = await github.graphql(`query($o:String!){organization(login:$o){issueTypes(first:10){nodes{id name}}}}`, { o: owner });
-                  const id = t.organization.issueTypes.nodes.find(x => x.name === wantType)?.id;
-                  await github.graphql(`mutation($i:ID!,$t:ID!){updateIssue(input:{id:$i,issueTypeId:$t}){clientMutationId}}`, { i: issue.id, t: id });
-                } catch (gqlErr) {
-                  core.warning(`Type 지정 실패: REST ${restErr.status || ''} ${restErr.message} / GraphQL ${gqlErr.message}`);
-                  missing.push(`Type 불일치(기대 ${wantType}, 현재 ${issue.issueType?.name || '없음'})`);
-                }
-              }
-            }
-
-            core.setOutput('missing', JSON.stringify(missing));
-
-  issue-notice:
-    name: 이슈 필수 값 알림
-    needs: issue-fix
-    # 자동 정리가 실패해도 알림은 남김(이슈 이벤트일 때만)
-    if: always() && github.event_name == 'issues' && !github.event.issue.pull_request
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/github-script@v7
-        env:
-          MISSING: ${{ needs.issue-fix.outputs.missing }}
-          FIX_RESULT: ${{ needs.issue-fix.result }}
-        with:
-          script: |
-            const { owner, repo } = context.repo;
-            const number = context.issue.number;
-            const MARK = '<!-- issue-check -->';
-            const missing = JSON.parse(process.env.MISSING || '[]');
-            if (process.env.FIX_RESULT !== 'success') missing.push('자동 정리 실패(담당자·라벨·Type을 직접 확인)');
-            let priErr = null;
-
-            const q = await github.graphql(`query($o:String!,$r:String!,$n:Int!){
-              repository(owner:$o,name:$r){issue(number:$n){id author{login}}}}`, { o: owner, r: repo, n: number });
-            const issue = q.repository.issue;
-
-            try {
-              const f = await github.graphql(`query($i:ID!){node(id:$i){... on Issue{issueFieldValues(first:10){nodes{
-                ... on IssueFieldSingleSelectValue{field{... on IssueFieldSingleSelect{name}}}}}}}}`, { i: issue.id });
-              if (!f.node.issueFieldValues.nodes.some(v => v.field?.name === 'Priority')) missing.push('Priority(사이드바 Fields)');
-            } catch (e) {
-              priErr = e;
-              missing.push('Priority(조회 실패)');
-            }
-
-            // 봇 댓글은 마커로 찾아 하나만 갱신함
-            const all = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: number });
-            const existing = all.find(c => c.user?.type === 'Bot' && c.body.startsWith(MARK));
-            const RESOLVED = `${MARK}\n필수 값이 모두 채워졌습니다(해결됨).`;
-
-            if (missing.length) {
-              const body = `${MARK}\n` +
-                `@${issue.author.login} 이슈 필수 값이 비어 있습니다: ${missing.join(', ')}.\n` +
-                `보드 "BOAZ-website project" 편입과 Project 값도 확인해 주세요. ` +
-                `AI로 만들 때는 engineering-playbook \`tools/new-issue.sh\`를 쓰면 한 번에 지정됩니다(\`conventions/issue-pr.md\` "이슈").`;
-              if (!existing) {
-                await github.rest.issues.createComment({ owner, repo, issue_number: number, body });
-              } else {
-                if (existing.body !== body) await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
-                // 해결됨으로 접었던 댓글이 다시 필요해졌으면 펼침
-                try {
-                  await github.graphql(`mutation($i:ID!){unminimizeComment(input:{subjectId:$i}){clientMutationId}}`, { i: existing.node_id });
-                } catch (e) { core.warning('댓글 펼치기 실패: ' + e.message); }
-              }
-            } else if (existing && existing.body !== RESOLVED) {
-              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body: RESOLVED });
-              await github.graphql(`mutation($i:ID!){minimizeComment(input:{subjectId:$i,classifier:RESOLVED}){clientMutationId}}`, { i: existing.node_id });
-            }
-
-            if (priErr) core.setFailed('Priority 조회 실패: ' + priErr.message);
-
-  find-pr:
-    name: 연결 PR 찾기
-    # 이슈 이벤트 전체에서 실행. 대기 중인 edited 실행이 labeled 등 뒤 실행에 밀려 취소돼도 재검사가 빠지지 않게 함
+  issue:
+    name: 이슈 정리·연결 PR 찾기
+    # 이슈 이벤트 전체와 댓글 이벤트에서 실행. 대기 중인 edited 실행이 labeled 등 뒤 실행에 밀려 취소돼도 재검사가 빠지지 않게 함
     if: github.event_name == 'issue_comment' || (github.event_name == 'issues' && !github.event.issue.pull_request)
     runs-on: ubuntu-latest
     outputs:
-      prs: ${{ steps.find.outputs.prs }}
+      prs: ${{ steps.run.outputs.prs }}
     steps:
-      - id: find
+      - id: run
         uses: actions/github-script@v7
         with:
           script: |
             const { owner, repo } = context.repo, p = context.payload;
-            let nums = [];
-            // 닫힌 PR의 댓글은 재검사하지 않음(같은 커밋의 열린 PR 결과를 덮지 않음)
-            if (p.issue?.pull_request) nums = p.issue.state === 'open' ? [p.issue.number] : [];
-            else if (p.issue) {
-              // 연결 PR을 마지막 페이지까지 조회
-              let after = null;
-              do {
-                const r = await github.graphql(`query($o:String!,$r:String!,$n:Int!,$a:String){repository(owner:$o,name:$r){issue(number:$n){
-                  closedByPullRequestsReferences(first:50,after:$a,includeClosedPrs:false){pageInfo{hasNextPage endCursor} nodes{number state repository{nameWithOwner}}}}}}`,
-                  { o: owner, r: repo, n: p.issue.number, a: after });
-                const c = r.repository.issue.closedByPullRequestsReferences;
-                nums.push(...c.nodes.filter(x => x.state === 'OPEN' && x.repository.nameWithOwner === `${owner}/${repo}`).map(x => x.number));
-                after = c.pageInfo.hasNextPage ? c.pageInfo.endCursor : null;
-              } while (after);
-              // 기본 브랜치가 아닌 곳을 향한 PR은 Development 연결(closedByPullRequestsReferences)에 잡히지 않으므로 본문의 Closes로 찾음(PR 검사와 같은 정규식)
-              const CLOSES = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi;
-              const open = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 });
-              nums.push(...open.filter(x => x.base.ref !== p.repository.default_branch && [...(x.body || '').replace(/<!--[\s\S]*?-->/g, '').matchAll(CLOSES)]
-                .some(([, o, r, num]) => Number(num) === p.issue.number && (!(o || r) || `${o}/${r}`.toLowerCase() === `${owner}/${repo}`.toLowerCase()))).map(x => x.number));
+            const number = p.issue.number;
+            const errors = [];
+
+            // opened에서만: new-issue.sh는 담당자·라벨·Type을 생성 요청에 함께 넣고 Priority를 마지막에 채움
+            // Priority가 들어올 때까지 15초 간격으로 확인함(생성 2분 뒤까지). 조회가 실패하면 기다리지 않고 진행함(알림 단계가 다시 조회함)
+            async function waitForPriority() {
+              const deadline = new Date(p.issue.created_at).getTime() + 120000;
+              const hasPriority = async () => {
+                try {
+                  const f = await github.graphql(`query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){issue(number:$n){
+                    issueFieldValues(first:10){nodes{... on IssueFieldSingleSelectValue{field{... on IssueFieldSingleSelect{name}}}}}}}}`,
+                    { o: owner, r: repo, n: number });
+                  return f.repository.issue.issueFieldValues.nodes.some(v => v.field?.name === 'Priority');
+                } catch (e) { core.warning('Priority 확인 실패(대기 생략): ' + e.message); return true; }
+              };
+              while (Date.now() < deadline && !(await hasPriority()))
+                await new Promise(r => setTimeout(r, Math.min(15000, deadline - Date.now())));
             }
-            core.setOutput('prs', JSON.stringify([...new Set(nums)]));
+
+            // 이슈 자동 정리: 비어 있는 필수 값 목록을 돌려줌
+            async function fixIssue() {
+              const LABELS = { feat: '⭐️ FEAT', fix: '🐛 FIX', hotfix: '🚑 HOTFIX', docs: '✏️ DOCS', refactor: '🛠️ REFACTOR',
+                               style: '🧁 STYLE', test: '🔎 TEST', release: '🚀 RELEASE', chore: '🧹 CHORE' };
+              // [Incident]는 engineering-playbook 이슈 전용(process/incident.md "장애 이슈")
+              if (repo === 'engineering-playbook') LABELS.incident = '🚨 INCIDENT';
+              const TYPE_OF = { '⭐️ FEAT': 'Feature', '🐛 FIX': 'Bug', '🚑 HOTFIX': 'Bug', '🚨 INCIDENT': 'Incident' };
+
+              const q = await github.graphql(`query($o:String!,$r:String!,$n:Int!){
+                repository(owner:$o,name:$r){issue(number:$n){id title author{login}
+                  assignees(first:5){totalCount} labels(first:20){nodes{name}} issueType{name}}}}`,
+                { o: owner, r: repo, n: number });
+              const issue = q.repository.issue;
+              const missing = [];
+
+              if (issue.assignees.totalCount === 0 && issue.author) {
+                await github.rest.issues.addAssignees({ owner, repo, issue_number: number, assignees: [issue.author.login] });
+              }
+
+              // 이벤트마다(제목 수정 포함) 제목에서 기대 라벨을 계산해, 작업 종류 라벨 중 기대값이 아닌 것은 떼고 기대값을 붙임(작업 종류 라벨이 아닌 라벨은 보존)
+              const m = issue.title.match(/^\[([A-Za-z]+)\]/);
+              const typeLabel = m && LABELS[m[1].toLowerCase()];
+              const have = issue.labels.nodes.map(l => l.name);
+              for (const l of have.filter(x => Object.values(LABELS).includes(x) && x !== typeLabel)) {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number: number, name: l }).catch(() => {});
+              }
+              if (typeLabel && !have.includes(typeLabel)) await github.rest.issues.addLabels({ owner, repo, issue_number: number, labels: [typeLabel] });
+              if (!typeLabel) missing.push(/^\[Incident\]/i.test(issue.title)
+                ? '`[Incident]`는 engineering-playbook에만 만듦(process/incident.md "장애 이슈")'
+                : '제목 접두어와 작업 종류 라벨(`[Feat]`·`[Fix]`·`[Docs]`·`[Chore]` 등)');
+
+              // Type: 현재 Type이 기대 Type과 다르면 변경 시도, 실패하면 누락으로 알림
+              // REST는 Type을 이름으로 받아 조직 조회가 필요 없음(GITHUB_TOKEN은 조직 Issue Type 목록을 읽지 못함). 실패하면 GraphQL로 한 번 더 시도
+              const wantType = TYPE_OF[typeLabel] || 'Task';
+              if (issue.issueType?.name !== wantType) {
+                try {
+                  // 권한이 부족하면 REST가 Type을 조용히 무시하고 200을 돌려주므로 응답의 Type으로 반영 여부를 확인
+                  const r = await github.rest.issues.update({ owner, repo, issue_number: number, type: wantType });
+                  if (r.data.type?.name !== wantType) throw new Error(`REST 응답 Type ${r.data.type?.name || '없음'}`);
+                } catch (restErr) {
+                  try {
+                    const t = await github.graphql(`query($o:String!){organization(login:$o){issueTypes(first:10){nodes{id name}}}}`, { o: owner });
+                    const id = t.organization.issueTypes.nodes.find(x => x.name === wantType)?.id;
+                    await github.graphql(`mutation($i:ID!,$t:ID!){updateIssue(input:{id:$i,issueTypeId:$t}){clientMutationId}}`, { i: issue.id, t: id });
+                  } catch (gqlErr) {
+                    core.warning(`Type 지정 실패: REST ${restErr.status || ''} ${restErr.message} / GraphQL ${gqlErr.message}`);
+                    missing.push(`Type 불일치(기대 ${wantType}, 현재 ${issue.issueType?.name || '없음'})`);
+                  }
+                }
+              }
+              return missing;
+            }
+
+            // 이슈 필수 값 알림: 마커 댓글 1개로 알림. Priority 조회가 실패하면 댓글을 남긴 뒤 예외를 던짐
+            async function notice(missing) {
+              const MARK = '<!-- issue-check -->';
+              let priErr = null;
+
+              const q = await github.graphql(`query($o:String!,$r:String!,$n:Int!){
+                repository(owner:$o,name:$r){issue(number:$n){id author{login}}}}`, { o: owner, r: repo, n: number });
+              const issue = q.repository.issue;
+
+              try {
+                const f = await github.graphql(`query($i:ID!){node(id:$i){... on Issue{issueFieldValues(first:10){nodes{
+                  ... on IssueFieldSingleSelectValue{field{... on IssueFieldSingleSelect{name}}}}}}}}`, { i: issue.id });
+                if (!f.node.issueFieldValues.nodes.some(v => v.field?.name === 'Priority')) missing.push('Priority(사이드바 Fields)');
+              } catch (e) {
+                priErr = e;
+                missing.push('Priority(조회 실패)');
+              }
+
+              // 봇 댓글은 마커로 찾아 하나만 갱신함
+              const all = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: number });
+              const existing = all.find(c => c.user?.type === 'Bot' && c.body.startsWith(MARK));
+              const RESOLVED = `${MARK}\n필수 값이 모두 채워졌습니다(해결됨).`;
+
+              if (missing.length) {
+                const body = `${MARK}\n` +
+                  `@${issue.author.login} 이슈 필수 값이 비어 있습니다: ${missing.join(', ')}.\n` +
+                  `보드 "BOAZ-website project" 편입과 Project 값도 확인해 주세요. ` +
+                  `AI로 만들 때는 engineering-playbook \`tools/new-issue.sh\`를 쓰면 한 번에 지정됩니다(\`conventions/issue-pr.md\` "이슈").`;
+                if (!existing) {
+                  await github.rest.issues.createComment({ owner, repo, issue_number: number, body });
+                } else {
+                  if (existing.body !== body) await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+                  // 해결됨으로 접었던 댓글이 다시 필요해졌으면 펼침
+                  try {
+                    await github.graphql(`mutation($i:ID!){unminimizeComment(input:{subjectId:$i}){clientMutationId}}`, { i: existing.node_id });
+                  } catch (e) { core.warning('댓글 펼치기 실패: ' + e.message); }
+                }
+              } else if (existing && existing.body !== RESOLVED) {
+                await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body: RESOLVED });
+                await github.graphql(`mutation($i:ID!){minimizeComment(input:{subjectId:$i,classifier:RESOLVED}){clientMutationId}}`, { i: existing.node_id });
+              }
+              if (priErr) throw new Error('Priority 조회 실패: ' + priErr.message);
+            }
+
+            // 연결 PR 찾기: 재검사할 열린 PR 번호 목록을 돌려줌
+            async function findPrs() {
+              let nums = [];
+              // 닫힌 PR의 댓글은 재검사하지 않음(같은 커밋의 열린 PR 결과를 덮지 않음)
+              if (p.issue?.pull_request) nums = p.issue.state === 'open' ? [p.issue.number] : [];
+              else if (p.issue) {
+                // 연결 PR을 마지막 페이지까지 조회
+                let after = null;
+                do {
+                  const r = await github.graphql(`query($o:String!,$r:String!,$n:Int!,$a:String){repository(owner:$o,name:$r){issue(number:$n){
+                    closedByPullRequestsReferences(first:50,after:$a,includeClosedPrs:false){pageInfo{hasNextPage endCursor} nodes{number state repository{nameWithOwner}}}}}}`,
+                    { o: owner, r: repo, n: p.issue.number, a: after });
+                  const c = r.repository.issue.closedByPullRequestsReferences;
+                  nums.push(...c.nodes.filter(x => x.state === 'OPEN' && x.repository.nameWithOwner === `${owner}/${repo}`).map(x => x.number));
+                  after = c.pageInfo.hasNextPage ? c.pageInfo.endCursor : null;
+                } while (after);
+                // 기본 브랜치가 아닌 곳을 향한 PR은 Development 연결(closedByPullRequestsReferences)에 잡히지 않으므로 본문의 Closes로 찾음(PR 검사와 같은 정규식)
+                const CLOSES = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi;
+                const open = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 });
+                nums.push(...open.filter(x => x.base.ref !== p.repository.default_branch && [...(x.body || '').replace(/<!--[\s\S]*?-->/g, '').matchAll(CLOSES)]
+                  .some(([, o, r, num]) => Number(num) === p.issue.number && (!(o || r) || `${o}/${r}`.toLowerCase() === `${owner}/${repo}`.toLowerCase()))).map(x => x.number));
+              }
+              return [...new Set(nums)];
+            }
+
+            // 단계마다 오류를 잡아 다음 단계를 계속 실행하고, 오류가 있으면 끝에서 잡을 실패시킴
+            if (context.eventName === 'issues' && !p.issue.pull_request) {
+              let missing;
+              try {
+                if (p.action === 'opened') await waitForPriority();
+                missing = await fixIssue();
+              } catch (e) {
+                errors.push('이슈 자동 정리 실패: ' + e.message);
+                missing = ['자동 정리 실패(담당자·라벨·Type을 직접 확인)'];
+              }
+              try { await notice(missing); } catch (e) { errors.push('이슈 필수 값 알림 실패: ' + e.message); }
+            }
+            try { core.setOutput('prs', JSON.stringify(await findPrs())); }
+            catch (e) { errors.push('연결 PR 찾기 실패: ' + e.message); }
+            if (errors.length) core.setFailed(errors.join(' / '));
 
   recheck:
     name: PR 재검사
-    needs: find-pr
-    if: needs.find-pr.outputs.prs != '[]' && needs.find-pr.outputs.prs != ''
+    needs: issue
+    if: needs.issue.outputs.prs != '[]' && needs.issue.outputs.prs != ''
     strategy:
       fail-fast: false
       matrix:
-        pr: ${{ fromJSON(needs.find-pr.outputs.prs) }}
+        pr: ${{ fromJSON(needs.issue.outputs.prs) }}
     permissions:
       contents: read
       issues: write

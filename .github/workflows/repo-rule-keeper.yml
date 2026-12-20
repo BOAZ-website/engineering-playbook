@@ -1,10 +1,14 @@
 # repo-rule-keeper: 모든 저장소 공통 PR 규칙 검사 재사용 워크플로 원본(workflow_call). 직접 실행되지 않음
-# 이 파일 하나만 고치고 v2 태그를 옮기면 모든 저장소에 반영됨
+# 이 파일과 검사 코드 .github/scripts/repo-rule-keeper.js를 고치고 v2 태그를 옮기면 모든 저장소에 반영됨
 # 호출 파일 견본: tools/callers/repo-rule-keeper.yml (저장소 .github/workflows/에 같은 이름으로 복사)
 # 규칙: conventions/issue-pr.md, conventions/git.md
 #
-# 잡 구성: prep(PR 정리) → title·base·closes·people·checklist(검사 5개, 병렬) → verdict(최종 판정)
+# 공개 저장소 잡 구성: prep(PR 정리) → title·base·closes·people·checklist(검사 5개, 병렬) → verdict(최종 판정)
+# 비공개 저장소: single(규칙 검사) 잡 하나가 같은 코드를 차례로 실행함. 비공개 저장소는 Actions 사용 시간을 잡마다 1분 단위로 올림해 세므로 잡 수를 줄임(#213)
 # 최종 판정이 커밋 상태 repo-rule-keeper(룰셋 필수 검사)를 기록함. 검사 잡은 위반이면 실패로 표시됨
+# 검사 코드는 playbook 저장소의 이 워크플로 파일과 같은 커밋(job.workflow_sha)에서 받음. 저장소 이름은 고정해 호출한 저장소의 코드를 실행하지 않고, 커밋 값이 비면 받기가 실패함
+#   playbook이 공개 저장소여야 비공개 호출 저장소의 토큰으로 받을 수 있음
+# 코드를 받기 전에 "검사 중"(pending)을 먼저 기록하고, 받기·판정이 실패하거나 실행이 취소되어 끝나지 못하면 대체 단계가 실패로 기록함. 이전 실행의 성공이 남아 머지되지 않게 함
 # 제목·본문은 신뢰할 수 없는 입력이므로 prep이 JSON 문자열 outputs.pr로 넘기고 다음 잡은 env로만 받음(스크립트에 ${{ }}로 넣지 않음)
 name: repo-rule-keeper PR (reusable)
 
@@ -17,102 +21,81 @@ on:
         default: 0
 
 jobs:
-  prep:
-    name: PR 정리
+  single:
+    name: 규칙 검사
+    if: ${{ github.event.repository.private }}
     runs-on: ubuntu-latest
-    outputs:
-      pr: ${{ steps.prep.outputs.pr }}
-      sha: ${{ steps.prep.outputs.sha }}
-      number: ${{ steps.prep.outputs.number }}
-      ctx: ${{ steps.prep.outputs.ctx }}
     steps:
-      - id: prep
+      - id: pending
         uses: actions/github-script@v7
         env:
-          INPUT_PR: ${{ inputs.pr }}
+          RRK_PR: ${{ inputs.pr }}
         with:
           script: |
             const { owner, repo } = context.repo, p = context.payload;
-            const n = Number(process.env.INPUT_PR) || p.pull_request?.number || (p.issue?.pull_request ? p.issue.number : 0);
-            if (!n) { core.setFailed('검사할 PR 번호를 찾지 못함'); return; }
-
-            // 커밋 상태 context는 대상 브랜치별로 나눔(같은 SHA의 PR이 main·dev로 둘 있어도 서로 덮어쓰지 않음). 최종 판정도 같은 계산을 씀
-            const ctxOf = p => p.base.ref === p.base.repo.default_branch ? 'repo-rule-keeper' : `repo-rule-keeper (${p.base.ref})`;
-            const { data: first } = await github.rest.pulls.get({ owner, repo, pull_number: n });
-            // 이후 단계가 실패해도 최종 판정이 상태를 기록할 수 있도록 번호·SHA·context를 먼저 넘김(PR 정보는 아래 두 번째 조회 하나로만 만듦)
-            core.setOutput('number', String(n));
-            core.setOutput('sha', first.head.sha);
-            core.setOutput('ctx', ctxOf(first));
-
-            // 닫힌 PR은 상태를 쓰지 않음. 같은 커밋을 쓰는 열린 PR의 결과를 덮지 않기 위함(닫힌 PR에 댓글이 달려 재검사가 와도 마찬가지)
-            core.setOutput('open', first.state === 'open' ? '1' : '');
-            // 커밋 상태를 먼저 pending으로 기록(최종 판정이 덮어씀)
-            if (first.state === 'open') await github.rest.repos.createCommitStatus({
-              owner, repo, sha: first.head.sha, context: ctxOf(first), state: 'pending', description: '검사 중',
-              target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`,
-            });
-
-            // 대상 브랜치를 바꾼 PR: 이전 대상 이름의 커밋 상태(실패·검사 중)가 같은 커밋에 남아 PR 화면에 실패로 보이므로 성공으로 덮어 정리함(#142)
-            // 이벤트의 변경 전 값 대신 커밋 상태 목록을 봄(대기 중 실행이 취소돼도 다음 실행이 정리함). 같은 PR의 실행은 호출 파일 concurrency로 차례로 돎
-            // 같은 커밋으로 그 대상에 열린 다른 PR이 있으면 그 PR의 결과이므로 건드리지 않음. 정리는 표시용이라 실패해도 검사를 멈추지 않음
-            if (first.state === 'open') {
-              try {
-                const cur = ctxOf(first), PRE = 'repo-rule-keeper';
-                const all = await github.paginate(github.rest.repos.listCommitStatusesForRef, { owner, repo, ref: first.head.sha, per_page: 100 });
-                const latest = new Map();
-                for (const s of all) if (!latest.has(s.context)) latest.set(s.context, s); // 목록은 최신순
-                const stale = [...latest.values()].filter(s => s.context !== cur && s.state !== 'success'
-                  && (s.context === PRE || (s.context.startsWith(`${PRE} (`) && s.context.endsWith(')'))));
-                if (stale.length) {
-                  const open = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 });
-                  for (const s of stale) {
-                    const base = s.context === PRE ? first.base.repo.default_branch : s.context.slice(PRE.length + 2, -1);
-                    if (open.some(x => x.number !== n && x.head.sha === first.head.sha && x.base.ref === base)) continue;
-                    await github.rest.repos.createCommitStatus({
-                      owner, repo, sha: first.head.sha, context: s.context, state: 'success',
-                      description: `대상 브랜치가 바뀌어(${first.base.ref}) 쓰지 않는 기록. 판정은 ${cur}`.slice(0, 140),
-                      target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`,
-                    });
-                    core.notice(`이전 대상 브랜치 상태 ${s.context}(${s.state})를 정리함`);
-                  }
-                }
-              } catch (e) { core.warning(`이전 대상 브랜치 상태 정리 실패(검사는 계속함): ${e.message}`); }
-            }
-
-            // 작업 종류 라벨: 제목 [Type]에 맞는 라벨 1개만 남김
-            const LABELS = { feat: '⭐️ FEAT', fix: '🐛 FIX', hotfix: '🚑 HOTFIX', docs: '✏️ DOCS', refactor: '🛠️ REFACTOR',
-                             style: '🧁 STYLE', test: '🔎 TEST', release: '🚀 RELEASE', chore: '🧹 CHORE' };
-            const tm = first.title.match(/^\[([A-Za-z]+)\]/);
-            const want = tm && LABELS[tm[1].toLowerCase()];
-            const have = first.labels.map(l => l.name);
-            for (const l of have.filter(x => Object.values(LABELS).includes(x) && x !== want)) {
-              await github.rest.issues.removeLabel({ owner, repo, issue_number: n, name: l }).catch(() => {});
-            }
-            if (want && !have.includes(want)) await github.rest.issues.addLabels({ owner, repo, issue_number: n, labels: [want] });
-
-            // Assignee: 비어 있으면 PR 작성자를 지정
-            if (first.assignees.length < 1 && first.user.type !== 'Bot') {
-              await github.rest.issues.addAssignees({ owner, repo, issue_number: n, assignees: [first.user.login] });
-            }
-
-            // 정리가 끝난 뒤 다시 조회한 결과 하나로 검사 입력 전체를 만듦(두 조회 값을 섞으면 옛 본문으로 통과할 수 있음). fp는 판정 전 변경 확인 기준
+            const n = Number(process.env.RRK_PR) || p.pull_request?.number || (p.issue?.pull_request ? p.issue.number : 0);
+            if (!n) return;
             const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: n });
-            if (pr.head.sha !== first.head.sha) { core.setFailed('검사 중 새 커밋이 올라옴, 새 실행이 검사함'); return; }
-            // 판정에 쓰는 입력만 모은 지문. updated_at은 봇 댓글·라벨처럼 재검사를 부르지 않는 변경에도 바뀌어 pending이 남으므로 쓰지 않음
-            const fpOf = async x => {
-              const ref = [...(x.body || '').replace(/<!--[\s\S]*?-->/g, '').matchAll(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi)];
-              const iss = ref.length === 1 && (!(ref[0][1] || ref[0][2]) || `${ref[0][1]}/${ref[0][2]}`.toLowerCase() === `${owner}/${repo}`.toLowerCase()) ? Number(ref[0][3]) : 0;
-              const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: x.number });
-              return JSON.stringify([x.head.sha, x.base.ref, x.title, x.body || '', x.assignees.map(a => a.login).sort(),
-                x.requested_reviewers.map(u => u.login).sort(), x.requested_teams.map(t => t.slug).sort(), reviews.length,
-                iss ? (await github.rest.issues.get({ owner, repo, issue_number: iss })
-                  .catch(e => { if (e.status === 404) return { data: {} }; throw e; })).data.body || '' : null]);
-            };
-            core.setOutput('ctx', ctxOf(pr));
-            core.setOutput('pr', JSON.stringify({
-              number: n, sha: pr.head.sha, fp: await fpOf(pr), title: pr.title, body: pr.body || '', baseRef: pr.base.ref, headRef: pr.head.ref,
-              defaultBranch: pr.base.repo.default_branch, user: pr.user.login, assignees: pr.assignees.map(a => a.login), context: ctxOf(pr),
-            }));
+            const ctx = pr.base.ref === pr.base.repo.default_branch ? 'repo-rule-keeper' : `repo-rule-keeper (${pr.base.ref})`;
+            core.setOutput('number', String(n)); core.setOutput('sha', pr.head.sha); core.setOutput('ctx', ctx);
+            if (pr.state === 'open') await github.rest.repos.createCommitStatus({ owner, repo, sha: pr.head.sha, context: ctx, state: 'pending',
+              description: '검사 중', target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}` });
+      - uses: actions/checkout@v5
+        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
+      - id: run
+        uses: actions/github-script@v7
+        env:
+          RRK_PR: ${{ inputs.pr }}
+        with:
+          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).single({ github, context, core })
+      - if: ${{ (failure() || cancelled()) && steps.run.outputs.done != 'true' }}
+        uses: actions/github-script@v7
+        env:
+          NUMBER: ${{ steps.pending.outputs.number }}
+          SHA: ${{ steps.pending.outputs.sha }}
+          CTX: ${{ steps.pending.outputs.ctx }}
+        with:
+          script: |
+            // 코드 받기나 판정이 끝나지 못함: 같은 커밋이 아직 열린 PR의 head일 때만 실패로 기록(새 커밋은 새 실행이 기록)
+            const { owner, repo } = context.repo;
+            if (!process.env.SHA || !process.env.NUMBER) { core.warning('PR을 찾지 못해 상태를 기록하지 않음'); return; }
+            const { data: cur } = await github.rest.pulls.get({ owner, repo, pull_number: Number(process.env.NUMBER) });
+            if (cur.state !== 'open' || cur.head.sha !== process.env.SHA) return;
+            await github.rest.repos.createCommitStatus({ owner, repo, sha: process.env.SHA, context: process.env.CTX, state: 'failure',
+              description: '검사 실행 오류(재실행 필요)', target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}` });
+
+  prep:
+    name: PR 정리
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    outputs:
+      pr: ${{ steps.prep.outputs.pr }}
+      sha: ${{ steps.prep.outputs.sha || steps.pending.outputs.sha }}
+      number: ${{ steps.prep.outputs.number || steps.pending.outputs.number }}
+      ctx: ${{ steps.prep.outputs.ctx || steps.pending.outputs.ctx }}
+    steps:
+      - id: pending
+        uses: actions/github-script@v7
+        env:
+          RRK_PR: ${{ inputs.pr }}
+        with:
+          script: |
+            const { owner, repo } = context.repo, p = context.payload;
+            const n = Number(process.env.RRK_PR) || p.pull_request?.number || (p.issue?.pull_request ? p.issue.number : 0);
+            if (!n) return;
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: n });
+            const ctx = pr.base.ref === pr.base.repo.default_branch ? 'repo-rule-keeper' : `repo-rule-keeper (${pr.base.ref})`;
+            core.setOutput('number', String(n)); core.setOutput('sha', pr.head.sha); core.setOutput('ctx', ctx);
+            if (pr.state === 'open') await github.rest.repos.createCommitStatus({ owner, repo, sha: pr.head.sha, context: ctx, state: 'pending',
+              description: '검사 중', target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}` });
+      - uses: actions/checkout@v5
+        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
+      - id: prep
+        uses: actions/github-script@v7
+        env:
+          RRK_PR: ${{ inputs.pr }}
+        with:
+          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobPrep({ github, context, core })
 
   title:
     name: 제목
@@ -121,22 +104,14 @@ jobs:
     outputs:
       fail: ${{ steps.check.outputs.fail }}
     steps:
+      - uses: actions/checkout@v5
+        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
       - id: check
         uses: actions/github-script@v7
         env:
           PR: ${{ needs.prep.outputs.pr }}
         with:
-          script: |
-            const pr = JSON.parse(process.env.PR);
-            const fails = [];
-            // 제목 규칙: [Type] 내용, Type 9종(conventions/issue-pr.md "분류 기준")
-            if (!/^\[(Feat|Fix|Hotfix|Docs|Refactor|Style|Test|Release|Chore)\]\s+\S/i.test(pr.title)) {
-              fails.push('제목은 [Feat]·[Fix]·[Hotfix]·[Docs]·[Refactor]·[Style]·[Test]·[Release]·[Chore] 중 하나로 시작');
-            }
-            const msg = fails.join(', ');
-            core.setOutput('fail', msg);
-            await core.summary.addHeading(`PR #${pr.number} 제목: ${msg ? '실패' : '통과'}`, 3).addList(msg ? fails : ['모든 규칙 충족']).write();
-            if (msg) core.setFailed(msg);
+          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobCheck({ github, context, core }, 'title')
 
   base:
     name: 대상 브랜치
@@ -145,44 +120,14 @@ jobs:
     outputs:
       fail: ${{ steps.check.outputs.fail }}
     steps:
+      - uses: actions/checkout@v5
+        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
       - id: check
         uses: actions/github-script@v7
         env:
           PR: ${{ needs.prep.outputs.pr }}
         with:
-          script: |
-            const pr = JSON.parse(process.env.PR);
-            const fails = [];
-            // 대상 브랜치: 기본 브랜치가 아닌 곳으로 보내는 PR은 dev(릴리스), hotfix/*에서만(release/* 브랜치는 쓰지 않음, conventions/git.md)
-            if (pr.baseRef !== pr.defaultBranch && !(pr.headRef === 'dev' || /^hotfix\//i.test(pr.headRef))) {
-              const { owner, repo } = context.repo;
-              // 보호 브랜치(main·dev)를 대상으로 한 기능 PR은 쌓아 올린 PR이 아니라 대상 지정 오류로 봄
-              const isProtectedBase = pr.baseRef === 'main' || pr.baseRef === 'dev';
-              let parents = [];
-              if (!isProtectedBase) {
-                try {
-                  parents = (await github.paginate(github.rest.pulls.list, {
-                    owner, repo, state: 'open', head: `${owner}:${pr.baseRef}`, per_page: 100,
-                  })).filter(p => p.number !== pr.number && p.head.repo?.full_name?.toLowerCase() === `${owner}/${repo}`.toLowerCase())
-                    .sort((a, b) => a.number - b.number);
-                } catch (e) {
-                  // 조회 실패는 판정을 바꾸지 않음(어차피 실패). 경고만 남기고 대상 지정 오류 문구로 안내함
-                  core.warning(`앞 PR 조회 실패, 대상 지정 오류 문구로 안내함: ${e.message}`);
-                }
-              }
-              if (parents.length) {
-                const refs = parents.map(p => `#${p.number}`).join('·');
-                const nextTarget = parents.every(p => p.base?.ref === pr.defaultBranch) ? `기본 브랜치(${pr.defaultBranch})로` : '대상 브랜치가';
-                // 커밋 상태 설명은 140자에서 잘리므로 재승인 안내를 앞에 둠
-                fails.push(`재승인 필요(process/repo-rule-keeper.md 3절). 앞 PR ${refs} 위에 쌓아 올린 PR. 앞 PR 머지 뒤 ${nextTarget} 바뀌면 다시 검사함`);
-              } else {
-                fails.push(`대상 브랜치는 ${pr.defaultBranch}(기능 PR). 다른 대상(${pr.baseRef})은 릴리스(dev)·hotfix/*만 허용`);
-              }
-            }
-            const msg = fails.join(', ');
-            core.setOutput('fail', msg);
-            await core.summary.addHeading(`PR #${pr.number} 대상 브랜치: ${msg ? '실패' : '통과'}`, 3).addList(msg ? fails : ['모든 규칙 충족']).write();
-            if (msg) core.setFailed(msg);
+          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobCheck({ github, context, core }, 'base')
 
   closes:
     name: 이슈 연결
@@ -191,36 +136,14 @@ jobs:
     outputs:
       fail: ${{ steps.check.outputs.fail }}
     steps:
+      - uses: actions/checkout@v5
+        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
       - id: check
         uses: actions/github-script@v7
         env:
           PR: ${{ needs.prep.outputs.pr }}
         with:
-          script: |
-            const pr = JSON.parse(process.env.PR);
-            const body = pr.body.replace(/<!--[\s\S]*?-->/g, '');
-            const CLOSES = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi;
-            const closes = [...body.matchAll(CLOSES)];
-            // 면제는 제목이 아니라 브랜치로 판정: 기본 브랜치가 아닌 대상, 또는 소스가 dev(릴리스)·hotfix/*(대상 브랜치 잡과 같은 기준)
-            const exempt = pr.baseRef !== pr.defaultBranch || pr.headRef === 'dev' || /^hotfix\//i.test(pr.headRef);
-            const fails = [];
-            if (exempt ? closes.length > 1 : closes.length !== 1) {
-              fails.push(exempt ? `Closes 이슈는 0~1개(현재 ${closes.length}개)` : closes.length ? `Closes 이슈는 정확히 1개(현재 ${closes.length}개)` : 'Closes 이슈 1개 필요');
-            }
-            // 같은 저장소 이슈만 허용(owner/repo#n 형식이 현재 저장소가 아니면 실패)
-            const { owner, repo } = context.repo;
-            const same = ([, o, r]) => !(o || r) || `${o}/${r}`.toLowerCase() === `${owner}/${repo}`.toLowerCase();
-            if (!closes.every(same)) fails.push('Closes는 같은 저장소 이슈만 허용');
-            // Closes 번호가 실제 이슈인지 확인(PR 번호나 없는 번호면 실패)
-            for (const num of new Set(closes.filter(same).map(m => Number(m[3])))) {
-              const issue = await github.rest.issues.get({ owner, repo, issue_number: num }).then(r => r.data, e => { if (e.status === 404) return null; throw e; });
-              if (!issue) fails.push(`Closes 이슈 #${num} 없음`);
-              else if (issue.pull_request) fails.push(`Closes는 이슈 번호만 허용(#${num}은 PR)`);
-            }
-            const msg = fails.join(', ');
-            core.setOutput('fail', msg);
-            await core.summary.addHeading(`PR #${pr.number} 이슈 연결: ${msg ? '실패' : '통과'}`, 3).addList(msg ? fails : ['모든 규칙 충족']).write();
-            if (msg) core.setFailed(msg);
+          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobCheck({ github, context, core }, 'closes')
 
   people:
     name: 담당자·리뷰어
@@ -229,34 +152,14 @@ jobs:
     outputs:
       fail: ${{ steps.check.outputs.fail }}
     steps:
+      - uses: actions/checkout@v5
+        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
       - id: check
         uses: actions/github-script@v7
         env:
           PR: ${{ needs.prep.outputs.pr }}
         with:
-          script: |
-            const { owner, repo } = context.repo;
-            const info = JSON.parse(process.env.PR), n = info.number;
-            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: n });
-            const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: n });
-            // 팀 리뷰 요청은 저장소 토큰에 requested_teams로 보이지 않을 수 있어 타임라인의 요청·취소 기록으로도 셈
-            const timeline = await github.paginate(github.rest.issues.listEventsForTimeline, { owner, repo, issue_number: n });
-            const req = new Map();
-            for (const e of timeline) {
-              if (e.event !== 'review_requested' && e.event !== 'review_request_removed') continue;
-              const key = e.requested_team ? 'team:' + e.requested_team.slug : 'user:' + (e.requested_reviewer?.login || '');
-              req.set(key, e.event === 'review_requested');
-            }
-            const hasReviewer = pr.requested_reviewers.length > 0 || pr.requested_teams.length > 0
-              || [...req.values()].some(Boolean)
-              || reviews.some(r => r.user && r.user.login !== pr.user.login);
-            const fails = [];
-            if (!hasReviewer) fails.push('Reviewer 지정 필요');
-            if (info.assignees.length < 1) fails.push('Assignee 지정 필요');
-            const msg = fails.join(', ');
-            core.setOutput('fail', msg);
-            await core.summary.addHeading(`PR #${n} 담당자·리뷰어: ${msg ? '실패' : '통과'}`, 3).addList(msg ? fails : ['모든 규칙 충족']).write();
-            if (msg) core.setFailed(msg);
+          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobCheck({ github, context, core }, 'people')
 
   checklist:
     name: 체크리스트
@@ -265,50 +168,25 @@ jobs:
     outputs:
       fail: ${{ steps.check.outputs.fail }}
     steps:
+      - uses: actions/checkout@v5
+        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
       - id: check
         uses: actions/github-script@v7
         env:
           PR: ${{ needs.prep.outputs.pr }}
         with:
-          script: |
-            const { owner, repo } = context.repo;
-            const pr = JSON.parse(process.env.PR), n = pr.number;
-            const norm = s => s.replace(/[`*_]/g, '').replace(/\s+/g, ' ').trim();
-            // 미체크 항목만 뽑음. 사유 댓글은 보지 않음(결정 0019). 못 한 일은 하위 이슈로 나누고 항목은 모두 체크함
-            const items = b => (b || '').replace(/<!--[\s\S]*?-->/g, '').replace(/```[\s\S]*?```/g, '').split('\n').map(l => l.match(/^\s*[-*] \[ \]\s+(\S.*)$/)).filter(Boolean).map(m => norm(m[1]));
-            const CLOSES = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi;
-            const closes = [...pr.body.replace(/<!--[\s\S]*?-->/g, '').matchAll(CLOSES)];
-            const fails = [];
-
-            const prMiss = items(pr.body);
-            let issueMiss = [];
-            if (closes.length === 1) {
-              // 다른 저장소 Closes와 없는 번호는 closes 잡이 실패 처리하므로 여기서는 같은 저장소만 조회하고 없으면 빈 본문으로 봄
-              const [, o, r, num] = closes[0];
-              const same = !(o || r) || `${o}/${r}`.toLowerCase() === `${owner}/${repo}`.toLowerCase();
-              const { data: issue } = same ? await github.rest.issues.get({ owner, repo, issue_number: Number(num) })
-                .catch(e => { if (e.status === 404) return { data: { body: '' } }; throw e; }) : { data: { body: '' } };
-              issueMiss = items(issue.body);
-            }
-            if (prMiss.length) fails.push(`PR 미체크 항목 ${prMiss.length}개`);
-            if (issueMiss.length) fails.push(`연결 이슈 미체크 항목 ${issueMiss.length}개`);
-
-            const msg = fails.length ? fails.join(', ') + ' (모두 체크하고 못 한 일은 하위 이슈로 나눔, conventions/issue-pr.md)' : '';
-            core.setOutput('fail', msg);
-            await core.summary
-              .addHeading(`PR #${n} 체크리스트: ${msg ? '실패' : '통과'}`, 3)
-              .addList(msg ? fails : ['모든 규칙 충족'])
-              .addList([...prMiss.map(i => `PR 미체크: ${i}`), ...issueMiss.map(i => `이슈 미체크: ${i}`)])
-              .write();
-            if (msg) core.setFailed(msg);
+          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobCheck({ github, context, core }, 'checklist')
 
   verdict:
     name: 최종 판정
     needs: [prep, title, base, closes, people, checklist]
-    if: always()
+    if: ${{ always() && !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/checkout@v5
+        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
+      - id: run
+        uses: actions/github-script@v7
         env:
           PR: ${{ needs.prep.outputs.pr }}
           SHA: ${{ needs.prep.outputs.sha }}
@@ -316,82 +194,19 @@ jobs:
           CTX: ${{ needs.prep.outputs.ctx }}
           NEEDS: ${{ toJSON(needs) }}
         with:
+          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobVerdict({ github, context, core })
+      - if: ${{ (failure() || cancelled()) && steps.run.outputs.done != 'true' }}
+        uses: actions/github-script@v7
+        env:
+          NUMBER: ${{ needs.prep.outputs.number }}
+          SHA: ${{ needs.prep.outputs.sha }}
+          CTX: ${{ needs.prep.outputs.ctx }}
+        with:
           script: |
+            // 코드 받기나 판정이 끝나지 못함: 같은 커밋이 아직 열린 PR의 head일 때만 실패로 기록(새 커밋은 새 실행이 기록)
             const { owner, repo } = context.repo;
-            const pr = process.env.PR ? JSON.parse(process.env.PR) : null;
-            const sha = pr?.sha || process.env.SHA;
-            if (!sha) { core.setFailed('PR을 조회하지 못해 커밋 상태를 기록할 수 없음'); return; }
-            const needs = JSON.parse(process.env.NEEDS);
-            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
-            if (!pr) {
-              // PR 정리 잡이 SHA만 남기고 실패한 경우: pending이 남지 않도록 failure로 기록. 단 그 사이 새 커밋이 올라왔으면 쓰지 않음(새 실행이 기록)
-              const { data: cur } = await github.rest.pulls.get({ owner, repo, pull_number: Number(process.env.NUMBER) });
-              if (cur.state === 'open' && cur.head.sha === sha) {
-                await github.rest.repos.createCommitStatus({ owner, repo, sha, context: process.env.CTX || 'repo-rule-keeper', state: 'failure',
-                  description: 'PR 정리 잡 실패(재실행 필요)', target_url: runUrl });
-              } else core.notice('검사 중 새 커밋이 올라와 상태를 기록하지 않음(새 실행이 기록)');
-              core.setFailed('PR 정리 잡 실패'); return;
-            }
-            const NAMES = { title: '제목', base: '대상 브랜치', closes: '이슈 연결', people: '담당자·리뷰어', checklist: '체크리스트' };
-            const fails = [];
-            for (const [k, name] of Object.entries(NAMES)) {
-              const r = needs[k]?.result;
-              if (r === 'success') continue;
-              // 검사 잡이 위반으로 실패하면 outputs.fail 문구를 쓰고, 문구가 없으면(API 오류·취소 등) 잡 이름으로 표시
-              fails.push(needs[k]?.outputs?.fail || `${name} 잡 ${r || '결과 없음'}`);
-            }
-            // 커밋 상태는 SHA·context(대상 브랜치) 단위로 공유됨. 같은 커밋으로 같은 대상에 열린 다른 PR이 있으면 한 PR의 성공이 다른 PR의 실패를 덮으므로 실패로 둠
-            // 조회에 실패해도 pending으로 남기지 않고 실패로 기록함(재실행 안내)
-            const dup = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 })
-              .then(l => l.filter(x => x.number !== pr.number && x.head.sha === pr.sha && x.base.ref === pr.baseRef).map(x => `#${x.number}`))
-              .catch(() => null);
-            if (dup === null) fails.unshift('같은 커밋 PR 중복 확인 실패(재실행 필요)');
-            else if (dup.length) fails.unshift(`같은 커밋으로 같은 대상에 열린 PR이 여럿(#${pr.number}, ${dup.join(', ')}). 하나만 남기세요`);
-            const ok = fails.length === 0;
-            // 판정에 쓰는 입력만 모은 지문. updated_at은 봇 댓글·라벨처럼 재검사를 부르지 않는 변경에도 바뀌어 pending이 남으므로 쓰지 않음
-            const fpOf = async x => {
-              const ref = [...(x.body || '').replace(/<!--[\s\S]*?-->/g, '').matchAll(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+(?:([\w.-]+)\/([\w.-]+))?#(\d+)/gi)];
-              const iss = ref.length === 1 && (!(ref[0][1] || ref[0][2]) || `${ref[0][1]}/${ref[0][2]}`.toLowerCase() === `${owner}/${repo}`.toLowerCase()) ? Number(ref[0][3]) : 0;
-              const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: x.number });
-              return JSON.stringify([x.head.sha, x.base.ref, x.title, x.body || '', x.assignees.map(a => a.login).sort(),
-                x.requested_reviewers.map(u => u.login).sort(), x.requested_teams.map(t => t.slug).sort(), reviews.length,
-                iss ? (await github.rest.issues.get({ owner, repo, issue_number: iss })
-                  .catch(e => { if (e.status === 404) return { data: {} }; throw e; })).data.body || '' : null]);
-            };
-            // 검사 중에 판정 입력(커밋, 대상, 제목·본문, 담당자·리뷰어, 연결 이슈 본문)이 바뀌었으면 오래된 결과로 최신 결과를 덮지 않음. 바뀐 이벤트의 새 실행이 기록함
-            const { data: now } = await github.rest.pulls.get({ owner, repo, pull_number: pr.number });
-            if (now.state !== 'open') {
-              core.notice(`PR #${pr.number} 닫힘: 상태를 기록하지 않음(같은 커밋의 열린 PR 결과를 덮지 않음)`);
-            } else if (await fpOf(now) !== pr.fp) {
-              core.notice(`PR #${pr.number} 검사 중 변경: 상태를 기록하지 않음(새 실행이 기록)`);
-            } else {
-              // 같은 커밋·대상 PR 중복은 기록 직전에 다시 확인함. 조회에 실패하면 성공으로 기록하지 않음
-              const dupNow = async () => (await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 }))
-                .filter(x => x.number !== pr.number && x.head.sha === pr.sha && x.base.ref === pr.baseRef).map(x => `#${x.number}`);
-              if (ok) {
-                const d = await dupNow().catch(() => null);
-                if (d === null) fails.push('같은 커밋 PR 중복 확인 실패(재실행 필요)');
-                else if (d.length) fails.push(`같은 커밋으로 같은 대상에 열린 PR이 여럿(#${pr.number}, ${d.join(', ')}). 하나만 남기세요`);
-              }
-              const okNow = fails.length === 0;
-              await github.rest.repos.createCommitStatus({
-                owner, repo, sha: pr.sha, context: pr.context,
-                state: okNow ? 'success' : 'failure',
-                description: (okNow ? '모든 규칙 충족' : fails.join(', ')).slice(0, 140),
-                target_url: runUrl,
-              });
-              // 기록 직후에도 한 번 더 확인함. 그 사이 같은 커밋 PR이 열렸거나 조회에 실패하면 실패로 다시 씀(남은 짧은 틈은 GitHub App 도입 #91에서 해소)
-              if (okNow) {
-                const d2 = await dupNow().catch(() => null);
-                if (d2 === null || d2.length) {
-                  const why = d2 === null ? '같은 커밋 PR 중복 확인 실패(재실행 필요)' : `같은 커밋으로 같은 대상에 열린 PR이 여럿(#${pr.number}, ${d2.join(', ')}). 하나만 남기세요`;
-                  await github.rest.repos.createCommitStatus({ owner, repo, sha: pr.sha, context: pr.context, state: 'failure', description: why.slice(0, 140), target_url: runUrl });
-                  fails.push(why);
-                }
-              }
-            }
-            const okFinal = fails.length === 0;
-            await core.summary
-              .addHeading(`PR #${pr.number} repo-rule-keeper: ${okFinal ? '통과' : '실패'}`, 3)
-              .addList(okFinal ? ['모든 규칙 충족'] : fails)
-              .write();
+            if (!process.env.SHA || !process.env.NUMBER) { core.warning('PR을 찾지 못해 상태를 기록하지 않음'); return; }
+            const { data: cur } = await github.rest.pulls.get({ owner, repo, pull_number: Number(process.env.NUMBER) });
+            if (cur.state !== 'open' || cur.head.sha !== process.env.SHA) return;
+            await github.rest.repos.createCommitStatus({ owner, repo, sha: process.env.SHA, context: process.env.CTX, state: 'failure',
+              description: '검사 실행 오류(재실행 필요)', target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}` });
