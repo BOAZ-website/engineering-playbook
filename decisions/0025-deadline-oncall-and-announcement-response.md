@@ -47,7 +47,7 @@
 
 | 항목 | 담당 | 기한 | 완료 조건 |
 |---|---|---|---|
-| `process/recruiting-season.md`(REL-15, REL-19, 실행 순서)와 `process/incident.md` 심각도 표 반영 | PM | 2026-12-24 | #232 머지 |
+| `process/recruiting-season.md`(REL-15, REL-19, REL-20, 실행 순서)와 `process/incident.md` 심각도 표 반영 | PM | 2026-12-24 | #232 머지 |
 | 감시 시간 초기 기준을 29기 회고(REL-12)에서 실측으로 고침 | PM | 29기 P10 | 개정 PR 머지 |
 
 - 되돌림 조건: 두 시즌 연속 감시 시간 동안 경보가 0건이면 감시 시간을 줄일지 재검토함

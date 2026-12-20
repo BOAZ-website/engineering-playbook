@@ -296,7 +296,7 @@ BOAZ 전체 일정 중 서비스 운영에 영향을 주는 시기. 상반기 �
 | 배포 금지 기간 | 모집 기간에는 릴리스 금지. 부득이한 배포(hotfix 포함)는 PM(서비스운영팀 팀장)에게 알리고 승인받은 뒤 진행 | 확정 |
 | DB 스키마 변경 | DB 스키마 변경이 든 릴리스는 시즌 전환과 같은 주에 하지 않음 | 확정 |
 | 사전 공유 | 시즌 전환 예정일과 겹치는 릴리스는 PM이 일정 조정 | 확정 |
-| 서류 평가 기간 | 서류 평가 기간(일정은 시즌 이슈)에는 관리자 콘솔(frontend_admin)을 배포하지 않음. 서류 평가 앱이 관리자 콘솔 버킷 루트를 쓰기 때문. 평가 앱 문제는 장애 경로(`process/incident.md`)로 다룸. 운영진의 평가 종료 확인과 PM의 관리자 콘솔 복귀 결정이 시즌 이슈에 기록되고 평가 앱 배포 workflow를 끈 뒤 이 행 삭제(`process/recruiting-season.md` REL-18) | 확정 |
+| 서류 평가 기간 | 서류 평가 기간(일정은 시즌 이슈)에는 관리자 콘솔(frontend_admin)을 배포하지 않음. 서류 평가 앱이 관리자 콘솔 버킷 루트를 쓰기 때문. 평가 앱 문제는 장애 경로(`process/incident.md`)로 다룸. 운영진의 평가 종료 확인과 PM의 관리자 콘솔 복귀 결정이 시즌 이슈에 기록되고 평가 앱 배포 workflow를 끈 뒤(workflow 도입 전이면 workflow가 없다는 사실과 마지막 수동 업로드 기록을 남긴 뒤) 이 행 삭제(`process/recruiting-season.md` REL-18) | 확정 |
 | 규칙 변경 보류 | 2026-12 리크루팅 시즌 중에는 저장소별 규칙 전환 보류. 예외: 장애 이슈 구조 개정과 repo-rule-keeper `v2` 태그 이동(2026-11-30 PM 결정, `decisions/0009-incident-lead-issue-in-playbook.md`) | 확정 |
 
 - 배포 금지 기간: 모집 기간은 `process/recruiting-season.md`의 정의에 따라 서류 모집 시작 2일 전(D-2)부터 season-down 완료까지임
