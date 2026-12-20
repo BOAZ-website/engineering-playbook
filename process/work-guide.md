@@ -222,7 +222,7 @@ git push
 
 상황: PR 검사 목록에 빨간 X가 있음
 
-1. PR 화면 검사 목록에서 실패한 잡 이름을 확인함(제목, 대상 브랜치, 이슈 연결, 담당자·리뷰어, 체크리스트)
+1. PR 화면 검사 목록에서 실패한 규칙별 상태를 확인함(`repo-rule-keeper / 제목` 등. 비공개 저장소는 `repo-rule-keeper` 상태 설명)
 2. [process/repo-rule-keeper.md](repo-rule-keeper.md) 4절 표에서 같은 문구를 찾아 "고치는 법"을 따름
 3. 고치면 자동으로 재검사됨. 안 되면 Actions의 실행에서 Re-run all jobs
 

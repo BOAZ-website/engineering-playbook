@@ -1,7 +1,6 @@
 // repo-rule-keeper PR 검사 코드. .github/workflows/repo-rule-keeper.yml이 job.workflow_sha의 이 파일을 받아 씀
-// 공개 저장소: 잡 7개(PR 정리, 검사 5개, 최종 판정)가 각자 아래 job* 함수 하나를 부름
-// 비공개 저장소: 잡 하나가 single()로 같은 함수를 차례로 부름. 비공개 저장소의 Actions 사용 시간은 잡마다 1분 단위로 올림해 세므로 잡 수를 줄임(#213)
-// 공개 저장소 경로: 제목·본문은 신뢰할 수 없는 입력이므로 잡 사이에는 JSON 문자열(outputs.pr)로만 넘기고 env로 받음
+// 잡 하나가 single()로 PR 정리 → 검사 5개 → 최종 판정을 차례로 실행함. 잡 시작·준비 시간을 한 번만 씀(#213, #224)
+// 공개 저장소(RRK_RULE_STATUS=true)는 규칙별 결과를 커밋 상태 "<최종 상태 이름> / <검사 이름>"으로도 기록해 PR 체크 목록에 규칙마다 한 줄씩 보임. 필수 검사는 최종 상태 하나뿐임
 'use strict';
 
 // 커밋 상태 context는 대상 브랜치별로 나눔(같은 SHA의 PR이 main·dev로 둘 있어도 서로 덮어쓰지 않음)
@@ -47,16 +46,17 @@ async function prep(d, inputPr, set) {
   // 같은 커밋으로 그 대상에 열린 다른 PR이 있으면 그 PR의 결과이므로 건드리지 않음. 정리는 표시용이라 실패해도 검사를 멈추지 않음
   if (first.state === 'open') {
     try {
-      const cur = ctxOf(first), PRE = 'repo-rule-keeper';
+      // 규칙별 상태("<대상 상태 이름> / <검사 이름>")도 앞부분의 대상 상태 이름으로 판단함(#224)
+      const cur = ctxOf(first), PRE = 'repo-rule-keeper', baseCtx = c => c.split(' / ')[0];
       const all = await github.paginate(github.rest.repos.listCommitStatusesForRef, { owner, repo, ref: first.head.sha, per_page: 100 });
       const latest = new Map();
       for (const s of all) if (!latest.has(s.context)) latest.set(s.context, s); // 목록은 최신순
-      const stale = [...latest.values()].filter(s => s.context !== cur && s.state !== 'success'
-        && (s.context === PRE || (s.context.startsWith(`${PRE} (`) && s.context.endsWith(')'))));
+      const stale = [...latest.values()].filter(s => baseCtx(s.context) !== cur && s.state !== 'success'
+        && (baseCtx(s.context) === PRE || (baseCtx(s.context).startsWith(`${PRE} (`) && baseCtx(s.context).endsWith(')'))));
       if (stale.length) {
         const open = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 });
         for (const s of stale) {
-          const base = s.context === PRE ? first.base.repo.default_branch : s.context.slice(PRE.length + 2, -1);
+          const base = baseCtx(s.context) === PRE ? first.base.repo.default_branch : baseCtx(s.context).slice(PRE.length + 2, -1);
           if (open.some(x => x.number !== n && x.head.sha === first.head.sha && x.base.ref === base)) continue;
           await github.rest.repos.createCommitStatus({
             owner, repo, sha: first.head.sha, context: s.context, state: 'success',
@@ -257,6 +257,15 @@ async function verdict(d, { pr, sha: prepSha, number, ctx, results }) {
       const d1 = await dupNow().catch(() => null);
       if (d1 === null || d1.length) fails.push(dupMsg(d1));
     }
+    // 공개 저장소: 규칙별 결과를 표시용 커밋 상태로 기록함(필수 검사 아님). 실패해도 최종 판정은 계속 기록함
+    if (process.env.RRK_RULE_STATUS === 'true') {
+      for (const [k, name] of Object.entries(NAMES)) {
+        const ok = results[k]?.result === 'success';
+        await github.rest.repos.createCommitStatus({ owner, repo, sha: pr.sha, context: `${pr.context} / ${name}`,
+          state: ok ? 'success' : 'failure', description: (ok ? '통과' : results[k]?.fail || `${name} 검사 오류(재실행 필요)`).slice(0, 140), target_url: runUrl,
+        }).catch(e => core.warning(`${name} 규칙별 상태 기록 실패: ${e.message}`));
+      }
+    }
     const okNow = fails.length === 0;
     await github.rest.repos.createCommitStatus({
       owner, repo, sha: pr.sha, context: pr.context,
@@ -282,25 +291,7 @@ async function verdict(d, { pr, sha: prepSha, number, ctx, results }) {
   return fails;
 }
 
-// 공개 저장소: 잡마다 부르는 함수. 잡 사이 값은 outputs·env로 넘김
-async function jobPrep(d) {
-  await prep(d, process.env.RRK_PR, (k, v) => d.core.setOutput(k, v));
-}
-async function jobCheck(d, key) {
-  const msg = await runCheck(d, key, JSON.parse(process.env.PR));
-  d.core.setOutput('fail', msg);
-  if (msg) d.core.setFailed(msg);
-}
-async function jobVerdict(d) {
-  const needs = JSON.parse(process.env.NEEDS);
-  const results = Object.fromEntries(Object.keys(NAMES).map(k => [k, { result: needs[k]?.result, fail: needs[k]?.outputs?.fail }]));
-  await verdict(d, { pr: process.env.PR ? JSON.parse(process.env.PR) : null,
-    sha: process.env.SHA, number: process.env.NUMBER, ctx: process.env.CTX, results });
-  // 판정이 끝까지 돌았음을 알림. 없으면 워크플로의 대체 단계가 실패로 기록함
-  d.core.setOutput('done', 'true');
-}
-
-// 비공개 저장소: 잡 하나에서 PR 정리 → 검사 5개 → 최종 판정을 차례로 실행함. 판정 규칙과 커밋 상태는 공개 저장소와 같음
+// 잡 하나에서 PR 정리 → 검사 5개 → 최종 판정을 차례로 실행함
 async function single(d) {
   const out = {};
   try { await prep(d, process.env.RRK_PR, (k, v) => { out[k] = v; }); }
@@ -319,8 +310,8 @@ async function single(d) {
   }
   const fails = await verdict(d, { pr, sha: out.sha, number: out.number, ctx: out.ctx, results });
   d.core.setOutput('done', 'true');
-  // 잡을 나눈 경로에서 검사 잡이 실패로 보이듯 위반이 있으면 이 잡도 실패로 표시함
+  // 위반이 있으면 잡도 실패로 표시함
   if (pr && fails.length) d.core.setFailed(fails.join(', '));
 }
 
-module.exports = { jobPrep, jobCheck, jobVerdict, single };
+module.exports = { single };

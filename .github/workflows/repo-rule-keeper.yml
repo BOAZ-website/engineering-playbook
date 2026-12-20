@@ -3,16 +3,13 @@
 # 호출 파일 견본: tools/callers/repo-rule-keeper.yml (저장소 .github/workflows/에 같은 이름으로 복사)
 # 규칙: conventions/issue-pr.md, conventions/git.md
 #
-# 공개 저장소 잡 구성: prep(PR 정리) → title·base·closes·people·checklist(검사 5개, 병렬) → verdict(최종 판정)
-# 비공개 저장소: single(규칙 검사) 잡 하나가 같은 코드를 차례로 실행함. 비공개 저장소는 Actions 사용 시간을 잡마다 1분 단위로 올림해 세므로 잡 수를 줄임(#213)
-#   비공개 저장소 호출 파일은 repo-rule-keeper-private.yml을 직접 불러 건너뛴 잡이 PR 체크 목록에 보이지 않게 함(#218)
-#   여기 single은 이 파일을 부르는 비공개 경로(이슈 댓글 재검사 등)용. 다른 원본 파일을 부르면 태그가 어긋날 때 워크플로가 시작되지 않으므로 같은 단계를 둠
-#   single의 단계를 고치면 repo-rule-keeper-private.yml도 같이 고침
-# 최종 판정이 커밋 상태 repo-rule-keeper(룰셋 필수 검사)를 기록함. 검사 잡은 위반이면 실패로 표시됨
+# "규칙 검사" 잡 하나가 PR 정리 → 검사 5개 → 최종 판정을 차례로 실행함(#213, #224). 최종 판정이 커밋 상태 repo-rule-keeper(룰셋 필수 검사)를 기록함
+# 공개 저장소는 규칙별 결과를 커밋 상태 "repo-rule-keeper / <검사 이름>"으로도 기록해 PR 체크 목록에 규칙마다 한 줄씩 보임(RRK_RULE_STATUS). 표시용이며 필수 검사가 아님
+# 비공개 저장소 호출 파일은 repo-rule-keeper-private.yml을 부름(규칙별 상태 없이 "규칙 검사" 한 줄, #218). 이 파일도 비공개 저장소에서는 규칙별 상태를 쓰지 않음(이슈 댓글 재검사 경로)
+# 단계는 repo-rule-keeper-private.yml과 같고 RRK_RULE_STATUS만 다름. 한쪽을 고치면 다른 쪽도 같이 고침
 # 검사 코드는 playbook 저장소의 이 워크플로 파일과 같은 커밋(job.workflow_sha)에서 받음. 저장소 이름은 고정해 호출한 저장소의 코드를 실행하지 않고, 커밋 값이 비면 받기가 실패함
 #   playbook이 공개 저장소여야 비공개 호출 저장소의 토큰으로 받을 수 있음
 # 코드를 받기 전에 "검사 중"(pending)을 먼저 기록하고, 받기·판정이 실패하거나 실행이 취소되어 끝나지 못하면 대체 단계가 실패로 기록함. 이전 실행의 성공이 남아 머지되지 않게 함
-# 제목·본문은 신뢰할 수 없는 입력이므로 prep이 JSON 문자열 outputs.pr로 넘기고 다음 잡은 env로만 받음(스크립트에 ${{ }}로 넣지 않음)
 name: repo-rule-keeper PR (reusable)
 
 on:
@@ -26,7 +23,6 @@ on:
 jobs:
   single:
     name: 규칙 검사
-    if: ${{ github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
       - id: pending
@@ -49,6 +45,7 @@ jobs:
         uses: actions/github-script@v7
         env:
           RRK_PR: ${{ inputs.pr }}
+          RRK_RULE_STATUS: ${{ !github.event.repository.private }}
         with:
           script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).single({ github, context, core })
       - if: ${{ (failure() || cancelled()) && steps.run.outputs.done != 'true' }}
@@ -57,153 +54,6 @@ jobs:
           NUMBER: ${{ steps.pending.outputs.number }}
           SHA: ${{ steps.pending.outputs.sha }}
           CTX: ${{ steps.pending.outputs.ctx }}
-        with:
-          script: |
-            // 코드 받기나 판정이 끝나지 못함: 같은 커밋이 아직 열린 PR의 head일 때만 실패로 기록(새 커밋은 새 실행이 기록)
-            const { owner, repo } = context.repo;
-            if (!process.env.SHA || !process.env.NUMBER) { core.warning('PR을 찾지 못해 상태를 기록하지 않음'); return; }
-            const { data: cur } = await github.rest.pulls.get({ owner, repo, pull_number: Number(process.env.NUMBER) });
-            if (cur.state !== 'open' || cur.head.sha !== process.env.SHA) return;
-            await github.rest.repos.createCommitStatus({ owner, repo, sha: process.env.SHA, context: process.env.CTX, state: 'failure',
-              description: '검사 실행 오류(재실행 필요)', target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}` });
-
-  prep:
-    name: PR 정리
-    if: ${{ !github.event.repository.private }}
-    runs-on: ubuntu-latest
-    outputs:
-      pr: ${{ steps.prep.outputs.pr }}
-      sha: ${{ steps.prep.outputs.sha || steps.pending.outputs.sha }}
-      number: ${{ steps.prep.outputs.number || steps.pending.outputs.number }}
-      ctx: ${{ steps.prep.outputs.ctx || steps.pending.outputs.ctx }}
-    steps:
-      - id: pending
-        uses: actions/github-script@v7
-        env:
-          RRK_PR: ${{ inputs.pr }}
-        with:
-          script: |
-            const { owner, repo } = context.repo, p = context.payload;
-            const n = Number(process.env.RRK_PR) || p.pull_request?.number || (p.issue?.pull_request ? p.issue.number : 0);
-            if (!n) return;
-            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: n });
-            const ctx = pr.base.ref === pr.base.repo.default_branch ? 'repo-rule-keeper' : `repo-rule-keeper (${pr.base.ref})`;
-            core.setOutput('number', String(n)); core.setOutput('sha', pr.head.sha); core.setOutput('ctx', ctx);
-            if (pr.state === 'open') await github.rest.repos.createCommitStatus({ owner, repo, sha: pr.head.sha, context: ctx, state: 'pending',
-              description: '검사 중', target_url: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}` });
-      - uses: actions/checkout@v5
-        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
-      - id: prep
-        uses: actions/github-script@v7
-        env:
-          RRK_PR: ${{ inputs.pr }}
-        with:
-          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobPrep({ github, context, core })
-
-  title:
-    name: 제목
-    needs: prep
-    runs-on: ubuntu-latest
-    outputs:
-      fail: ${{ steps.check.outputs.fail }}
-    steps:
-      - uses: actions/checkout@v5
-        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
-      - id: check
-        uses: actions/github-script@v7
-        env:
-          PR: ${{ needs.prep.outputs.pr }}
-        with:
-          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobCheck({ github, context, core }, 'title')
-
-  base:
-    name: 대상 브랜치
-    needs: prep
-    runs-on: ubuntu-latest
-    outputs:
-      fail: ${{ steps.check.outputs.fail }}
-    steps:
-      - uses: actions/checkout@v5
-        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
-      - id: check
-        uses: actions/github-script@v7
-        env:
-          PR: ${{ needs.prep.outputs.pr }}
-        with:
-          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobCheck({ github, context, core }, 'base')
-
-  closes:
-    name: 이슈 연결
-    needs: prep
-    runs-on: ubuntu-latest
-    outputs:
-      fail: ${{ steps.check.outputs.fail }}
-    steps:
-      - uses: actions/checkout@v5
-        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
-      - id: check
-        uses: actions/github-script@v7
-        env:
-          PR: ${{ needs.prep.outputs.pr }}
-        with:
-          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobCheck({ github, context, core }, 'closes')
-
-  people:
-    name: 담당자·리뷰어
-    needs: prep
-    runs-on: ubuntu-latest
-    outputs:
-      fail: ${{ steps.check.outputs.fail }}
-    steps:
-      - uses: actions/checkout@v5
-        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
-      - id: check
-        uses: actions/github-script@v7
-        env:
-          PR: ${{ needs.prep.outputs.pr }}
-        with:
-          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobCheck({ github, context, core }, 'people')
-
-  checklist:
-    name: 체크리스트
-    needs: prep
-    runs-on: ubuntu-latest
-    outputs:
-      fail: ${{ steps.check.outputs.fail }}
-    steps:
-      - uses: actions/checkout@v5
-        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
-      - id: check
-        uses: actions/github-script@v7
-        env:
-          PR: ${{ needs.prep.outputs.pr }}
-        with:
-          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobCheck({ github, context, core }, 'checklist')
-
-  verdict:
-    name: 최종 판정
-    needs: [prep, title, base, closes, people, checklist]
-    if: ${{ always() && !github.event.repository.private }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-        with: { repository: BOAZ-website/engineering-playbook, ref: "${{ job.workflow_sha || 'job-workflow-sha-missing' }}", path: .rrk, sparse-checkout: .github/scripts, persist-credentials: false }
-      - id: run
-        uses: actions/github-script@v7
-        env:
-          PR: ${{ needs.prep.outputs.pr }}
-          SHA: ${{ needs.prep.outputs.sha }}
-          NUMBER: ${{ needs.prep.outputs.number }}
-          CTX: ${{ needs.prep.outputs.ctx }}
-          NEEDS: ${{ toJSON(needs) }}
-        with:
-          script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobVerdict({ github, context, core })
-      - if: ${{ (failure() || cancelled()) && steps.run.outputs.done != 'true' }}
-        uses: actions/github-script@v7
-        env:
-          NUMBER: ${{ needs.prep.outputs.number }}
-          SHA: ${{ needs.prep.outputs.sha }}
-          CTX: ${{ needs.prep.outputs.ctx }}
         with:
           script: |
             // 코드 받기나 판정이 끝나지 못함: 같은 커밋이 아직 열린 PR의 head일 때만 실패로 기록(새 커밋은 새 실행이 기록)
