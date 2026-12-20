@@ -34,6 +34,7 @@ PR을 만들거나 고치면 아래 잡이 차례로 실행됨. 규칙 원문은
 | 최종 판정 | 앞 잡의 결과를 모아 커밋 상태 `repo-rule-keeper`를 성공 또는 실패로 기록함 |
 
 - 비공개 저장소는 위 잡 대신 "규칙 검사" 잡 하나가 같은 검사를 차례로 실행함. 비공개 저장소는 Actions 사용 시간을 잡마다 1분 단위로 올림해 세고 조직 무료 사용량(월 2,000분)에서 빼므로 잡 수를 줄임(#213). 공개 저장소는 사용 시간을 세지 않음. 커밋 상태 이름·설명과 판정은 같음
+  - 비공개 저장소 호출 파일은 비공개 저장소용 원본 `.github/workflows/repo-rule-keeper-private.yml`을 부름. 이 원본에는 "규칙 검사" 잡 하나만 있어 PR 체크 목록에 건너뛴 잡이 보이지 않음(#218)
 - 자동 수정은 PR 정리 잡이 함
   - 제목 `[Type]`에 맞는 작업 종류 라벨 1개만 남김
   - Assignee가 비면 PR 작성자를 지정함. 작성자가 봇이면 Assignee는 지정하지 않음
@@ -180,7 +181,7 @@ PR 본문과 연결 이슈 본문의 체크리스트는 모두 체크해야 통�
 
 ## 9. 운영
 
-원본은 playbook의 `.github/workflows/repo-rule-keeper.yml`(PR용)과 `.github/workflows/repo-rule-keeper-issue.yml`(이슈·댓글용). PR 검사 코드는 `.github/scripts/repo-rule-keeper.js`에 있고, PR용 원본이 playbook 저장소의 같은 커밋(`job.workflow_sha`)에서 받아 씀. 저장소 이름은 `BOAZ-website/engineering-playbook`으로 고정하므로 playbook 저장소 이름을 바꾸면 워크플로도 함께 고쳐야 하고, playbook이 공개 저장소여야 비공개 호출 저장소에서 받을 수 있음. 저장소의 호출 파일이 `@v2` 태그로 원본을 부르므로, 원본을 고치고 `v2` 태그를 옮기면 모든 저장소에 반영됨
+원본은 playbook의 `.github/workflows/repo-rule-keeper.yml`(PR용), `.github/workflows/repo-rule-keeper-private.yml`(비공개 저장소 PR용), `.github/workflows/repo-rule-keeper-issue.yml`(이슈·댓글용). PR 검사 코드는 `.github/scripts/repo-rule-keeper.js`에 있고, PR용 원본이 playbook 저장소의 같은 커밋(`job.workflow_sha`)에서 받아 씀. 저장소 이름은 `BOAZ-website/engineering-playbook`으로 고정하므로 playbook 저장소 이름을 바꾸면 워크플로도 함께 고쳐야 하고, playbook이 공개 저장소여야 비공개 호출 저장소에서 받을 수 있음. 저장소의 호출 파일이 `@v2` 태그로 원본을 부르므로, 원본을 고치고 `v2` 태그를 옮기면 모든 저장소에 반영됨
 
 원본을 고치는 순서
 1. 이슈를 만듦
@@ -206,6 +207,7 @@ PR 본문과 연결 이슈 본문의 체크리스트는 모두 체크해야 통�
 
 새 저장소 연결
 1. [tools/callers/](../tools/callers/)의 두 파일(`repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`)을 저장소 `.github/workflows/`에 같은 이름으로 복사함
+   - 비공개 저장소는 PR용 호출 파일 마지막 줄의 `repo-rule-keeper.yml@v2`를 `repo-rule-keeper-private.yml@v2`로 바꿈
 2. 이슈 폼, PR 템플릿, CODEOWNERS를 [tools/templates/](../tools/templates/)에서 복사함
 3. 룰셋 필수 검사를 등록함. 상태 이름은 PR 대상이 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`임
    - 기본 브랜치 룰셋(`main`만 쓰는 저장소의 `main` 포함): `repo-rule-keeper`
