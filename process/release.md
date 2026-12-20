@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-20
+> 최종 검토일: 2026-12-21
 > 적용 범위: backend, frontend, frontend_admin, product-infra
 > 상태: 확정
 
@@ -230,7 +230,42 @@ git push -u origin hotfix/back-merge-main-into-dev
 - 하나라도 충족하지 않으면 Reject를 누르고 코멘트에 사유를 적음. Reject하면 워크플로가 실패 처리됨
 - 문제를 고친 뒤 다시 머지하거나 실행을 다시 시작하면 다시 승인을 받아야 함
 - 승인 대기 실행이 2개 이상이면 가장 최신 실행만 승인하고 나머지는 Reject함. 승인 전에 최신 실행이 이전 변경을 모두 포함하는지(같은 `main` 이력인지) 확인
-- 운영을 이전 버전으로 되돌리는 일은 이 절차가 아니라 Product별 "배포와 되돌리기" 절차로 하고 장애·변경 기록에 남김
+- 운영을 이전 버전으로 되돌리는 일은 이 절차가 아니라 아래 "저장소별 배포 경로"의 되돌리는 방법으로 하고 장애·변경 기록에 남김
+
+## 저장소별 배포 경로
+
+운영 배포가 실제로 어떤 경로로 일어나는지, 배포 직후 무엇을 확인하고 실패하면 어떻게 되돌리는지를 저장소별로 모음. 세부 절차의 정본은 각 Product 문서와 저장소 런북이고, 이 절은 요약과 위치만 둠
+
+| 저장소 | 트리거 | 경로 | 승인 지점 | 소요 시간(승인 뒤) | 상세 |
+|---|---|---|---|---|---|
+| backend | `main` push. 같은 커밋 재배포는 Actions → CI → Run workflow(브랜치 `main`) | `ci.yml` 테스트·JAR 빌드 → `cd.yml` S3 번들 업로드 → CodeDeploy(한 대씩) → EC2 systemd 서비스 | `cd.yml` 배포 job의 `production` 환경 | 약 5분 | `products/backend.md` "배포와 되돌리기 요약" |
+| frontend(웹사이트) | `main` push | `deploy-www.yml` 빌드 → S3 동기화(해시 파일 유지) → `index.html`을 no-cache로 마지막에 교체 → CloudFront 캐시 무효화 | 배포 job의 `production` 환경 | 약 2~3분 | `products/website.md` "배포와 되돌리기" |
+| frontend_recruiting_admin(임시, 서류 평가 앱) | `main` push, 수동 실행(미리 보기 가능) | `deploy.yml` 빌드·검사 → 버킷 전체 백업 → S3 업로드 → CloudFront 캐시 무효화 | 배포 job의 `production` 환경 | 약 1~3분 | `products/admin.md`, 저장소 README |
+| frontend_admin(관리자 콘솔) | 배포 workflow 없음 | 수동 배포만 함. 위 "저장소별 환경"의 수동 배포 최소 규칙을 따름 | 해당 없음 | 해당 없음 | `products/admin.md` |
+| product-infra | 자동 배포 없음 | 로컬에서 plan 저장 → 승인 → 저장한 plan으로 apply(`scripts/apply-group.sh`) | `products/infra.md` apply 절차 | 해당 없음 | `products/infra.md` |
+| design-system | git 태그 | 각 앱이 태그를 받아 그 앱의 배포 경로로 반영 | 각 앱의 배포 승인 | 해당 없음 | `products/design-system.md` |
+
+- 소요 시간은 2026-11~12에 성공한 운영 배포 실행에서 승인 대기 시간을 뺀 대략값임
+- 운영 버킷 이름, CloudFront 배포 ID, 배포 롤 ARN은 이 문서에 적지 않음(`conventions/doc-writing.md`)
+
+### 배포 직후 확인과 되돌리기
+
+| 저장소 | 배포 직후 확인 | 실패했을 때 | 되돌리는 방법 |
+|---|---|---|---|
+| backend | `https://api.bigdataboaz.com/actuator/health` 200. 서버가 2대면 CodeDeploy 배포 상세에서 서버별 결과 확인 | 헬스체크가 실패하면 CodeDeploy가 직전 버전을 다시 배포함. 마이그레이션 실패면 다음 배포 전에 실패 기록 복구 | revert PR을 `main`에 머지해 재배포. DB 복구가 필요하면 `products/backend.md` "복구 불가 시" |
+| frontend | 메인·모집 페이지 열림, 브라우저 콘솔 오류 없음, `index.html` no-cache, 참조 JS·CSS 200 | 실행 중인 배포는 취소하지 않고 끝난 뒤 판단 | revert PR 머지로 재배포. 새 배포 방식이 운영에 반영된 뒤에는 되돌리기 workflow(frontend 런북) |
+| frontend_recruiting_admin | 관리자 도메인에서 평가 앱이 열리고 로그인됨 | 같은 실행을 재시도하지 않음(백업 보존). 새 수동 실행으로 다시 배포 | `restore.yml`(Restore admin)에 복구할 배포 실행 번호를 넣어 버킷 백업으로 복구. 미리 보기를 먼저 실행 |
+| frontend_admin | 캐시 무효화 완료 확인(수동 배포 최소 규칙) | 배포 전에 보관한 버킷 사본으로 복구 | 버킷 사본 복구 뒤 캐시 무효화 |
+| product-infra | apply 뒤 plan 변경 0건 | `products/infra.md`, product-infra `docs/guides/operations.md` | 이전 코드로 되돌린 PR을 plan·apply. 보호 자원 변경은 PM 사전 승인 |
+
+- 되돌리는 배포도 위 "운영 배포 승인" 규칙을 그대로 따름
+- 되돌린 일은 장애면 장애 이슈에, 장애가 아니면 변경 이력에 기록함(`process/incident.md`)
+
+### 배포 금지 기간과의 관계
+
+- 배포 금지 기간(아래 "모집 시즌 전환과 겹칠 때")에는 위 경로 중 앱 배포(backend, frontend, frontend_admin, frontend_recruiting_admin)를 하지 않음. 예외는 hotfix 경로이고 PM 승인 뒤 진행함(위 "hotfix")
+- 인프라 apply 금지(동결)는 별개 규칙임(`products/infra.md` "동결")
+- 서류 평가 앱은 평가 기간 동안 운영진이 쓰는 서비스라, 평가 앱 문제는 장애 경로로 다룸(아래 "서류 평가 기간")
 
 ## DB 스키마 변경(backend)
 
@@ -277,7 +312,7 @@ BOAZ 전체 일정 중 서비스 운영에 영향을 주는 시기. 상반기 �
 
 | 시기 | BOAZ 일정 | 서비스운영팀 작업 |
 |---|---|---|
-| 11월 넷째 주~12월 셋째 주(5~6월) | 차기 기수 서류 모집 | 모집 시작 전 season-up과 모집 정보 반영 완료. 서류 모집 마감 직후 season-down. 릴리스 금지 기간과 부득이한 배포는 "모집 시즌 전환과 겹칠 때"를 따름 |
+| 11월 넷째 주~12월 셋째 주(5~6월) | 차기 기수 서류 모집 | 모집 시작 전 season-up과 모집 정보 반영 완료. 서류 모집 마감 뒤 24시간 안에 season-down(인프라 축소). 배포 금지는 운영진의 서류 평가 종료까지 유지. 릴리스 금지 기간과 부득이한 배포는 "모집 시즌 전환과 겹칠 때"를 따름 |
 | 12월~1월 둘째 주(6~7월) | 기말고사 휴식 | 큰 인프라 작업을 피함 |
 | 1월 첫째 주(7월) | 신입 기수 면접 | 시즌 구성 없이 운영. 모집 관리 기능 안정 운영 |
 | 1월 둘째 주(7월) | 신입 기수 OT | 이 주와 컨퍼런스 사이가 서비스운영팀 기수 교체일. 교체일 전 2주가 인계 기간(`org/handover.md`) |
@@ -293,13 +328,15 @@ BOAZ 전체 일정 중 서비스 운영에 영향을 주는 시기. 상반기 �
 
 | 원칙 | 내용 | 상태 |
 |---|---|---|
-| 배포 금지 기간 | 모집 기간에는 릴리스 금지. 부득이한 배포(hotfix 포함)는 PM(서비스운영팀 팀장)에게 알리고 승인받은 뒤 진행 | 확정 |
+| 배포 금지 기간 | 배포 금지 기간에는 릴리스 금지. 부득이한 배포(hotfix 포함)는 PM(서비스운영팀 팀장)에게 알리고 승인받은 뒤 진행 | 확정 |
 | DB 스키마 변경 | DB 스키마 변경이 든 릴리스는 시즌 전환과 같은 주에 하지 않음 | 확정 |
 | 사전 공유 | 시즌 전환 예정일과 겹치는 릴리스는 PM이 일정 조정 | 확정 |
 | 서류 평가 기간 | 서류 평가 기간(일정은 시즌 이슈)에는 관리자 콘솔(frontend_admin)을 배포하지 않음. 서류 평가 앱이 관리자 콘솔 버킷 루트를 쓰기 때문. 평가 앱 문제는 장애 경로(`process/incident.md`)로 다룸. 운영진의 평가 종료 확인과 PM의 관리자 콘솔 복귀 결정이 시즌 이슈에 기록되고 평가 앱 배포 workflow를 끈 뒤(workflow 도입 전이면 workflow가 없다는 사실과 마지막 수동 업로드 기록을 남긴 뒤) 이 행 삭제(`process/recruiting-season.md` REL-18) | 확정 |
 | 규칙 변경 보류 | 2026-12 리크루팅 시즌 중에는 저장소별 규칙 전환 보류. 예외: 장애 이슈 구조 개정과 repo-rule-keeper `v2` 태그 이동(2026-11-30 PM 결정, `decisions/0009-incident-lead-issue-in-playbook.md`) | 확정 |
 
-- 배포 금지 기간: 모집 기간은 `process/recruiting-season.md`의 정의에 따라 서류 모집 시작 2일 전(D-2)부터 season-down 완료까지임
+- 배포 금지 기간: 서류 모집 시작 2일 전(D-2)부터 운영진의 서류 평가 종료까지임(`process/recruiting-season.md`, 2026-12-21 PM 결정, `decisions/0026-deploy-freeze-ends-at-review-end.md`)
+  - season-down(인프라 축소)은 서류 모집 마감 뒤 24시간 안에 하며, 배포 금지 해제와 연동하지 않음
+  - 해제는 운영진의 서류 평가 종료가 시즌 이슈에 기록된 뒤 시즌 판단자가 함(`process/recruiting-season.md` REL-21)
   - 시즌 전환 작업이 릴리스보다 우선함
   - 장애가 아닌 필수 기능 변경도 hotfix 경로로 배포할 수 있음. 조건은 위 "hotfix" 절과 같음
 - 시즌 전환 현황: 단일 EC2 구성과 ALB + EC2 2대 + RDS Multi-AZ 구성 사이의 전환. backend 저장소의 `infra/scripts/season-up.sh`, `season-down.sh`로 수행 중
@@ -312,4 +349,5 @@ BOAZ 전체 일정 중 서비스 운영에 영향을 주는 시기. 상반기 �
 왜 이렇게 하는지
 
 - 시즌 전환 작업이 릴리스보다 우선하므로 겹치는 기간에는 릴리스를 막음
-- 날짜를 기수마다 정하지 않고 서류 모집 시작일과 season-down을 기준으로 정해, 상반기·하반기 모집에 같은 규칙을 씀
+- 날짜를 기수마다 정하지 않고 서류 모집 시작일과 서류 평가 종료를 기준으로 정해, 상반기·하반기 모집에 같은 규칙을 씀
+- 서류 평가 중에는 운영진이 평가 화면을 쓰고 서버가 1대라, 배포 중 재시작이 평가 저장 실패로 이어짐. 그래서 인프라를 줄인 뒤에도 평가가 끝날 때까지 배포를 막음
