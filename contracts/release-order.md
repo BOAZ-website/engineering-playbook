@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-21
 > 적용 범위: backend, frontend, frontend_admin, frontend_recruiting_admin(2026-12-25까지)
 > 상태: 확정
 
@@ -54,7 +54,7 @@
 
 ## 시즌 전환과 겹칠 때
 
-- 서류 모집 시작 2일 전(D-2)부터 season-down 완료까지 릴리스 금지(`process/release.md` "모집 시즌 전환과 겹칠 때"). 부득이한 배포와 hotfix는 PM 승인 뒤 진행
+- 서류 모집 시작 2일 전(D-2)부터 운영진의 서류 평가 종료까지 릴리스 금지(`process/release.md` "모집 시즌 전환과 겹칠 때"). 부득이한 배포와 hotfix는 PM 승인 뒤 진행
 - DB 스키마 변경이 든 릴리스는 시즌 전환과 같은 주에 하지 않음
 - 상세: `process/release.md`
 
