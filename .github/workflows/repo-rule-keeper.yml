@@ -8,7 +8,7 @@
 # 최종 판정이 커밋 상태 repo-rule-keeper(룰셋 필수 검사)를 기록함. 검사 잡은 위반이면 실패로 표시됨
 # 검사 코드는 playbook 저장소의 이 워크플로 파일과 같은 커밋(job.workflow_sha)에서 받음. 저장소 이름은 고정해 호출한 저장소의 코드를 실행하지 않고, 커밋 값이 비면 받기가 실패함
 #   playbook이 공개 저장소여야 비공개 호출 저장소의 토큰으로 받을 수 있음
-# 코드를 받기 전에 "검사 중"(pending)을 먼저 기록하고, 받기·판정이 끝나지 못하면 대체 단계가 실패로 기록함. 이전 실행의 성공이 남아 머지되지 않게 함
+# 코드를 받기 전에 "검사 중"(pending)을 먼저 기록하고, 받기·판정이 실패하거나 실행이 취소되어 끝나지 못하면 대체 단계가 실패로 기록함. 이전 실행의 성공이 남아 머지되지 않게 함
 # 제목·본문은 신뢰할 수 없는 입력이므로 prep이 JSON 문자열 outputs.pr로 넘기고 다음 잡은 env로만 받음(스크립트에 ${{ }}로 넣지 않음)
 name: repo-rule-keeper PR (reusable)
 
@@ -48,7 +48,7 @@ jobs:
           RRK_PR: ${{ inputs.pr }}
         with:
           script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).single({ github, context, core })
-      - if: ${{ failure() && steps.run.outputs.done != 'true' }}
+      - if: ${{ (failure() || cancelled()) && steps.run.outputs.done != 'true' }}
         uses: actions/github-script@v7
         env:
           NUMBER: ${{ steps.pending.outputs.number }}
@@ -195,7 +195,7 @@ jobs:
           NEEDS: ${{ toJSON(needs) }}
         with:
           script: await require(`${process.env.GITHUB_WORKSPACE}/.rrk/.github/scripts/repo-rule-keeper.js`).jobVerdict({ github, context, core })
-      - if: ${{ failure() && steps.run.outputs.done != 'true' }}
+      - if: ${{ (failure() || cancelled()) && steps.run.outputs.done != 'true' }}
         uses: actions/github-script@v7
         env:
           NUMBER: ${{ needs.prep.outputs.number }}
