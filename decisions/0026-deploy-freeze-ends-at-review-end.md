@@ -52,7 +52,7 @@
 | 항목 | 담당 | 기한 | 완료 조건 |
 |---|---|---|---|
 | `process/release.md`, `process/recruiting-season.md`, `products/infra.md` 반영 | PM | 2026-12-24 | #230 머지 |
-| backend `infra/scripts/README.md` 동결 기간 절을 playbook 링크로 대체 | 인프라 담당 | 2026-12-24 | backend PR 머지 |
+| backend `infra/scripts/README.md` 동결 기간 절을 playbook 링크로 대체 | 인프라 담당 | 2026-12-24 | backend#306 머지. 옛 "season-down 완료 후 3일" 규칙이 남지 않도록 이 PR과 같은 날 머지하고, 머지 전에는 팀 메신저에 README의 옛 규칙이 무효임을 공지 |
 
 ## 미결
 
