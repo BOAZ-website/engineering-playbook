@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-13
+> 최종 검토일: 2026-12-21
 > 적용 범위: product-infra 저장소
 > 상태: 확정
 
@@ -41,7 +41,7 @@
 - 시즌 전환은 `season_capacity`, `api_origin` 두 Terraform 변수로 관리하는 방향. 2026-11-25 기준 전환은 backend 저장소의 `infra/scripts/season-up.sh`, `season-down.sh`가 수행함
 - 데이터베이스, 스토리지, CDN은 삭제·교체 시 데이터 손실 위험이 있어 보호 대상(아래 "보호 리소스 규칙")
 - 모집 시즌 시작과 종료가 가장 중요한 운영 시기
-  - season-up은 서류 모집 시작 전, season-down은 서류 모집 마감 직후에 함
+  - season-up은 서류 모집 시작 전, season-down은 서류 모집 마감 뒤 24시간 안에 함
   - 면접 기간에는 시즌 구성을 유지하지 않음
   - 2026-12 시즌은 2026-11-27 season-up
 
@@ -170,7 +170,7 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `c
 
 | 항목 | 내용 |
 |---|---|
-| 시점 | 서류 모집 시작 전 season-up, 서류 모집 마감 직후 season-down |
+| 시점 | 서류 모집 시작 전 season-up, 서류 모집 마감 뒤 24시간 안 season-down |
 | 담당 | 인프라를 맡은 Product Engineer가 실행하고 PM이 감시와 원상 복구 판단. Terraform으로 이전한 뒤에는 apply 권한자(PM 포함)가 실행하고 실행과 확인은 다른 사람이 함 |
 | 승인 수준 | PM이 일정과 다운타임 승인 |
 | Terraform 이전 조건 | 비시즌 리허설 2회 성공. 그 전까지는 스크립트가 기준이며 실행 전에 스크립트 버전을 확인함 |
@@ -185,7 +185,7 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `c
 
 - 동결 = 인프라(Terraform) apply 금지. 이 문서가 정의의 기준이고 다른 문서는 여기를 가리킴
 - 앱(backend, frontend, frontend_admin) 개발과 배포는 동결과 별개이며 `process/release.md`의 배포 금지 기간 규칙을 따름
-- 기간과 그룹별 apply 마감일은 시즌 이슈에 적음(2026-12 시즌 동결 시작 2026-12-07). 동결 중 예외 처리는 product-infra `docs/guides/operations.md`가 기준
+- 기간과 그룹별 apply 마감일은 시즌 이슈에 적음(2026-12 시즌 동결 시작 2026-12-07). 동결은 운영진의 서류 평가 종료 이후에 풀며, 그룹별 실제 착수일은 product-infra `docs/records/decisions.md`를 따름(28기: 2026-12-29부터)(`process/release.md` "모집 시즌 전환과 겹칠 때"), season-down apply는 계획된 시즌 전환이라 예외임. 동결 중 예외 처리는 product-infra `docs/guides/operations.md`가 기준
 
 ## 보호 리소스 규칙
 
