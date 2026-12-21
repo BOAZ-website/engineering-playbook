@@ -91,7 +91,7 @@
   - backend-docs는 비공개 무료 플랜이라 CODEOWNERS 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
 - 처리: 담당은 저장소 담당 팀
   - 보안 수정 PR(Critical·High 알림): 다음 스프린트 안(기존 기한 유지, 처리 방법은 5절)
-  - 일반 버전 PR: 주간 스프린트에서 리뷰
+  - 일반 버전 PR: 주간 스프린트에서 리뷰. CodeRabbit은 봇 PR을 자동 검토하지 않으므로 major PR은 처리 담당이 `@coderabbitai review` 댓글로 검토를 요청함
   - 모집 시즌 중 major PR: 시즌이 끝날 때까지 둠
 - 규칙 예외
   - Dependabot 커밋은 `type: 설명 (#번호)` 형식을 따르지 않음. 로컬 훅만 이 형식을 검사하므로 허용함
