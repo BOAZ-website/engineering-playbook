@@ -67,7 +67,7 @@ AWS 관리자 권한 보유자가 수행함
 | 3 | 그룹에 추가(기본 `terraform-readonly`) | AWS 관리자 권한 보유자 | 그룹 1개만 소속, 직접 정책 없음 |
 | 4 | 콘솔 로그인 생성. 첫 로그인 때 비밀번호 변경 강제 | AWS 관리자 권한 보유자 | 비밀번호 재설정 필수 설정 확인 |
 | 5 | 초기 비밀번호와 로그인 주소(계정 별칭 URL, 팀 Notion에 있음)를 본인에게 1:1 또는 팀 비밀번호 관리자로 전달. 공개 채널과 GitHub 금지. MFA 등록이 필수임을 안내 | AWS 관리자 권한 보유자 | 본인이 수신 확인 |
-| 6 | 로그인해 비밀번호 변경(비밀번호 정책을 따름), MFA 등록. 등록한 세션은 MFA 로그인이 아니므로 로그아웃 뒤 MFA로 다시 로그인하고 `aws login` 설정 | 요청자 | MFA로 다시 로그인한 뒤 `aws login`, `aws sts get-caller-identity` 성공 또는 콘솔에서 S3 버킷 목록 조회 |
+| 6 | 로그인해 비밀번호 변경(비밀번호 정책을 따름), MFA 등록. 등록한 세션은 MFA 로그인이 아니므로 로그아웃 뒤 MFA로 다시 로그인하고 `aws login` 설정 | 요청자 | MFA로 다시 로그인한 뒤 `aws login --profile <프로필>`, `aws sts get-caller-identity --profile <프로필>` 성공 또는 콘솔에서 S3 버킷 목록 조회 |
 | 7 | 팀 Notion "AWS 접근 목록" 갱신(사용자 이름, 그룹, 부여일, 만료일) | AWS 관리자 권한 보유자 | 목록과 IAM 일치 |
 
 - 초기 비밀번호는 발급 후 7일 안에 로그인하지 않으면 콘솔 로그인을 삭제하고 재발급함(초기 기준)
@@ -80,11 +80,12 @@ AWS 관리자 권한 보유자가 수행함
 |---|---|---|
 | 1 | AWS CLI v2를 `aws login`을 지원하는 버전으로 올림 | `aws --version`, `aws login help` 실행 성공 |
 | 2 | 예전 액세스 키 설정 제거: `~/.aws/credentials`의 키, 셸의 `AWS_ACCESS_KEY_ID`·`AWS_SECRET_ACCESS_KEY` | `aws configure list`에 키가 나오지 않음 |
-| 3 | 프로필을 `aws login`으로 설정하고 리전을 `ap-northeast-2`로 둠 | `aws login --profile <프로필>` 뒤 `aws sts get-caller-identity` 성공 |
-| 4 | 읽기 조회 한 번 실행(경보 목록 등) | 경보 목록 조회 성공 |
+| 3 | 프로필을 `aws login`으로 설정하고 리전을 `ap-northeast-2`로 둠 | `aws login --profile <프로필>` 뒤 `aws sts get-caller-identity --profile <프로필>` 성공 |
+| 4 | 같은 `--profile <프로필>`로 읽기 조회 한 번 실행(경보 목록 등) | 경보 목록 조회 성공 |
 
 - 시점: 합류 때, 인계 기간, 모집 시즌 시작 전(배포 금지가 시작되는 D-2 전, `process/recruiting-season.md`)
-- 세션은 만료되므로 장애 대응 중 만료 오류가 나면 `aws login`을 다시 실행함
+- `default`가 아닌 이름의 프로필은 명령마다 `--profile <프로필>`을 붙이거나 셸에 `AWS_PROFILE=<프로필>`을 먼저 설정함. 둘 다 없으면 CLI가 `default` 프로필을 써서 로그인한 세션이 아닌 다른 자격 증명으로 실행되거나 실패함
+- 세션은 만료되므로 장애 대응 중 만료 오류가 나면 `aws login --profile <프로필>`을 다시 실행함
 
 ## 변경 절차
 
