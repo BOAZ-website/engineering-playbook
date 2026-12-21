@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-22
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -17,6 +17,7 @@
 | 외부 AI 도구에 넣지 않는 것 | 시크릿, 개인정보(지원자 정보 등), 비공개 명세(backend-docs) |
 | AI 생성 표기 | 커밋 메시지, PR·이슈 본문, 코드 주석에 AI 공동 작성자나 생성 도구 표기(`Co-Authored-By: <AI>`, `Generated with ...`, 🤖 등)를 넣지 않음. 도구가 자동으로 붙이면 지우고 올림 |
 | 이슈 생성 | AI로 이슈를 만들 때는 `tools/new-issue.sh`를 씀(필수 6값을 한 번에 지정, `conventions/issue-pr.md` "이슈") |
+| Codex GitHub 앱 | 조직 전체 저장소에 설치함. 쓰고 싶은 사람만 씀. 비용은 각자 본인 ChatGPT 구독으로 냄(팀 비용 없음). 저장소 자동 리뷰(Code review)는 켜지 않음. 아래 "Codex GitHub 앱" 절 |
 | 저장소 AI 지침 파일 | `AGENTS.md`, `CLAUDE.md`에 필수 받기, 협업 규칙, 작업별로 먼저 읽을 문서 블록을 견본 그대로 두고 playbook 규칙 본문은 복사하지 않음(견본은 `conventions/repos.md` "저장소 쪽 안내 문구 견본") |
 
 - playbook 필수 받기
@@ -27,6 +28,25 @@
 - 이유(외부 AI 도구에 넣지 않는 것): 외부 AI 도구에 넣은 값은 회수하기 어려움. 저장소가 공개이거나 개인정보가 걸린 자료는 처음부터 넣지 않음
 - 시크릿 규칙은 `conventions/doc-writing.md` "공개 저장소에 적지 않는 것"과 `conventions/repos.md` "룰셋 표준"의 "보안 설정"을 따름
 - AI에게 문서 작성을 맡길 때도 `conventions/doc-writing.md`를 따르게 함
+
+## Codex GitHub 앱
+
+PM 결정(2026-12-22, `decisions/0028-codex-github-app-optional-self-paid.md`)
+
+| 항목 | 규칙 |
+|---|---|
+| 설치 | ChatGPT Codex Connector를 조직 전체 저장소에 설치함. 설치·범위 변경은 조직 관리자가 함 |
+| 사용 대상 | 쓰고 싶은 팀원만. 쓰지 않는 사람은 할 일 없음 |
+| 비용 | 각자 본인 ChatGPT 유료 구독. 팀 비용으로 구독하거나 사용량을 대신 내지 않음 |
+| 계정 연결 | 쓰는 사람이 본인 ChatGPT 계정의 Codex 설정 Connectors에서 본인 GitHub 계정을 연결함 |
+| 리뷰 요청 | PR 코멘트에 `@codex review`. 코멘트를 단 사람의 계정과 사용량으로 실행됨. 연결하지 않은 사람이 달면 안내 문구만 돌아옴 |
+| 작업 요청 | PR 코멘트 `@codex <요청>` 또는 Codex 화면에서 저장소를 골라 요청. 결과 커밋·PR도 이 문서의 다른 규칙과 `conventions/issue-pr.md`를 따름 |
+| 쓰지 않는 저장소 | `backend-docs`(비공개 명세). 위 "외부 AI 도구에 넣지 않는 것"에 해당함 |
+| 저장소 자동 리뷰 | 켜지 않음 |
+| 승인 | Codex 리뷰는 자동 AI 리뷰라 승인·차단으로 세지 않음(`conventions/code-review.md`) |
+
+- 이유(자동 리뷰 끔): 자동 리뷰를 켜면 PR마다 리뷰가 돌고 사용량이 설정을 켠 한 사람에게 몰릴 수 있어 각자 구독 원칙과 맞지 않음. CodeRabbit 자동 리뷰와도 겹침
+- Codex 실행 환경(Environments)의 비밀 값에도 "외부 AI 도구에 넣지 않는 것"을 적용함. 운영 자격 증명을 넣지 않음
 
 ## 미결
 
