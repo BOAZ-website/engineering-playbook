@@ -41,11 +41,12 @@ PM 결정(2026-12-22, `decisions/0028-codex-github-app-optional-self-paid.md`)
 | 계정 연결 | 쓰는 사람이 본인 ChatGPT 계정의 Codex 설정 Connectors에서 본인 GitHub 계정을 연결함 |
 | 리뷰 요청 | PR 코멘트에 `@codex review`. 코멘트를 단 사람의 계정과 사용량으로 실행됨. 연결하지 않은 사람이 달면 안내 문구만 돌아옴 |
 | 작업 요청 | PR 코멘트 `@codex <요청>` 또는 Codex 화면에서 저장소를 골라 요청. 결과 커밋·PR도 이 문서의 다른 규칙과 `conventions/issue-pr.md`를 따름 |
-| 쓰지 않는 저장소 | `backend-docs`(비공개 명세). 위 "외부 AI 도구에 넣지 않는 것"에 해당함 |
+| 비공개 저장소 | 학습 사용을 끈 계정으로만 씀: ChatGPT 설정 Data controls의 "Improve the model for everyone"을 끄고, Codex 설정에 학습 관련 항목이 있으면 함께 끔. 개인 플랜(Free·Plus·Pro)은 이 설정이 기본으로 켜져 있고 Codex 작업에도 적용됨. Business·Enterprise 워크스페이스는 기본으로 학습에 쓰지 않음 |
 | 저장소 자동 리뷰 | 켜지 않음 |
 | 승인 | Codex 리뷰는 자동 AI 리뷰라 승인·차단으로 세지 않음(`conventions/code-review.md`) |
 
 - 이유(자동 리뷰 끔): 자동 리뷰를 켜면 PR마다 리뷰가 돌고 사용량이 설정을 켠 한 사람에게 몰릴 수 있어 각자 구독 원칙과 맞지 않음. CodeRabbit 자동 리뷰와도 겹침
+- 이유(비공개 저장소 조건): Codex 클라우드 작업은 저장소 전체를 OpenAI 실행 환경으로 가져감. 개인 플랜 기본값이면 비공개 코드와 명세가 학습에 쓰일 수 있음. 특정 저장소만 막아도 같은 내용이 다른 비공개 저장소 코드에 있어 막는 효과가 없으므로 계정 설정으로 막음
 - Codex 실행 환경(Environments)의 비밀 값에도 "외부 AI 도구에 넣지 않는 것"을 적용함. 운영 자격 증명을 넣지 않음
 
 ## 미결

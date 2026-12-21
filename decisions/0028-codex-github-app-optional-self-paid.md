@@ -37,12 +37,14 @@
 - Codex GitHub 앱은 조직 전체 저장소에 설치해 두고, 쓰고 싶은 팀원만 쓴다
 - 비용은 각자 본인 ChatGPT 구독으로 내고, 팀 비용으로 내지 않는다
 - 저장소 자동 리뷰는 켜지 않는다. 필요할 때 PR 코멘트 `@codex review`로 요청한다
-- 비공개 명세 저장소 `backend-docs`에서는 쓰지 않는다(기존 "외부 AI 도구에 넣지 않는 것" 규칙)
+- 비공개 저장소에서는 학습 사용을 끈 계정으로만 쓴다. 저장소 단위로 막지 않는다
 - 세부 규칙은 `conventions/ai-usage.md` "Codex GitHub 앱"
 
 ## 근거
 
 - 2026-12-22 PM 결정
+- 개인 플랜(Free·Plus·Pro)은 "Improve the model for everyone"이 기본으로 켜져 있고, 개인 계정의 Codex 학습 여부도 이 설정으로 정함(OpenAI 도움말 "Data controls in ChatGPT", 2026-12-22 확인)
+- 명세(`backend-docs`) 내용은 backend·frontend_admin 코드에도 구현되어 있어, 특정 저장소만 막는 것으로는 비공개 정보를 막지 못함
 - 자동 리뷰를 켜면 사용량이 켠 사람에게 몰릴 수 있어 각자 구독 원칙과 맞지 않음
 
 ## 후속
