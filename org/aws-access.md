@@ -71,6 +71,20 @@ AWS 관리자 권한 보유자가 수행함
 
 - 초기 비밀번호는 발급 후 7일 안에 로그인하지 않으면 콘솔 로그인을 삭제하고 재발급함(초기 기준)
 
+## 조사 도구 준비
+
+인증 방식을 바꾼 첫날 CLI 버전과 예전 키 설정 때문에 장애 판정이 늦어진 사례(2026-12-20, #192)가 있어, 장애 대응을 맡을 수 있는 사람은 아래를 미리 해 둠
+
+| 순서 | 작업 | 확인 |
+|---|---|---|
+| 1 | AWS CLI v2를 `aws login`을 지원하는 버전으로 올림 | `aws --version`, `aws login help` 실행 성공 |
+| 2 | 예전 액세스 키 설정 제거: `~/.aws/credentials`의 키, 셸의 `AWS_ACCESS_KEY_ID`·`AWS_SECRET_ACCESS_KEY` | `aws configure list`에 키가 나오지 않음 |
+| 3 | 프로필을 `aws login`으로 설정하고 리전을 `ap-northeast-2`로 둠 | `aws login --profile <프로필>` 뒤 `aws sts get-caller-identity` 성공 |
+| 4 | 읽기 조회 한 번 실행(경보 목록 등) | 경보 목록 조회 성공 |
+
+- 시점: 합류 때, 인계 기간, 모집 시즌 시작 전(배포 금지가 시작되는 D-2 전, `process/recruiting-season.md`)
+- 세션은 만료되므로 장애 대응 중 만료 오류가 나면 `aws login`을 다시 실행함
+
 ## 변경 절차
 
 | 변경 | 규칙 |
