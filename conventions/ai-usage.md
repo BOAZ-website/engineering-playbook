@@ -17,7 +17,7 @@
 | 외부 AI 도구에 넣지 않는 것 | 시크릿, 개인정보(지원자 정보 등), 비공개 명세(backend-docs) |
 | AI 생성 표기 | 커밋 메시지, PR·이슈 본문, 코드 주석에 AI 공동 작성자나 생성 도구 표기(`Co-Authored-By: <AI>`, `Generated with ...`, 🤖 등)를 넣지 않음. 도구가 자동으로 붙이면 지우고 올림 |
 | 이슈 생성 | AI로 이슈를 만들 때는 `tools/new-issue.sh`를 씀(필수 6값을 한 번에 지정, `conventions/issue-pr.md` "이슈") |
-| Codex GitHub 앱 | 조직 전체 저장소에 설치함. 쓰고 싶은 사람만 씀. 비용은 각자 본인 ChatGPT 구독으로 냄(팀 비용 없음). 저장소 자동 리뷰(Code review)는 켜지 않음. 아래 "Codex GitHub 앱" 절 |
+| Codex GitHub 앱 | 조직 전체 저장소에 설치함. 쓰고 싶은 사람만 씀. 비용은 각자 본인 ChatGPT 구독으로 냄(팀 비용 없음). CodeRabbit 리뷰를 보완할 때만 쓰고 저장소 자동 리뷰(Code review)는 켜지 않음. 아래 "Codex GitHub 앱" 절 |
 | 저장소 AI 지침 파일 | `AGENTS.md`, `CLAUDE.md`에 필수 받기, 협업 규칙, 작업별로 먼저 읽을 문서 블록을 견본 그대로 두고 playbook 규칙 본문은 복사하지 않음(견본은 `conventions/repos.md` "저장소 쪽 안내 문구 견본") |
 
 - playbook 필수 받기
@@ -39,12 +39,14 @@ PM 결정(2026-12-22, `decisions/0028-codex-github-app-optional-self-paid.md`)
 | 사용 대상 | 쓰고 싶은 팀원만. 쓰지 않는 사람은 할 일 없음 |
 | 비용 | 각자 본인 ChatGPT 유료 구독. 팀 비용으로 구독하거나 사용량을 대신 내지 않음 |
 | 계정 연결 | 쓰는 사람이 본인 ChatGPT 계정의 Codex 설정 Connectors에서 본인 GitHub 계정을 연결함 |
+| 리뷰 사용 시점 | 다음 두 경우에만 씀. (1) CodeRabbit 리뷰를 받은 뒤 더 구체적인 리뷰가 필요할 때 (2) CodeRabbit 리뷰 요청 한도를 다 써서 리뷰를 받을 수 없을 때. CodeRabbit 리뷰를 대신하는 기본 리뷰로 쓰지 않음 |
 | 리뷰 요청 | PR 코멘트에 `@codex review`. 코멘트를 단 사람의 계정과 사용량으로 실행됨. 연결하지 않은 사람이 달면 안내 문구만 돌아옴 |
 | 작업 요청 | PR 코멘트 `@codex <요청>` 또는 Codex 화면에서 저장소를 골라 요청. 결과 커밋·PR도 이 문서의 다른 규칙과 `conventions/issue-pr.md`를 따름 |
 | 비공개 저장소 | 학습 사용을 끈 계정으로만 씀: ChatGPT 설정 Data controls의 "Improve the model for everyone"을 끄고, Codex 설정에 학습 관련 항목이 있으면 함께 끔. 개인 플랜(Free·Plus·Pro)은 이 설정이 기본으로 켜져 있고 Codex 작업에도 적용됨. Business·Enterprise 워크스페이스는 기본으로 학습에 쓰지 않음 |
 | 저장소 자동 리뷰 | 켜지 않음 |
 | 승인 | Codex 리뷰는 자동 AI 리뷰라 승인·차단으로 세지 않음(`conventions/code-review.md`) |
 
+- 이유(리뷰 사용 시점): 기본 자동 리뷰는 CodeRabbit이 맡음. Codex는 개인 구독 사용량을 쓰므로 CodeRabbit으로 부족한 경우에만 씀
 - 이유(자동 리뷰 끔): 자동 리뷰를 켜면 PR마다 리뷰가 돌고 사용량이 설정을 켠 한 사람에게 몰릴 수 있어 각자 구독 원칙과 맞지 않음. CodeRabbit 자동 리뷰와도 겹침
 - 이유(비공개 저장소 조건): Codex 클라우드 작업은 저장소 전체를 OpenAI 실행 환경으로 가져감. 개인 플랜 기본값이면 비공개 코드와 명세가 학습에 쓰일 수 있음. 특정 저장소만 막아도 같은 내용이 다른 비공개 저장소 코드에 있어 막는 효과가 없으므로 계정 설정으로 막음
 - Codex 실행 환경(Environments)의 비밀 값에도 "외부 AI 도구에 넣지 않는 것"을 적용함. 운영 자격 증명을 넣지 않음

@@ -36,7 +36,8 @@
 
 - Codex GitHub 앱은 조직 전체 저장소에 설치해 두고, 쓰고 싶은 팀원만 쓴다
 - 비용은 각자 본인 ChatGPT 구독으로 내고, 팀 비용으로 내지 않는다
-- 저장소 자동 리뷰는 켜지 않는다. 필요할 때 PR 코멘트 `@codex review`로 요청한다
+- 리뷰는 CodeRabbit 리뷰 뒤 더 구체적인 리뷰가 필요할 때와 CodeRabbit 리뷰 요청 한도를 다 썼을 때만 PR 코멘트 `@codex review`로 요청한다
+- 저장소 자동 리뷰는 켜지 않는다
 - 비공개 저장소에서는 학습 사용을 끈 계정으로만 쓴다. 저장소 단위로 막지 않는다
 - 세부 규칙은 `conventions/ai-usage.md` "Codex GitHub 앱"
 
