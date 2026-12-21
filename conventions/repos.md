@@ -185,7 +185,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 - Dependabot 버전 업데이트 설정
   - 매주 월요일 09:00(Asia/Seoul), 대상은 저장소 기본 브랜치
   - `commit-message.prefix: "[Chore] "`: 끝 공백이 있으면 Dependabot이 콜론을 붙이지 않아 제목 검사를 통과함
-  - `labels: ["🧹 CHORE"]`: `labels: []`로는 기본 라벨이 꺼지지 않음(2026-12-22 확인). 기본 라벨 `dependencies`·생태계 라벨은 삭제함
+  - `labels: ["🧹 CHORE", "📦 DEPENDENCIES"]`: 지정하지 않거나 `labels: []`로 두면 기본 라벨이 붙음(2026-12-22 확인). 기본 라벨 `dependencies`·생태계 라벨은 삭제하고, 사람이 올린 chore PR과 구분하도록 팀 라벨 형식의 `📦 DEPENDENCIES`를 만들어 씀(2026-12-22 PM 결정)
   - 묶음 `minor-and-patch`(패턴 `*`, minor·patch). major는 개별 PR로 받음. 받지 않을 major는 PR에 `@dependabot ignore this major version` 댓글을 남김
   - `assignees`는 두지 않음. 봇 계정은 담당자로 지정할 수 없음
   - 생태계: backend gradle·actions, frontend npm(pnpm)·actions, frontend_admin npm·actions, design-system npm·actions, product-infra terraform·actions, backend-docs actions, engineering-playbook actions

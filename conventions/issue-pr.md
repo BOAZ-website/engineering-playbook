@@ -377,6 +377,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - 2026-11-28에 8개 저장소에 일괄 적용함
   - `🚨 INCIDENT`는 engineering-playbook 저장소에만 둠(2026-11-30)
 - repo-rule-keeper의 제목 검사와 자동 라벨은 이 표를 대응표로 씀. 제목 검사가 허용하는 접두어는 모두 이 표에 있어야 함
+- Dependabot 라벨 `📦 DEPENDENCIES`(색 `#D876E3`, 설명 `[Chore] Dependabot 의존성 버전 업데이트(Dependabot이 붙임)`): Dependabot을 쓰는 저장소에만 둠. 작업 종류 라벨이 아니며 Dependabot이 `🧹 CHORE`와 함께 붙임(결정 0027)
 - 기능 라벨은 저장소가 쓰고 싶을 때만 만들고 붙임. 예: backend의 `auth`, `recruitment`, `monitoring`
   - 조직 공통 규칙이 아님
   - 프로젝트 구분에 쓰지 않음. 프로젝트는 Project 필드로 구분함
