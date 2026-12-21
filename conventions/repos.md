@@ -201,7 +201,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - Actions 업데이트 PR → `/.github/workflows/` 줄로 `master`
   - backend-docs는 비공개 무료 플랜이라 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
 - 버전 업데이트 PR 처리: 담당은 저장소 담당 팀. 일반 버전 PR은 주간 스프린트에서 리뷰함. 모집 시즌 중 major PR은 시즌이 끝날 때까지 둠
-- 규칙 예외: Dependabot 커밋은 `type: 설명 (#번호)` 형식을 따르지 않음(로컬 훅만 검사하므로 허용). Dependabot PR은 이슈 연결·담당자 검사에서 면제되고 리뷰어 검사는 적용됨(`conventions/issue-pr.md` "PR")
+- 규칙 예외: Dependabot 커밋은 `type: 설명 (#번호)` 형식을 따르지 않음(로컬 훅만 검사하므로 허용). Dependabot PR은 이슈 연결·담당자 검사에서 면제되고 리뷰어 검사는 적용됨. 담당자는 처리를 맡은 팀원이 자기를 담당자로 지정함(검사는 강제하지 않음)(`conventions/issue-pr.md` "PR")
 - 시크릿은 코드, 문서, PR, 이슈, AI 도구에 넣지 않음(`conventions/doc-writing.md`, `conventions/ai-usage.md`)
 
 ## 새 저장소 추가
