@@ -87,7 +87,7 @@
   - frontend, frontend_admin `package.json`과 lockfile → 2nd-frontend
   - design-system → 2nd-design
   - product-infra는 이미 `*` → 2nd-infra
-  - Actions 업데이트 PR → `/.github/workflows/` 줄로 `master`
+  - Actions 업데이트 PR → `/.github/workflows/` 줄로 `master`. 워크플로 승인 게이트는 master로 유지하고, 처리 담당이 저장소 담당 팀을 리뷰어로 직접 추가함(2026-12-22 PM 결정)
   - backend-docs는 비공개 무료 플랜이라 CODEOWNERS 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
 - 처리: 담당은 저장소 담당 팀
   - 보안 수정 PR(Critical·High 알림): 다음 스프린트 안(기존 기한 유지, 처리 방법은 5절)
