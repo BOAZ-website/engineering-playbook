@@ -1,0 +1,128 @@
+> 담당 역할: PM
+> 최종 검토일: 2026-12-22
+> 적용 범위: BOAZ-website 조직의 모든 저장소
+> 상태: 확정
+
+# 0027 repo-rule-keeper 원본의 조직 `.github` 이전과 Dependabot 버전 업데이트
+
+결정 기록 형식은 MADR을 차용함
+
+## 상태
+
+| 항목 | 값 |
+|---|---|
+| 상태 | 채택 |
+| 결정일 | 2026-12-22 |
+| 결정자(역할) | PM |
+| 의견을 준 역할 | Product Engineer |
+
+- 관련 이슈: engineering-playbook #246, #245. `.github` #1, #3, #5
+- 대체 범위: 0004의 검사 원본·호출 견본·템플릿 견본 위치와 `@v1`(playbook) 호출, 0006의 원본 위치·`v2` 태그 이동 절차·"마지막 정상 커밋" 표. 0004·0006의 나머지(검사 규칙, 커밋 상태 이름, 룰셋 표준 등)는 그대로 유지함
+
+## 배경
+
+- repo-rule-keeper 원본(재사용 워크플로, 검사 코드)과 호출·템플릿 견본이 규칙 문서 저장소인 playbook에 함께 있어, 문서 PR과 검사 코드 PR이 같은 저장소·같은 `v2` 태그 흐름에 섞였음
+- 검사 코드는 자주 바뀌지 않는데 `v2` 태그는 고정 태그 없이 옮기기만 해서, 어느 커밋이 정상이었는지를 결정 0006의 표에 손으로 남겨야 했음
+- 저장소들의 의존성 버전 업데이트가 사람의 확인에만 의존했고, Dependabot은 보안 알림만 켜져 있었음
+
+## 선택지
+
+| 선택지 | 내용 | 장점 | 단점 | 채택 | 탈락 사유 |
+|---|---|---|---|---|---|
+| A | playbook에 원본 유지, `v2` 태그 이동 계속 | 변경 없음 | 문서와 검사 코드 변경이 섞이고 정상 커밋 기록을 손으로 관리함 | 아니오 | 위 문제가 남음 |
+| B | 원본·견본을 조직 `.github` 저장소로 옮기고 `v1` 이동 태그와 `v1.N.M` 고정 태그로 관리. 규칙 문서와 `tools/new-issue.sh`는 playbook에 둠 | 조직 표준 위치임. GitHub "New workflow" 화면에 호출 견본이 보임. 고정 태그가 정상 버전 기록이 됨 | 모든 저장소의 호출 파일을 한 번 바꿔야 함 | 예 | 해당 없음 |
+| C | 별도 전용 저장소(예: `repo-rule-keeper`)를 새로 만듦 | 검사 코드만 따로 관리됨 | 저장소가 하나 늘고 조직 견본 화면(`workflow-templates/`)을 쓰려면 결국 `.github`가 필요함 | 아니오 | 관리 대상만 늘어남 |
+
+- 이전에 시도한 것: playbook 원본 + `@v1`(결정 0004), playbook 원본 + `@v2`(결정 0006)
+
+## 결정
+
+### 1. 원본 위치
+
+- repo-rule-keeper 원본과 견본은 조직 `.github` 저장소(`BOAZ-website/.github`, 공개)에 둠
+  - 재사용 워크플로: `.github/workflows/repo-rule-keeper.yml`(PR용), `repo-rule-keeper-private.yml`(비공개 저장소 PR용), `repo-rule-keeper-issue.yml`(이슈·댓글용. "PR 재검사" 잡은 `BOAZ-website/.github/.github/workflows/repo-rule-keeper.yml@v1`을 부름)
+  - `.github` 저장소 자신의 호출 파일: `repo-rule-keeper-run.yml`, `repo-rule-keeper-issue-run.yml`
+  - 검사 코드: `.github/scripts/repo-rule-keeper.js`, 시험: `node .github/scripts/repo-rule-keeper.test.js`
+  - 호출 견본: `workflow-templates/`(`repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`과 각 `.properties.json`). GitHub 저장소의 Actions "New workflow" 화면에 보임
+  - 공통 템플릿 견본: `templates/`(`task.yml`, `config.yml`, `PULL_REQUEST_TEMPLATE.md`, `CODEOWNERS`)
+- 저장소 호출 파일은 `uses: BOAZ-website/.github/.github/workflows/repo-rule-keeper.yml@v1`(비공개 저장소는 `repo-rule-keeper-private.yml@v1`)과 `repo-rule-keeper-issue.yml@v1`을 씀
+- 검사 코드는 원본과 같은 커밋(`job.workflow_sha`)에서 받아 쓰므로 `.github` 저장소는 공개로 유지함
+- 규칙 문서(`conventions/`, `process/`)와 `tools/new-issue.sh`는 playbook에 둠
+- playbook은 원본을 지우고 다른 저장소와 같은 표준 호출 파일 2개를 씀. 필수 검사 이름은 `repo-rule-keeper` 그대로임
+
+### 2. 태그
+
+- `.github` 저장소에 이동 태그 `v1`과 주석 달린 고정 태그 `v1.N.M`을 둠
+  - `v1.0.0`: 최초 이전
+  - `v1.1.0`: Dependabot PR을 이슈 연결 검사에서 면제, 본문의 이슈 참조 무시
+  - `v1.2.0`: Dependabot PR을 담당자 검사에서 면제
+- 변경 순서: `main` 머지 → 고정 태그 `v1.N.M` 추가 → `v1` 이동
+- `v*` 태그 룰셋: 삭제·갱신 차단, 조직 관리자(OrganizationAdmin)만 우회
+- `.github` `main` 룰셋: PR 필수, 승인 1명, code owner 리뷰, 필수 검사 `repo-rule-keeper`. `master` 팀은 PR 머지 때 우회
+- 되돌리기: `v1`을 직전 고정 태그로 옮김. `v1`을 옮길 수 없으면 해당 저장소의 호출 파일을 PR로 `@v1.x.y`로 바꿈(`master` code owner 승인 필요)
+- 정상 버전 기록은 고정 태그가 맡음. 결정 0006의 "마지막 정상 커밋" 표에는 더 행을 추가하지 않음
+
+### 3. 전환 대상과 playbook `v2` 태그
+
+- 2026-12-22 전환 완료: backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook
+- 전환 진행 중: product-infra(PR #249, 인프라 팀 code owner 승인 대기. plan 게이트 룰셋은 우회 없음). 머지 전까지 `engineering-playbook@v2`를 부름
+- 전환 제외: frontend_recruiting_admin(임시 저장소, 보관 예정). 계속 `engineering-playbook@v2`를 부름. backend-load-test는 repo-rule-keeper를 쓰지 않는 표준 밖 저장소라 해당 없음
+- playbook의 `v2` 태그는 유지함. 옛 커밋을 가리키므로 playbook `main`에서 원본을 지워도 `@v2` 호출은 계속 동작함. `v2`는 더 옮기거나 지우지 않음
+
+### 4. Dependabot 버전 업데이트
+
+- 전환한 저장소마다 `.github/dependabot.yml`을 둠
+  - 매주 월요일 09:00(Asia/Seoul), 대상은 저장소 기본 브랜치
+  - `commit-message.prefix: "[Chore] "`: 끝 공백이 있으면 Dependabot이 콜론을 붙이지 않아 제목 검사를 통과함
+  - `labels: ["🧹 CHORE"]`: `labels: []`로는 기본 라벨이 꺼지지 않았음(2026-12-22 확인). 기본 라벨 `dependencies`·생태계 라벨은 삭제함
+  - 묶음 `minor-and-patch`(패턴 `*`, minor·patch). major는 개별 PR로 받으며 무시하지 않음. 받지 않을 major는 팀이 PR에 `@dependabot ignore this major version` 댓글을 남김
+  - `assignees`는 두지 않음. 봇 계정은 담당자로 지정할 수 없음(API 403 확인)
+- 생태계: backend gradle·actions, frontend npm(pnpm)·actions, frontend_admin npm·actions, design-system npm·actions, product-infra terraform·actions, backend-docs actions, engineering-playbook actions
+- 저장소별 예외
+  - backend: `org.springframework.boot*`를 별도 묶음 `spring-boot`로 받음
+  - design-system: 묶음 `build-toolchain`(style-dictionary, vite, `@vitejs/*`, typescript, react, react-dom). 이 PR은 머지 전에 `npm run build`를 돌려 `dist/`를 커밋함
+  - product-infra: terraform 경로 `/bootstrap`, `/envs/prod`. `hashicorp/*`의 semver-major는 무시함(provider 범위는 별도 결정). Python 시험 의존성은 제외함(uv 해시 고정 requirements). plan 게이트를 위해 Dependabot 시크릿 `AWS_PLAN_ROLE_ARN`, `TF_STATE_BUCKET`, `AWS_ACCOUNT_ID`가 필요함
+- 리뷰 요청: manifest 파일의 CODEOWNERS 줄로 자동 요청함
+  - backend `/build.gradle`, `/gradle/wrapper/` → 2nd-backend
+  - frontend, frontend_admin `package.json`과 lockfile → 2nd-frontend
+  - design-system → 2nd-design
+  - product-infra는 이미 `*` → 2nd-infra
+  - Actions 업데이트 PR → `/.github/workflows/` 줄로 `master`
+  - backend-docs는 비공개 무료 플랜이라 CODEOWNERS 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
+- 처리: 담당은 저장소 담당 팀
+  - 보안 수정 PR(Critical·High 알림): 다음 스프린트 안(기존 기한 유지, 처리 방법은 5절)
+  - 일반 버전 PR: 주간 스프린트에서 리뷰
+  - 모집 시즌 중 major PR: 시즌이 끝날 때까지 둠
+- 규칙 예외
+  - Dependabot 커밋은 `type: 설명 (#번호)` 형식을 따르지 않음. 로컬 훅만 이 형식을 검사하므로 허용함
+  - Dependabot PR은 이슈 연결·담당자 검사에서 면제함. 리뷰어 검사는 적용함
+
+### 5. 보안 설정 범위(2026-12-22 현황)
+
+- Dependabot 알림: 8개 저장소(backend, frontend, frontend_admin, design-system, product-infra, engineering-playbook, `.github`, backend-docs) 켬
+- Dependabot 보안 업데이트(security updates): 같은 8개 저장소 모두 켬. 기존 "자동 보안 업데이트 PR은 켜지 않음" 규칙을 바꿈
+  - 알림 자체는 이슈를 만들지 않음. 저장소 Security 탭과 GitHub 알림·메일로만 보임
+  - 취약점 알림이 생기면 Dependabot이 고친 버전 PR을 바로 올림(주간 일정과 무관). 이 PR이 처리 대상이므로 별도 이슈를 만들지 않음
+  - Critical·High 보안 PR은 다음 스프린트 안에 머지함. 머지할 수 없으면 `[Chore]` 이슈로 넘기거나 "영향 없음" 사유를 적고 알림을 닫음
+- secret scanning·push protection: `.github`를 포함한 공개 저장소 전부 켬
+- CodeQL 기본 설정: 공개 저장소 7개(backend, frontend, frontend_admin, design-system, product-infra, engineering-playbook, `.github`)에 켬. backend-docs는 비공개 무료 플랜이라 403으로 켤 수 없음. CodeQL은 필수 검사가 아니며 알림만 받음
+
+### 6. 모집 시즌 예외
+
+- `process/release.md` "규칙 변경 보류"의 예외에 이 결정(repo-rule-keeper `.github` 이전, Dependabot 설정)을 추가함
+
+## 근거
+
+- 검사 코드는 자주 바뀌지 않아 규칙 문서와 다른 저장소·다른 리뷰 흐름으로 두는 편이 변경 범위가 분명함
+- 조직 `.github` 저장소는 GitHub가 조직 공용 견본 위치로 정한 곳이라 `workflow-templates/`가 새 저장소의 "New workflow" 화면에 바로 보임
+- 고정 태그가 있으면 되돌릴 대상이 태그 이름으로 남아 손으로 쓰는 정상 커밋 표가 필요 없음
+- playbook `v2` 태그를 유지하면 전환 제외 저장소를 건드리지 않고 playbook 원본을 지울 수 있음
+
+## 후속
+
+| 항목 | 담당 | 기한 | 완료 조건 |
+|---|---|---|---|
+| product-infra 호출 경로 전환 | 인프라 담당 | 2026-12-31 | product-infra PR #249 머지 |
+| product-infra Dependabot 시크릿 3개 등록 | 인프라 담당 | 2026-12-31 | Dependabot PR에서 plan 게이트 통과 |
+
+- 되돌림 조건: `.github` 원본 장애가 `v1` 이동으로 복구되지 않으면 호출 파일을 고정 태그(`@v1.x.y`)로 바꿈. Dependabot PR이 스프린트 처리량을 넘으면 주기·묶음을 재검토함

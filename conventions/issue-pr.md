@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-20
+> 최종 검토일: 2026-12-22
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -160,12 +160,12 @@ Project 값 판정 기준(위에서부터 먼저 맞는 것)
 - 만드는 방법: 라벨과 Type은 제목 접두어로 정해지므로 `-T`는 생략할 수 있음. `-T`를 주면 접두어와 맞아야 함
 - 이유: 담당자가 없는 이슈는 진행하는 사람 없이 남고, 유형·우선순위·프로젝트가 없으면 보드에서 급한 일을 고를 수 없음. Project 밖의 이슈는 우선순위 목록에서 보이지 않음
 - GitHub은 필수 값 없이도 이슈를 만들 수 있어 생성 자체를 막지 못함. 생성 뒤 repo-rule-keeper가 검사함
-  - 원본은 playbook의 재사용 워크플로 2개. PR용은 `.github/workflows/repo-rule-keeper.yml`, 이슈·댓글용은 `.github/workflows/repo-rule-keeper-issue.yml`
+  - 원본은 조직 `.github` 저장소(`BOAZ-website/.github`)의 재사용 워크플로. PR용은 `.github/workflows/repo-rule-keeper.yml`(비공개 저장소는 `repo-rule-keeper-private.yml`), 이슈·댓글용은 `.github/workflows/repo-rule-keeper-issue.yml`(결정 0027)
   - 화면 표시 이름은 PR용 호출 파일 "🛡️ repo-rule-keeper (PR)", 이슈용 호출 파일 "🛡️ repo-rule-keeper (Issue)"("PR 검사 `repo-rule-keeper`")
   - 이벤트 종류가 달라 실행이 따로 잡히므로 Actions 목록에서 구분되게 이름을 나눔
-  - 저장소는 호출 파일 견본을 `.github/workflows/`에 같은 이름으로 복사해 두며 `@v2` 태그로 고정함. 견본은 PR용 [`tools/callers/repo-rule-keeper.yml`](../tools/callers/repo-rule-keeper.yml)과 이슈용 [`tools/callers/repo-rule-keeper-issue.yml`](../tools/callers/repo-rule-keeper-issue.yml) 2개
-  - playbook은 로컬 호출 파일을 씀. PR용은 `.github/workflows/repo-rule-keeper-run.yml`, 이슈용은 `.github/workflows/repo-rule-keeper-issue-run.yml`
-  - 원본을 고치면 `v2` 태그를 옮겨 모든 저장소에 반영함. 태그 이동은 PM이 하고, 이동 전후 커밋을 `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`의 표에 남김
+  - 저장소는 호출 파일 견본을 `.github/workflows/`에 같은 이름으로 복사해 두며 `.github` 저장소의 `@v1` 태그로 고정함. 견본은 `.github` 저장소 `workflow-templates/`의 PR용 `repo-rule-keeper.yml`과 이슈용 `repo-rule-keeper-issue.yml` 2개(Actions "New workflow" 화면에도 보임). playbook도 같은 호출 파일을 씀
+  - 전환 제외 저장소 frontend_recruiting_admin은 playbook의 옛 원본을 `engineering-playbook@v2`로 계속 부름. product-infra도 PR #249가 머지될 때까지 `@v2`를 부름
+  - 원본을 고치면 `.github` 저장소에 고정 태그 `v1.N.M`을 붙이고 `v1` 태그를 옮겨 모든 저장소에 반영함. 태그 이동은 조직 Owner(PM)가 함([process/repo-rule-keeper.md](../process/repo-rule-keeper.md) "운영")
 - 동작: 이슈를 만들거나 고치거나 라벨·담당자를 바꿀 때마다 "이슈 정리·연결 PR 찾기" 잡이 실행되어 다음을 수행함
   - 담당자가 비었으면 작성자로 채움
   - 이벤트마다 제목에 맞게 작업 종류 라벨을 교정함. 작업 종류 라벨이 아닌 라벨은 그대로 둠
@@ -207,6 +207,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 작업 종류 라벨 | 제목의 `[Type]`에 맞는 라벨 1개. 자동으로 붙고, 제목을 고치면 라벨도 바뀜 |
 | 본문 | PR 템플릿 사용. "🔍 확인" 공통 항목과 "🧩 저장소별 확인" 항목을 모두 체크함(해당 없는 항목은 확인한 뒤 체크) |
 
+- Dependabot PR 예외(결정 0027): 담당자 지정과 이슈 연결은 면제하고 리뷰어 지정은 적용함. 봇 계정은 담당자로 지정할 수 없음. 리뷰어는 CODEOWNERS로 자동 요청되고, 자동 요청이 없는 비공개 저장소(backend-docs)는 처리 담당이 직접 지정함. 설정과 처리 기한은 `conventions/repos.md` "보안 설정"
 - 이슈 연결: 여러 PR로 나뉘는 작업은 하위 이슈로 나누고, PR 단위는 "PR 단위 판단"으로 정함. 묶음 PR도 `Closes`는 상위 이슈 1개
 - PR을 올리고 리뷰어를 지정하면 작성자가 팀 소통 채널(카카오톡)에서 그 리뷰어에게 리뷰를 요청함. 알림 규칙은 `conventions/code-review.md` "응답 기준"
 - Fix PR(`[Fix]`, `[Hotfix]`)에는 재현 테스트나 확인 절차를 PR 본문에 적음. 같은 오류가 다시 나지 않는다는 근거를 리뷰어가 볼 수 있게 하기 위함
@@ -228,9 +229,9 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 ### PR 검사 `repo-rule-keeper`
 
 - 워크플로 구성
-  - 원본은 playbook의 재사용 워크플로. PR용은 `.github/workflows/repo-rule-keeper.yml`, 이슈·댓글용은 `.github/workflows/repo-rule-keeper-issue.yml`
+  - 원본은 조직 `.github` 저장소의 재사용 워크플로. PR용은 `.github/workflows/repo-rule-keeper.yml`(비공개 저장소는 `repo-rule-keeper-private.yml`), 이슈·댓글용은 `.github/workflows/repo-rule-keeper-issue.yml`
   - 화면 이름은 호출 파일의 이름과 원본 잡 이름이 합쳐져 보임. PR용은 "🛡️ repo-rule-keeper (PR)", 이슈용은 "🛡️ repo-rule-keeper (Issue)"
-  - 저장소는 [`tools/callers/repo-rule-keeper.yml`](../tools/callers/repo-rule-keeper.yml), [`tools/callers/repo-rule-keeper-issue.yml`](../tools/callers/repo-rule-keeper-issue.yml)을 `.github/workflows/`에 같은 이름으로 복사해 `@v2`로 고정함
+  - 저장소는 `.github` 저장소 `workflow-templates/`의 `repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`을 `.github/workflows/`에 같은 이름으로 복사해 `@v1`로 고정함
   - 이 워크플로가 제목 검사(title-guard), 자동 라벨(auto-label), 작성자 자동 지정(auto-assign), 대상 브랜치 경고(pr-base-guard)를 모두 맡으므로 저장소에 이 기능의 별도 워크플로를 두지 않음
 - 결과 표시
   - 결과는 커밋 상태로 기록됨. 이름은 PR 대상이 저장소 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`. 예: `dev`가 기본 브랜치인 저장소에서 `main` 대상 릴리스·hotfix PR은 `repo-rule-keeper (main)`. 같은 커밋으로 `main`·`dev` PR을 함께 열어도 결과가 서로 덮어쓰이지 않게 하기 위함
@@ -257,7 +258,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 - 공개 저장소는 룰셋의 필수 검사로 지정해 머지를 막음("룰셋 표준" 절, [repos.md](repos.md))
   - 기본 브랜치 룰셋은 `repo-rule-keeper`, `dev`가 기본인 저장소의 `main` 룰셋은 `repo-rule-keeper (main)`
   - backend-docs(비공개)는 무료 플랜이라 룰셋을 강제할 수 없어 표시만 함. 리뷰어가 상태를 확인하고 머지
-- 재검사 표시, 오래된 결과 방지, 실패 시 다시 실행, Actions 사용 분, `v1`·`v2` 태그 등 자세한 사용법과 운영은 [process/repo-rule-keeper.md](../process/repo-rule-keeper.md)
+- 재검사 표시, 오래된 결과 방지, 실패 시 다시 실행, Actions 사용 분, 태그(`.github`의 `v1`·고정 태그, playbook의 `v2`) 등 자세한 사용법과 운영은 [process/repo-rule-keeper.md](../process/repo-rule-keeper.md)
 
 ## 프로젝트 값과 저장소 추가
 
@@ -393,7 +394,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 
 - 원본 위치
   - playbook의 `.github/`: playbook 자신이 쓰는 파일이며 장애 주관 이슈 원본 `ISSUE_TEMPLATE/incident.md`를 포함함
-  - [`tools/templates/`](../tools/templates/): 다른 저장소용 견본. `task.yml`, `config.yml`, `PULL_REQUEST_TEMPLATE.md`
+  - 조직 `.github` 저장소의 `templates/`: 다른 저장소용 견본. `task.yml`, `config.yml`, `PULL_REQUEST_TEMPLATE.md`, `CODEOWNERS`(결정 0027)
   - 저장소는 견본을 복사해 쓰고, 원본을 고치면 각 저장소 복사본을 함께 고침
 - 일반 이슈는 이슈 폼 `task.yml`로 만듦. 빈 이슈는 만들 수 없게 `config.yml`에서 막음(`blank_issues_enabled: false`)
 - PR 공통 체크리스트: Closes 1개로 이슈를 연결했다, Assignee와 Reviewer를 지정했다, 연결된 이슈의 체크리스트를 모두 체크했다
