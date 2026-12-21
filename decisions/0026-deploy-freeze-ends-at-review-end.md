@@ -1,7 +1,7 @@
 > 담당 역할: PM
 > 최종 검토일: 2026-12-21
 > 적용 범위: 모집 시즌(backend, frontend, frontend_admin, product-infra)
-> 상태: 초안
+> 상태: 확정
 
 # 0026 배포 금지 해제를 인프라 축소와 분리
 
@@ -11,7 +11,7 @@
 
 | 항목 | 값 |
 |---|---|
-| 상태 | 제안 |
+| 상태 | 채택 |
 | 결정일 | 2026-12-21 |
 | 결정자(역할) | PM |
 | 의견을 준 역할 | 인프라 담당 |
@@ -39,7 +39,7 @@
 - 배포 금지 기간은 서류 모집 시작 2일 전(D-2)에 시작한다. season-down 완료와 연동하지 않는다
 - backend(API), product-infra(인프라 apply), frontend_admin(관리자 콘솔)은 운영진의 서류 평가 종료까지 금지한다. season-down apply는 계획된 시즌 전환이라 예외로 한다
 - frontend(웹사이트)는 서류 모집 마감 뒤 해제한다. 마감 뒤에는 접수가 없어 평가에 영향을 주지 않는다
-- 해제는 해당 시점이 시즌 이슈에 기록된 뒤 시즌 판단자가 한다(`process/recruiting-season.md` REL-21)
+- 해제는 해당 시점이 시즌 이슈에 기록된 뒤 시즌 판단자가 한다(`process/recruiting-season.md` 웹사이트는 P6 REL-22, 나머지는 P7 REL-21)
 - "모집 기간"(장애 대응 시한 등에 쓰는 정의)은 바꾸지 않는다
 
 ## 근거
@@ -53,6 +53,7 @@
 |---|---|---|---|
 | `process/release.md`, `process/recruiting-season.md`, `products/infra.md` 반영 | PM | 2026-12-24 | #230 머지 |
 | backend `infra/scripts/README.md` 동결 기간 절을 playbook 링크로 대체 | 인프라 담당 | 2026-12-24 | backend#306 머지. 옛 "season-down 완료 후 3일" 규칙이 남지 않도록 이 PR과 같은 날 머지하고, 머지 전에는 팀 메신저에 README의 옛 규칙이 무효임을 공지 |
+| product-infra `docs/guides/operations.md` 3절 동결 기간 끝("season-down 후 3일까지")을 REL-21(운영진의 서류 평가 종료 이후, 실제 착수일은 product-infra `docs/records/decisions.md`)과 맞춤 | 인프라 담당 | 2026-12-24 | product-infra 정정 PR 머지. 그 전에는 REL-21과 product-infra 착수일 결정(28기 2026-12-29)이 가이드보다 우선함 |
 
 ## 미결
 
