@@ -254,7 +254,7 @@ git push -u origin hotfix/back-merge-main-into-dev
 |---|---|---|---|
 | backend | API 헬스체크 경로(`/actuator/health`) 200. 서버가 2대면 CodeDeploy 배포 상세에서 서버별 결과 확인 | 헬스체크가 실패하면 CodeDeploy가 직전 버전을 다시 배포함. 마이그레이션 실패면 다음 배포 전에 실패 기록 복구 | revert PR을 `main`에 머지해 재배포. DB 복구가 필요하면 `products/backend.md` "복구 불가 시" |
 | frontend | 메인·모집 페이지 열림, 브라우저 콘솔 오류 없음, `index.html` no-cache, 참조 JS·CSS 200 | 실행 중인 배포는 취소하지 않고 끝난 뒤 판단 | revert PR 머지로 재배포. 새 배포 방식이 운영에 반영된 뒤에는 되돌리기 workflow(frontend 런북) |
-| frontend_recruiting_admin | 관리자 도메인에서 평가 앱이 열리고 로그인됨 | 같은 실행을 재시도하지 않음(백업 보존). 새 수동 실행으로 다시 배포 | `restore.yml`(Restore admin)에 복구할 배포 실행 번호를 넣어 버킷 백업으로 복구. 미리 보기를 먼저 실행 |
+| frontend_recruiting_admin | 관리자 도메인에서 평가 앱이 열리고 로그인됨 | 같은 실행을 재시도하지 않음(백업 보존). 새 수동 실행으로 다시 배포 | 기본: `deploy.yml`(Deploy admin) 새 수동 실행에 되돌아갈 정상 커밋 SHA(`main`에 포함된 커밋)를 넣어 다시 배포. 버킷 백업 복구가 필요할 때만 `restore.yml`(Restore admin)을 씀. 입력한 실행 번호의 배포 **직전** 버킷 상태로 돌아가므로, B→C 배포를 취소해 B로 돌아가려면 C를 배포한 실행 번호를 넣음(B를 배포한 번호를 넣으면 B 이전 버전이 됨). 미리 보기를 먼저 실행 |
 | frontend_admin | 캐시 무효화 완료 확인(수동 배포 최소 규칙) | 배포 전에 보관한 버킷 사본으로 복구 | 버킷 사본 복구 뒤 캐시 무효화 |
 | product-infra | apply 뒤 plan 변경 0건 | `products/infra.md`, product-infra `docs/guides/operations.md` | 이전 코드로 되돌린 PR을 plan·apply. 보호 자원 변경은 PM 사전 승인 |
 
