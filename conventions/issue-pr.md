@@ -93,6 +93,7 @@ PM 결정(2026-12-02, `decisions/0016-bundled-pr-and-review-notice.md`). 하위 
 - Project 필드 값은 Notion Projects DB의 행 제목과 글자까지 같은 이름을 씀. 값을 추가·종료할 때 GitHub 옵션과 Projects DB 행을 함께 바꿈(`conventions/notion-formats/README.md` "Project 값 관리")
 - 조직 이슈 필드 중 Start date, Target date, Effort와 보드의 Size·Estimate·Iteration 필드는 쓰지 않음. 관리할 값이 늘어나 누락만 생기므로 Priority 하나만 씀
 - 개발 작업(코드·설정 변경)은 GitHub 이슈를 먼저 만들고 Notion 티켓을 만듦
+  - 예외: Dependabot 취약점(보안 업데이트) PR은 GitHub 이슈와 Notion 티켓을 만들거나 갱신하지 않음. PR이 처리 대상임(`conventions/repos.md` "보안 설정")
   - Project·우선순위의 원천은 GitHub 이슈
   - Notion 티켓에는 Epic·Sprint와 이슈 링크를 적음
   - Project는 GitHub 값과 같은 이름의 Projects DB 행을 연결함. 관계 전환 전에는 `conventions/notion-formats/README.md` "Project 값 관리"를 따름

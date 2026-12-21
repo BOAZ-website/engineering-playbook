@@ -102,7 +102,7 @@
 - Dependabot 알림: 8개 저장소(backend, frontend, frontend_admin, design-system, product-infra, engineering-playbook, `.github`, backend-docs) 켬
 - Dependabot 보안 업데이트(security updates): 같은 8개 저장소 모두 켬. 기존 "자동 보안 업데이트 PR은 켜지 않음" 규칙을 바꿈
   - 알림 자체는 이슈를 만들지 않음. 저장소 Security 탭과 GitHub 알림·메일로만 보임
-  - 취약점 알림이 생기면 Dependabot이 고친 버전 PR을 바로 올림(주간 일정과 무관). 이 PR이 처리 대상이므로 별도 이슈를 만들지 않음
+  - 취약점 알림이 생기면 Dependabot이 고친 버전 PR을 바로 올림(주간 일정과 무관). 이 PR이 처리 대상이므로 별도 이슈를 만들지 않음. Notion 티켓도 만들거나 갱신하지 않음(2026-12-22 PM 결정)
   - Critical·High 보안 PR은 다음 스프린트 안에 머지함. 머지할 수 없으면 `[Chore]` 이슈로 넘기거나 "영향 없음" 사유를 적고 알림을 닫음
 - secret scanning·push protection: `.github`를 포함한 공개 저장소 전부 켬
 - CodeQL 기본 설정: 공개 저장소 7개(backend, frontend, frontend_admin, design-system, product-infra, engineering-playbook, `.github`)에 켬. backend-docs는 비공개 무료 플랜이라 403으로 켤 수 없음. CodeQL은 필수 검사가 아니며 알림만 받음
