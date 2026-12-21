@@ -179,7 +179,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 - 알림 처리
   - 알림 자체는 이슈를 만들지 않음. 저장소 Security 탭과 GitHub 알림·메일로만 보임
   - 취약점 알림이 생기면 Dependabot이 고친 버전 PR을 바로 올림(주간 일정과 무관). 이 PR이 처리 대상이므로 별도 이슈를 만들지 않음. Notion 티켓도 만들거나 갱신하지 않음(2026-12-22 PM 결정)
-  - Critical·High 보안 PR: 다음 스프린트 안에 머지함. 머지할 수 없으면 `[Chore]` 이슈로 넘기거나 "영향 없음" 사유를 적고 알림을 닫음(dismiss)
+  - Critical·High 보안 PR: 다음 스프린트 안에 머지함. 머지할 수 없으면 `[Chore]` 이슈로 넘기거나 "영향 없음" 사유를 적고 알림을 닫음(dismiss). 알림 처리 기한(Critical·High는 다음 스프린트 안)은 알림 기준임. Dependabot이 PR을 만들지 못한 알림(의존성 충돌 등)은 처리 담당이 직접 고치는 `[Chore]` 이슈를 만들거나 "영향 없음" 사유를 적고 알림을 닫음
   - 그 밖의 알림: 스프린트 회고 때 한 번 훑음
   - 확인 담당은 저장소 담당 팀, 누락 점검은 PM
 - Dependabot 버전 업데이트 설정

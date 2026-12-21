@@ -59,7 +59,7 @@
 - 변경 순서: `main` 머지 → 고정 태그 `v1.N.M` 추가 → `v1` 이동
 - `v*` 태그 룰셋: 삭제·갱신 차단, 조직 관리자(OrganizationAdmin)만 우회
 - `.github` `main` 룰셋: PR 필수, 승인 1명, code owner 리뷰, 필수 검사 `repo-rule-keeper`. `master` 팀은 PR 머지 때 우회
-- 되돌리기: `v1`을 직전 고정 태그로 옮김. `v1`을 옮길 수 없으면 해당 저장소의 호출 파일을 PR로 `@v1.x.y`로 바꿈(`master` code owner 승인 필요)
+- 되돌리기: `v1`을 직전 고정 태그로 옮김. `v1`을 옮길 수 없으면 해당 저장소의 호출 파일을 PR로 `@v1.x.y`로 바꿈(`master` code owner 승인 필요). 고정 태그 호출 중에도 이슈·댓글 재검사는 `.github` 원본 안에서 `@v1`을 부르므로, `v1`이 복구될 때까지 재검사 결과는 무시하고 PR 이벤트로 다시 검사함
 - 정상 버전 기록은 고정 태그가 맡음. 결정 0006의 "마지막 정상 커밋" 표에는 더 행을 추가하지 않음
 
 ### 3. 전환 대상과 playbook `v2` 태그
@@ -103,7 +103,7 @@
 - Dependabot 보안 업데이트(security updates): 같은 8개 저장소 모두 켬. 기존 "자동 보안 업데이트 PR은 켜지 않음" 규칙을 바꿈
   - 알림 자체는 이슈를 만들지 않음. 저장소 Security 탭과 GitHub 알림·메일로만 보임
   - 취약점 알림이 생기면 Dependabot이 고친 버전 PR을 바로 올림(주간 일정과 무관). 이 PR이 처리 대상이므로 별도 이슈를 만들지 않음. Notion 티켓도 만들거나 갱신하지 않음(2026-12-22 PM 결정)
-  - Critical·High 보안 PR은 다음 스프린트 안에 머지함. 머지할 수 없으면 `[Chore]` 이슈로 넘기거나 "영향 없음" 사유를 적고 알림을 닫음
+  - Critical·High 보안 PR은 다음 스프린트 안에 머지함. 머지할 수 없으면 `[Chore]` 이슈로 넘기거나 "영향 없음" 사유를 적고 알림을 닫음. 알림 처리 기한(Critical·High는 다음 스프린트 안)은 알림 기준임. Dependabot이 PR을 만들지 못한 알림(의존성 충돌 등)은 처리 담당이 직접 고치는 `[Chore]` 이슈를 만들거나 "영향 없음" 사유를 적고 알림을 닫음
 - secret scanning·push protection: `.github`를 포함한 공개 저장소 전부 켬
 - CodeQL 기본 설정: 공개 저장소 7개(backend, frontend, frontend_admin, design-system, product-infra, engineering-playbook, `.github`)에 켬. backend-docs는 비공개 무료 플랜이라 403으로 켤 수 없음. CodeQL은 필수 검사가 아니며 알림만 받음
 
