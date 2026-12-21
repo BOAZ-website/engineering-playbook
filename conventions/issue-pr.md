@@ -166,7 +166,7 @@ Project 값 판정 기준(위에서부터 먼저 맞는 것)
   - 이벤트 종류가 달라 실행이 따로 잡히므로 Actions 목록에서 구분되게 이름을 나눔
   - 저장소는 호출 파일 견본을 `.github/workflows/`에 같은 이름으로 복사해 두며 `.github` 저장소의 `@v1` 태그로 고정함. 견본은 `.github` 저장소 `workflow-templates/`의 PR용 `repo-rule-keeper.yml`과 이슈용 `repo-rule-keeper-issue.yml` 2개(Actions "New workflow" 화면에도 보임). playbook도 같은 호출 파일을 씀
   - 전환 제외 저장소 frontend_recruiting_admin은 playbook의 옛 원본을 `engineering-playbook@v2`로 계속 부름. product-infra도 PR #249가 머지될 때까지 `@v2`를 부름
-  - 원본을 고치면 `.github` 저장소에 고정 태그 `v1.N.M`을 붙이고 `v1` 태그를 옮겨 모든 저장소에 반영함. 태그 이동은 조직 Owner(PM)가 함([process/repo-rule-keeper.md](../process/repo-rule-keeper.md) "운영")
+  - 원본을 고치면 `.github` 저장소의 `v1` 태그를 옮겨 모든 저장소에 반영하고, 확인을 마친 뒤 고정 태그 `v1.N.M`을 붙임. 태그 이동은 조직 Owner(PM)가 함([process/repo-rule-keeper.md](../process/repo-rule-keeper.md) "운영")
 - 동작: 이슈를 만들거나 고치거나 라벨·담당자를 바꿀 때마다 "이슈 정리·연결 PR 찾기" 잡이 실행되어 다음을 수행함
   - 담당자가 비었으면 작성자로 채움
   - 이벤트마다 제목에 맞게 작업 종류 라벨을 교정함. 작업 종류 라벨이 아닌 라벨은 그대로 둠
