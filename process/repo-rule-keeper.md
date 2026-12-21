@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-20
+> 최종 검토일: 2026-12-22
 > 적용 범위: repo-rule-keeper를 적용한 BOAZ-website 조직 저장소
 > 상태: 확정
 
@@ -36,6 +36,7 @@ PR을 만들거나 고치면 "규칙 검사" 잡 하나가 아래 단계를 차�
 - 규칙별 상태(공개 저장소)가 있는 단계는 제목, 대상 브랜치, 이슈 연결, 담당자·리뷰어, 체크리스트 5개이며 상태 이름은 단계 이름과 같음. PR 정리와 최종 판정은 규칙별 상태가 없는 단계임
 - 잡 하나로 실행하면 잡 시작·준비 시간을 한 번만 써 실행 1번이 약 45초에서 10~15초로 줄어듦(#224). 비공개 저장소는 Actions 사용 시간을 잡마다 1분 단위로 올림해 세고 조직 무료 사용량(월 2,000분)에서 뺌(#213)
 - 비공개 저장소는 규칙별 상태를 기록하지 않음. 최종 상태 이름·설명과 판정은 같음
+- Dependabot PR(작성자 `dependabot[bot]`)은 이슈 연결 검사와 담당자 검사를 면제하고, 본문의 이슈 참조(`fixes #번호` 등)를 읽지 않음. 리뷰어 검사는 적용함(`.github` `v1.1.0`·`v1.2.0`, 결정 0027). 이 면제는 `.github@v1`을 부르는 저장소에만 적용됨. `engineering-playbook@v2`를 부르는 저장소(frontend_recruiting_admin, PR #249 머지 전의 product-infra)는 Dependabot PR(보안 PR 포함)에도 이슈 연결과 담당자가 필요하므로, 처리 담당이 이슈를 만들어 연결하고 자기를 담당자로 지정함
   - 비공개 저장소 호출 파일은 비공개 저장소용 원본 `.github/workflows/repo-rule-keeper-private.yml`을 부름. 이 원본에는 "규칙 검사" 잡 하나만 있어 PR 체크 목록에 건너뛴 잡이 보이지 않음(#218)
 - 자동 수정은 PR 정리 단계가 함
   - 제목 `[Type]`에 맞는 작업 종류 라벨 1개만 남김
@@ -75,7 +76,7 @@ PR을 만들거나 고치면 "규칙 검사" 잡 하나가 아래 단계를 차�
 
 ## 4. 실패 고치기
 
-"화면에 보이는 문구"는 잡 요약, 커밋 상태 설명, 실패한 잡의 메시지에 나오는 문구임. 문구는 무엇이 잘못됐고 어떻게 고치는지를 문장으로 알려 줌(#224). 여러 규칙을 어기면 문장이 이어 붙고, 커밋 상태 설명은 140자에서 잘림. 공개 저장소는 규칙별 상태에서 문장 전체를 볼 수 있음. 표 아래 출처는 PR 검사 코드 `.github/scripts/repo-rule-keeper.js` 기준. 어떤 항목이 빠졌는지는 해당 실행의 잡 요약에 나옴
+"화면에 보이는 문구"는 잡 요약, 커밋 상태 설명, 실패한 잡의 메시지에 나오는 문구임. 문구는 무엇이 잘못됐고 어떻게 고치는지를 문장으로 알려 줌(#224). 여러 규칙을 어기면 문장이 이어 붙고, 커밋 상태 설명은 140자에서 잘림. 공개 저장소는 규칙별 상태에서 문장 전체를 볼 수 있음. 표 아래 출처는 조직 `.github` 저장소의 PR 검사 코드 `.github/scripts/repo-rule-keeper.js` 기준. 어떤 항목이 빠졌는지는 해당 실행의 잡 요약에 나옴
 
 | 단계 | 화면에 보이는 문구 | 흔한 원인 | 고치는 법 |
 |---|---|---|---|
@@ -99,7 +100,7 @@ PR을 만들거나 고치면 "규칙 검사" 잡 하나가 아래 단계를 차�
 | 규칙 검사·최종 판정 | `검사를 끝내지 못했습니다. 검사를 다시 실행해 주세요.` | 검사 코드를 받지 못했거나, 판정 도중 오류가 났거나, 실행이 취소됨. 이전 실행의 성공이 남지 않도록 실패로 기록함 | Re-run all jobs |
 | PR 정리 | `검사하는 동안 새 커밋이 올라왔습니다. 새 커밋은 다음 실행에서 검사합니다.` | 검사 중에 push가 들어옴 | 조치 없음. 새 커밋의 실행이 검사함 |
 
-출처(`.github/scripts/repo-rule-keeper.js`, 마지막 행은 `.github/workflows/repo-rule-keeper.yml`): 제목 104행, 대상 브랜치 132·134행, 이슈 연결 146·151·155·156행, 담당자·리뷰어 178·179행, 체크리스트 201·202·204행, 최종 판정 239·245행, PR 정리 실패 230·232행, 새 커밋 안내 90행, 이전 대상 상태 정리 44~69행, 검사 실행 오류는 워크플로의 대체 단계
+출처(조직 `.github` 저장소 `v1.2.0`의 `.github/scripts/repo-rule-keeper.js`, 마지막 행은 같은 저장소 `.github/workflows/repo-rule-keeper.yml`): 제목 109행, 대상 브랜치 137·139행, 이슈 연결 151·156·160·161행, 담당자·리뷰어 183·185행, 체크리스트 207·208·210행, 최종 판정 245·251행, PR 정리 실패 236·238행, 새 커밋 안내 95행, 이전 대상 상태 정리 49~74행, 검사 실행 오류는 워크플로의 대체 단계
 
 ## 5. 체크리스트 처리
 
@@ -116,7 +117,7 @@ PR 본문과 연결 이슈 본문의 체크리스트는 모두 체크해야 통�
 
 ## 6. 재검사와 알려진 현상
 
-재검사가 도는 경우(호출 파일 `on:` 트리거 기준, [tools/callers/repo-rule-keeper.yml](../tools/callers/repo-rule-keeper.yml), [tools/callers/repo-rule-keeper-issue.yml](../tools/callers/repo-rule-keeper-issue.yml))
+재검사가 도는 경우(호출 파일 `on:` 트리거 기준, [.github/workflows/repo-rule-keeper.yml](../.github/workflows/repo-rule-keeper.yml), [.github/workflows/repo-rule-keeper-issue.yml](../.github/workflows/repo-rule-keeper-issue.yml). 조직 `.github` 저장소 `workflow-templates/`의 견본과 같음)
 
 | 계기 | 트리거 |
 |---|---|
@@ -185,42 +186,55 @@ PR 본문과 연결 이슈 본문의 체크리스트는 모두 체크해야 통�
 
 ## 9. 운영
 
-원본은 playbook의 `.github/workflows/repo-rule-keeper.yml`(PR용), `.github/workflows/repo-rule-keeper-private.yml`(비공개 저장소 PR용), `.github/workflows/repo-rule-keeper-issue.yml`(이슈·댓글용). PR 검사 코드는 `.github/scripts/repo-rule-keeper.js`에 있고, PR용 원본이 playbook 저장소의 같은 커밋(`job.workflow_sha`)에서 받아 씀. 저장소 이름은 `BOAZ-website/engineering-playbook`으로 고정하므로 playbook 저장소 이름을 바꾸면 워크플로도 함께 고쳐야 하고, playbook이 공개 저장소여야 비공개 호출 저장소에서 받을 수 있음. 저장소의 호출 파일이 `@v2` 태그로 원본을 부르므로, 원본을 고치고 `v2` 태그를 옮기면 모든 저장소에 반영됨
+원본 위치(결정 0027)
+- 원본은 조직 `.github` 저장소(`BOAZ-website/.github`, 공개)에 있음
+  - 재사용 워크플로: `.github/workflows/repo-rule-keeper.yml`(PR용), `repo-rule-keeper-private.yml`(비공개 저장소 PR용), `repo-rule-keeper-issue.yml`(이슈·댓글용)
+  - PR 검사 코드: `.github/scripts/repo-rule-keeper.js`. PR용 원본이 `.github` 저장소의 같은 커밋(`job.workflow_sha`)에서 받아 쓰므로 `.github`는 공개 저장소여야 비공개 호출 저장소에서 받을 수 있음. 저장소 이름 `BOAZ-website/.github`가 워크플로에 고정돼 있음
+  - 시험: `.github` 저장소에서 `node .github/scripts/repo-rule-keeper.test.js`
+  - `.github` 저장소 자신은 로컬 호출 파일 `repo-rule-keeper-run.yml`, `repo-rule-keeper-issue-run.yml`을 씀
+  - 호출 견본: `workflow-templates/`(`repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`과 각 `.properties.json`). 저장소 Actions "New workflow" 화면에 조직 견본으로 보임
+  - 템플릿 견본: `templates/`(`task.yml`, `config.yml`, `PULL_REQUEST_TEMPLATE.md`, `CODEOWNERS`)
+- 규칙 문서와 `tools/new-issue.sh`는 playbook에 있음. 검사 규칙을 바꾸면 playbook 문서 PR과 `.github` 코드 PR을 함께 올림
+
+태그
+- `.github` 저장소: 이동 태그 `v1`과 주석 달린 고정 태그 `v1.N.M`. 저장소 호출 파일은 `@v1`을 부르므로 `v1`을 옮기면 모든 저장소에 반영됨
+  - `v1.0.0`: 최초 이전(2026-12-22)
+  - `v1.1.0`: Dependabot PR 이슈 연결 면제, 본문 이슈 참조 무시
+  - `v1.2.0`: Dependabot PR 담당자 면제
+  - `v*` 태그 룰셋: 삭제·갱신 차단, 조직 관리자(OrganizationAdmin)만 우회
+  - 정상 버전 기록은 고정 태그가 맡음. 결정 0006의 "마지막 정상 커밋" 표에는 행을 더 넣지 않음
+- playbook 저장소: 이전 원본의 `v2` 태그를 유지함. 전환 제외 저장소 frontend_recruiting_admin(과 PR #249 머지 전의 product-infra)이 `engineering-playbook@v2`를 계속 부르고, `v2`는 옛 커밋을 가리켜 playbook `main`에서 원본을 지운 뒤에도 동작함. `v2`는 더 옮기거나 지우지 않음
+  - playbook의 `v1`은 결정 0004의 단일 호출 방식이며 `.github` 저장소의 `v1`과 다른 태그임
 
 원본을 고치는 순서
-1. 이슈를 만듦
-2. PR을 올림. `.github/workflows/`·`.github/scripts/` 변경은 `master` code owner의 승인이 필요함
+1. `.github` 저장소에 이슈를 만듦
+2. PR을 올림. `.github` `main` 룰셋이 승인 1명, code owner(`master`) 리뷰, 필수 검사 `repo-rule-keeper`를 요구함. 검사 코드를 고치면 `node .github/scripts/repo-rule-keeper.test.js`를 통과시킴
 3. 머지함
 4. 시험함
-   - playbook은 로컬 호출 파일(`repo-rule-keeper-run.yml`, `repo-rule-keeper-issue-run.yml`)을 쓰므로 머지 즉시 새 원본이 실행됨
-   - 머지 뒤 playbook에서 시험 이슈와 시험 PR을 만들어 확인하거나, 다른 저장소의 호출 파일을 `@v2` 대신 머지한 커밋 SHA로 잠시 바꿔 시험함
-   - 주의: 이슈용 원본의 "PR 재검사" 잡은 PR용 원본을 `@v2`로 다시 부름(`repo-rule-keeper-issue.yml`의 `uses: ...repo-rule-keeper.yml@v2`)
-   - 태그를 옮기기 전에는 playbook에서든 다른 저장소에서든 댓글·이슈 편집으로 실행되는 재검사가 새 PR 검사가 아니라 기존 `v2`의 PR 검사로 실행됨
-   - PR용 원본을 고친 변경은 PR 이벤트(본문 편집, 커밋 push)로만 시험해야 함
-   - playbook은 공개 저장소라 규칙별 상태를 기록하는 경로만 실행됨. 비공개 저장소 경로(규칙별 상태 없음)는 비공개 저장소(backend-docs)의 호출 파일을 머지한 커밋 SHA로 잠시 바꿔 커밋 상태 `repo-rule-keeper`가 기록되는지 확인함
-   - 댓글 재검사 경로까지 새 버전으로 확인하려면 태그를 옮긴 직후 시험 PR의 연결 이슈 본문을 고쳐 `repo-rule-keeper` 상태가 갱신되는지 확인하고, 이상하면 바로 "되돌리기"를 함
-5. `v2` 태그를 새 커밋으로 옮김. 태그 보호 룰셋이 있어 조직 Owner만 옮길 수 있음
-6. 저장소 확인: 호출 파일을 쓰는 저장소의 PR과 이슈 실행이 정상인지 Actions 화면에서 봄
-7. 태그 이동 전후 커밋을 [decisions/0006-repo-rule-keeper-v2-and-repo-standards.md](../decisions/0006-repo-rule-keeper-v2-and-repo-standards.md)의 "마지막 정상 커밋" 표에 남김
-   - 기록 행을 머지 전 같은 PR 안에 넣어도 됨. 이때 태그는 그 PR의 마지막 코드 커밋(기록 커밋 바로 앞 커밋)을 가리킴
-   - 같은 PR에 넣는 행의 확인 칸은 "머지 후 시험 대기"로 적음. 4~6번 시험과 태그 이동을 확인한 뒤 후속 PR에서 확인 결과로 고치고, 시험이 실패하면 그 행을 지움. 확인 칸이 "머지 후 시험 대기"인 행은 되돌리기 대상으로 고르지 않음
-   - 태그를 옮기기 전에 `git diff --stat <기록 직전 커밋> <머지 커밋> -- .github`로 두 커밋의 `.github/`가 같은지 확인함. 다른 PR이 그사이 `.github/`를 바꿔 차이가 있으면 시험한 머지 커밋에 태그를 붙이고, 기록은 후속 PR로 고침
-   - 예: `907cc3e`(2026-12-20, #225)
+   - `.github` 저장소는 로컬 호출 파일을 쓰므로 머지 즉시 새 원본이 실행됨. 머지 뒤 `.github` 저장소에서 시험 이슈와 시험 PR을 만들어 확인함
+   - 다른 저장소는 호출 파일을 `@v1` 대신 머지한 커밋 SHA로 잠시 바꿔 시험할 수 있음
+   - 주의: 이슈용 원본의 "PR 재검사" 잡은 PR용 원본을 `@v1`로 다시 부름(`repo-rule-keeper-issue.yml`의 `uses: BOAZ-website/.github/.github/workflows/repo-rule-keeper.yml@v1`). 태그를 옮기기 전에는 댓글·이슈 편집으로 실행되는 재검사가 기존 `v1`의 PR 검사로 실행되므로, PR용 원본을 고친 변경은 PR 이벤트(본문 편집, 커밋 push)로 시험함
+   - `.github`은 공개 저장소라 규칙별 상태를 기록하는 경로만 실행됨. 비공개 저장소 경로(규칙별 상태 없음)는 비공개 저장소(backend-docs)의 호출 파일을 머지한 커밋 SHA로 잠시 바꿔 커밋 상태 `repo-rule-keeper`가 기록되는지 확인함
+5. `v1` 태그를 머지 커밋으로 옮김. 태그 룰셋 때문에 조직 관리자만 옮길 수 있음
+6. 저장소 확인: 호출 파일을 쓰는 저장소의 PR과 이슈 실행이 정상인지 Actions 화면에서 봄. 댓글 재검사 경로는 태그를 옮긴 직후 시험 PR의 연결 이슈 본문을 고쳐 `repo-rule-keeper` 상태가 갱신되는지 확인하고, 이상하면 바로 "되돌리기"를 함
+7. 6의 확인이 끝난 뒤에만 머지 커밋에 주석 달린 고정 태그 `v1.N.M`을 붙임. 주석에 변경 요약과 시험한 PR·이슈 번호를 적음. 확인에 실패해 되돌린 커밋에는 고정 태그를 붙이지 않으므로, 고정 태그는 모두 검증을 마친 버전임
 
-되돌리기: 호출 방식에 따라 둘로 나뉨
-- 다른 저장소(`@v2` 호출): `v2` 태그를 마지막 정상 커밋으로 다시 옮김
-- playbook 자체(로컬 호출): 태그를 옮겨도 기본 브랜치에 머지된 원본이 그대로 실행되므로, 문제 커밋을 되돌리는 PR(`git revert`)을 올려 머지함
-  - 검사 장애 때문에 이 되돌리기 PR도 머지할 수 없으면 `master` 우회로 머지하고 사유 댓글을 남김(8절, `master` 구성원 부재 시 비상 절차)
-- 공통: 긴급 완화가 필요하면 해당 저장소 룰셋의 필수 검사만 잠시 빼고 승인 규칙은 유지함. `v1` 태그는 잡 분리 전 방식이라 `v2` 호출 파일에는 효과가 없음(같은 결정 기록 "되돌리기")
+되돌리기
+- 다른 저장소(`@v1` 호출): `v1` 태그를 직전 고정 태그(`v1.N.M`)로 다시 옮김
+- `v1`을 옮길 수 없으면 해당 저장소의 호출 파일을 `@v1.x.y`(정상 고정 태그)로 바꾸는 PR을 올림. `.github/workflows/` 변경이라 `master` code owner 승인이 필요함. 고정 태그 호출 중에도 이슈·댓글 재검사는 `.github` 원본 안에서 `@v1`을 부르므로, `v1`이 복구될 때까지 재검사 결과는 무시하고 PR 이벤트로 다시 검사함
+- `.github` 저장소 자체(로컬 호출): 태그를 옮겨도 기본 브랜치의 원본이 그대로 실행되므로 문제 커밋을 되돌리는 PR(`git revert`)을 올려 머지함. 검사 장애 때문에 이 PR도 머지할 수 없으면 `master` 우회로 머지하고 사유 댓글을 남김(8절, `master` 구성원 부재 시 비상 절차)
+- 공통: 긴급 완화가 필요하면 해당 저장소 룰셋의 필수 검사만 잠시 빼고 승인 규칙은 유지함
+- 전환 제외 저장소(`engineering-playbook@v2` 호출)는 `v2`를 옮기지 않으므로 되돌릴 대상이 아님. 문제가 생기면 그 저장소의 호출 파일을 `.github` `@v1`로 바꾸는 PR을 올림
 
 새 저장소 연결
-1. [tools/callers/](../tools/callers/)의 두 파일(`repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`)을 저장소 `.github/workflows/`에 같은 이름으로 복사함
-   - 비공개 저장소는 PR용 호출 파일 마지막 줄의 `repo-rule-keeper.yml@v2`를 `repo-rule-keeper-private.yml@v2`로 바꿈
-2. 이슈 폼, PR 템플릿, CODEOWNERS를 [tools/templates/](../tools/templates/)에서 복사함
+1. `.github` 저장소 `workflow-templates/`의 두 파일(`repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`)을 저장소 `.github/workflows/`에 같은 이름으로 복사함. 저장소 Actions "New workflow" 화면의 조직 견본으로 추가해도 됨
+   - 비공개 저장소는 PR용 호출 파일 마지막 줄의 `repo-rule-keeper.yml@v1`을 `repo-rule-keeper-private.yml@v1`로 바꿈
+2. 이슈 폼, PR 템플릿, CODEOWNERS를 `.github` 저장소 `templates/`에서 복사함
 3. 룰셋 필수 검사를 등록함. 상태 이름은 PR 대상이 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`임
    - 기본 브랜치 룰셋(`main`만 쓰는 저장소의 `main` 포함): `repo-rule-keeper`
    - `dev`가 기본인 저장소의 `main` 룰셋: `repo-rule-keeper (main)`. 이 상태는 `main`에 호출 파일이 들어간 뒤(다음 릴리스)에만 생기므로, 그전에 등록하면 `main` 대상 PR은 우회로 머지해야 함(8절)
-4. 전체 체크리스트는 [conventions/repos.md](../conventions/repos.md) "새 저장소 추가"와 [conventions/issue-pr.md](../conventions/issue-pr.md) "새 저장소 추가"
+4. `.github/dependabot.yml`과 Dependabot 보안 설정은 [conventions/repos.md](../conventions/repos.md) "보안 설정"
+5. 전체 체크리스트는 [conventions/repos.md](../conventions/repos.md) "새 저장소 추가"와 [conventions/issue-pr.md](../conventions/issue-pr.md) "새 저장소 추가"
 
 - Actions 사용 분
   - backend-docs(비공개)는 사용 분이 듦. 무료는 월 2000분

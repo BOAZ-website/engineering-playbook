@@ -1,6 +1,6 @@
 # engineering-playbook
 
-> 최종 갱신: 2026-12-15  
+> 최종 갱신: 2026-12-22  
 > author: @daehyun-bigbread
 
 BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. 브랜치를 어떻게 만들고, PR을 어떻게 올리고, 누가 무엇을 결정하고, 운영에 어떻게 배포하는지를 한곳에서 찾을 수 있습니다.
@@ -106,7 +106,7 @@ BOAZ-website 조직의 저장소 8개 전부임. 앞의 5개는 Product, 나머�
 - frontend_recruiting_admin은 임시 저장소로, 서류 평가 기간(~2026-12-25)이 끝나면 보관(archive)함
 - backend-docs는 backend 코드를 바꾸면 명세를 함께 동기화함(backend의 Docs Sync Reminder가 알림). 담당 Product는 backend(관리자·홈페이지 API)
 - backend-docs는 비공개라 조직 멤버만 볼 수 있으며 접근 권한은 PM에게 요청함([org/access.md](org/access.md))
-- engineering-playbook이 담는 것: 브랜치·이슈·PR·리뷰·릴리스·장애 절차, 템플릿, repo-rule-keeper 재사용 워크플로, `tools/new-issue.sh`
+- engineering-playbook이 담는 것: 브랜치·이슈·PR·리뷰·릴리스·장애 절차, playbook 자신의 템플릿, `tools/new-issue.sh`. repo-rule-keeper 원본과 다른 저장소용 호출·템플릿 견본은 조직 `.github` 저장소에 있음(결정 0027)
 
 저장소별 커밋 형식, 검사 적용 현황, AI 지침 파일은 [conventions/repos.md](conventions/repos.md)에 있음
 
