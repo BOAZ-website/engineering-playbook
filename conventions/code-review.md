@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-22
+> 최종 검토일: 2026-12-23
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -184,7 +184,7 @@
 
 | 변경 | 기준 |
 |---|---|
-| 테스트가 없거나 CI에서 돌지 않는 저장소(frontend, frontend_admin 등. `conventions/repos.md` 필수 검사 열 참조) | PR 본문 "상세 내용"에 수동 확인 절차와 결과를 적음 |
+| 테스트가 없거나 CI에서 돌지 않는 저장소(frontend_recruiting_admin 등. 테스트가 있어도 화면 변경처럼 테스트가 닿지 않는 변경 포함. `conventions/repos.md` 필수 검사 열 참조) | PR 본문 "상세 내용"에 수동 확인 절차와 결과를 적음 |
 | backend의 인증·권한·지원서 제출 경로 변경 | 통합 테스트 1건 이상 추가 |
 | 버그 수정 | 재현 테스트 또는 재현 절차를 적음(Fix PR 규칙: `conventions/issue-pr.md` "PR") |
 
