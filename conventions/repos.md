@@ -166,7 +166,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 - 테스트 커버리지는 Codecov(공개 저장소 무료 요금제)로 PR에 표시함(2026-12-22 PM 결정). 대상은 테스트가 있는 backend·frontend_admin·design-system이고, 테스트 CI 작업이 커버리지를 OIDC로 올려 저장소 시크릿이 없음. Codecov 검사는 정보 표시로만 두어 머지를 막지 않고 필수 검사에 넣지 않음. 업로드 실패는 CI를 실패시키지 않고, Dependabot PR은 업로드를 건너뜀. 설정은 저장소 루트 `codecov.yml`
   - PR 커버리지 댓글(2026-12-22 PM 결정): Codecov 무료 요금제 댓글은 바꾼 줄의 커버리지만 보여 주고 전체 커버리지는 보여 주지 않음(`codecov.yml`의 `layout`도 무시됨). 그래서 테스트 CI가 조직 `.github` 저장소의 공통 액션 `coverage-comment`로 댓글 하나를 남김
     - 내용: 위에 전체 커버리지(기준 브랜치 대비 변화, Codecov API 수치), 아래에 바꾼 줄의 커버리지(Codecov 댓글 본문을 옮겨 옴). 원래 Codecov 댓글은 접음. 커밋마다 같은 댓글을 고침
-    - 작성자: 전용 GitHub 앱 `coverage-reportbot`(권한 Pull requests 읽기·쓰기만, 설치 대상은 위 세 저장소). 키는 조직 시크릿 `COVERAGE_BOT_PRIVATE_KEY`. 키를 읽지 못하는 PR(Dependabot·포크)이나 키 등록 전에는 `github-actions[bot]`으로 남김
+    - 작성자: 전용 GitHub 앱 `coverage-reportbot`(권한 Issues 쓰기만, 설치 대상은 위 세 저장소. 2026-12-23 Pull requests 쓰기에서 줄여 PR 승인 불가, `.github`#37). Codecov 댓글 접기는 잡의 기본 토큰으로 함. 키는 조직 시크릿 `COVERAGE_BOT_PRIVATE_KEY`. 키를 읽지 못하는 PR(Dependabot·포크)이나 키 등록 전에는 `github-actions[bot]`으로 남김
     - 정보 표시라 실패해도 CI를 실패시키지 않음. Codecov 처리를 최대 3분 기다리므로 테스트 잡의 마지막 단계에 둠
     - 새 저장소에 적용: 테스트 잡 마지막에 `uses: BOAZ-website/.github/.github/actions/coverage-comment@v1`(`with:`에 `file: <커버리지 결과 파일>`, `app-private-key: ${{ secrets.COVERAGE_BOT_PRIVATE_KEY }}`)를 두고 잡 권한에 `pull-requests: write`를 더함. 앱 설치 대상과 시크릿 접근 범위에도 그 저장소를 추가함
 
@@ -229,6 +229,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - backend-docs는 비공개 무료 플랜이라 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
 - 버전 업데이트 PR 처리: 담당은 저장소 담당 팀. 일반 버전 PR은 주간 스프린트에서 리뷰함. CodeRabbit은 봇 PR을 자동 검토하지 않으므로 major PR은 처리 담당이 `@coderabbitai review` 댓글로 검토를 요청함. 모집 시즌 중 major PR은 시즌이 끝날 때까지 둠
 - 규칙 예외: Dependabot 커밋은 `type: 설명 (#번호)` 형식을 따르지 않음(로컬 훅만 검사하므로 허용). Dependabot PR은 이슈 연결·리뷰어 검사에서 면제됨(승인 1명은 룰셋이 요구함). 담당자는 면제하지 않음: 처리를 맡은 팀원이 자기를 담당자로 지정해야 머지할 수 있음. 누가 처리하고 머지했는지 남기기 위함(2026-12-22 PM 결정, `.github` `v1.6.0`)(`conventions/issue-pr.md` "PR")
+- 조직 Actions 설정 "Allow GitHub Actions to create and approve pull requests"는 끔(2026-12-23 PM 결정, 조직·모든 저장소 `can_approve_pull_request_reviews: false`). 켜 두면 쓰기 권한자가 브랜치의 워크플로에서 기본 토큰(`GITHUB_TOKEN`)으로 자기 PR을 승인할 수 있음. 기본 토큰으로 PR을 만들거나 승인하는 워크플로가 없음을 확인함. Dependabot 봇 승인은 앱 토큰을 쓰므로 영향 없음
 - 시크릿은 코드, 문서, PR, 이슈, AI 도구에 넣지 않음(`conventions/doc-writing.md`, `conventions/ai-usage.md`)
 
 ## 새 저장소 추가
