@@ -57,6 +57,7 @@
   - `v1.1.0`: Dependabot PR을 이슈 연결 검사에서 면제, 본문의 이슈 참조 무시
   - `v1.2.0`: Dependabot PR을 담당자 검사에서 면제
   - `v1.3.0`: PR 제목 접두어 `[Deps]` 추가. `[Deps]` PR에는 `📦 DEPENDENCIES` 라벨 하나만 남김
+  - `v1.4.0`: Dependabot PR을 리뷰어 검사에서 면제, Dependabot minor·patch PR 봇 승인 재사용 워크플로 `dependabot-approve.yml` 추가
 - 변경 순서: `main` 머지 → `v1` 이동 → PR·이슈 재검사 경로 확인 → 확인을 마친 커밋에만 고정 태그 `v1.N.M` 추가. 고정 태그는 모두 검증을 마친 버전이라 되돌릴 때 직전 고정 태그를 그대로 씀
 - `v*` 태그 룰셋: 삭제·갱신 차단, 조직 관리자(OrganizationAdmin)만 우회
 - `.github` `main` 룰셋: PR 필수, 승인 1명, code owner 리뷰, 필수 검사 `repo-rule-keeper`. `master` 팀은 PR 머지 때 우회
@@ -83,20 +84,24 @@
   - backend: `org.springframework.boot*`를 별도 묶음 `spring-boot`로 받음
   - design-system: 묶음 `build-toolchain`(style-dictionary, vite, `@vitejs/*`, typescript, react, react-dom). 이 PR은 머지 전에 `npm run build`를 돌려 `dist/`를 커밋함
   - product-infra: terraform 경로 `/bootstrap`, `/envs/prod`. `hashicorp/*`의 semver-major는 무시함(provider 범위는 별도 결정). Python 시험 의존성은 제외함(uv 해시 고정 requirements). plan 게이트를 위해 Dependabot 시크릿 `AWS_PLAN_ROLE_ARN`, `TF_STATE_BUCKET`, `AWS_ACCOUNT_ID`가 필요함
-- 리뷰 요청: manifest 파일의 CODEOWNERS 줄로 자동 요청함
-  - backend `/build.gradle`, `/gradle/wrapper/` → 2nd-backend
-  - frontend, frontend_admin `package.json`과 lockfile → 2nd-frontend
-  - design-system → 2nd-design
-  - product-infra는 이미 `*` → 2nd-infra
-  - Actions 업데이트 PR → `/.github/workflows/` 줄로 `master`. 워크플로 승인 게이트는 master로 유지하고, 처리 담당이 저장소 담당 팀을 리뷰어로 직접 추가함(2026-12-22 PM 결정)
-  - backend-docs는 비공개 무료 플랜이라 CODEOWNERS 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
+- 승인: minor·patch PR은 봇(github-actions)이 승인하고, 머지는 처리 담당 팀원이 필수 검사를 확인한 뒤 직접 함. 자동 머지는 쓰지 않음(2026-12-22 PM 결정)
+  - 저장소의 `.github/workflows/dependabot-approve.yml`(호출 파일)이 조직 `.github` 저장소의 재사용 워크플로 `dependabot-approve.yml@v1`을 부름. 적용 저장소: backend, frontend, frontend_admin, design-system
+  - 대상: 업데이트 종류가 minor·patch이고 Actions 업데이트가 아닌 PR. 묶음 PR은 묶인 업데이트 중 가장 큰 종류로 판정함. 보안 PR도 같은 기준임
+  - 처리 담당이 PR에 커밋을 올려도 봇이 다시 승인함(2026-12-22 PM 결정). 이때는 처리 담당 한 명의 확인만으로 머지되므로 처리 담당이 바뀐 내용을 직접 확인함
+  - 봇은 코드 소유자가 될 수 없어 manifest 파일(의존성 선언 파일)의 CODEOWNERS 줄은 두지 않음(2026-12-22 제거). 의존성 파일을 바꾸는 사람 PR에도 담당 팀 리뷰가 자동으로 요청되지 않으며, 승인 1명은 룰셋이 요구함
+  - major PR: 처리 담당이 저장소 담당 팀을 리뷰어로 지정하고 다른 팀원의 승인을 받음
+  - Actions 업데이트 PR: `/.github/workflows/` 줄로 `master` 승인이 필요함. 처리 담당이 저장소 담당 팀을 리뷰어로 직접 추가함(2026-12-22 PM 결정)
+  - product-infra: 모든 파일에 2nd-infra 코드 소유자가 있어 봇 승인을 쓰지 않음. 2nd-infra가 승인함
+  - backend-docs, engineering-playbook: Actions 업데이트만 받으므로 봇 승인 대상이 없음. backend-docs는 비공개 무료 플랜이라 CODEOWNERS 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
+  - 조직 설정 "Allow GitHub Actions to create and approve pull requests"가 켜져 있어야 봇이 승인할 수 있음(조직 Owner가 켬)
+  - Renovate로 바꾸는 안은 채택하지 않음: Renovate의 승인 앱도 코드 소유자가 될 수 없어 CODEOWNERS 문제가 같고, 외부 앱에 모든 저장소 쓰기 권한을 줘야 하며, 처리 담당이 커밋을 올린 뒤 다시 승인하는 동작을 확인하지 못함
 - 처리: 담당은 저장소 담당 팀
   - 보안 수정 PR(Critical·High 알림): 다음 스프린트 안(기존 기한 유지, 처리 방법은 5절)
   - 일반 버전 PR: 주간 스프린트에서 리뷰. CodeRabbit은 봇 PR을 자동 검토하지 않으므로 major PR은 처리 담당이 `@coderabbitai review` 댓글로 검토를 요청함
   - 모집 시즌 중 major PR: 시즌이 끝날 때까지 둠
 - 규칙 예외
   - Dependabot 커밋은 `type: 설명 (#번호)` 형식을 따르지 않음. 로컬 훅만 이 형식을 검사하므로 허용함
-  - Dependabot PR은 이슈 연결·담당자 검사에서 면제함. 리뷰어 검사는 적용함. 담당자는 처리를 맡은 팀원이 자기를 담당자로 지정함(검사는 강제하지 않음)
+  - Dependabot PR은 이슈 연결·담당자·리뷰어 검사에서 면제함(리뷰어는 `v1.4.0`부터). 봇의 승인은 다른 워크플로를 실행하지 않아 repo-rule-keeper가 다시 검사하지 않기 때문임. 승인 1명은 룰셋이 요구함. 담당자는 처리를 맡은 팀원이 자기를 담당자로 지정함(검사는 강제하지 않음)
 
 ### 5. 보안 설정 범위(2026-12-22 현황)
 
