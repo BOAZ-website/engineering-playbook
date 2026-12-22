@@ -151,5 +151,6 @@
 |---|---|---|---|
 | product-infra 호출 경로 전환 | 인프라 담당 | 2026-12-31 | product-infra PR #249 머지 |
 | product-infra Dependabot 시크릿 3개 등록 | 인프라 담당 | 2026-12-31 | Dependabot PR에서 plan 게이트 통과 |
+| product-infra 봇 승인 적용(2026-12-22 PM 결정으로 "결정"의 product-infra 봇 승인 제외를 바꿈. `.terraform.lock.hcl`만 code owner를 빼 lock 파일만 바뀐 minor·patch PR은 봇 승인으로 머지, `bootstrap` lock이 바뀌면 처리 담당이 로컬 bootstrap plan 결과를 PR에 남김. 현행 규칙은 `conventions/repos.md` "보안 설정") | 인프라 담당 | 2026-12-31 | product-infra#260 머지, lock 파일만 바뀐 봇 PR에 봇 승인이 붙음 |
 
 - 되돌림 조건: `.github` 원본 장애가 `v1` 이동으로 복구되지 않으면 호출 파일을 고정 태그(`@v1.x.y`)로 바꿈. Dependabot PR이 스프린트 처리량을 넘으면 주기·묶음을 재검토함
