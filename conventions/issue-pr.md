@@ -208,7 +208,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 작업 종류 라벨 | 제목의 `[Type]`에 맞는 라벨 1개. 자동으로 붙고, 제목을 고치면 라벨도 바뀜 |
 | 본문 | PR 템플릿 사용. "🔍 확인" 공통 항목과 "🧩 저장소별 확인" 항목을 모두 체크함(해당 없는 항목은 확인한 뒤 체크) |
 
-- Dependabot PR 예외(결정 0027): 이슈 연결과 리뷰어 지정을 면제함(승인 1명은 룰셋이 요구함). 담당자는 면제하지 않음: 처리를 맡은 팀원이 자기를 담당자로 지정해야 머지할 수 있음(2026-12-22 PM 결정). minor·patch PR은 봇이 승인하고 처리 담당이 직접 머지함. major·Actions 업데이트 PR은 처리 담당이 리뷰어를 지정함. 설정과 처리 기한은 `conventions/repos.md` "보안 설정"
+- Dependabot PR 예외(결정 0027): 이슈 연결과 리뷰어 지정을 면제함(승인 1명은 룰셋이 요구함). 담당자는 면제하지 않음: 처리를 맡은 팀원이 자기를 담당자로 지정해야 머지할 수 있음(2026-12-22 PM 결정). minor·patch PR은 봇이 승인하고 처리 담당이 직접 머지함. major PR은 처리 담당이 리뷰어를 지정함. Actions 업데이트 PR은 minor·patch여도 `master` 팀 승인이 따로 필요해 처리 담당이 `master` 팀을 리뷰어로 추가함. 설정과 처리 기한은 `conventions/repos.md` "보안 설정"
 - 이슈 연결: 여러 PR로 나뉘는 작업은 하위 이슈로 나누고, PR 단위는 "PR 단위 판단"으로 정함. 묶음 PR도 `Closes`는 상위 이슈 1개
 - PR을 올리고 리뷰어를 지정하면 작성자가 팀 소통 채널(카카오톡)에서 그 리뷰어에게 리뷰를 요청함. 알림 규칙은 `conventions/code-review.md` "응답 기준"
 - Fix PR(`[Fix]`, `[Hotfix]`)에는 재현 테스트나 확인 절차를 PR 본문에 적음. 같은 오류가 다시 나지 않는다는 근거를 리뷰어가 볼 수 있게 하기 위함
@@ -388,7 +388,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   | `🟢 PATCH` | `#0E8A16` | `Dependabot patch 업데이트(dependabot-approve가 붙임)` |
 
   - PR마다 하나만 붙음. 묶음 PR은 묶인 업데이트 중 가장 큰 종류. 다시 만들어져 종류가 바뀌면 이전 라벨을 뗌
-  - Actions 업데이트에도 붙음. Actions 업데이트는 종류와 관계없이 사람이 승인함
+  - Actions 업데이트에도 붙음. Actions minor·patch 업데이트도 봇이 승인하지만, 워크플로 파일 변경이라 `master` 팀 승인이 따로 필요함
   - repo-rule-keeper는 이 라벨을 정리하지 않음
 - 기능 라벨은 저장소가 쓰고 싶을 때만 만들고 붙임. 예: backend의 `auth`, `recruitment`, `monitoring`
   - 조직 공통 규칙이 아님
