@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-22
+> 최종 검토일: 2026-12-23
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -206,18 +206,23 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - 생태계: backend gradle·actions, frontend npm(pnpm)·actions, frontend_admin npm·actions, design-system npm·actions, product-infra terraform·actions, backend-docs actions, engineering-playbook actions
 - 저장소별 예외
   - backend: `org.springframework.boot*`를 별도 묶음 `spring-boot`로 받음
-  - design-system: 묶음 `build-toolchain`(style-dictionary, vite, `@vitejs/*`, typescript, react, react-dom). 이 PR은 머지 전에 `npm run build`를 돌려 `dist/`를 커밋함
-  - product-infra: terraform 경로 `/bootstrap`, `/envs/prod`. `hashicorp/*` semver-major는 무시함(provider 범위는 별도 결정). Python 시험 의존성은 제외함(uv 해시 고정 requirements). plan 게이트에 Dependabot 시크릿 `AWS_PLAN_ROLE_ARN`, `TF_STATE_BUCKET`, `AWS_ACCOUNT_ID`가 필요함
+  - design-system: 묶음 `build-toolchain`(style-dictionary, vite, `@vitejs/*`, typescript, react, react-dom). 이 PR은 머지 전에 `npm run build`를 돌려 `dist/`를 커밋함. 사람 커밋이 반드시 생기므로 이 PR은 `rebase`·`recreate`·"Check for updates"로 갱신하지 않음(다시 만들면 `dist/` 커밋이 사라짐). 기본 브랜치가 바뀌면 처리 담당이 브랜치에 기본 브랜치를 merge하고 다시 빌드해 `dist/`를 커밋하며, 봇이 다시 승인함(아래 "사람 커밋" 참고)
+  - product-infra: terraform 경로 `/bootstrap`, `/envs/prod`. `hashicorp/*` semver-major는 무시함(provider 범위는 별도 결정). Python 시험 의존성은 제외함(uv 해시 고정 requirements). plan 게이트에 Dependabot 시크릿 `AWS_PLAN_ROLE_ARN`, `TF_STATE_BUCKET`, `AWS_ACCOUNT_ID`가 필요함. `Apply Ready`는 `envs/prod`만 plan하므로 `bootstrap/.terraform.lock.hcl`이 바뀌는 PR은 처리 담당이 그 lock으로 로컬 bootstrap plan을 돌려 결과(요약 줄, 오류 없음)를 PR 댓글에 남긴 뒤 머지함(provider 6.75.0 import ID 변경을 CI가 못 잡은 사례, product-infra#257·#262)
 - 승인: minor·patch PR은 봇(조직 GitHub App `dependa-approvebot`)이 승인하고, 머지는 처리 담당 팀원이 필수 검사를 확인한 뒤 직접 함. 자동 머지는 쓰지 않음(2026-12-22 PM 결정)
-  - 저장소의 `.github/workflows/dependabot-approve.yml`(호출 파일)이 조직 `.github` 저장소의 재사용 워크플로 `dependabot-approve.yml@v1`을 부름. 적용 저장소: backend, frontend, frontend_admin, design-system
-  - 승인 계정: 조직 GitHub App `dependa-approvebot`(비공개, 권한 Pull requests·Contents 쓰기, 2026-12-22 생성). 리뷰어 칸에 봇 이름과 아이콘이 보임(`.github` `v1.5.0`). 앱 개인 키는 각 저장소의 Dependabot 시크릿 `APPROVE_BOT_PRIVATE_KEY`에 있고, 호출 파일이 `secrets: inherit`로 넘김. 앱 설정은 조직 Owner가 관리함
+  - 저장소의 `.github/workflows/dependabot-approve.yml`(호출 파일)이 조직 `.github` 저장소의 재사용 워크플로 `dependabot-approve.yml@v1`을 부름. 적용 저장소: backend, frontend, frontend_admin, design-system, product-infra(product-infra#260)
+  - 승인 계정: 조직 GitHub App `dependa-approvebot`(비공개, 권한 Pull requests·Contents 쓰기, 2026-12-22 생성). 리뷰어 칸에 봇 이름과 아이콘이 보임(`.github` `v1.5.0`). 앱 개인 키는 각 저장소의 Dependabot 시크릿과 조직 Actions 시크릿(같은 이름 `APPROVE_BOT_PRIVATE_KEY`, 위 "처리 담당이 PR에 커밋을 올려도" 참고)에 있고, 호출 파일이 `secrets: inherit`로 넘김. 앱 설정은 조직 Owner가 관리함
   - 업데이트 종류 라벨(`🔴 MAJOR`, `🟡 MINOR`, `🟢 PATCH`)을 모든 Dependabot PR에 붙여 PR 목록에서 구별함(`.github` `v1.7.0`, `conventions/issue-pr.md` "라벨")
   - 대상: 업데이트 종류가 minor·patch인 PR. GitHub Actions 업데이트도 포함함(2026-12-22 PM 결정, `.github` #20). 묶음 PR은 묶인 업데이트 중 가장 큰 종류로 판정함. 보안 PR도 같은 기준임
   - 처리 담당이 PR에 커밋을 올려도 봇이 다시 승인함(2026-12-22 PM 결정). 이때는 처리 담당 한 명의 확인만으로 머지되므로 처리 담당이 바뀐 내용을 직접 확인함
+    - 사람이 올린 커밋(PR 화면의 Update branch 버튼으로 생긴 merge 커밋 포함)으로 실행된 워크플로에는 Dependabot 시크릿이 전달되지 않음(2026-12-22 확인, product-infra#257). 그래서 승인 봇 키를 조직 Actions 시크릿 `APPROVE_BOT_PRIVATE_KEY`(공개 범위: 봇 승인 적용 저장소)에도 둠(2026-12-23 PM 결정). 포크 PR에는 Actions 시크릿이 전달되지 않고, 승인 job은 PR 작성자가 Dependabot일 때만 돎
+    - Dependabot은 사람 커밋이 섞인 PR에서 `@dependabot rebase`를 무시함. 다시 Dependabot이 관리하게 하려면 `@dependabot recreate` 댓글로 PR을 다시 만들게 함
+  - Dependabot PR이 기본 브랜치와 충돌하면 PR 워크플로가 실행되지 않아 업데이트 종류 라벨·봇 승인·CI가 모두 빠짐. 충돌은 손으로 풀지 않음(사람 커밋이 생기면 위 "사람 커밋" 경우가 됨)
+    - 처리 담당이 저장소 Insights → Dependency graph → Dependabot에서 해당 생태계(`package.json` 등)의 Recent update jobs를 열고 "Check for updates"를 누름. Dependabot이 최신 기본 브랜치 기준으로 PR을 다시 쓰거나 새 PR로 대체함
+    - `@dependabot rebase`·`recreate` 댓글은 대기열에서 오래 반응이 없을 수 있음. 댓글로 10분 넘게 반응이 없으면 위 버튼을 누름(2026-12-23 확인, frontend#327)
   - 봇은 코드 소유자가 될 수 없어 manifest 파일(의존성 선언 파일)의 CODEOWNERS 줄은 두지 않음(2026-12-22 제거). 의존성 파일을 바꾸는 사람 PR에도 담당 팀 리뷰가 자동으로 요청되지 않으며, 승인 1명은 룰셋이 요구함
   - major PR: 처리 담당이 저장소 담당 팀을 리뷰어로 지정하고 다른 팀원의 승인을 받음
   - Actions 업데이트 PR: minor·patch면 봇이 승인하지만 승인 1명 조건만 채움. `/.github/workflows/` 줄로 `master` 승인이 따로 필요하므로 처리 담당이 `master` 팀을 리뷰어로 추가함(2026-12-22 PM 결정)
-  - product-infra: 모든 파일에 2nd-infra 코드 소유자가 있어 봇 승인을 쓰지 않음. 2nd-infra가 승인함
+  - product-infra: 모든 파일에 2nd-infra 코드 소유자가 있음. `.terraform.lock.hcl`만 코드 소유자를 빼서, lock 파일만 바뀐 minor·patch PR(provider 묶음 PR)은 봇 승인과 plan 게이트(`Apply Ready`)로 머지함. `versions.tf`·워크플로 등 다른 파일이 함께 바뀌거나 major면 2nd-infra가 승인함(2026-12-22 PM 결정, product-infra#260)
   - backend-docs, engineering-playbook: Actions 업데이트만 받으므로 봇 승인 대상이 없음. backend-docs는 비공개 무료 플랜이라 CODEOWNERS 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
   - Actions 업데이트 PR → `/.github/workflows/` 줄로 `master`. 워크플로 승인 게이트는 master로 유지하고, 처리 담당이 `master` 팀을 리뷰어로 직접 추가함(2026-12-22 PM 결정)
   - backend-docs는 비공개 무료 플랜이라 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
