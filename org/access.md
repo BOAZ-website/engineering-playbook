@@ -76,11 +76,12 @@ PM 결정(2026-11-29). 기본 권한이 Read이므로 쓰기는 아래 팀 권�
 
 | 팀 | 저장소 | 권한 |
 |---|---|---|
-| 기수 팀(26&27기: backend·frontend·infra·design 팀별) | 그 팀에 할당된 저장소 전부(engineering-playbook 포함) | Maintain |
+| 기수 팀(26&27기: backend·frontend·infra·design 팀별) | 그 팀에 할당된 저장소 전부(engineering-playbook 포함, design 팀은 아래 Triage)와 조직 `.github` 저장소 | Maintain |
 | 기수 엔지니어 팀(27&28기부터 하나로 묶음) | Product 저장소 전부와 engineering-playbook | Maintain. 엔지니어는 담당 영역을 고정하지 않음(README "팀 구성") |
 | 기수 PM 팀 | 모든 저장소 | Maintain. 리뷰어 승인이 룰셋 승인 수에 들어가려면 쓰기 권한이 필요함 |
 | 고정 팀 `master`(서비스운영팀장과 같은 기수 서비스운영팀원 1명(총 2명)) | 모든 저장소 | Write. 룰셋 우회(PR 머지 때만)와 `.github/workflows/`·`.github/CODEOWNERS` code owner(조직 `.github` 저장소는 `.github/scripts/`·`workflow-templates/`·`templates/` 포함)를 맡음 |
 | 기수 디자인 팀(`2nd-design`) | engineering-playbook | Triage(2026-11-30 부여) |
+| 기수 디자인 팀(`2nd-design`) | frontend, frontend_admin | Write. 디자인 반영(화면·스타일)을 PR로 올리기 위함. 저장소 관리는 프론트엔드 팀이 맡으므로 Maintain은 주지 않음(2026-12-23 PM 결정으로 현황을 문서화) |
 | 이전 기수 팀 | 그때 할당된 저장소와 조직 `.github` 저장소 | Write. 기여는 PR로 함. 저장소 관리 권한인 Maintain은 주지 않음. 팀은 삭제하지 않음. `.github`는 모든 기수가 함께 쓰는 저장소라 기수가 바뀌어도 권한을 회수하지 않음(2026-12-23 PM 결정) |
 | 조직 Owner | 모든 저장소 | Admin(시크릿, 룰셋, 배포 환경 설정) |
 
