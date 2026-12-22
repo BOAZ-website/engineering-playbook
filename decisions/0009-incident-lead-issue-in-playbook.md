@@ -1,5 +1,5 @@
 > 담당 역할: PM
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-23
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -100,6 +100,8 @@
   - BOAZ-website/frontend#242는 BOAZ-website/engineering-playbook#130으로 이전
   - BOAZ-website/product-infra#163은 닫음
   - BOAZ-website/backend#268은 제목 변경
+
+- 디자인 팀의 engineering-playbook 권한은 2026-12-23 Triage에서 Maintain으로 바꿈. 현행 기준은 `org/access.md` "팀별 저장소 권한"
 
 - 되돌림 조건: 주관 이슈를 playbook에 모으는 것이 원인 저장소 담당의 접근을 늦춘다고 관측되면 위치 규칙을 재검토함
 
