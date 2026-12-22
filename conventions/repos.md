@@ -197,6 +197,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 - 승인: minor·patch PR은 봇(조직 GitHub App `dependa-approvebot`)이 승인하고, 머지는 처리 담당 팀원이 필수 검사를 확인한 뒤 직접 함. 자동 머지는 쓰지 않음(2026-12-22 PM 결정)
   - 저장소의 `.github/workflows/dependabot-approve.yml`(호출 파일)이 조직 `.github` 저장소의 재사용 워크플로 `dependabot-approve.yml@v1`을 부름. 적용 저장소: backend, frontend, frontend_admin, design-system
   - 승인 계정: 조직 GitHub App `dependa-approvebot`(비공개, 권한 Pull requests·Contents 쓰기, 2026-12-22 생성). 리뷰어 칸에 봇 이름과 아이콘이 보임(`.github` `v1.5.0`). 앱 개인 키는 각 저장소의 Dependabot 시크릿 `APPROVE_BOT_PRIVATE_KEY`에 있고, 호출 파일이 `secrets: inherit`로 넘김. 앱 설정은 조직 Owner가 관리함
+  - 업데이트 종류 라벨(`🔴 MAJOR`, `🟡 MINOR`, `🟢 PATCH`)을 모든 Dependabot PR에 붙여 PR 목록에서 구별함(`.github` `v1.7.0`, `conventions/issue-pr.md` "라벨")
   - 대상: 업데이트 종류가 minor·patch이고 Actions 업데이트가 아닌 PR. 묶음 PR은 묶인 업데이트 중 가장 큰 종류로 판정함. 보안 PR도 같은 기준임
   - 처리 담당이 PR에 커밋을 올려도 봇이 다시 승인함(2026-12-22 PM 결정). 이때는 처리 담당 한 명의 확인만으로 머지되므로 처리 담당이 바뀐 내용을 직접 확인함
   - 봇은 코드 소유자가 될 수 없어 manifest 파일(의존성 선언 파일)의 CODEOWNERS 줄은 두지 않음(2026-12-22 제거). 의존성 파일을 바꾸는 사람 PR에도 담당 팀 리뷰가 자동으로 요청되지 않으며, 승인 1명은 룰셋이 요구함
@@ -224,7 +225,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - 필수 검사는 기본 브랜치 룰셋 `repo-rule-keeper`, `main` 룰셋 `repo-rule-keeper (main)`과 저장소 CI 검사
 - [ ] "보안 설정"대로 켬: 공개 저장소면 secret scanning, push protection, CodeQL 기본 설정. 모든 저장소에 Dependabot 알림과 보안 업데이트. Actions 기본 권한이 읽기 전용인지 확인함
 - [ ] `.github/dependabot.yml`을 "보안 설정"의 Dependabot 버전 업데이트 설정대로 만들고, GitHub 기본 라벨 `dependencies`·생태계 라벨이 생기면 지움
-- [ ] 앱 의존성(npm, gradle 등)이 있으면 조직 `.github` 저장소 견본 `workflow-templates/dependabot-approve.yml`을 `.github/workflows/`에 같은 이름으로 복사함. 조직 Owner가 앱 `dependa-approvebot`의 설치 대상에 저장소를 추가하고, 저장소 Dependabot 시크릿 `APPROVE_BOT_PRIVATE_KEY`에 앱 개인 키를 등록함("보안 설정"의 승인)
+- [ ] 앱 의존성(npm, gradle 등)이 있으면 조직 `.github` 저장소 견본 `workflow-templates/dependabot-approve.yml`을 `.github/workflows/`에 같은 이름으로 복사하고, 업데이트 종류 라벨 3개(`conventions/issue-pr.md` "라벨")를 만듦. 조직 Owner가 앱 `dependa-approvebot`의 설치 대상에 저장소를 추가하고, 저장소 Dependabot 시크릿 `APPROVE_BOT_PRIVATE_KEY`에 앱 개인 키를 등록함("보안 설정"의 승인)
 - [ ] 조직 `.github` 저장소 `templates/CODEOWNERS`의 줄을 `.github/CODEOWNERS`에 넣음. manifest 파일 줄은 넣지 않음("보안 설정"의 승인)
   - 파일이 있으면 끝에 덧붙임
   - `master` 팀에 저장소 push 권한을 줌. code owner가 되려면 쓰기 권한이 필요함

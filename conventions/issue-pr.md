@@ -379,6 +379,17 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - `🚨 INCIDENT`는 engineering-playbook 저장소에만 둠(2026-11-30)
 - repo-rule-keeper의 제목 검사와 자동 라벨은 이 표를 대응표로 씀. 제목 검사가 허용하는 접두어는 모두 이 표에 있어야 함
 - `📦 DEPENDENCIES`: Dependabot을 쓰는 저장소에만 둠. 제목이 `[Deps]`인 PR에 이 라벨 하나만 붙음(`🧹 CHORE`는 붙지 않음, 결정 0027). 사람이 의존성을 올리는 PR은 `[Chore]`를 씀
+- 업데이트 종류 라벨: Dependabot PR 목록에서 major·minor·patch를 구별하려고 조직 `.github` 저장소의 승인 워크플로(`dependabot-approve`)가 붙임(2026-12-22 PM 결정, `.github` `v1.7.0`). 승인 워크플로를 부르는 저장소(backend, frontend, frontend_admin, design-system)에만 둠
+
+  | 이름 | 색 | 설명 |
+  |---|---|---|
+  | `🔴 MAJOR` | `#D73A4A` | `Dependabot major 업데이트. 봇이 승인하지 않아 사람이 리뷰함(dependabot-approve가 붙임)` |
+  | `🟡 MINOR` | `#FBCA04` | `Dependabot minor 업데이트(dependabot-approve가 붙임)` |
+  | `🟢 PATCH` | `#0E8A16` | `Dependabot patch 업데이트(dependabot-approve가 붙임)` |
+
+  - PR마다 하나만 붙음. 묶음 PR은 묶인 업데이트 중 가장 큰 종류. 다시 만들어져 종류가 바뀌면 이전 라벨을 뗌
+  - Actions 업데이트에도 붙음. Actions 업데이트는 종류와 관계없이 사람이 승인함
+  - repo-rule-keeper는 이 라벨을 정리하지 않음
 - 기능 라벨은 저장소가 쓰고 싶을 때만 만들고 붙임. 예: backend의 `auth`, `recruitment`, `monitoring`
   - 조직 공통 규칙이 아님
   - 프로젝트 구분에 쓰지 않음. 프로젝트는 Project 필드로 구분함
