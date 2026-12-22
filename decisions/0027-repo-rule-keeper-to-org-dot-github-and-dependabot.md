@@ -61,6 +61,7 @@
   - `v1.5.0`: 봇 승인 계정을 조직 GitHub App `dependa-approvebot`으로 바꿈
   - `v1.6.0`: Dependabot PR 담당자 면제(`v1.2.0`)를 없앰
   - `v1.7.0`: Dependabot PR에 업데이트 종류 라벨(`🔴 MAJOR`, `🟡 MINOR`, `🟢 PATCH`)을 붙임
+  - `v1` 이동(고정 태그는 확인 후 추가): GitHub Actions minor·patch 업데이트도 봇이 승인함(#20), Gradle 의존성 제출 재사용 워크플로 `gradle-dependency-submission.yml` 추가(#22)
 - 변경 순서: `main` 머지 → `v1` 이동 → PR·이슈 재검사 경로 확인 → 확인을 마친 커밋에만 고정 태그 `v1.N.M` 추가. 고정 태그는 모두 검증을 마친 버전이라 되돌릴 때 직전 고정 태그를 그대로 씀
 - `v*` 태그 룰셋: 삭제·갱신 차단, 조직 관리자(OrganizationAdmin)만 우회
 - `.github` `main` 룰셋: PR 필수, 승인 1명, code owner 리뷰, 필수 검사 `repo-rule-keeper`. `master` 팀은 PR 머지 때 우회
@@ -81,6 +82,12 @@
   - `commit-message.prefix: "[Deps] "`: 끝 공백이 있으면 Dependabot이 콜론을 붙이지 않아 제목 검사를 통과함. repo-rule-keeper는 `[Deps]` PR에 `📦 DEPENDENCIES` 라벨 하나만 남김(`v1.3.0`부터)
   - `labels: ["📦 DEPENDENCIES"]`: 지정하지 않거나 `labels: []`로 두면 기본 라벨이 붙음(2026-12-22 확인). 기본 라벨 `dependencies`·생태계 라벨은 삭제하고, 사람이 올린 chore PR과 구분하도록 팀 라벨 형식의 `📦 DEPENDENCIES` 하나만 붙임(2026-12-22 PM 결정)
   - 묶음 `minor-and-patch`(패턴 `*`, minor·patch). major는 개별 PR로 받으며 무시하지 않음. 받지 않을 major는 팀이 PR에 `@dependabot ignore this major version` 댓글을 남김
+  - 대기 기간(`cooldown`): 새 버전이 나온 뒤 일정 기간이 지나야 PR을 올림. 안정성이 확인된 버전을 쓰고 공급망 공격으로 올라온 악성 버전을 피하기 위함(2026-12-22 PM 결정)
+    - minor·patch 7일, major 28일. 종류별 일수를 지원하지 않는 생태계(GitHub Actions, Terraform)는 `default-days: 7`이라 major도 7일임
+    - 매주 월요일 실행이라 실제로는 minor·patch가 7~13일, major가 28~34일 뒤에 올라옴. 설정하지 않았을 때의 GitHub 기본값은 3일임
+    - 보안 업데이트 PR에는 적용되지 않음
+    - 대기 기간 중인 버전이 급히 필요하면 처리 담당이 버전을 직접 올리는 PR을 만듦. 그 버전의 출시일과 이슈 트래커를 먼저 확인함
+    - `dependabot.yml`은 저장소마다 따로 읽히고 조직 `.github`에서 물려받을 수 없으므로, 모든 저장소에 같은 값을 넣음
   - `assignees`는 두지 않음. 봇 계정은 담당자로 지정할 수 없음(API 403 확인)
 - 생태계: backend gradle·actions, frontend npm(pnpm)·actions, frontend_admin npm·actions, design-system npm·actions, product-infra terraform·actions, backend-docs actions, engineering-playbook actions
 - 저장소별 예외
@@ -90,11 +97,11 @@
 - 승인: minor·patch PR은 봇(조직 GitHub App `dependa-approvebot`)이 승인하고, 머지는 처리 담당 팀원이 필수 검사를 확인한 뒤 직접 함. 자동 머지는 쓰지 않음(2026-12-22 PM 결정)
   - 저장소의 `.github/workflows/dependabot-approve.yml`(호출 파일)이 조직 `.github` 저장소의 재사용 워크플로 `dependabot-approve.yml@v1`을 부름. 적용 저장소: backend, frontend, frontend_admin, design-system
   - 승인 계정: 조직 GitHub App `dependa-approvebot`(비공개, 권한 Pull requests·Contents 쓰기, 2026-12-22 생성). 리뷰어 칸에 봇 이름과 아이콘이 보임(`.github` `v1.5.0`). 앱 개인 키는 각 저장소의 Dependabot 시크릿 `APPROVE_BOT_PRIVATE_KEY`에 있고, 호출 파일이 `secrets: inherit`로 넘김. 앱 설정은 조직 Owner가 관리함
-  - 대상: 업데이트 종류가 minor·patch이고 Actions 업데이트가 아닌 PR. 묶음 PR은 묶인 업데이트 중 가장 큰 종류로 판정함. 보안 PR도 같은 기준임
+  - 대상: 업데이트 종류가 minor·patch인 PR. GitHub Actions 업데이트도 포함함(2026-12-22 PM 결정, `.github` #20). 묶음 PR은 묶인 업데이트 중 가장 큰 종류로 판정함. 보안 PR도 같은 기준임
   - 처리 담당이 PR에 커밋을 올려도 봇이 다시 승인함(2026-12-22 PM 결정). 이때는 처리 담당 한 명의 확인만으로 머지되므로 처리 담당이 바뀐 내용을 직접 확인함
   - 봇은 코드 소유자가 될 수 없어 manifest 파일(의존성 선언 파일)의 CODEOWNERS 줄은 두지 않음(2026-12-22 제거). 의존성 파일을 바꾸는 사람 PR에도 담당 팀 리뷰가 자동으로 요청되지 않으며, 승인 1명은 룰셋이 요구함
   - major PR: 처리 담당이 저장소 담당 팀을 리뷰어로 지정하고 다른 팀원의 승인을 받음
-  - Actions 업데이트 PR: `/.github/workflows/` 줄로 `master` 승인이 필요함. 처리 담당이 저장소 담당 팀을 리뷰어로 직접 추가함(2026-12-22 PM 결정)
+  - Actions 업데이트 PR: minor·patch면 봇이 승인하지만 승인 1명 조건만 채움. `/.github/workflows/` 줄로 `master` 승인이 따로 필요하므로 처리 담당이 `master` 팀을 리뷰어로 추가함(2026-12-22 PM 결정)
   - product-infra: 모든 파일에 2nd-infra 코드 소유자가 있어 봇 승인을 쓰지 않음. 2nd-infra가 승인함
   - backend-docs, engineering-playbook: Actions 업데이트만 받으므로 봇 승인 대상이 없음. backend-docs는 비공개 무료 플랜이라 CODEOWNERS 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
   - Renovate로 바꾸는 안은 채택하지 않음: Renovate의 승인 앱도 코드 소유자가 될 수 없어 CODEOWNERS 문제가 같고, 외부 앱에 모든 저장소 쓰기 권한을 줘야 하며, 처리 담당이 커밋을 올린 뒤 다시 승인하는 동작을 확인하지 못함
@@ -114,6 +121,8 @@
   - 알림 자체는 이슈를 만들지 않음. 저장소 Security 탭과 GitHub 알림·메일로만 보임
   - 취약점 알림이 생기면 Dependabot이 고친 버전 PR을 바로 올림(주간 일정과 무관). 이 PR이 처리 대상이므로 별도 이슈를 만들지 않음. Notion 티켓도 만들거나 갱신하지 않음(2026-12-22 PM 결정)
   - Critical·High 보안 PR은 다음 스프린트 안에 머지함. 머지할 수 없으면 `[Chore]` 이슈로 넘기거나 "영향 없음" 사유를 적고 알림을 닫음. 알림 처리 기한(Critical·High는 다음 스프린트 안)은 알림 기준임. Dependabot이 PR을 만들지 못한 알림(의존성 충돌 등)은 처리 담당이 직접 고치는 `[Chore]` 이슈를 만들거나 "영향 없음" 사유를 적고 알림을 닫음
+- Gradle 의존성 제출: Gradle 저장소(backend)는 의존성 그래프에 의존성을 제출해야 알림이 생김. GitHub는 `build.gradle`만 읽어서는 Gradle 의존성을 그래프에 넣지 않음(2026-12-22 backend에서 Maven 패키지 0개 확인, 제출 후 435개·알림 100건). 조직 `.github` 저장소의 재사용 워크플로 `gradle-dependency-submission.yml@v1`을 기본 브랜치 push와 수동 실행 때 부름. 이 워크플로가 실패하면 알림도 멈추므로 저장소 담당 팀이 고침
+  - 전이 의존성(직접 선언하지 않은 라이브러리) 알림은 Dependabot이 보안 업데이트 PR을 만들지 못함. 그 라이브러리를 끌어오는 직접 의존성을 올리는 `[Chore]` 이슈를 만듦
 - secret scanning·push protection: `.github`를 포함한 공개 저장소 전부 켬
 - CodeQL 기본 설정: 공개 저장소 7개(backend, frontend, frontend_admin, design-system, product-infra, engineering-playbook, `.github`)에 켬. backend-docs는 비공개 무료 플랜이라 403으로 켤 수 없음. CodeQL은 필수 검사가 아니며 알림만 받음
 
