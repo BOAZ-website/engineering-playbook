@@ -60,6 +60,7 @@
   - `v1.4.0`: Dependabot PR을 리뷰어 검사에서 면제, Dependabot minor·patch PR 봇 승인 재사용 워크플로 `dependabot-approve.yml` 추가
   - `v1.5.0`: 봇 승인 계정을 조직 GitHub App `dependa-approvebot`으로 바꿈
   - `v1.6.0`: Dependabot PR 담당자 면제(`v1.2.0`)를 없앰
+  - `v1.7.0`: Dependabot PR에 업데이트 종류 라벨(`🔴 MAJOR`, `🟡 MINOR`, `🟢 PATCH`)을 붙임
 - 변경 순서: `main` 머지 → `v1` 이동 → PR·이슈 재검사 경로 확인 → 확인을 마친 커밋에만 고정 태그 `v1.N.M` 추가. 고정 태그는 모두 검증을 마친 버전이라 되돌릴 때 직전 고정 태그를 그대로 씀
 - `v*` 태그 룰셋: 삭제·갱신 차단, 조직 관리자(OrganizationAdmin)만 우회
 - `.github` `main` 룰셋: PR 필수, 승인 1명, code owner 리뷰, 필수 검사 `repo-rule-keeper`. `master` 팀은 PR 머지 때 우회

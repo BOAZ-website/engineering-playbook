@@ -205,6 +205,7 @@ PR 본문과 연결 이슈 본문의 체크리스트는 모두 체크해야 통�
   - `v1.4.0`: Dependabot PR 리뷰어 검사 면제, Dependabot minor·patch PR 봇 승인 워크플로 추가
   - `v1.5.0`: 봇 승인 계정을 조직 GitHub App `dependa-approvebot`으로 바꿈
   - `v1.6.0`: Dependabot PR 담당자 면제 제거
+  - `v1.7.0`: Dependabot PR 업데이트 종류 라벨
   - `v*` 태그 룰셋: 삭제·갱신 차단, 조직 관리자(OrganizationAdmin)만 우회
   - 정상 버전 기록은 고정 태그가 맡음. 결정 0006의 "마지막 정상 커밋" 표에는 행을 더 넣지 않음
 - playbook 저장소: 이전 원본의 `v2` 태그를 유지함. PR #249 머지 전의 product-infra가 `engineering-playbook@v2`를 계속 부르고, `v2`는 옛 커밋을 가리켜 playbook `main`에서 원본을 지운 뒤에도 동작함. `v2`는 더 옮기거나 지우지 않음
