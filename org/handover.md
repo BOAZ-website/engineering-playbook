@@ -1,5 +1,5 @@
 > 담당 역할: PM
-> 최종 검토일: 2026-12-21
+> 최종 검토일: 2026-12-22
 > 적용 범위: 5개 Product 전체
 > 상태: 확정
 
@@ -42,7 +42,7 @@
 | 웹사이트 | 배포 후 점검 항목, 환경 변수 보관 위치, 진행 중 PR | `products/website.md` |
 | 관리자 페이지 | 백엔드 연동 진행 상태, lint 억제 목록, 진행 중 티켓 | `products/admin.md` |
 | 백엔드 서버 | 미실행 마이그레이션, 백필 기록, 환경 변수 보관 위치 | `products/backend.md` |
-| 인프라 | import 진행 단계, 시즌 전환 일정, 경보 수신자, 후임의 AWS MFA 등록·`aws login`·조사 도구 준비 확인(`org/aws-access.md` "조사 도구 준비") | `products/infra.md` |
+| 인프라 | import 진행 단계, 시즌 전환 일정, 경보 수신자 | `products/infra.md` |
 | 디자인 시스템 | 최신 릴리스 버전, 두 앱의 반영 상태, Figma 소유권·파일 접근, 진행 중인 디자인 요청 목록 | `products/design-system.md` |
 
 ## 진행 중 작업과 미결 결정
@@ -115,7 +115,7 @@
 
 ### `master` 권한 이전
 
-`master`는 기수 번호 없는 고정 팀이며 구성원은 서비스운영팀장과 같은 기수 서비스운영팀원 1명(총 2명). 룰셋 우회와 `.github/workflows/`·`.github/CODEOWNERS` code owner(playbook은 `.github/scripts/` 포함)를 맡으므로 구성원 교체가 곧 이 권한의 이전임
+`master`는 기수 번호 없는 고정 팀이며 구성원은 서비스운영팀장과 같은 기수 서비스운영팀원 1명(총 2명). 룰셋 우회와 `.github/workflows/`·`.github/CODEOWNERS` code owner(조직 `.github` 저장소는 `.github/scripts/`·`workflow-templates/`·`templates/` 포함)를 맡으므로 구성원 교체가 곧 이 권한의 이전임
 
 | 순서 | 작업 | 담당 |
 |---|---|---|

@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-22
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -178,6 +178,7 @@
   - 2027-01-15 뒤 첫 playbook PR부터 다른 저장소와 같은 기준을 적용함. 사유 댓글과 영업일 2일 안 사후 리뷰가 필수임
   - PM이 2027-01-16에 이 예외 문구를 지우는 PR을 올림
 - 근거: `decisions/0012-review-types-and-bypass.md`
+- 예외(조직 `.github` 저장소): 우회 머지의 사후 리뷰를 면제함(2026-12-22 PMO 결정). 사유 댓글은 남기고 리뷰어 멘션과 사후 리뷰 요청은 하지 않음. 기한 없음(`decisions/0027-repo-rule-keeper-to-org-dot-github-and-dependabot.md`)
 
 ## 변경 종류별 테스트 기준
 

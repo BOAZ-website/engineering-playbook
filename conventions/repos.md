@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-13
+> 최종 검토일: 2026-12-22
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -41,20 +41,21 @@
 
 ### 템플릿·검사·룰셋·AI 지침 파일
 
-2026-11-29 기준. v2 호출 파일·이슈 폼·CODEOWNERS는 기본 브랜치에 먼저 들어가고, `dev`가 기본인 저장소의 `main`에는 다음 릴리스(`dev` → `main`) 때 들어감
+2026-11-29 기준(호출 경로는 2026-12-22 기준). 호출 파일·이슈 폼·CODEOWNERS는 기본 브랜치에 먼저 들어가고, `dev`가 기본인 저장소의 `main`에는 다음 릴리스(`dev` → `main`) 때 들어감
 
 | 저장소 | 이슈 폼(`task.yml`) | repo-rule-keeper | 룰셋(우회: `master` 팀) | 필수 검사 | CODEOWNERS(기본 브랜치 / `main`) | AI 지침 파일 | 마일스톤 |
 |---|---|---|---|---|---|---|---|
 | backend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`(`main`은 `repo-rule-keeper (main)`), `Gradle Build` | 표준 / 없음 | `AGENTS.md`(`CLAUDE.md`는 `@AGENTS.md`) | 사용 안 함 |
 | frontend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `Lint & Type Check`(`main`은 `repo-rule-keeper (main)`만) | 표준 / 표준(#217) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | frontend_admin | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `build`, `format`, `lint`, `typecheck` | 표준 / 없음 | `CLAUDE.md`, `CONTRIBUTING.md` | 사용 안 함 |
-| frontend_recruiting_admin(임시 저장소) | 있음 | 적용 | `main` 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
+| frontend_recruiting_admin(임시 저장소) | 있음 | 적용(표준 호출 파일, 2026-12-22부터 `.github@v1`) | `main` 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | product-infra | 있음 | 적용(`dev`·`main`) | 리뷰 룰셋(`dev`·`main`, `master` 우회)과 plan 게이트 룰셋(`dev`·`main`, 우회 없음) | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰 | 문서 제외 전체를 현 기수 엔지니어 팀 / 같음(릴리스 PR #151로 반영) | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
 | backend-docs(비공개) | 있음(`docs_task.md` 유지) | 적용 | 없음(무료 플랜 비공개라 강제할 수 없음. `direct-push-alert` 감지 워크플로로 보완) | `Generated Files`(표시만) | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
-| engineering-playbook | 있음(`recruiting-season.md`, `incident.md` 유지) | 적용(로컬 호출 `repo-rule-keeper-run`, `repo-rule-keeper-issue-run`) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
+| engineering-playbook | 있음(`recruiting-season.md`, `incident.md` 유지) | 적용(표준 호출 파일, 2026-12-22부터 로컬 호출 대신) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | design-system | 있음 | 적용(`dev`) | `dev`·`main` 보호, `v*` 태그 보호 | `repo-rule-keeper`(`main`은 `(main)`), `Tokens Build` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |
 
 - frontend_recruiting_admin은 임시 저장소. 28기 서류 평가 기간(~2026-12-25)만 쓰고 끝나면 보관(archive)함
+- repo-rule-keeper 호출 경로(2026-12-22, 결정 0027): 조직 `.github` 저장소의 `@v1`을 부름. backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook, frontend_recruiting_admin은 전환됨. product-infra는 PR #249(인프라 팀 code owner 승인 대기)가 머지될 때까지 playbook `@v2`를 부름. backend-load-test는 repo-rule-keeper를 쓰지 않아 해당 없음
 - AI 지침 파일에는 견본의 표식 블록 2개와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣고 playbook 규칙 본문은 복사하지 않음
   - 표식 블록 2개: 필수 받기 `2026-11-29f`, 작업별로 먼저 읽을 문서 `2026-11-29e`
   - 8개 저장소 모두 같은 판으로 기본 브랜치에 반영됨(2026-11-29)
@@ -65,7 +66,8 @@
 - 기본 브랜치가 `main`인 저장소(engineering-playbook, backend-docs, frontend_recruiting_admin)는 `dev`가 없음. `Closes`는 기본 브랜치를 향한 PR에서만 동작하므로 이 저장소의 일반 PR도 `main` 대상임(`conventions/git.md` "브랜치 흐름")
 - 커밋 훅은 로컬 설정(`git config core.hooksPath .githooks`)을 해야 동작함. backend 훅은 merge 커밋과 자동 생성 revert 커밋을, frontend 검사 스크립트는 merge 메시지·`git revert` 기본 메시지·`fixup!`·`squash!`·`amend!`를 통과시킴
 - 커밋 type은 결정 0022의 11종으로 통일함(frontend_recruiting_admin 제외). 이슈 번호 필수 여부와 훅 유무는 저장소별로 유지함(`decisions/0005-title-type-unification.md`, `decisions/0022-commit-type-unification.md`). PR·이슈 제목은 모든 저장소가 `[Type] 내용`으로 같음(`conventions/issue-pr.md` "제목")
-- 조직의 그 밖의 저장소(`.github` 조직 프로필, `front_admin`, `backend-load-test`)는 이 표준 밖이며 그대로 둠(PM 결정 2026-11-29)
+- 조직 `.github` 저장소는 repo-rule-keeper 원본·견본 저장소임(결정 0027). `main` 룰셋(PR 필수, 승인 1명, code owner 리뷰, 필수 검사 `repo-rule-keeper`, `master` 우회)과 `v*` 태그 룰셋을 둠. 운영은 `process/repo-rule-keeper.md` "운영"
+- 조직의 그 밖의 저장소(`front_admin`, `backend-load-test`)는 이 표준 밖이며 그대로 둠(PM 결정 2026-11-29)
 
 ### 목표 상태와 차이
 
@@ -119,7 +121,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 머지 방식 | merge commit만 허용. squash·rebase는 저장소 설정에서 끔 |
 | 우회 | 고정 팀 `master`만 PR 머지 때 우회 가능 |
 | 워크플로 파일 리뷰 | `.github/workflows/` 전체와 `.github/CODEOWNERS` 변경은 code owner(고정 팀 `master`) 승인 필수(룰셋 "Require review from Code Owners") |
-| 태그 | engineering-playbook은 `v*` 태그 보호 룰셋을 둠(조직 Owner만 태그 이동). design-system의 `v*` 태그 보호는 유지 |
+| 태그 | 조직 `.github` 저장소는 `v*` 태그 룰셋을 둠(삭제·갱신 차단, 조직 관리자만 우회. 결정 0027). engineering-playbook의 `v*` 태그 보호는 `v2` 유지를 위해 둠. design-system의 `v*` 태그 보호는 유지 |
 
 - 우회
   - 고정 팀 `master`의 구성원은 서비스운영팀장과 같은 기수 서비스운영팀원 1명, 총 2명
@@ -128,7 +130,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - 조직 Owner(각 기수 PM 팀 구성원)는 우회 주체가 아님. 저장소 Admin으로 시크릿·룰셋·배포 설정을 관리함(`org/access.md` "GitHub 조직 설정")
   - 기수가 바뀌면 `master` 구성원 교체가 우회 권한 이전이므로 비워 두지 않음(`org/handover.md` "GitHub 팀 교체")
 - 워크플로 파일 리뷰
-  - 저장소에 `.github/CODEOWNERS`를 두고 견본 `tools/templates/CODEOWNERS`의 줄을 넣음
+  - 저장소에 `.github/CODEOWNERS`를 두고 조직 `.github` 저장소의 견본 `templates/CODEOWNERS`의 줄을 넣음
   - 이유 1: 필수 검사는 이름과 출처(GitHub Actions)만 확인하므로, 쓰기 권한자가 PR에서 워크플로를 새로 넣거나 고치면 같은 출처로 `repo-rule-keeper` 통과 상태를 기록할 수 있음
   - 이유 2: CODEOWNERS 자체를 보호하지 않으면 PR로 보호 줄을 지울 수 있음
   - `master`는 기수 번호 없는 고정 팀으로 기수마다 구성원만 바꾸며, 룰셋 우회와 code owner를 함께 맡음
@@ -147,6 +149,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - 사유 댓글은 남기되 사후 리뷰는 선택임
   - 2027-01-15 뒤 첫 playbook PR부터 다른 저장소와 같은 기준을 적용함. 사유 댓글과 영업일 2일 안 사후 리뷰가 필수임
   - PM이 2027-01-16에 이 문구와 `conventions/code-review.md` "우회 머지"의 예외 문구를 지우는 PR을 올림(`decisions/0012-review-types-and-bypass.md`)
+- 우회 예외(조직 `.github` 저장소): 우회 머지의 사후 리뷰를 면제함(2026-12-22 PMO 결정). 사유 댓글(`우회 사유:`)은 남기고 리뷰어 멘션과 사후 리뷰 요청은 하지 않음. 기한 없음
 - `master` 구성원 2명이 모두 부재 시 비상: 다른 Owner가 해당 룰셋을 잠시 고쳐 머지하고 바로 되돌림
   - 룰셋은 우회 대상을 추가하거나 필수 조건을 해제하는 방식으로 고침
   - 룰셋 변경은 감사 로그에 남음
@@ -160,30 +163,85 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 - 저장소 CI 워크플로는 `statuses`·`checks` 쓰기 권한을 주지 않음(Actions 기본 권한 읽기 전용 유지). 쓰기가 필요한 것은 repo-rule-keeper 호출 파일뿐임
 - 저장소 CI 검사 이름은 잡 이름이므로 룰셋을 설정할 때 Actions 화면의 체크 이름으로 확인함
 - frontend_recruiting_admin은 임시 저장소라 CI 필수 검사를 도입하지 않음. engineering-playbook은 CI 검사가 없음
+- 테스트 커버리지는 Codecov(공개 저장소 무료 요금제)로 PR에 표시함(2026-12-22 PM 결정). 대상은 테스트가 있는 backend·frontend_admin·design-system이고, 테스트 CI 작업이 커버리지를 OIDC로 올려 저장소 시크릿이 없음. Codecov 검사는 정보 표시로만 두어 머지를 막지 않고 필수 검사에 넣지 않음. 업로드 실패는 CI를 실패시키지 않고, Dependabot PR은 업로드를 건너뜀. 설정은 저장소 루트 `codecov.yml`
+  - PR 커버리지 댓글(2026-12-22 PM 결정): Codecov 무료 요금제 댓글은 바꾼 줄의 커버리지만 보여 주고 전체 커버리지는 보여 주지 않음(`codecov.yml`의 `layout`도 무시됨). 그래서 테스트 CI가 조직 `.github` 저장소의 공통 액션 `coverage-comment`로 댓글 하나를 남김
+    - 내용: 위에 전체 커버리지(기준 브랜치 대비 변화, Codecov API 수치), 아래에 바꾼 줄의 커버리지(Codecov 댓글 본문을 옮겨 옴). 원래 Codecov 댓글은 접음. 커밋마다 같은 댓글을 고침
+    - 작성자: 전용 GitHub 앱 `coverage-reportbot`(권한 Pull requests 읽기·쓰기만, 설치 대상은 위 세 저장소). 키는 조직 시크릿 `COVERAGE_BOT_PRIVATE_KEY`. 키를 읽지 못하는 PR(Dependabot·포크)이나 키 등록 전에는 `github-actions[bot]`으로 남김
+    - 정보 표시라 실패해도 CI를 실패시키지 않음. Codecov 처리를 최대 3분 기다리므로 테스트 잡의 마지막 단계에 둠
+    - 새 저장소에 적용: 테스트 잡 마지막에 `uses: BOAZ-website/.github/.github/actions/coverage-comment@v1`(`with:`에 `file: <커버리지 결과 파일>`, `app-private-key: ${{ secrets.COVERAGE_BOT_PRIVATE_KEY }}`)를 두고 잡 권한에 `pull-requests: write`를 더함. 앱 설치 대상과 시크릿 접근 범위에도 그 저장소를 추가함
 
 ### 보안 설정
 
-- 공개 저장소 전부 secret scanning과 push protection을 켬. 2026-11-29 현황: 7개 공개 저장소 모두 켜짐
-- Actions `GITHUB_TOKEN` 기본 권한은 읽기 전용으로 둠. 쓰기가 필요한 워크플로는 파일의 `permissions:`에 직접 적음. 2026-11-29 현황: 7개 공개 저장소 모두 읽기 전용
-- Dependabot 보안 알림(alerts)은 켜고, 자동 보안 업데이트 PR은 켜지 않음. 2026-11-29 현황: 7개 공개 저장소 모두 알림 켜짐, 자동 PR 꺼짐
-  - Critical·High 알림: 다음 스프린트 안에 `[Chore]` 이슈로 고치거나, "영향 없음" 사유를 적고 알림을 닫음(dismiss)
+2026-12-22 현황(결정 0027). 대상 8개 저장소: backend, frontend, frontend_admin, design-system, product-infra, engineering-playbook, 조직 `.github`, backend-docs(비공개)
+
+| 항목 | 표준 | 2026-12-22 현황 |
+|---|---|---|
+| secret scanning, push protection | 공개 저장소 전부 켬 | `.github`를 포함한 공개 저장소 모두 켜짐 |
+| Actions `GITHUB_TOKEN` 기본 권한 | 읽기 전용. 쓰기가 필요한 워크플로는 파일의 `permissions:`에 직접 적음 | 공개 저장소 모두 읽기 전용(2026-11-29 확인) |
+| Dependabot 알림(alerts) | 켬 | 8개 저장소 모두 켜짐 |
+| Dependabot 보안 업데이트(security updates) | 켬 | 8개 저장소 모두 켜짐 |
+| Dependabot 버전 업데이트(`.github/dependabot.yml`) | 전환한 저장소마다 둠 | backend, frontend, frontend_admin, design-system, product-infra, backend-docs, engineering-playbook |
+| CodeQL 기본 설정(default setup) | 공개 저장소에 켬. 필수 검사가 아니며 알림만 받음 | 공개 저장소 9개(backend, frontend, frontend_admin, design-system, product-infra, engineering-playbook, `.github`, frontend_recruiting_admin, backend-load-test)에 켬. backend-load-test는 분석할 코드가 없어 대상 언어가 비어 있음(2026-12-22 확인). backend-docs는 비공개 무료 플랜이라 켤 수 없음(403) |
+
+- 알림 처리
+  - 알림 자체는 이슈를 만들지 않음. 저장소 Security 탭과 GitHub 알림·메일로만 보임
+  - 취약점 알림이 생기면 Dependabot이 고친 버전 PR을 바로 올림(주간 일정과 무관). 이 PR이 처리 대상이므로 별도 이슈를 만들지 않음. Notion 티켓도 만들거나 갱신하지 않음(2026-12-22 PM 결정)
+  - Critical·High 보안 PR: 다음 스프린트 안에 머지함. 머지할 수 없으면 `[Chore]` 이슈로 넘기거나 "영향 없음" 사유를 적고 알림을 닫음(dismiss). 알림 처리 기한(Critical·High는 다음 스프린트 안)은 알림 기준임. Dependabot이 PR을 만들지 못한 알림(의존성 충돌 등)은 처리 담당이 직접 고치는 `[Chore]` 이슈를 만들거나 "영향 없음" 사유를 적고 알림을 닫음
+  - Gradle 저장소(backend)는 의존성 그래프에 의존성을 제출해야 알림이 생김. GitHub는 `build.gradle`만 읽어서는 Gradle 의존성을 그래프에 넣지 않음(2026-12-22 backend에서 Maven 패키지 0개 확인, 제출 후 435개·알림 100건). 조직 `.github` 저장소의 재사용 워크플로 `gradle-dependency-submission.yml@v1`을 기본 브랜치 push와 수동 실행 때 부름. 이 워크플로가 실패하면 알림도 멈추므로 저장소 담당 팀이 고침
+  - 전이 의존성(직접 선언하지 않은 라이브러리) 알림은 Dependabot이 보안 업데이트 PR을 만들지 못함. 그 라이브러리를 끌어오는 직접 의존성을 올리는 `[Chore]` 이슈를 만듦
   - 그 밖의 알림: 스프린트 회고 때 한 번 훑음
   - 확인 담당은 저장소 담당 팀, 누락 점검은 PM
+- Dependabot 버전 업데이트 설정
+  - 매주 월요일 09:00(Asia/Seoul), 대상은 저장소 기본 브랜치
+  - `commit-message.prefix: "[Deps] "`: 끝 공백이 있으면 Dependabot이 콜론을 붙이지 않아 제목 검사를 통과함. repo-rule-keeper는 `[Deps]` PR에 `📦 DEPENDENCIES` 라벨 하나만 남김(`v1.3.0`부터)
+  - `labels: ["📦 DEPENDENCIES"]`: 지정하지 않거나 `labels: []`로 두면 기본 라벨이 붙음(2026-12-22 확인). 기본 라벨 `dependencies`·생태계 라벨은 삭제하고, 사람이 올린 chore PR과 구분하도록 팀 라벨 형식의 `📦 DEPENDENCIES` 하나만 붙임(2026-12-22 PM 결정)
+  - 묶음 `minor-and-patch`(패턴 `*`, minor·patch). major는 개별 PR로 받음. 받지 않을 major는 PR에 `@dependabot ignore this major version` 댓글을 남김
+  - 대기 기간(`cooldown`): 새 버전이 나온 뒤 일정 기간이 지나야 PR을 올림. 안정성이 확인된 버전을 쓰고 공급망 공격으로 올라온 악성 버전을 피하기 위함(2026-12-22 PM 결정)
+    - minor·patch 7일, major 28일. 종류별 일수를 지원하지 않는 생태계(GitHub Actions, Terraform)는 `default-days: 7`이라 major도 7일임
+    - 매주 월요일 실행이라 실제로는 minor·patch가 7~13일, major가 28~34일 뒤에 올라옴. 설정하지 않았을 때의 GitHub 기본값은 3일임
+    - 보안 업데이트 PR에는 적용되지 않음
+    - 대기 기간 중인 버전이 급히 필요하면 처리 담당이 버전을 직접 올리는 PR을 만듦. 그 버전의 출시일과 이슈 트래커를 먼저 확인함
+    - `dependabot.yml`은 저장소마다 따로 읽히고 조직 `.github`에서 물려받을 수 없으므로, 모든 저장소에 같은 값을 넣음
+  - `assignees`는 두지 않음. 봇 계정은 담당자로 지정할 수 없음
+  - 생태계: backend gradle·actions, frontend npm(pnpm)·actions, frontend_admin npm·actions, design-system npm·actions, product-infra terraform·actions, backend-docs actions, engineering-playbook actions
+- 저장소별 예외
+  - backend: `org.springframework.boot*`를 별도 묶음 `spring-boot`로 받음
+  - design-system: 묶음 `build-toolchain`(style-dictionary, vite, `@vitejs/*`, typescript, react, react-dom). 이 PR은 머지 전에 `npm run build`를 돌려 `dist/`를 커밋함
+  - product-infra: terraform 경로 `/bootstrap`, `/envs/prod`. `hashicorp/*` semver-major는 무시함(provider 범위는 별도 결정). Python 시험 의존성은 제외함(uv 해시 고정 requirements). plan 게이트에 Dependabot 시크릿 `AWS_PLAN_ROLE_ARN`, `TF_STATE_BUCKET`, `AWS_ACCOUNT_ID`가 필요함
+- 승인: minor·patch PR은 봇(조직 GitHub App `dependa-approvebot`)이 승인하고, 머지는 처리 담당 팀원이 필수 검사를 확인한 뒤 직접 함. 자동 머지는 쓰지 않음(2026-12-22 PM 결정)
+  - 저장소의 `.github/workflows/dependabot-approve.yml`(호출 파일)이 조직 `.github` 저장소의 재사용 워크플로 `dependabot-approve.yml@v1`을 부름. 적용 저장소: backend, frontend, frontend_admin, design-system
+  - 승인 계정: 조직 GitHub App `dependa-approvebot`(비공개, 권한 Pull requests·Contents 쓰기, 2026-12-22 생성). 리뷰어 칸에 봇 이름과 아이콘이 보임(`.github` `v1.5.0`). 앱 개인 키는 각 저장소의 Dependabot 시크릿 `APPROVE_BOT_PRIVATE_KEY`에 있고, 호출 파일이 `secrets: inherit`로 넘김. 앱 설정은 조직 Owner가 관리함
+  - 업데이트 종류 라벨(`🔴 MAJOR`, `🟡 MINOR`, `🟢 PATCH`)을 모든 Dependabot PR에 붙여 PR 목록에서 구별함(`.github` `v1.7.0`, `conventions/issue-pr.md` "라벨")
+  - 대상: 업데이트 종류가 minor·patch인 PR. GitHub Actions 업데이트도 포함함(2026-12-22 PM 결정, `.github` #20). 묶음 PR은 묶인 업데이트 중 가장 큰 종류로 판정함. 보안 PR도 같은 기준임
+  - 처리 담당이 PR에 커밋을 올려도 봇이 다시 승인함(2026-12-22 PM 결정). 이때는 처리 담당 한 명의 확인만으로 머지되므로 처리 담당이 바뀐 내용을 직접 확인함
+  - 봇은 코드 소유자가 될 수 없어 manifest 파일(의존성 선언 파일)의 CODEOWNERS 줄은 두지 않음(2026-12-22 제거). 의존성 파일을 바꾸는 사람 PR에도 담당 팀 리뷰가 자동으로 요청되지 않으며, 승인 1명은 룰셋이 요구함
+  - major PR: 처리 담당이 저장소 담당 팀을 리뷰어로 지정하고 다른 팀원의 승인을 받음
+  - Actions 업데이트 PR: minor·patch면 봇이 승인하지만 승인 1명 조건만 채움. `/.github/workflows/` 줄로 `master` 승인이 따로 필요하므로 처리 담당이 `master` 팀을 리뷰어로 추가함(2026-12-22 PM 결정)
+  - product-infra: 모든 파일에 2nd-infra 코드 소유자가 있어 봇 승인을 쓰지 않음. 2nd-infra가 승인함
+  - backend-docs, engineering-playbook: Actions 업데이트만 받으므로 봇 승인 대상이 없음. backend-docs는 비공개 무료 플랜이라 CODEOWNERS 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
+  - Actions 업데이트 PR → `/.github/workflows/` 줄로 `master`. 워크플로 승인 게이트는 master로 유지하고, 처리 담당이 `master` 팀을 리뷰어로 직접 추가함(2026-12-22 PM 결정)
+  - backend-docs는 비공개 무료 플랜이라 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
+- 버전 업데이트 PR 처리: 담당은 저장소 담당 팀. 일반 버전 PR은 주간 스프린트에서 리뷰함. CodeRabbit은 봇 PR을 자동 검토하지 않으므로 major PR은 처리 담당이 `@coderabbitai review` 댓글로 검토를 요청함. 모집 시즌 중 major PR은 시즌이 끝날 때까지 둠
+- 규칙 예외: Dependabot 커밋은 `type: 설명 (#번호)` 형식을 따르지 않음(로컬 훅만 검사하므로 허용). Dependabot PR은 이슈 연결·리뷰어 검사에서 면제됨(승인 1명은 룰셋이 요구함). 담당자는 면제하지 않음: 처리를 맡은 팀원이 자기를 담당자로 지정해야 머지할 수 있음. 누가 처리하고 머지했는지 남기기 위함(2026-12-22 PM 결정, `.github` `v1.6.0`)(`conventions/issue-pr.md` "PR")
 - 시크릿은 코드, 문서, PR, 이슈, AI 도구에 넣지 않음(`conventions/doc-writing.md`, `conventions/ai-usage.md`)
 
 ## 새 저장소 추가
 
 - [ ] 기존 이슈를 조직 Project에 넣고 Project 값을 지정함. 자동 추가 규칙은 무료 플랜이라 1개뿐이므로 PM이 일괄로 넣음
-- [ ] `tools/callers/`의 호출 파일 2개를 `.github/workflows/`에 같은 이름으로 복사함(`@v2` 고정)
+- [ ] 조직 `.github` 저장소 `workflow-templates/`의 호출 파일 2개를 `.github/workflows/`에 같은 이름으로 복사함(`@v1` 고정). 저장소 Actions "New workflow" 화면의 조직 견본으로 추가해도 됨
+  - 비공개 저장소는 PR용 호출 파일의 `repo-rule-keeper.yml@v1`을 `repo-rule-keeper-private.yml@v1`로 바꿈
   - 호출 파일 2개: `repo-rule-keeper.yml`(PR용), `repo-rule-keeper-issue.yml`(이슈용)
   - 제목 검사·자동 라벨·Assignee 자동 지정·대상 브랜치 경고는 repo-rule-keeper에 들어 있으므로 저장소별 파일(`title-guard.yml`, `auto-label.yml`, `auto-assign.yml`, `pr-base-guard.yml`)을 따로 두지 않음
-- [ ] `tools/templates/`의 이슈 폼(`task.yml`, `config.yml`)과 PR 템플릿을 `.github/`에 복사하고 PR 템플릿의 저장소별 확인 칸을 채움
+- [ ] 조직 `.github` 저장소 `templates/`의 이슈 폼(`task.yml`, `config.yml`)과 PR 템플릿을 `.github/`에 복사하고 PR 템플릿의 저장소별 확인 칸을 채움
 - [ ] GitHub 기본 라벨을 지우고 작업 종류 라벨 9종을 이름·색·설명까지 같게 만듦(`conventions/issue-pr.md` "라벨")
 - [ ] 룰셋을 "룰셋 표준" 절대로 설정함
   - 공개 저장소만 해당
   - 필수 검사는 기본 브랜치 룰셋 `repo-rule-keeper`, `main` 룰셋 `repo-rule-keeper (main)`과 저장소 CI 검사
-- [ ] 공개 저장소면 secret scanning과 push protection을 켬("룰셋 표준" 절의 "보안 설정"). Dependabot 알림을 켜고 Actions 기본 권한이 읽기 전용인지 확인함
-- [ ] `tools/templates/CODEOWNERS`의 줄을 `.github/CODEOWNERS`에 넣음
+- [ ] "보안 설정"대로 켬: 공개 저장소면 secret scanning, push protection, CodeQL 기본 설정. 모든 저장소에 Dependabot 알림과 보안 업데이트. Actions 기본 권한이 읽기 전용인지 확인함
+- [ ] `.github/dependabot.yml`을 "보안 설정"의 Dependabot 버전 업데이트 설정대로 만들고, GitHub 기본 라벨 `dependencies`·생태계 라벨이 생기면 지움
+- [ ] 앱 의존성(npm, gradle 등)이 있으면 조직 `.github` 저장소 견본 `workflow-templates/dependabot-approve.yml`을 `.github/workflows/`에 같은 이름으로 복사하고, 업데이트 종류 라벨 3개(`conventions/issue-pr.md` "라벨")를 만듦. 조직 Owner가 앱 `dependa-approvebot`의 설치 대상에 저장소를 추가하고, 저장소 Dependabot 시크릿 `APPROVE_BOT_PRIVATE_KEY`에 앱 개인 키를 등록함("보안 설정"의 승인)
+- [ ] Gradle 저장소면 조직 `.github` 저장소 견본 `workflow-templates/gradle-dependency-submission.yml`을 `.github/workflows/`에 같은 이름으로 복사하고, 한 번 수동 실행해 의존성 그래프에 Maven 패키지가 나타나는지 확인함("보안 설정"의 알림 처리)
+- [ ] 조직 `.github` 저장소 `templates/CODEOWNERS`의 줄을 `.github/CODEOWNERS`에 넣음. manifest 파일 줄은 넣지 않음("보안 설정"의 승인)
   - 파일이 있으면 끝에 덧붙임
   - `master` 팀에 저장소 push 권한을 줌. code owner가 되려면 쓰기 권한이 필요함
 - [ ] 저장소 설정에서 merge commit만 허용하고 squash·rebase는 끔
