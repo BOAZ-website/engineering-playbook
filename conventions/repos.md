@@ -175,7 +175,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | Dependabot 알림(alerts) | 켬 | 8개 저장소 모두 켜짐 |
 | Dependabot 보안 업데이트(security updates) | 켬 | 8개 저장소 모두 켜짐 |
 | Dependabot 버전 업데이트(`.github/dependabot.yml`) | 전환한 저장소마다 둠 | backend, frontend, frontend_admin, design-system, product-infra, backend-docs, engineering-playbook |
-| CodeQL 기본 설정(default setup) | 공개 저장소에 켬. 필수 검사가 아니며 알림만 받음 | 공개 저장소 7개(backend, frontend, frontend_admin, design-system, product-infra, engineering-playbook, `.github`)에 켬. backend-docs는 비공개 무료 플랜이라 켤 수 없음(403) |
+| CodeQL 기본 설정(default setup) | 공개 저장소에 켬. 필수 검사가 아니며 알림만 받음 | 공개 저장소 9개(backend, frontend, frontend_admin, design-system, product-infra, engineering-playbook, `.github`, frontend_recruiting_admin, backend-load-test)에 켬. backend-load-test는 분석할 코드가 없어 대상 언어가 비어 있음(2026-12-22 확인). backend-docs는 비공개 무료 플랜이라 켤 수 없음(403) |
 
 - 알림 처리
   - 알림 자체는 이슈를 만들지 않음. 저장소 Security 탭과 GitHub 알림·메일로만 보임
