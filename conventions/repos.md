@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-22
+> 최종 검토일: 2026-12-23
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -216,6 +216,9 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - 처리 담당이 PR에 커밋을 올려도 봇이 다시 승인함(2026-12-22 PM 결정). 이때는 처리 담당 한 명의 확인만으로 머지되므로 처리 담당이 바뀐 내용을 직접 확인함
     - 사람이 올린 커밋(PR 화면의 Update branch 버튼으로 생긴 merge 커밋 포함)으로 실행된 워크플로에는 Dependabot 시크릿이 전달되지 않음(2026-12-22 확인, product-infra#257). 그래서 승인 봇 키를 조직 Actions 시크릿 `APPROVE_BOT_PRIVATE_KEY`(공개 범위: 봇 승인 적용 저장소)에도 둠(2026-12-23 PM 결정). 포크 PR에는 Actions 시크릿이 전달되지 않고, 승인 job은 PR 작성자가 Dependabot일 때만 돎
     - Dependabot은 사람 커밋이 섞인 PR에서 `@dependabot rebase`를 무시함. 다시 Dependabot이 관리하게 하려면 `@dependabot recreate` 댓글로 PR을 다시 만들게 함
+  - Dependabot PR이 기본 브랜치와 충돌하면 PR 워크플로가 실행되지 않아 업데이트 종류 라벨·봇 승인·CI가 모두 빠짐. 충돌은 손으로 풀지 않음(사람 커밋이 생기면 위 "사람 커밋" 경우가 됨)
+    - 처리 담당이 저장소 Insights → Dependency graph → Dependabot에서 해당 생태계(`package.json` 등)의 Recent update jobs를 열고 "Check for updates"를 누름. Dependabot이 최신 기본 브랜치 기준으로 PR을 다시 쓰거나 새 PR로 대체함
+    - `@dependabot rebase`·`recreate` 댓글은 대기열에서 오래 반응이 없을 수 있음. 댓글로 10분 넘게 반응이 없으면 위 버튼을 누름(2026-12-23 확인, frontend#327)
   - 봇은 코드 소유자가 될 수 없어 manifest 파일(의존성 선언 파일)의 CODEOWNERS 줄은 두지 않음(2026-12-22 제거). 의존성 파일을 바꾸는 사람 PR에도 담당 팀 리뷰가 자동으로 요청되지 않으며, 승인 1명은 룰셋이 요구함
   - major PR: 처리 담당이 저장소 담당 팀을 리뷰어로 지정하고 다른 팀원의 승인을 받음
   - Actions 업데이트 PR: minor·patch면 봇이 승인하지만 승인 1명 조건만 채움. `/.github/workflows/` 줄로 `master` 승인이 따로 필요하므로 처리 담당이 `master` 팀을 리뷰어로 추가함(2026-12-22 PM 결정)
