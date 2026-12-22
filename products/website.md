@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-13
+> 최종 검토일: 2026-12-23
 > 적용 범위: frontend 저장소(공개 홈페이지)
 > 상태: 확정
 
@@ -79,7 +79,7 @@
 | 2 | 루트에 `.env` 생성. 키 이름은 `VITE_API_BASE_URL`, `VITE_APP_URL` | 값은 비밀번호 관리자 팀 보관함에서 받음. 저장소에 커밋 금지 |
 | 3 | 타입 재생성이 필요하면 `SWAGGER_BASIC_AUTH` 준비 | 값은 개별 보관 |
 
-- Node 버전은 CI 기준 20, pnpm 버전은 CI 기준 10.18.2
+- Node 버전은 CI·배포 기준 24(`.nvmrc`), pnpm 버전은 CI 기준 10.18.2
 - 설치 시 `prepare` 스크립트가 lefthook 훅을 설치함
 
 ## 구조와 규칙
@@ -128,11 +128,12 @@
 | ESLint | `pnpm lint` | 실행 |
 | Stylelint | `pnpm lint:css` | 실행 |
 | 타입 검사 | `pnpm check-types` | 실행 |
+| 테스트 | `pnpm test`(커버리지는 `pnpm test:coverage`) | 실행(`test:coverage`) |
 | 빌드 | `pnpm build` | 실행 |
 | 포맷 | `pnpm format` | 미실행(훅에서만) |
 
-- CI는 `dev` 대상 PR에서 실행
-- 테스트 프레임워크 없음
+- CI는 `dev`·`main` 대상 PR과 `dev`·`main` push에서 실행. push 실행은 기준 브랜치 커버리지를 Codecov에 올림
+- 테스트: Vitest·Testing Library·jsdom, 소스 옆 `*.test.ts(x)`. Node `^22.22.2`·`^24.15.0`·`>=26`(`.nvmrc`는 24). PR에 Codecov와 `coverage-reportbot` 커버리지 댓글이 붙음(정보 표시, 머지를 막지 않음, `conventions/repos.md` "룰셋 표준")
 
 ## 배포와 되돌리기
 
