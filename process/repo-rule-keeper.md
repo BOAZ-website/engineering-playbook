@@ -36,7 +36,7 @@ PR을 만들거나 고치면 "규칙 검사" 잡 하나가 아래 단계를 차�
 - 규칙별 상태(공개 저장소)가 있는 단계는 제목, 대상 브랜치, 이슈 연결, 담당자·리뷰어, 체크리스트 5개이며 상태 이름은 단계 이름과 같음. PR 정리와 최종 판정은 규칙별 상태가 없는 단계임
 - 잡 하나로 실행하면 잡 시작·준비 시간을 한 번만 써 실행 1번이 약 45초에서 10~15초로 줄어듦(#224). 비공개 저장소는 Actions 사용 시간을 잡마다 1분 단위로 올림해 세고 조직 무료 사용량(월 2,000분)에서 뺌(#213)
 - 비공개 저장소는 규칙별 상태를 기록하지 않음. 최종 상태 이름·설명과 판정은 같음
-- Dependabot PR(작성자 `dependabot[bot]`)은 이슈 연결 검사와 담당자 검사를 면제하고, 본문의 이슈 참조(`fixes #번호` 등)를 읽지 않음. 리뷰어 검사는 적용함(`.github` `v1.1.0`·`v1.2.0`, 결정 0027). 이 면제는 `.github@v1`을 부르는 저장소에만 적용됨. `engineering-playbook@v2`를 부르는 저장소(frontend_recruiting_admin, PR #249 머지 전의 product-infra)는 Dependabot PR(보안 PR 포함)에도 이슈 연결과 담당자가 필요하므로, 처리 담당이 이슈를 만들어 연결하고 자기를 담당자로 지정함
+- Dependabot PR(작성자 `dependabot[bot]`)은 이슈 연결 검사와 담당자 검사를 면제하고, 본문의 이슈 참조(`fixes #번호` 등)를 읽지 않음. 리뷰어 검사는 적용함(`.github` `v1.1.0`·`v1.2.0`, 결정 0027). 이 면제는 `.github@v1`을 부르는 저장소에만 적용됨. `engineering-playbook@v2`를 부르는 저장소(PR #249 머지 전의 product-infra)는 Dependabot PR(보안 PR 포함)에도 이슈 연결과 담당자가 필요하므로, 처리 담당이 이슈를 만들어 연결하고 자기를 담당자로 지정함
   - 비공개 저장소 호출 파일은 비공개 저장소용 원본 `.github/workflows/repo-rule-keeper-private.yml`을 부름. 이 원본에는 "규칙 검사" 잡 하나만 있어 PR 체크 목록에 건너뛴 잡이 보이지 않음(#218)
 - 자동 수정은 PR 정리 단계가 함
   - 제목 `[Type]`에 맞는 작업 종류 라벨 1개만 남김
@@ -204,7 +204,7 @@ PR 본문과 연결 이슈 본문의 체크리스트는 모두 체크해야 통�
   - `v1.3.0`: Dependabot PR 제목 접두어 `[Deps]`, DEPENDENCIES 라벨 하나만 남김
   - `v*` 태그 룰셋: 삭제·갱신 차단, 조직 관리자(OrganizationAdmin)만 우회
   - 정상 버전 기록은 고정 태그가 맡음. 결정 0006의 "마지막 정상 커밋" 표에는 행을 더 넣지 않음
-- playbook 저장소: 이전 원본의 `v2` 태그를 유지함. 전환 제외 저장소 frontend_recruiting_admin(과 PR #249 머지 전의 product-infra)이 `engineering-playbook@v2`를 계속 부르고, `v2`는 옛 커밋을 가리켜 playbook `main`에서 원본을 지운 뒤에도 동작함. `v2`는 더 옮기거나 지우지 않음
+- playbook 저장소: 이전 원본의 `v2` 태그를 유지함. PR #249 머지 전의 product-infra가 `engineering-playbook@v2`를 계속 부르고, `v2`는 옛 커밋을 가리켜 playbook `main`에서 원본을 지운 뒤에도 동작함. `v2`는 더 옮기거나 지우지 않음
   - playbook의 `v1`은 결정 0004의 단일 호출 방식이며 `.github` 저장소의 `v1`과 다른 태그임
 
 원본을 고치는 순서
@@ -225,7 +225,7 @@ PR 본문과 연결 이슈 본문의 체크리스트는 모두 체크해야 통�
 - `v1`을 옮길 수 없으면 해당 저장소의 호출 파일을 `@v1.x.y`(정상 고정 태그)로 바꾸는 PR을 올림. `.github/workflows/` 변경이라 `master` code owner 승인이 필요함. 고정 태그 호출 중에도 이슈·댓글 재검사는 `.github` 원본 안에서 `@v1`을 부르므로, `v1`이 복구될 때까지 재검사 결과는 무시하고 PR 이벤트로 다시 검사함
 - `.github` 저장소 자체(로컬 호출): 태그를 옮겨도 기본 브랜치의 원본이 그대로 실행되므로 문제 커밋을 되돌리는 PR(`git revert`)을 올려 머지함. 검사 장애 때문에 이 PR도 머지할 수 없으면 `master` 우회로 머지하고 사유 댓글을 남김(8절, `master` 구성원 부재 시 비상 절차)
 - 공통: 긴급 완화가 필요하면 해당 저장소 룰셋의 필수 검사만 잠시 빼고 승인 규칙은 유지함
-- 전환 제외 저장소(`engineering-playbook@v2` 호출)는 `v2`를 옮기지 않으므로 되돌릴 대상이 아님. 문제가 생기면 그 저장소의 호출 파일을 `.github` `@v1`로 바꾸는 PR을 올림
+- 아직 전환하지 않은 저장소(`engineering-playbook@v2` 호출)는 `v2`를 옮기지 않으므로 되돌릴 대상이 아님. 문제가 생기면 그 저장소의 호출 파일을 `.github` `@v1`로 바꾸는 PR을 올림
 
 새 저장소 연결
 1. `.github` 저장소 `workflow-templates/`의 두 파일(`repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`)을 저장소 `.github/workflows/`에 같은 이름으로 복사함. 저장소 Actions "New workflow" 화면의 조직 견본으로 추가해도 됨

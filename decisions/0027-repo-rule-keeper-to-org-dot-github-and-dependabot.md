@@ -65,9 +65,9 @@
 
 ### 3. 전환 대상과 playbook `v2` 태그
 
-- 2026-12-22 전환 완료: backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook
+- 2026-12-22 전환 완료: backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook, frontend_recruiting_admin(처음에는 보관 예정이라 제외했으나 같은 날 전환함)
 - 전환 진행 중: product-infra(PR #249, 인프라 팀 code owner 승인 대기. plan 게이트 룰셋은 우회 없음). 머지 전까지 `engineering-playbook@v2`를 부름
-- 전환 제외: frontend_recruiting_admin(임시 저장소, 보관 예정). 계속 `engineering-playbook@v2`를 부름. backend-load-test는 repo-rule-keeper를 쓰지 않는 표준 밖 저장소라 해당 없음
+- 전환 제외: 없음. backend-load-test는 repo-rule-keeper를 쓰지 않는 표준 밖 저장소라 해당 없음
 - playbook의 `v2` 태그는 유지함. 옛 커밋을 가리키므로 playbook `main`에서 원본을 지워도 `@v2` 호출은 계속 동작함. `v2`는 더 옮기거나 지우지 않음
 
 ### 4. Dependabot 버전 업데이트
@@ -117,7 +117,7 @@
 - 검사 코드는 자주 바뀌지 않아 규칙 문서와 다른 저장소·다른 리뷰 흐름으로 두는 편이 변경 범위가 분명함
 - 조직 `.github` 저장소는 GitHub가 조직 공용 견본 위치로 정한 곳이라 `workflow-templates/`가 새 저장소의 "New workflow" 화면에 바로 보임
 - 고정 태그가 있으면 되돌릴 대상이 태그 이름으로 남아 손으로 쓰는 정상 커밋 표가 필요 없음
-- playbook `v2` 태그를 유지하면 전환 제외 저장소를 건드리지 않고 playbook 원본을 지울 수 있음
+- playbook `v2` 태그를 유지하면 아직 전환하지 않은 저장소를 건드리지 않고 playbook 원본을 지울 수 있음
 
 ## 후속
 
