@@ -162,6 +162,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 - 저장소 CI 워크플로는 `statuses`·`checks` 쓰기 권한을 주지 않음(Actions 기본 권한 읽기 전용 유지). 쓰기가 필요한 것은 repo-rule-keeper 호출 파일뿐임
 - 저장소 CI 검사 이름은 잡 이름이므로 룰셋을 설정할 때 Actions 화면의 체크 이름으로 확인함
 - frontend_recruiting_admin은 임시 저장소라 CI 필수 검사를 도입하지 않음. engineering-playbook은 CI 검사가 없음
+- 테스트 커버리지는 Codecov(공개 저장소 무료 요금제)로 PR에 표시함(2026-12-22 PM 결정). 대상은 테스트가 있는 backend·frontend_admin·design-system이고, 테스트 CI 작업이 커버리지를 OIDC로 올려 저장소 시크릿이 없음. Codecov 검사는 정보 표시로만 두어 머지를 막지 않고 필수 검사에 넣지 않음. 업로드 실패는 CI를 실패시키지 않고, Dependabot PR은 업로드를 건너뜀. 설정은 저장소 루트 `codecov.yml`
 
 ### 보안 설정
 
