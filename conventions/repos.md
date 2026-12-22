@@ -193,8 +193,9 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - backend: `org.springframework.boot*`를 별도 묶음 `spring-boot`로 받음
   - design-system: 묶음 `build-toolchain`(style-dictionary, vite, `@vitejs/*`, typescript, react, react-dom). 이 PR은 머지 전에 `npm run build`를 돌려 `dist/`를 커밋함
   - product-infra: terraform 경로 `/bootstrap`, `/envs/prod`. `hashicorp/*` semver-major는 무시함(provider 범위는 별도 결정). Python 시험 의존성은 제외함(uv 해시 고정 requirements). plan 게이트에 Dependabot 시크릿 `AWS_PLAN_ROLE_ARN`, `TF_STATE_BUCKET`, `AWS_ACCOUNT_ID`가 필요함
-- 승인: minor·patch PR은 봇(github-actions)이 승인하고, 머지는 처리 담당 팀원이 필수 검사를 확인한 뒤 직접 함. 자동 머지는 쓰지 않음(2026-12-22 PM 결정)
+- 승인: minor·patch PR은 봇(조직 GitHub App `dependa-approvebot`)이 승인하고, 머지는 처리 담당 팀원이 필수 검사를 확인한 뒤 직접 함. 자동 머지는 쓰지 않음(2026-12-22 PM 결정)
   - 저장소의 `.github/workflows/dependabot-approve.yml`(호출 파일)이 조직 `.github` 저장소의 재사용 워크플로 `dependabot-approve.yml@v1`을 부름. 적용 저장소: backend, frontend, frontend_admin, design-system
+  - 승인 계정: 조직 GitHub App `dependa-approvebot`(비공개, 권한 Pull requests·Contents 쓰기, 2026-12-22 생성). 리뷰어 칸에 봇 이름과 아이콘이 보임(`.github` `v1.5.0`). 앱 개인 키는 각 저장소의 Dependabot 시크릿 `APPROVE_BOT_PRIVATE_KEY`에 있고, 호출 파일이 `secrets: inherit`로 넘김. 앱 설정은 조직 Owner가 관리함
   - 대상: 업데이트 종류가 minor·patch이고 Actions 업데이트가 아닌 PR. 묶음 PR은 묶인 업데이트 중 가장 큰 종류로 판정함. 보안 PR도 같은 기준임
   - 처리 담당이 PR에 커밋을 올려도 봇이 다시 승인함(2026-12-22 PM 결정). 이때는 처리 담당 한 명의 확인만으로 머지되므로 처리 담당이 바뀐 내용을 직접 확인함
   - 봇은 코드 소유자가 될 수 없어 manifest 파일(의존성 선언 파일)의 CODEOWNERS 줄은 두지 않음(2026-12-22 제거). 의존성 파일을 바꾸는 사람 PR에도 담당 팀 리뷰가 자동으로 요청되지 않으며, 승인 1명은 룰셋이 요구함
@@ -202,11 +203,10 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - Actions 업데이트 PR: `/.github/workflows/` 줄로 `master` 승인이 필요함. 처리 담당이 저장소 담당 팀을 리뷰어로 직접 추가함(2026-12-22 PM 결정)
   - product-infra: 모든 파일에 2nd-infra 코드 소유자가 있어 봇 승인을 쓰지 않음. 2nd-infra가 승인함
   - backend-docs, engineering-playbook: Actions 업데이트만 받으므로 봇 승인 대상이 없음. backend-docs는 비공개 무료 플랜이라 CODEOWNERS 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
-  - 조직 설정 "Allow GitHub Actions to create and approve pull requests"가 켜져 있어야 봇이 승인할 수 있음(조직 Owner가 켬)
   - Actions 업데이트 PR → `/.github/workflows/` 줄로 `master`. 워크플로 승인 게이트는 master로 유지하고, 처리 담당이 저장소 담당 팀을 리뷰어로 직접 추가함(2026-12-22 PM 결정)
   - backend-docs는 비공개 무료 플랜이라 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
 - 버전 업데이트 PR 처리: 담당은 저장소 담당 팀. 일반 버전 PR은 주간 스프린트에서 리뷰함. CodeRabbit은 봇 PR을 자동 검토하지 않으므로 major PR은 처리 담당이 `@coderabbitai review` 댓글로 검토를 요청함. 모집 시즌 중 major PR은 시즌이 끝날 때까지 둠
-- 규칙 예외: Dependabot 커밋은 `type: 설명 (#번호)` 형식을 따르지 않음(로컬 훅만 검사하므로 허용). Dependabot PR은 이슈 연결·담당자·리뷰어 검사에서 면제됨(승인 1명은 룰셋이 요구함). 담당자는 처리를 맡은 팀원이 자기를 담당자로 지정함(검사는 강제하지 않음)(`conventions/issue-pr.md` "PR")
+- 규칙 예외: Dependabot 커밋은 `type: 설명 (#번호)` 형식을 따르지 않음(로컬 훅만 검사하므로 허용). Dependabot PR은 이슈 연결·리뷰어 검사에서 면제됨(승인 1명은 룰셋이 요구함). 담당자는 면제하지 않음: 처리를 맡은 팀원이 자기를 담당자로 지정해야 머지할 수 있음. 누가 처리하고 머지했는지 남기기 위함(2026-12-22 PM 결정, `.github` `v1.6.0`)(`conventions/issue-pr.md` "PR")
 - 시크릿은 코드, 문서, PR, 이슈, AI 도구에 넣지 않음(`conventions/doc-writing.md`, `conventions/ai-usage.md`)
 
 ## 새 저장소 추가
@@ -223,7 +223,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - 필수 검사는 기본 브랜치 룰셋 `repo-rule-keeper`, `main` 룰셋 `repo-rule-keeper (main)`과 저장소 CI 검사
 - [ ] "보안 설정"대로 켬: 공개 저장소면 secret scanning, push protection, CodeQL 기본 설정. 모든 저장소에 Dependabot 알림과 보안 업데이트. Actions 기본 권한이 읽기 전용인지 확인함
 - [ ] `.github/dependabot.yml`을 "보안 설정"의 Dependabot 버전 업데이트 설정대로 만들고, GitHub 기본 라벨 `dependencies`·생태계 라벨이 생기면 지움
-- [ ] 앱 의존성(npm, gradle 등)이 있으면 조직 `.github` 저장소 견본 `workflow-templates/dependabot-approve.yml`을 `.github/workflows/`에 같은 이름으로 복사함("보안 설정"의 승인)
+- [ ] 앱 의존성(npm, gradle 등)이 있으면 조직 `.github` 저장소 견본 `workflow-templates/dependabot-approve.yml`을 `.github/workflows/`에 같은 이름으로 복사함. 조직 Owner가 앱 `dependa-approvebot`의 설치 대상에 저장소를 추가하고, 저장소 Dependabot 시크릿 `APPROVE_BOT_PRIVATE_KEY`에 앱 개인 키를 등록함("보안 설정"의 승인)
 - [ ] 조직 `.github` 저장소 `templates/CODEOWNERS`의 줄을 `.github/CODEOWNERS`에 넣음. manifest 파일 줄은 넣지 않음("보안 설정"의 승인)
   - 파일이 있으면 끝에 덧붙임
   - `master` 팀에 저장소 push 권한을 줌. code owner가 되려면 쓰기 권한이 필요함
