@@ -210,12 +210,13 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - product-infra: terraform 경로 `/bootstrap`, `/envs/prod`. `hashicorp/*` semver-major는 무시함(provider 범위는 별도 결정). Python 시험 의존성은 제외함(uv 해시 고정 requirements). plan 게이트에 Dependabot 시크릿 `AWS_PLAN_ROLE_ARN`, `TF_STATE_BUCKET`, `AWS_ACCOUNT_ID`가 필요함. `Apply Ready`는 `envs/prod`만 plan하므로 `bootstrap/.terraform.lock.hcl`이 바뀌는 PR은 처리 담당이 그 lock으로 로컬 bootstrap plan을 돌려 결과(요약 줄, 오류 없음)를 PR 댓글에 남긴 뒤 머지함(provider 6.75.0 import ID 변경을 CI가 못 잡은 사례, product-infra#257·#262)
 - 승인: minor·patch PR은 봇(조직 GitHub App `dependa-approvebot`)이 승인하고, 머지는 처리 담당 팀원이 필수 검사를 확인한 뒤 직접 함. 자동 머지는 쓰지 않음(2026-12-22 PM 결정)
   - 저장소의 `.github/workflows/dependabot-approve.yml`(호출 파일)이 조직 `.github` 저장소의 재사용 워크플로 `dependabot-approve.yml@v1`을 부름. 적용 저장소: backend, frontend, frontend_admin, design-system, product-infra(product-infra#260)
-  - 승인 계정: 조직 GitHub App `dependa-approvebot`(비공개, 권한 Pull requests·Contents 쓰기, 2026-12-22 생성). 리뷰어 칸에 봇 이름과 아이콘이 보임(`.github` `v1.5.0`). 앱 개인 키는 각 저장소의 Dependabot 시크릿과 조직 Actions 시크릿(같은 이름 `APPROVE_BOT_PRIVATE_KEY`, 위 "처리 담당이 PR에 커밋을 올려도" 참고)에 있고, 호출 파일이 `secrets: inherit`로 넘김. 앱 설정은 조직 Owner가 관리함
+  - 승인 계정: 조직 GitHub App `dependa-approvebot`(비공개, 권한 Pull requests·Contents 쓰기, 2026-12-22 생성). 리뷰어 칸에 봇 이름과 아이콘이 보임(`.github` `v1.5.0`). 앱 개인 키는 각 저장소의 Dependabot 시크릿 `APPROVE_BOT_PRIVATE_KEY`에만 있고(Actions 시크릿에는 두지 않음, 아래 "사람 커밋이 섞인 PR" 참고), 호출 파일이 `secrets: inherit`로 넘김. 앱 설정은 조직 Owner가 관리함
   - 업데이트 종류 라벨(`🔴 MAJOR`, `🟡 MINOR`, `🟢 PATCH`)을 모든 Dependabot PR에 붙여 PR 목록에서 구별함(`.github` `v1.7.0`, `conventions/issue-pr.md` "라벨")
   - 대상: 업데이트 종류가 minor·patch인 PR. GitHub Actions 업데이트도 포함함(2026-12-22 PM 결정, `.github` #20). 묶음 PR은 묶인 업데이트 중 가장 큰 종류로 판정함. 보안 PR도 같은 기준임
-  - 처리 담당이 PR에 커밋을 올려도 봇이 다시 승인함(2026-12-22 PM 결정). 이때는 처리 담당 한 명의 확인만으로 머지되므로 처리 담당이 바뀐 내용을 직접 확인함
-    - 사람이 올린 커밋(PR 화면의 Update branch 버튼으로 생긴 merge 커밋 포함)으로 실행된 워크플로에는 Dependabot 시크릿이 전달되지 않음(2026-12-22 확인, product-infra#257). 그래서 승인 봇 키를 조직 Actions 시크릿 `APPROVE_BOT_PRIVATE_KEY`(공개 범위: 봇 승인 적용 저장소)에도 둠(2026-12-23 PM 결정). 포크 PR에는 Actions 시크릿이 전달되지 않고, 승인 job은 PR 작성자가 Dependabot일 때만 돎
-    - Dependabot은 사람 커밋이 섞인 PR에서 `@dependabot rebase`를 무시함. 다시 Dependabot이 관리하게 하려면 `@dependabot recreate` 댓글로 PR을 다시 만들게 함
+  - 사람 커밋이 섞인 PR은 봇이 승인하지 않고 사람이 리뷰함(2026-12-23 PM 결정. 2026-12-22 결정 "처리 담당이 커밋을 올려도 봇이 다시 승인함"을 바꿈)
+    - 이유: 사람이 올린 커밋(PR 화면의 Update branch 버튼으로 생긴 merge 커밋 포함)으로 실행된 워크플로에는 Dependabot 시크릿이 전달되지 않아 봇 승인이 실패함(product-infra#257). 앱 키를 Actions 시크릿에 두면 쓰기 권한자가 브랜치의 워크플로로 키를 꺼내 설치된 모든 저장소의 PR을 봇 이름으로 승인할 수 있고, 의존성과 무관한 사람 변경도 봇 승인만으로 머지되므로 두지 않음
+    - 봇 PR은 Update branch 버튼이나 직접 커밋으로 갱신하지 않고 `@dependabot rebase` 댓글로 갱신함. Dependabot은 사람 커밋이 섞인 PR에서 `rebase`를 무시함
+    - 사람 커밋이 섞였으면: 사람이 넣은 수정을 버려도 되면 `@dependabot recreate`로 다시 만들게 함(사람 수정은 덮어써짐). 수정을 남겨야 하면 처리 담당이 저장소 담당 팀을 리뷰어로 지정해 다른 팀원의 승인을 받음
   - Dependabot PR이 기본 브랜치와 충돌하면 PR 워크플로가 실행되지 않아 업데이트 종류 라벨·봇 승인·CI가 모두 빠짐. 충돌은 손으로 풀지 않음(사람 커밋이 생기면 위 "사람 커밋" 경우가 됨)
     - 처리 담당이 저장소 Insights → Dependency graph → Dependabot에서 해당 생태계(`package.json` 등)의 Recent update jobs를 열고 "Check for updates"를 누름. Dependabot이 최신 기본 브랜치 기준으로 PR을 다시 쓰거나 새 PR로 대체함
     - `@dependabot rebase`·`recreate` 댓글은 대기열에서 오래 반응이 없을 수 있음. 댓글로 10분 넘게 반응이 없으면 위 버튼을 누름(2026-12-23 확인, frontend#327)
