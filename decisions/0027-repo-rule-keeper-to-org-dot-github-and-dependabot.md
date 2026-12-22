@@ -126,7 +126,15 @@
 - secret scanning·push protection: `.github`를 포함한 공개 저장소 전부 켬
 - CodeQL 기본 설정: 공개 저장소 7개(backend, frontend, frontend_admin, design-system, product-infra, engineering-playbook, `.github`)에 켬. backend-docs는 비공개 무료 플랜이라 403으로 켤 수 없음. CodeQL은 필수 검사가 아니며 알림만 받음
 
-### 6. 모집 시즌 예외
+### 6. PR 커버리지 댓글과 `.github` 저장소 우회(2026-12-22 결정)
+
+- PR 커버리지 댓글: Codecov 무료 요금제는 PR 댓글에 전체 커버리지를 넣지 않고 `layout` 설정도 무시함(Codecov 문서상 Team 요금제와 같은 제한, 2026-12-22 실제 댓글로 확인). Pro 요금제는 사용자 수만큼 매달 비용이 들어 쓰지 않음
+  - 조직 `.github` 저장소에 공통 액션 `.github/actions/coverage-comment`를 둠. 테스트 잡이 전체 커버리지(Codecov API)와 바꾼 줄의 커버리지(Codecov 댓글 본문)를 댓글 하나로 남기고 원래 Codecov 댓글은 접음
+  - 작성자는 전용 앱 `coverage-reportbot`(Pull requests 읽기·쓰기만). 승인 봇과 권한을 나누려고 별도 앱으로 둠. 키는 조직 시크릿 `COVERAGE_BOT_PRIVATE_KEY`
+  - 검토: 설계·TS·프론트엔드 관점 에이전트 검토 결과(지난 커밋 내용이 붙는 문제, 네트워크 오류 처리, 표시 정리, 단계 위치)를 반영함
+- 조직 `.github` 저장소 우회 머지는 사후 리뷰를 면제함(PMO 결정). 사유 댓글은 남김. 공통 검사·액션 코드를 고치는 저장소라 PM 단독 처리 속도가 필요하고, 각 저장소는 고정 태그로 되돌릴 수 있음
+
+### 7. 모집 시즌 예외
 
 - `process/release.md` "규칙 변경 보류"의 예외에 이 결정(repo-rule-keeper `.github` 이전, Dependabot 설정)을 추가함
 
