@@ -56,6 +56,7 @@
   - `v1.0.0`: 최초 이전
   - `v1.1.0`: Dependabot PR을 이슈 연결 검사에서 면제, 본문의 이슈 참조 무시
   - `v1.2.0`: Dependabot PR을 담당자 검사에서 면제
+  - `v1.3.0`: PR 제목 접두어 `[Deps]` 추가. `[Deps]` PR에는 `📦 DEPENDENCIES` 라벨 하나만 남김
 - 변경 순서: `main` 머지 → `v1` 이동 → PR·이슈 재검사 경로 확인 → 확인을 마친 커밋에만 고정 태그 `v1.N.M` 추가. 고정 태그는 모두 검증을 마친 버전이라 되돌릴 때 직전 고정 태그를 그대로 씀
 - `v*` 태그 룰셋: 삭제·갱신 차단, 조직 관리자(OrganizationAdmin)만 우회
 - `.github` `main` 룰셋: PR 필수, 승인 1명, code owner 리뷰, 필수 검사 `repo-rule-keeper`. `master` 팀은 PR 머지 때 우회
@@ -73,8 +74,8 @@
 
 - 전환한 저장소마다 `.github/dependabot.yml`을 둠
   - 매주 월요일 09:00(Asia/Seoul), 대상은 저장소 기본 브랜치
-  - `commit-message.prefix: "[Chore] "`: 끝 공백이 있으면 Dependabot이 콜론을 붙이지 않아 제목 검사를 통과함
-  - `labels: ["🧹 CHORE", "📦 DEPENDENCIES"]`: 지정하지 않거나 `labels: []`로 두면 기본 라벨이 붙음(2026-12-22 확인). 기본 라벨 `dependencies`·생태계 라벨은 삭제하고, 사람이 올린 chore PR과 구분하도록 팀 라벨 형식의 `📦 DEPENDENCIES`를 만들어 씀(2026-12-22 PM 결정)
+  - `commit-message.prefix: "[Deps] "`: 끝 공백이 있으면 Dependabot이 콜론을 붙이지 않아 제목 검사를 통과함. repo-rule-keeper는 `[Deps]` PR에 `📦 DEPENDENCIES` 라벨 하나만 남김(`v1.3.0`부터)
+  - `labels: ["📦 DEPENDENCIES"]`: 지정하지 않거나 `labels: []`로 두면 기본 라벨이 붙음(2026-12-22 확인). 기본 라벨 `dependencies`·생태계 라벨은 삭제하고, 사람이 올린 chore PR과 구분하도록 팀 라벨 형식의 `📦 DEPENDENCIES` 하나만 붙임(2026-12-22 PM 결정)
   - 묶음 `minor-and-patch`(패턴 `*`, minor·patch). major는 개별 PR로 받으며 무시하지 않음. 받지 않을 major는 팀이 PR에 `@dependabot ignore this major version` 댓글을 남김
   - `assignees`는 두지 않음. 봇 계정은 담당자로 지정할 수 없음(API 403 확인)
 - 생태계: backend gradle·actions, frontend npm(pnpm)·actions, frontend_admin npm·actions, design-system npm·actions, product-infra terraform·actions, backend-docs actions, engineering-playbook actions

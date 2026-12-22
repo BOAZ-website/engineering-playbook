@@ -14,7 +14,7 @@
 | 항목 | 규칙 |
 |---|---|
 | 형식 | 모든 저장소의 PR·이슈 제목은 `[Type] 내용` |
-| Type | 9종: `Feat`, `Fix`, `Hotfix`, `Docs`, `Refactor`, `Style`, `Test`, `Release`, `Chore`(작업 종류 라벨 9종과 같음, "라벨"). 이슈 제목에 한해 `Incident` 추가(engineering-playbook 이슈 전용, 장애 주관 이슈에 씀). PR 제목은 9종 그대로 |
+| Type | 9종: `Feat`, `Fix`, `Hotfix`, `Docs`, `Refactor`, `Style`, `Test`, `Release`, `Chore`(작업 종류 라벨 9종과 같음, "라벨"). 이슈 제목에 한해 `Incident` 추가(engineering-playbook 이슈 전용, 장애 주관 이슈에 씀). PR 제목에 한해 `Deps` 추가(Dependabot 의존성 업데이트 PR이 씀, 라벨 `📦 DEPENDENCIES`) |
 | 영역 | Type 뒤에 영역 표기를 허용. 예: `[Feat] [서류 평가] 내용` |
 | 예 | `[Feat] 로그인 API 구현` |
 | 본문 | 저장소 PR 템플릿의 섹션 이름과 순서 유지("템플릿") |
@@ -372,12 +372,13 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | `🚀 RELEASE` | `#0E8A16` | `[Release] dev → main 릴리스` |
 | `🧹 CHORE` | `#BFD4F2` | `[Chore] 빌드·CI·의존성·설정 등 부수 작업` |
 | `🚨 INCIDENT` | `#5319E7` | `[Incident] 장애 주관 이슈` |
+| `📦 DEPENDENCIES` | `#D876E3` | `[Deps] Dependabot 의존성 버전 업데이트(Dependabot이 붙임)` |
 
 - 이름·색·설명은 모든 저장소에서 위 표와 같게 둠. 저장소에서 바꾸지 않음
   - 2026-11-28에 8개 저장소에 일괄 적용함
   - `🚨 INCIDENT`는 engineering-playbook 저장소에만 둠(2026-11-30)
 - repo-rule-keeper의 제목 검사와 자동 라벨은 이 표를 대응표로 씀. 제목 검사가 허용하는 접두어는 모두 이 표에 있어야 함
-- Dependabot 라벨 `📦 DEPENDENCIES`(색 `#D876E3`, 설명 `[Chore] Dependabot 의존성 버전 업데이트(Dependabot이 붙임)`): Dependabot을 쓰는 저장소에만 둠. 작업 종류 라벨이 아니며 Dependabot이 `🧹 CHORE`와 함께 붙임(결정 0027)
+- `📦 DEPENDENCIES`: Dependabot을 쓰는 저장소에만 둠. 제목이 `[Deps]`인 PR에 이 라벨 하나만 붙음(`🧹 CHORE`는 붙지 않음, 결정 0027). 사람이 의존성을 올리는 PR은 `[Chore]`를 씀
 - 기능 라벨은 저장소가 쓰고 싶을 때만 만들고 붙임. 예: backend의 `auth`, `recruitment`, `monitoring`
   - 조직 공통 규칙이 아님
   - 프로젝트 구분에 쓰지 않음. 프로젝트는 Project 필드로 구분함
