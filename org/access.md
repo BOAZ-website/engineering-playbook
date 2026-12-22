@@ -1,5 +1,5 @@
 > 담당 역할: PM
-> 최종 검토일: 2026-12-22
+> 최종 검토일: 2026-12-23
 > 적용 범위: 5개 Product 전체
 > 상태: 확정
 
@@ -70,6 +70,7 @@ PM 결정(2026-11-29). 기본 권한이 Read이므로 쓰기는 아래 팀 권�
 | 조직 Owner(각 기수 PM 팀 구성원) | 모든 저장소 Admin | 시크릿, 룰셋, 배포 환경 설정 |
 
 - 기수가 바뀌는 날 현재 기수 팀의 Maintain을 Write로 낮추고, 새 기수 팀에 Maintain을 줌(`org/handover.md` "GitHub 팀 교체" 순서 3, 9)
+- 이전 기수 팀은 조직 `.github` 저장소(모든 기수 공통) 권한도 유지함. 이전 기수가 Maintain을 갖고 있었다면 다른 저장소와 같이 Write로 낮춤
 - 이전 기수 팀은 삭제하지 않음. Read로 낮추면 fork PR밖에 남지 않는데, fork PR은 repo-rule-keeper가 상태를 기록하지 못해 머지할 수 없음
 - Write 권한자의 리뷰 승인도 룰셋 승인 수에 들어감. 리뷰어는 작성자가 현재 기수에서 지정함
 
@@ -80,7 +81,7 @@ PM 결정(2026-11-29). 기본 권한이 Read이므로 쓰기는 아래 팀 권�
 | 기수 PM 팀 | 모든 저장소 | Maintain. 리뷰어 승인이 룰셋 승인 수에 들어가려면 쓰기 권한이 필요함 |
 | 고정 팀 `master`(서비스운영팀장과 같은 기수 서비스운영팀원 1명(총 2명)) | 모든 저장소 | Write. 룰셋 우회(PR 머지 때만)와 `.github/workflows/`·`.github/CODEOWNERS` code owner(조직 `.github` 저장소는 `.github/scripts/`·`workflow-templates/`·`templates/` 포함)를 맡음 |
 | 기수 디자인 팀(`2nd-design`) | engineering-playbook | Triage(2026-11-30 부여) |
-| 이전 기수 팀 | 그때 할당된 저장소 | Write. 기여는 PR로 함. 저장소 관리 권한인 Maintain은 주지 않음. 팀은 삭제하지 않음 |
+| 이전 기수 팀 | 그때 할당된 저장소와 조직 `.github` 저장소 | Write. 기여는 PR로 함. 저장소 관리 권한인 Maintain은 주지 않음. 팀은 삭제하지 않음. `.github`는 모든 기수가 함께 쓰는 저장소라 기수가 바뀌어도 권한을 회수하지 않음(2026-12-23 PM 결정) |
 | 조직 Owner | 모든 저장소 | Admin(시크릿, 룰셋, 배포 환경 설정) |
 
 - `master` 팀 비상 절차: 구성원 2명이 모두 부재할 때 적용
