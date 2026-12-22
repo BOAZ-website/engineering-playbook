@@ -206,7 +206,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - 생태계: backend gradle·actions, frontend npm(pnpm)·actions, frontend_admin npm·actions, design-system npm·actions, product-infra terraform·actions, backend-docs actions, engineering-playbook actions
 - 저장소별 예외
   - backend: `org.springframework.boot*`를 별도 묶음 `spring-boot`로 받음
-  - design-system: 묶음 `build-toolchain`(style-dictionary, vite, `@vitejs/*`, typescript, react, react-dom). 이 PR은 머지 전에 `npm run build`를 돌려 `dist/`를 커밋함
+  - design-system: 묶음 `build-toolchain`(style-dictionary, vite, `@vitejs/*`, typescript, react, react-dom). 이 PR은 머지 전에 `npm run build`를 돌려 `dist/`를 커밋함. 사람 커밋이 반드시 생기므로 이 PR은 `rebase`·`recreate`·"Check for updates"로 갱신하지 않음(다시 만들면 `dist/` 커밋이 사라짐). 기본 브랜치가 바뀌면 처리 담당이 브랜치에 기본 브랜치를 merge하고 다시 빌드해 `dist/`를 커밋하며, 봇이 다시 승인함(아래 "사람 커밋" 참고)
   - product-infra: terraform 경로 `/bootstrap`, `/envs/prod`. `hashicorp/*` semver-major는 무시함(provider 범위는 별도 결정). Python 시험 의존성은 제외함(uv 해시 고정 requirements). plan 게이트에 Dependabot 시크릿 `AWS_PLAN_ROLE_ARN`, `TF_STATE_BUCKET`, `AWS_ACCOUNT_ID`가 필요함. `Apply Ready`는 `envs/prod`만 plan하므로 `bootstrap/.terraform.lock.hcl`이 바뀌는 PR은 처리 담당이 그 lock으로 로컬 bootstrap plan을 돌려 결과(요약 줄, 오류 없음)를 PR 댓글에 남긴 뒤 머지함(provider 6.75.0 import ID 변경을 CI가 못 잡은 사례, product-infra#257·#262)
 - 승인: minor·patch PR은 봇(조직 GitHub App `dependa-approvebot`)이 승인하고, 머지는 처리 담당 팀원이 필수 검사를 확인한 뒤 직접 함. 자동 머지는 쓰지 않음(2026-12-22 PM 결정)
   - 저장소의 `.github/workflows/dependabot-approve.yml`(호출 파일)이 조직 `.github` 저장소의 재사용 워크플로 `dependabot-approve.yml@v1`을 부름. 적용 저장소: backend, frontend, frontend_admin, design-system, product-infra(product-infra#260)

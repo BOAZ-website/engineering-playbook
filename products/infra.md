@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-21
+> 최종 검토일: 2026-12-23
 > 적용 범위: product-infra 저장소
 > 상태: 확정
 
@@ -122,12 +122,13 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `c
 |---|---|---|---|
 | 리뷰 | dev·main | 공통 표준과 같음(PR 필수, 승인 1명, 새 커밋 시 승인 무효화, code owner 리뷰, 대화 해결, merge commit만, 강제 push·삭제 금지). 필수 검사 `repo-rule-keeper`(`main`은 `repo-rule-keeper (main)`) | `master` 팀(PR 머지 때만) |
 | plan 게이트 | dev·main | 필수 검사 `Apply Ready`(plan + `plan_gate.py`, 출처 GitHub Actions), 강제 push·삭제 금지. strict는 `dev` 켬, `main` 끔(apply 직전 재plan과 게이트가 대신함) | 없음(`master`·Owner 포함) |
-| code owner 범위 | 문서를 뺀 모든 파일 | CODEOWNERS의 `*`는 현 기수 엔지니어 팀, `/docs/`·`*.md`는 code owner 없음, `/.github/`는 md 포함 다시 보호 | - |
+| code owner 범위 | 문서를 뺀 모든 파일 | CODEOWNERS의 `*`는 현 기수 엔지니어 팀, `/docs/`·`*.md`·`.terraform.lock.hcl`은 code owner 없음, `/.github/`는 md 포함 다시 보호 | - |
 | code owner 리뷰 | plan 게이트 룰셋 | code owner 리뷰 필수(승인 수 0, code owner만). 인프라 코드·설정 PR(문서를 뺀 모든 파일)은 `master`도 우회하지 않고 엔지니어 팀 다른 구성원 승인 1명이 필요하고, 작성자 본인 승인은 인정되지 않음 | 없음 |
 
 - code owner 범위
   - `*`의 현 기수 엔지니어 팀: 26&27기 `2nd-infra`, 27&28기 `3rd-engineer`, 28&29기 `4th-engineer`
   - 예외: 다른 저장소는 `master`가 code owner지만 product-infra는 현 기수 엔지니어 팀이 code owner임
+  - 예외: `.terraform.lock.hcl`은 code owner를 뺌. lock 파일만 바뀐 Dependabot minor·patch PR(provider 묶음 PR)은 엔지니어 팀 승인 없이 봇 승인과 `Apply Ready`로 머지함. `bootstrap/.terraform.lock.hcl`이 바뀌면 처리 담당이 로컬 bootstrap plan 결과를 PR 댓글에 남긴 뒤 머지함. 다른 파일이 함께 바뀌거나 major면 엔지니어 팀이 승인함(2026-12-22 PM 결정, product-infra#260, `conventions/repos.md` "보안 설정")
 - code owner 리뷰
   - `master` 우회는 문서만 바꾼 PR에서만 실질적으로 쓰임
   - 일반 팀원은 승인 1명 + `Apply Ready`
