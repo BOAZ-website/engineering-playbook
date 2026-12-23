@@ -188,7 +188,10 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - 취약점 알림이 생기면 Dependabot이 고친 버전 PR을 바로 올림(주간 일정과 무관). 이 PR이 처리 대상이므로 별도 이슈를 만들지 않음. Notion 티켓도 만들거나 갱신하지 않음(2026-12-22 PM 결정)
   - Critical·High 보안 PR: 다음 스프린트 안에 머지함. 머지할 수 없으면 `[Chore]` 이슈로 넘기거나 "영향 없음" 사유를 적고 알림을 닫음(dismiss). 알림 처리 기한(Critical·High는 다음 스프린트 안)은 알림 기준임. Dependabot이 PR을 만들지 못한 알림(의존성 충돌 등)은 처리 담당이 직접 고치는 `[Chore]` 이슈를 만들거나 "영향 없음" 사유를 적고 알림을 닫음
   - Gradle 저장소(backend)는 의존성 그래프에 의존성을 제출해야 알림이 생김. GitHub는 `build.gradle`만 읽어서는 Gradle 의존성을 그래프에 넣지 않음(2026-12-22 backend에서 Maven 패키지 0개 확인, 제출 후 435개·알림 100건). 조직 `.github` 저장소의 재사용 워크플로 `gradle-dependency-submission.yml@v1`을 기본 브랜치 push와 수동 실행 때 부름. 이 워크플로가 실패하면 알림도 멈추므로 저장소 담당 팀이 고침
-  - 전이 의존성(직접 선언하지 않은 라이브러리) 알림은 Dependabot이 보안 업데이트 PR을 만들지 못함. 그 라이브러리를 끌어오는 직접 의존성을 올리는 `[Chore]` 이슈를 만듦
+  - 전이 의존성(직접 선언하지 않은 라이브러리) 알림은 생태계에 따라 다름
+    - npm(pnpm 포함): Dependabot이 lockfile만 고치는 보안 PR을 올림(frontend#296 `cross-spawn`). 다만 같은 라이브러리가 여러 버전으로 설치됐거나 상위 라이브러리가 수정 버전을 허용하지 않으면 PR을 만들지 못할 수 있음(2026-12-23 frontend, `brace-expansion`·`js-yaml`)
+    - Gradle(backend): 보안 PR을 만들지 못함
+    - PR이 없으면 처리 담당이 `[Chore]` 이슈를 만들고 직접 올림. 수정 버전이 상위 라이브러리의 허용 범위 안이면 lockfile만 갱신하고(frontend#343), 아니면 그 라이브러리를 끌어오는 직접 의존성을 올림. 사람이 올린 PR이므로 봇이 승인하지 않고 다른 팀원의 승인을 받음
   - 그 밖의 알림: 스프린트 회고 때 한 번 훑음
   - 확인 담당은 저장소 담당 팀, 누락 점검은 PM
 - Dependabot 버전 업데이트 설정
