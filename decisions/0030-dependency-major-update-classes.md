@@ -52,6 +52,6 @@
 | 항목 | 담당 | 기한 | 완료 조건 |
 |---|---|---|---|
 | `dependabot-approve`에 major PR 안내 댓글 추가 | PM | 2026-12-31 | .github#43 머지와 `v1` 태그 이동 |
-| frontend `@types/node` major를 `dependabot.yml` `ignore`로 옮김 | [담당 미정] | 2027-01-09 | frontend#330 닫기와 `ignore` 추가 PR 머지 |
+| frontend `@types/node` major 무시를 PR 댓글에서 `dependabot.yml` `ignore`로 옮김(frontend#330은 2026-12-23 닫고 ignore 댓글을 남김) | [담당 미정] | 2027-01-09 | `ignore` 추가 PR 머지 |
 
 - 되돌림 조건: 분류에 맞지 않는 major가 두 번 이상 나오거나, 규칙이 지켜지지 않아 major로 인한 운영 장애가 생기면 다시 검토함
