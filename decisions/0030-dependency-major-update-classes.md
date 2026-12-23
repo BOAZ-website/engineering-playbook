@@ -17,6 +17,7 @@
 | 의견을 준 역할 | Product Engineer(frontend·backend), 인프라 담당 |
 
 - 관련 이슈: #278, .github#43
+- 대체 범위: 0027의 "모집 시즌 중 major PR: 시즌이 끝날 때까지 둠"(A 분류와 Critical·High 보안 업데이트를 예외로 둠)과 받지 않을 major를 PR 댓글로만 무시하던 방식(E 분류는 `dependabot.yml` `ignore`에 넣음). 0027의 나머지는 그대로 유지함
 
 ## 배경
 

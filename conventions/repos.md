@@ -227,10 +227,10 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - backend-docs, engineering-playbook: Actions 업데이트만 받으므로 봇 승인 대상이 없음. backend-docs는 비공개 무료 플랜이라 CODEOWNERS 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
   - Actions 업데이트 PR → `/.github/workflows/` 줄로 `master`. 워크플로 승인 게이트는 master로 유지하고, 처리 담당이 `master` 팀을 리뷰어로 직접 추가함(2026-12-22 PM 결정)
   - backend-docs는 비공개 무료 플랜이라 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
-- 버전 업데이트 PR 처리: 담당은 저장소 담당 팀. 일반 버전 PR은 주간 스프린트에서 리뷰함. CodeRabbit은 봇 PR을 자동 검토하지 않으므로 major PR은 처리 담당이 `@coderabbitai review` 댓글로 검토를 요청함. 모집 시즌 중 major PR은 시즌이 끝날 때까지 둠
+- 버전 업데이트 PR 처리: 담당은 저장소 담당 팀. 일반 버전 PR은 주간 스프린트에서 리뷰함. CodeRabbit은 봇 PR을 자동 검토하지 않으므로 major PR은 처리 담당이 `@coderabbitai review` 댓글로 검토를 요청함. 모집 시즌 중 major PR은 시즌이 끝날 때까지 두되, A 분류와 Critical·High 보안 업데이트는 예외임(아래 "major 업데이트 처리")
 - major 업데이트 처리(2026-12-23 PM 결정, `decisions/0030-dependency-major-update-classes.md`)
   - 적용 대상: major 버전을 들이는 모든 PR. Dependabot PR을 대체한 사람 PR도 같은 분류·확인·머지 시점을 따르고, 본문에 원본 Dependabot PR 링크와 분류를 적음. 위 "저장소별 예외"(design-system `dist/` 재빌드, product-infra plan 등)가 이 항목보다 우선함
-  - major PR이 열리면 조직 `.github`의 승인 워크플로가 분류·확인 항목 안내 댓글을 한 번 담(머지는 막지 않음)
+  - 안내 댓글(적용 예정: .github#43 머지와 `v1` 태그 이동 뒤): major PR이 열리면 조직 `.github`의 승인 워크플로가 분류·확인 항목을 댓글로 한 번 담(머지는 막지 않음). 대상은 이 워크플로를 부르는 backend, frontend, frontend_admin, design-system, product-infra임. 적용 전이거나 backend-docs, engineering-playbook이면 처리 담당이 아래 표를 직접 확인함
   - 처리 담당이 major가 무엇을 바꾸는지로 분류하고, 분류를 PR 댓글 첫 줄에 적음. 여러 분류에 걸치거나 애매하면 위험한 쪽(아래 표의 아래쪽)으로 봄
   - CI 통과는 머지 조건의 일부일 뿐임. vite 8(frontend#332)은 lint·type·test·build를 모두 통과했지만 빌드 CSS에서 `backdrop-filter`가 빠졌고 화면 비교로만 드러남
 
@@ -248,6 +248,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
     - 머지한 B·C·D는 릴리스 PR 본문에 적고, 첫 운영 배포 때 처리 담당이 배포 로그와 영향 화면을 확인함
   - 배포·롤백 워크플로가 쓰는 Actions(D): PR CI는 이 워크플로를 실행하지 않고 비운영 배포 환경도 없으므로, 첫 실행이 운영 배포임
     - 다른 B·C·D나 배포 방식을 바꾸는 변경 없이 단독 릴리스로 내보냄. 배포 금지 기간이 아닌 평시에 함
+    - 릴리스에는 dev의 변경이 모두 들어가므로, dev에만 있는 B·C·D와 배포 방식 변경을 먼저 릴리스한 뒤 머지함. 머지한 뒤에는 이 릴리스가 끝날 때까지 다른 B·C·D와 배포 방식 변경을 dev에 머지하지 않음
     - 배포와 롤백이 같은 Action을 쓰면 둘이 함께 깨질 수 있으므로, 머지 전에 롤백 워크플로 없이 직전 산출물로 되돌리는 방법이 있는지 확인하고 PR 댓글에 적음
   - 보안 업데이트 예외: Critical·High 알림을 고치는 업데이트는 major여도 위 머지 시점 제한과 아래 lockfile 7일 제한을 적용하지 않음. 분류별 확인은 함. 배포 금지 기간에는 `process/release.md`의 hotfix 절차(PM 승인)를 따름
   - 봇 PR에 수정 얹기: 수정이 몇 줄이고, 운영 산출물이 같고, 되돌리기 쉬우면 처리 담당이 Dependabot PR에 커밋을 얹음(frontend_admin#309, `@eslint/js` 10). 하나라도 아니면 Dependabot PR을 닫고 `[Chore]` 이슈와 PR로 대체함(frontend#340, vite 8에 `cssMinify` 설정 추가). design-system의 `dist/` 재빌드 커밋은 기존 규칙에 따른 것이라 여기에 해당하지 않음. 규칙을 끄거나 `eslint-suppressions.json`을 늘려 통과시키지 않음
@@ -255,7 +256,9 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
     - 실행 환경과 묶인 패키지(E)는 PR 댓글이 아니라 `dependabot.yml` `ignore`(`update-types: ["version-update:semver-major"]`)에 넣고, 같은 줄에 사유와 다시 볼 조건(예: "Node 런타임을 올릴 때 함께 올림")을 주석으로 남김. 댓글은 저장소에 기록이 남지 않음
     - 그 밖에 당장 받지 않을 major는 `@dependabot ignore this major version` 댓글을 남기고, 사유를 같은 댓글에 적음
   - 되돌리기: dev에서 해당 PR의 merge 커밋을 revert하는 PR을 올림(`git revert -m 1`). 릴리스 PR이 열려 있으면 revert를 dev에 머지해 릴리스에서 뺌. 이미 `main`에 나갔으면 `hotfix/*`로 되돌리고(`process/release.md`), 같은 major가 다시 올라오지 않게 ignore 댓글을 남긴 뒤 대체 작업 이슈를 만듦
-  - lockfile: 사람이 lockfile에 새 버전을 넣을 때도 출시 7일이 지난 버전만 넣음(보안 업데이트 예외). Dependabot은 대기 기간을 pnpm `minimumReleaseAge`로 넘기므로, lockfile에 7일이 안 된 버전이 있으면 그 저장소의 npm 업데이트 job이 모두 실패함(2026-12-23 frontend, `@babel/core` 7.29.21). 실패하면 처리 담당이 기본 브랜치를 merge하고 lockfile을 다시 만들어 사람 커밋으로 풂
+  - lockfile: 사람이 lockfile에 새 버전을 넣을 때도 출시 7일이 지난 버전만 넣음(보안 업데이트 예외). Dependabot은 대기 기간을 pnpm `minimumReleaseAge`로 넘기므로, lockfile에 7일이 안 된 버전이 있으면 그 저장소의 npm 업데이트 job이 모두 실패함(2026-12-23 frontend, `@babel/core` 7.29.21). 실패하면 7일이 안 된 버전이 들어온 이유에 따라 처리함
+    - 보안 수정 버전이면 그대로 두고 이전 버전으로 되돌리지 않음. `minimumReleaseAge`를 줄이거나 끄지도 않음. 처리 담당이 job 로그에서 막힌 버전을 확인하고, 출시 7일이 지나면 "Check for updates"로 다시 실행함. 그 전에 필요한 업데이트는 사람이 PR로 올림. 보안 업데이트 job에는 대기 기간이 적용되지 않으므로 영향이 없음
+    - 보안 수정이 아니면 처리 담당이 출시 7일이 지난 버전으로 lockfile을 다시 만들어 사람 커밋으로 풂
   - 확인 결과는 PR 댓글에 요약 줄로 남김(비교 대상, 결과). A는 분류 한 줄이면 됨
   - 저장소별 확인(C·D)
     - backend Spring Boot major: 새 Boot가 요구하는 최소 JDK가 EC2·CI의 JDK 이하인지 먼저 확인함. springdoc·spring-cloud-aws 같은 Boot 라인별 의존성의 대응 버전을 PR에 적음. Testcontainers 테스트가 건너뛰어지지 않고 돌았는지, dev 프로필에서 Flyway 적용 뒤 `validate`가 통과하는지, `/api-docs` 전후가 같은지 확인함. 스펙이 바뀌면 frontend `pnpm generate:types` 이슈를 먼저 만듦. 인증 흐름(소셜 로그인, refresh, 관리자 역할별 접근)은 컨트롤러 테스트가 보안을 우회하므로 dev에서 직접 확인함
