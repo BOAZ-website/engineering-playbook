@@ -195,7 +195,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - 매주 월요일 09:00(Asia/Seoul), 대상은 저장소 기본 브랜치
   - `commit-message.prefix: "[Deps] "`: 끝 공백이 있으면 Dependabot이 콜론을 붙이지 않아 제목 검사를 통과함. repo-rule-keeper는 `[Deps]` PR에 `📦 DEPENDENCIES` 라벨 하나만 남김(`v1.3.0`부터)
   - `labels: ["📦 DEPENDENCIES"]`: 지정하지 않거나 `labels: []`로 두면 기본 라벨이 붙음(2026-12-22 확인). 기본 라벨 `dependencies`·생태계 라벨은 삭제하고, 사람이 올린 chore PR과 구분하도록 팀 라벨 형식의 `📦 DEPENDENCIES` 하나만 붙임(2026-12-22 PM 결정)
-  - 묶음 `minor-and-patch`(패턴 `*`, minor·patch). major는 개별 PR로 받음. 받지 않을 major는 PR에 `@dependabot ignore this major version` 댓글을 남김
+  - 묶음 `minor-and-patch`(패턴 `*`, minor·patch). major는 개별 PR로 받음. 처리 방법은 아래 "major 업데이트 처리"
   - 대기 기간(`cooldown`): 새 버전이 나온 뒤 일정 기간이 지나야 PR을 올림. 안정성이 확인된 버전을 쓰고 공급망 공격으로 올라온 악성 버전을 피하기 위함(2026-12-22 PM 결정)
     - minor·patch 7일, major 28일. 종류별 일수를 지원하지 않는 생태계(GitHub Actions, Terraform)는 `default-days: 7`이라 major도 7일임
     - 매주 월요일 실행이라 실제로는 minor·patch가 7~13일, major가 28~34일 뒤에 올라옴. 설정하지 않았을 때의 GitHub 기본값은 3일임
@@ -221,13 +221,48 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
     - 처리 담당이 저장소 Insights → Dependency graph → Dependabot에서 해당 생태계(`package.json` 등)의 Recent update jobs를 열고 "Check for updates"를 누름. Dependabot이 최신 기본 브랜치 기준으로 PR을 다시 쓰거나 새 PR로 대체함
     - `@dependabot rebase`·`recreate` 댓글은 대기열에서 오래 반응이 없을 수 있음. 댓글로 10분 넘게 반응이 없으면 위 버튼을 누름(2026-12-23 확인, frontend#327)
   - 봇은 코드 소유자가 될 수 없어 manifest 파일(의존성 선언 파일)의 CODEOWNERS 줄은 두지 않음(2026-12-22 제거). 의존성 파일을 바꾸는 사람 PR에도 담당 팀 리뷰가 자동으로 요청되지 않으며, 승인 1명은 룰셋이 요구함
-  - major PR: 처리 담당이 저장소 담당 팀을 리뷰어로 지정하고 다른 팀원의 승인을 받음
+  - major PR: 처리 담당이 저장소 담당 팀을 리뷰어로 지정하고 다른 팀원의 승인을 받음. 확인 항목과 머지 시점은 아래 "major 업데이트 처리"
   - Actions 업데이트 PR: minor·patch면 봇이 승인하지만 승인 1명 조건만 채움. `/.github/workflows/` 줄로 `master` 승인이 따로 필요하므로 처리 담당이 `master` 팀을 리뷰어로 추가함(2026-12-22 PM 결정)
   - product-infra: 모든 파일에 2nd-infra 코드 소유자가 있음. `.terraform.lock.hcl`만 코드 소유자를 빼서, lock 파일만 바뀐 minor·patch PR(provider 묶음 PR)은 봇 승인과 plan 게이트(`Apply Ready`)로 머지함. `versions.tf`·워크플로 등 다른 파일이 함께 바뀌거나 major면 2nd-infra가 승인함(2026-12-22 PM 결정, product-infra#260)
   - backend-docs, engineering-playbook: Actions 업데이트만 받으므로 봇 승인 대상이 없음. backend-docs는 비공개 무료 플랜이라 CODEOWNERS 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
   - Actions 업데이트 PR → `/.github/workflows/` 줄로 `master`. 워크플로 승인 게이트는 master로 유지하고, 처리 담당이 `master` 팀을 리뷰어로 직접 추가함(2026-12-22 PM 결정)
   - backend-docs는 비공개 무료 플랜이라 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정함
 - 버전 업데이트 PR 처리: 담당은 저장소 담당 팀. 일반 버전 PR은 주간 스프린트에서 리뷰함. CodeRabbit은 봇 PR을 자동 검토하지 않으므로 major PR은 처리 담당이 `@coderabbitai review` 댓글로 검토를 요청함. 모집 시즌 중 major PR은 시즌이 끝날 때까지 둠
+- major 업데이트 처리(2026-12-23 PM 결정, `decisions/0030-dependency-major-update-classes.md`)
+  - 적용 대상: major 버전을 들이는 모든 PR. Dependabot PR을 대체한 사람 PR도 같은 분류·확인·머지 시점을 따르고, 본문에 원본 Dependabot PR 링크와 분류를 적음. 위 "저장소별 예외"(design-system `dist/` 재빌드, product-infra plan 등)가 이 항목보다 우선함
+  - major PR이 열리면 조직 `.github`의 승인 워크플로가 분류·확인 항목 안내 댓글을 한 번 담(머지는 막지 않음)
+  - 처리 담당이 major가 무엇을 바꾸는지로 분류하고, 분류를 PR 댓글 첫 줄에 적음. 여러 분류에 걸치거나 애매하면 위험한 쪽(아래 표의 아래쪽)으로 봄
+  - CI 통과는 머지 조건의 일부일 뿐임. vite 8(frontend#332)은 lint·type·test·build를 모두 통과했지만 빌드 CSS에서 `backdrop-filter`가 빠졌고 화면 비교로만 드러남
+
+    | 분류 | 예 | 처리 | 머지 전 확인 |
+    |---|---|---|---|
+    | A 개발 도구 | eslint 플러그인, globals, stylelint 플러그인, 테스트 도구 | 확인 후 바로 머지 | CI 통과. 추가된 lint 규칙 위반은 아래 "봇 PR에 수정 얹기" 기준으로 처리 |
+    | B 빌드 산출물 | vite·플러그인, CSS 처리·압축기, TypeScript(design-system `.d.ts`), Gradle 플러그인 | 산출물 비교 후 머지 | 릴리스 노트의 기본값 변경 확인, 기준 브랜치와 PR의 빌드 결과 비교(파일 목록·크기, 소스에 쓴 CSS 속성이 남았는지), 영향 화면 전후 비교 |
+    | C 실행 동작 | react·react-dom, 라우터, TanStack Query, Spring Boot, Hibernate, JJWT | 별도 이슈·PR | 코드 수정과 회귀 확인. 아래 "저장소별 확인" |
+    | D 배포·인프라 경로 | 배포·롤백 워크플로가 쓰는 Actions, Terraform core·provider | 확인 후 머지, 단독 배포 | SHA 핀과 태그 커밋 일치, 릴리스 노트의 입력값·권한·런타임 변경, `deploy`·`rollback` 워크플로의 `with` 입력 대조. Terraform은 아래 "저장소별 확인" |
+    | E 실행 환경과 묶임 | `@types/node`, Java toolchain, `engines.node` | 받지 않음 | `dependabot.yml` `ignore`에 넣음. 실행 환경을 올리는 PR에서 함께 올림 |
+
+  - 머지 시점
+    - B·C·D는 릴리스 PR(`dev` → `main`)이 열려 있는 동안, 배포 금지 기간, 모집 시즌에는 머지하지 않음. A는 제한 없음
+    - B·C·D는 한 번에 하나씩 머지함. 앞의 것이 dev에서 확인된 뒤 다음 것을 머지함. 장애 때 원인을 나누기 위함
+    - 머지한 B·C·D는 릴리스 PR 본문에 적고, 첫 운영 배포 때 처리 담당이 배포 로그와 영향 화면을 확인함
+  - 배포·롤백 워크플로가 쓰는 Actions(D): PR CI는 이 워크플로를 실행하지 않고 비운영 배포 환경도 없으므로, 첫 실행이 운영 배포임
+    - 다른 B·C·D나 배포 방식을 바꾸는 변경 없이 단독 릴리스로 내보냄. 배포 금지 기간이 아닌 평시에 함
+    - 배포와 롤백이 같은 Action을 쓰면 둘이 함께 깨질 수 있으므로, 머지 전에 롤백 워크플로 없이 직전 산출물로 되돌리는 방법이 있는지 확인하고 PR 댓글에 적음
+  - 보안 업데이트 예외: Critical·High 알림을 고치는 업데이트는 major여도 위 머지 시점 제한과 아래 lockfile 7일 제한을 적용하지 않음. 분류별 확인은 함. 배포 금지 기간에는 `process/release.md`의 hotfix 절차(PM 승인)를 따름
+  - 봇 PR에 수정 얹기: 수정이 몇 줄이고, 운영 산출물이 같고, 되돌리기 쉬우면 처리 담당이 Dependabot PR에 커밋을 얹음(frontend_admin#309, `@eslint/js` 10). 하나라도 아니면 Dependabot PR을 닫고 `[Chore]` 이슈와 PR로 대체함(frontend#340, vite 8에 `cssMinify` 설정 추가). design-system의 `dist/` 재빌드 커밋은 기존 규칙에 따른 것이라 여기에 해당하지 않음. 규칙을 끄거나 `eslint-suppressions.json`을 늘려 통과시키지 않음
+  - 받지 않는 major
+    - 실행 환경과 묶인 패키지(E)는 PR 댓글이 아니라 `dependabot.yml` `ignore`(`update-types: ["version-update:semver-major"]`)에 넣고, 같은 줄에 사유와 다시 볼 조건(예: "Node 런타임을 올릴 때 함께 올림")을 주석으로 남김. 댓글은 저장소에 기록이 남지 않음
+    - 그 밖에 당장 받지 않을 major는 `@dependabot ignore this major version` 댓글을 남기고, 사유를 같은 댓글에 적음
+  - 되돌리기: dev에서 해당 PR의 merge 커밋을 revert하는 PR을 올림(`git revert -m 1`). 릴리스 PR이 열려 있으면 revert를 dev에 머지해 릴리스에서 뺌. 이미 `main`에 나갔으면 `hotfix/*`로 되돌리고(`process/release.md`), 같은 major가 다시 올라오지 않게 ignore 댓글을 남긴 뒤 대체 작업 이슈를 만듦
+  - lockfile: 사람이 lockfile에 새 버전을 넣을 때도 출시 7일이 지난 버전만 넣음(보안 업데이트 예외). Dependabot은 대기 기간을 pnpm `minimumReleaseAge`로 넘기므로, lockfile에 7일이 안 된 버전이 있으면 그 저장소의 npm 업데이트 job이 모두 실패함(2026-12-23 frontend, `@babel/core` 7.29.21). 실패하면 처리 담당이 기본 브랜치를 merge하고 lockfile을 다시 만들어 사람 커밋으로 풂
+  - 확인 결과는 PR 댓글에 요약 줄로 남김(비교 대상, 결과). A는 분류 한 줄이면 됨
+  - 저장소별 확인(C·D)
+    - backend Spring Boot major: 새 Boot가 요구하는 최소 JDK가 EC2·CI의 JDK 이하인지 먼저 확인함. springdoc·spring-cloud-aws 같은 Boot 라인별 의존성의 대응 버전을 PR에 적음. Testcontainers 테스트가 건너뛰어지지 않고 돌았는지, dev 프로필에서 Flyway 적용 뒤 `validate`가 통과하는지, `/api-docs` 전후가 같은지 확인함. 스펙이 바뀌면 frontend `pnpm generate:types` 이슈를 먼저 만듦. 인증 흐름(소셜 로그인, refresh, 관리자 역할별 접근)은 컨트롤러 테스트가 보안을 우회하므로 dev에서 직접 확인함
+    - frontend·frontend_admin React·라우터 major: `@types/react*`를 같은 PR에서 올림. React Compiler 호환, 직접 URL 진입·새로고침·뒤로 가기, 401 뒤 토큰 재발급 흐름을 가짜 API로 확인함
+    - design-system major: `dist/` diff가 비교 증거임. 소비 저장소에서 새 태그로 빌드와 화면 비교를 한 뒤 배포함
+    - Terraform core·provider: 도구 버전만 올리는 PR은 `envs/prod`와 `bootstrap` plan이 모두 "No changes"여야 함. 리소스가 바뀌면 리소스 변경 PR로 나누고 보호 리소스 규칙을 따름. core는 `TF_VERSION`, `required_version`, `.tflint.hcl`을 한 PR에서 올림. 새 core로 쓴 state는 이전 core가 읽지 못할 수 있으므로, core를 올리기 전에 state 버킷에서 이전 state를 복원할 수 있는지 확인함
+    - 실행 환경 major(Node, JDK)는 Dependabot 대상이 아님. `[Chore]` 이슈 하나에서 `.nvmrc`·CI·배포의 버전, 서버 JDK 설치, E 분류 패키지와 `ignore` 제거를 함께 처리함
 - 규칙 예외: Dependabot 커밋은 `type: 설명 (#번호)` 형식을 따르지 않음(로컬 훅만 검사하므로 허용). Dependabot PR은 이슈 연결·리뷰어 검사에서 면제됨(승인 1명은 룰셋이 요구함). 담당자는 면제하지 않음: 처리를 맡은 팀원이 자기를 담당자로 지정해야 머지할 수 있음. 누가 처리하고 머지했는지 남기기 위함(2026-12-22 PM 결정, `.github` `v1.6.0`)(`conventions/issue-pr.md` "PR")
 - 조직 Actions 설정 "Allow GitHub Actions to create and approve pull requests"는 끔(2026-12-23 PM 결정, 조직·모든 저장소 `can_approve_pull_request_reviews: false`). 켜 두면 쓰기 권한자가 브랜치의 워크플로에서 기본 토큰(`GITHUB_TOKEN`)으로 자기 PR을 승인할 수 있음. 기본 토큰으로 PR을 만들거나 승인하는 워크플로가 없음을 확인함. Dependabot 봇 승인은 앱 토큰을 쓰므로 영향 없음
 - 시크릿은 코드, 문서, PR, 이슈, AI 도구에 넣지 않음(`conventions/doc-writing.md`, `conventions/ai-usage.md`)
