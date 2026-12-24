@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-23
+> 최종 검토일: 2026-12-24
 > 적용 범위: product-infra 저장소
 > 상태: 확정
 
@@ -38,7 +38,7 @@
 | 평시 | 서버 1대 + 데이터베이스 |
 | 모집 시즌 | 로드밸런서 + 서버 2대 + 데이터베이스 Multi-AZ. API 앞단 CDN의 요청 대상도 바뀜 |
 
-- 시즌 전환은 `season_capacity`, `api_origin` 두 Terraform 변수로 관리하는 방향. 2026-11-25 기준 전환은 backend 저장소의 `infra/scripts/season-up.sh`, `season-down.sh`가 수행함
+- 시즌 전환은 `season_capacity`, `api_origin` 두 Terraform 변수로 관리하는 방향. Terraform 이전 전까지 전환은 product-infra 저장소의 `scripts/season/season-up.sh`, `season-down.sh`가 수행함(2026-12-23 backend `infra/scripts/`에서 이관, product-infra#266)
 - 데이터베이스, 스토리지, CDN은 삭제·교체 시 데이터 손실 위험이 있어 보호 대상(아래 "보호 리소스 규칙")
 - 모집 시즌 시작과 종료가 가장 중요한 운영 시기
   - season-up은 서류 모집 시작 전, season-down은 서류 모집 마감 뒤 24시간 안에 함
@@ -87,7 +87,7 @@
 | 웹사이트·관리자 페이지 | 정적 호스팅 + CDN |
 | API 앞단 | CDN. 평시와 시즌에 요청 대상이 다름 |
 
-- 시즌 전환은 Terraform 변수 2개로 관리 방향. 2026-11-25 기준 backend 저장소의 `infra/scripts/season-up.sh`, `season-down.sh`로 수행
+- 시즌 전환은 Terraform 변수 2개로 관리 방향. Terraform 이전 전까지 product-infra 저장소의 `scripts/season/` 스크립트로 수행
 - 기존 구성과 이전 계획: `docs/overview/`
 - 백엔드 dev 서버는 없음. 백엔드 검증은 로컬, Testcontainers, PR CI로 함
 - 일회용 dev 환경은 제안·결정 대기 상태이며 채택하면 `decisions/`에 올림
@@ -174,7 +174,7 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86). 공통 표준은 `c
 | 시점 | 서류 모집 시작 전 season-up, 서류 모집 마감 뒤 24시간 안 season-down |
 | 담당 | 인프라를 맡은 Product Engineer가 실행하고 PM이 감시와 원상 복구 판단. Terraform으로 이전한 뒤에는 apply 권한자(PM 포함)가 실행하고 실행과 확인은 다른 사람이 함 |
 | 승인 수준 | PM이 일정과 다운타임 승인 |
-| Terraform 이전 조건 | 비시즌 리허설 2회 성공. 그 전까지는 스크립트가 기준이며 실행 전에 스크립트 버전을 확인함 |
+| Terraform 이전 조건 | 비시즌 리허설 2회 성공. 그 전까지는 product-infra `scripts/season/` 스크립트가 기준이며, 실행 전에 product-infra 최신 `dev`를 받고 `scripts/season/README.md`를 확인함 |
 | 릴리스와의 관계 | 전환 작업이 릴리스보다 우선. 상세는 `process/release.md` |
 | 기록 | 전환 당일 이슈에 결과 댓글 |
 | 시즌 준비 점검 | 인프라 항목(INF, TF)의 통과 기준과 단계는 `process/recruiting-season.md`. 증빙은 저장소 `docs/records/`의 시즌 준비 기록 |

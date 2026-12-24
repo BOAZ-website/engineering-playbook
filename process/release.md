@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-22
+> 최종 검토일: 2026-12-24
 > 적용 범위: backend, frontend, frontend_admin, product-infra
 > 상태: 확정
 
@@ -258,6 +258,17 @@ git push -u origin hotfix/back-merge-main-into-dev
 | frontend_admin | 캐시 무효화 완료 확인(수동 배포 최소 규칙) | 배포 전에 보관한 버킷 사본으로 복구 | 버킷 사본 복구 뒤 캐시 무효화 |
 | product-infra | apply 뒤 plan 변경 0건 | `products/infra.md`, product-infra `docs/guides/operations.md` | 이전 코드로 되돌린 PR을 plan·apply. 보호 자원 변경은 PM 사전 승인 |
 
+backend 서버별 배포 실패 복구
+
+- 배포 job의 "서버별 배포 결과 확인" 단계가 실패하면 로그에서 실패한 서버를 확인함. CodeDeploy는 배포 순서를 보장하지 않으므로 마지막에 배포된 서버가 기본 서버(EC2-A)일 수도 있음
+- 구성에 따라 먼저 확인할 것이 다름
+  - 서버 2대(season-up 뒤, ALB 있음): Target Group의 healthy 대수를 확인함. 실패한 서버는 ALB가 대상에서 빼므로 1대로 운영됨
+  - 서버 1대(season-down 뒤, ALB 없음): 뺄 ALB가 없어 API가 응답하지 않을 수 있음. `/actuator/health`와 기본 서버의 앱 상태를 먼저 확인하고 인프라 담당에게 바로 알림
+- 두 경우 모두 먼저 `main` 머지를 멈추고, 실패한 배포의 커밋 SHA와 `main` HEAD가 같은지 확인함
+  - 다르면 재배포하지 않고 인프라 담당과 상의함. 수동 실행(`Run workflow`)은 실행 시점의 `main` HEAD를 배포하기 때문
+  - 같으면 머지를 멈춘 상태에서 Actions → CI → Run workflow(브랜치 `main`)로 같은 커밋을 다시 배포하고, 또 실패하면 되돌림 PR을 머지함
+- 결과는 배포 이슈(장애면 장애 이슈)에 기록함
+
 - 되돌리는 배포도 위 "운영 배포 승인" 규칙을 그대로 따름
 - 되돌린 일은 장애면 장애 이슈에, 장애가 아니면 변경 이력에 기록함(`process/incident.md`)
 
@@ -348,7 +359,7 @@ BOAZ 전체 일정 중 서비스 운영에 영향을 주는 시기. 상반기 �
   - 웹사이트 해제는 서류 모집 마감과 제출 건수 대조(P6)가 시즌 이슈에 기록된 뒤, 나머지 대상의 해제는 운영진의 서류 평가 종료가 시즌 이슈에 기록된 뒤 시즌 판단자가 함(`process/recruiting-season.md` 웹사이트는 P6 REL-22, 나머지는 P7 REL-21). 관리자 콘솔은 여기에 더해 REL-18(PM의 관리자 콘솔 복귀 결정, 평가 앱 배포 workflow 비활성화)이 시즌 이슈에 기록된 뒤에만 해제함
   - 시즌 전환 작업이 릴리스보다 우선함
   - 장애가 아닌 필수 기능 변경도 hotfix 경로로 배포할 수 있음. 조건은 위 "hotfix" 절과 같음
-- 시즌 전환 현황: 단일 EC2 구성과 ALB + EC2 2대 + RDS Multi-AZ 구성 사이의 전환. backend 저장소의 `infra/scripts/season-up.sh`, `season-down.sh`로 수행 중
+- 시즌 전환 현황: 단일 EC2 구성과 ALB + EC2 2대 + RDS Multi-AZ 구성 사이의 전환. product-infra 저장소의 `scripts/season/season-up.sh`, `season-down.sh`로 수행 중(2026-12-23 backend `infra/scripts/`에서 이관, product-infra#266). 실행 방법은 `scripts/season/README.md`
 - product-infra가 이 전환을 Terraform 변수로 이전 중. 이전 완료 후 절차를 이 문서에 갱신
 - 시즌 전환은 PR 없는 실행 작업. 끝낸 당일 이슈 TO-DO 체크와 결과 댓글 필요(`process/dev-cycle.md`)
 - 앱 배포 금지 규칙은 이 절이 기준
