@@ -1,5 +1,5 @@
 > 담당 역할: PM
-> 최종 검토일: 2026-12-23
+> 최종 검토일: 2026-12-24
 > 적용 범위: Dependabot을 쓰는 모든 저장소(backend, frontend, frontend_admin, design-system, product-infra, backend-docs, engineering-playbook)
 > 상태: 확정
 
@@ -44,7 +44,7 @@
 - vite 8은 CI가 모두 통과했으므로, 빌드 산출물을 바꾸는 major는 산출물·화면 비교를 따로 요구해야 함
 - `@types/node`처럼 실행 환경과 묶인 패키지는 타입 검사가 통과해도 기준이 어긋남. PR 댓글로 무시하면 저장소에 기록이 남지 않으므로 `dependabot.yml` `ignore`에 사유와 함께 둠
 - 배포·롤백 워크플로는 PR CI가 실행하지 않고 비운영 배포 환경도 없어 첫 실행이 운영 배포임. 단독 릴리스로 내보내고, 롤백 워크플로 없이 되돌리는 방법을 먼저 확인해야 함
-- 수정이 작고 산출물이 같은 major(`@eslint/js` 10, frontend_admin#309)는 봇 PR에 얹어 처리할 수 있었고, 설정이 필요한 major(vite 8)는 대체 PR(frontend#340)이 맞았음. 둘을 가르는 기준이 필요함
+- 수정이 작고 산출물이 같은 major(`@eslint/js` 10, frontend_admin#309)는 봇 PR에 얹어 처리할 수 있었고, 설정이 필요한 major(vite 8)는 대체 PR(frontend#341)이 맞았음. 둘을 가르는 기준이 필요함
 - Codex 반박 리뷰에서 대체 PR에도 같은 기준 적용, 보안 업데이트 예외, design-system `dist/` 재빌드와의 우선순위, Terraform state 복구 확인이 빠졌다는 지적을 받아 반영함
 - 하지 않는 것: 머지를 막는 워크플로, 시각 회귀 SaaS, 자동 머지, 산출물 비교 전용 상시 job, 비운영 배포 환경 신설. 대신 major PR에 안내 댓글을 다는 것으로 충분함(.github#43)
 
@@ -53,6 +53,6 @@
 | 항목 | 담당 | 기한 | 완료 조건 |
 |---|---|---|---|
 | `dependabot-approve`에 major PR 안내 댓글 추가 | PM | 2026-12-31 | .github#43 머지와 `v1` 태그 이동 |
-| frontend `@types/node` major 무시를 PR 댓글에서 `dependabot.yml` `ignore`로 옮김(frontend#330은 2026-12-23 닫고 ignore 댓글을 남김) | [담당 미정] | 2027-01-09 | `ignore` 추가 PR 머지 |
+| frontend `@types/node` major 무시를 PR 댓글에서 `dependabot.yml` `ignore`로 옮김(frontend#330은 2026-12-23 닫고 ignore 댓글을 남김) | - | 완료(2026-12-23) | frontend#343 머지 |
 
 - 되돌림 조건: 분류에 맞지 않는 major가 두 번 이상 나오거나, 규칙이 지켜지지 않아 major로 인한 운영 장애가 생기면 다시 검토함

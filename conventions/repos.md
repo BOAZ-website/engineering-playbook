@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-23
+> 최종 검토일: 2026-12-24
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -254,7 +254,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
     - 릴리스에는 dev의 변경이 모두 들어가므로, dev에만 있는 B·C·D와 배포 방식 변경을 먼저 릴리스한 뒤 머지함. 머지한 뒤에는 이 릴리스가 끝날 때까지 다른 B·C·D와 배포 방식 변경을 dev에 머지하지 않음
     - 배포와 롤백이 같은 Action을 쓰면 둘이 함께 깨질 수 있으므로, 머지 전에 롤백 워크플로 없이 직전 산출물로 되돌리는 방법이 있는지 확인하고 PR 댓글에 적음
   - 보안 업데이트 예외: Critical·High 알림을 고치는 업데이트는 major여도 위 머지 시점 제한과 아래 lockfile 7일 제한을 적용하지 않음. 분류별 확인은 함. 배포 금지 기간에는 `process/release.md`의 hotfix 절차(PM 승인)를 따름
-  - 봇 PR에 수정 얹기: 수정이 몇 줄이고, 운영 산출물이 같고, 되돌리기 쉬우면 처리 담당이 Dependabot PR에 커밋을 얹음(frontend_admin#309, `@eslint/js` 10). 하나라도 아니면 Dependabot PR을 닫고 `[Chore]` 이슈와 PR로 대체함(frontend#340, vite 8에 `cssMinify` 설정 추가). design-system의 `dist/` 재빌드 커밋은 기존 규칙에 따른 것이라 여기에 해당하지 않음. 규칙을 끄거나 `eslint-suppressions.json`을 늘려 통과시키지 않음
+  - 봇 PR에 수정 얹기: 수정이 몇 줄이고, 운영 산출물이 같고, 되돌리기 쉬우면 처리 담당이 Dependabot PR에 커밋을 얹음(frontend_admin#309, `@eslint/js` 10). 하나라도 아니면 Dependabot PR을 닫고 `[Chore]` 이슈와 PR로 대체함(frontend#341, vite 8에 `cssMinify` 설정 추가). design-system의 `dist/` 재빌드 커밋은 기존 규칙에 따른 것이라 여기에 해당하지 않음. 규칙을 끄거나 `eslint-suppressions.json`을 늘려 통과시키지 않음
   - 받지 않는 major
     - 실행 환경과 묶인 패키지(E)는 PR 댓글이 아니라 `dependabot.yml` `ignore`(`update-types: ["version-update:semver-major"]`)에 넣고, 같은 줄에 사유와 다시 볼 조건(예: "Node 런타임을 올릴 때 함께 올림")을 주석으로 남김. 댓글은 저장소에 기록이 남지 않음
     - 그 밖에 당장 받지 않을 major는 `@dependabot ignore this major version` 댓글을 남기고, 사유를 같은 댓글에 적음
