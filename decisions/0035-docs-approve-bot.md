@@ -1,6 +1,6 @@
 > 담당 역할: PM
 > 최종 검토일: 2026-12-25
-> 적용 범위: backend, frontend, frontend_admin, product-infra, design-system, engineering-playbook. backend-docs는 규칙만 적용
+> 적용 범위: backend, frontend, frontend_admin, product-infra, design-system, engineering-playbook, 조직 `.github`. backend-docs는 규칙만 적용
 > 상태: 확정
 
 # 0035 짧은 문서 PR의 봇 승인
@@ -40,9 +40,10 @@
 - 기준은 20줄로 함. `conventions/`는 모든 작업에 적용되는 규칙이라 줄 수와 관계없이 사람이 승인함
 - 봇은 승인만 하고 머지하지 않음
 - 앱 개인 키를 저장하지 않고 GitHub App의 workload federation(공개 미리보기)으로 인증함. 앱은 정해진 저장소, 호출 파일, 기본 브랜치, `pull_request_target` 이벤트, 조직 `.github` 저장소의 재사용 워크플로 `v1`이 모두 맞는 실행만 신뢰함
-- GitHub이 공개 저장소의 `pull_request_target`을 기본으로 막으므로, 적용하는 공개 저장소마다 `docs-approve.yml`만 이 이벤트로 실행되도록 Actions 정책(Settings > Actions > Policies)을 등록함
+- GitHub이 공개 저장소의 `pull_request_target`을 기본으로 막으므로, 적용하는 공개 저장소마다 호출 파일만 이 이벤트로 실행되도록 Actions 정책(Settings > Actions > Policies)을 등록함
 - 워크플로는 `pull_request_target`으로 실행하되 PR의 코드를 받거나 실행하지 않음. product-infra의 `pull_request_target` 금지 규칙은 PR 코드를 받거나 실행하는 워크플로에 적용하는 것으로 고침
 - design-system에서 먼저 시험하고, 봇 승인이 필수 승인으로 인정되는 것을 확인한 뒤 나머지에 적용함
+- 조직 `.github` 저장소에도 적용함(2026-12-25 PM 결정으로 추가). 원본과 이름이 겹치므로 호출 파일은 `docs-approve-run.yml`로 둠
 - 모집 시즌의 규칙 변경 보류(`process/release.md`)에 예외를 두고 2026-12-25에 착수함
 
 ## 근거
@@ -58,7 +59,7 @@
 
 | 항목 | 담당 | 기한 | 완료 조건 |
 |---|---|---|---|
-| 재사용 워크플로와 앱 준비, 시험, 6곳 적용 | PM | 정하지 않음 | #286의 하위 이슈 종료 |
+| 재사용 워크플로와 앱 준비, 시험, 적용 대상 7곳 적용 | PM | 정하지 않음 | #286의 하위 이슈 종료 |
 | 20줄 기준과 제외 목록 점검 | PM | 전체 적용 한 달 뒤 | 봇이 승인한 PR을 훑어본 결과를 #286에 기록 |
 
 - 되돌림 조건: 기준을 벗어난 PR이 봇 승인으로 머지되거나, 봇 승인이 필수 승인으로 인정되지 않으면 앱 설치를 일시 중지하고 다시 검토함
