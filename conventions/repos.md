@@ -100,17 +100,17 @@
 
 | 저장소 | 라이선스 | 비고 |
 |---|---|---|
-| backend | Apache-2.0 | |
+| backend | 적용 중 | backend #373 리뷰 대기 |
 | frontend | 없음 | 자산 목록 표와 인물 사진 확인 뒤 적용 |
 | frontend_admin | 없음 | 자산 목록 표와 생성 코드 출처 확인 뒤 적용 |
-| product-infra | Apache-2.0 | |
+| product-infra | 적용 중 | product-infra #299 리뷰 대기(인프라 팀 code owner 승인 필요) |
 | design-system | Apache-2.0 | 첫 커밋부터 적용. `TRADEMARKS.md`는 후속 |
 | engineering-playbook | 문서 CC BY 4.0, 코드 Apache-2.0 | `LICENSE-docs`, `LICENSE` |
-| `.github` | Apache-2.0 | |
+| `.github` | 적용 중 | `.github` #62 리뷰 대기 |
 | backend-load-test | 없음 | 표준 밖. 보관 여부와 함께 정함 |
 | frontend_recruiting_admin, backend-docs(비공개) | 적용 안 함 | |
 
-- 저장소에 `LICENSE`를 넣는 PR이 머지되면 이 표를 같은 날 고침
+- 저장소에 `LICENSE`를 넣는 PR이 머지되면 다음 playbook 문서 PR에서 이 표를 고침
 
 ## 적용 일정
 
