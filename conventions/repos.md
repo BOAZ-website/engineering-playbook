@@ -94,6 +94,24 @@
   - 남는 라벨은 작업 종류 9종과 backend 기능 라벨뿐
 - 저장소 PR이 머지되면 이 표를 같은 PR에서 고치고 "최종 검토일"을 갱신함
 
+### 라이선스
+
+2026-12-26 기준. 기준은 결정 0037
+
+| 저장소 | 라이선스 | 비고 |
+|---|---|---|
+| backend | Apache-2.0 | |
+| frontend | 없음 | 자산 목록 표와 인물 사진 확인 뒤 적용 |
+| frontend_admin | 없음 | 자산 목록 표와 생성 코드 출처 확인 뒤 적용 |
+| product-infra | Apache-2.0 | |
+| design-system | Apache-2.0 | 첫 커밋부터 적용. `TRADEMARKS.md`는 후속 |
+| engineering-playbook | 문서 CC BY 4.0, 코드 Apache-2.0 | `LICENSE-docs`, `LICENSE` |
+| `.github` | Apache-2.0 | |
+| backend-load-test | 없음 | 표준 밖. 보관 여부와 함께 정함 |
+| frontend_recruiting_admin, backend-docs(비공개) | 적용 안 함 | |
+
+- 저장소에 `LICENSE`를 넣는 PR이 머지되면 이 표를 같은 날 고침
+
 ## 적용 일정
 
 | 순서 | 단계 | 일자 | 담당 | 완료 조건 |
