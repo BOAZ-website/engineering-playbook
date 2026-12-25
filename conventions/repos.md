@@ -100,17 +100,17 @@
 
 | 저장소 | 라이선스 | 비고 |
 |---|---|---|
-| backend | 적용 중 | backend #373 리뷰 대기 |
-| frontend | 없음 | `LICENSE`와 `TRADEMARKS.md`를 함께 넣는 PR로 적용(결정 0038) |
-| frontend_admin | 없음 | `LICENSE`와 `TRADEMARKS.md`를 함께 넣는 PR로 적용(결정 0038) |
-| product-infra | 적용 중 | product-infra #299 리뷰 대기(인프라 팀 code owner 승인 필요) |
+| backend | Apache-2.0 | `dev`에 적용. `main`은 다음 릴리스 때 반영 |
+| frontend | Apache-2.0 | `dev`에 적용. `main`은 다음 릴리스 때 반영. 제외 자산은 `TRADEMARKS.md`(결정 0038) |
+| frontend_admin | Apache-2.0 | `dev`에 적용. `main`은 다음 릴리스 때 반영. 제외 자산은 `TRADEMARKS.md`, 외부 자료는 `ATTRIBUTIONS.md` |
+| product-infra | Apache-2.0 | `dev`에 적용. `main`은 다음 릴리스 때 반영 |
 | design-system | Apache-2.0 | 첫 커밋부터 적용. `TRADEMARKS.md`는 후속 |
 | engineering-playbook | 문서 CC BY 4.0, 코드 Apache-2.0 | `LICENSE-docs`, `LICENSE` |
-| `.github` | 적용 중 | `.github` #62 리뷰 대기 |
+| `.github` | Apache-2.0 | 조직 프로필 이미지는 제외 |
 | backend-load-test | 없음 | 표준 밖. 보관 여부와 함께 정함 |
 | frontend_recruiting_admin, backend-docs(비공개) | 적용 안 함 | |
 
-- 저장소에 `LICENSE`를 넣는 PR이 머지되면 다음 playbook 문서 PR에서 이 표를 고침
+- 저장소의 라이선스를 바꾸거나 새 저장소에 `LICENSE`를 넣으면 같은 PR이나 다음 playbook 문서 PR에서 이 표를 고침
 
 ## 적용 일정
 
