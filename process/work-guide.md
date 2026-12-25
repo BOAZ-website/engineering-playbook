@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-23
+> 최종 검토일: 2026-12-25
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -186,6 +186,7 @@ git push
 4. 템플릿 칸을 채움(아래 표)
 5. 오른쪽 사이드바에서 Assignees(나)와 Reviewers(내가 아닌 사람)를 지정함
 6. 리뷰어를 지정한 바로 뒤에 그 리뷰어에게 팀 소통 채널(카카오톡)로 리뷰를 요청함
+   - 봇이 승인한 짧은 문서 PR은 5번의 리뷰어 지정과 이 요청을 하지 않아도 됨([conventions/code-review.md](../conventions/code-review.md) "봇 승인 대상 PR")
    - 검사 결과를 기다리지 않음
    - 메시지에 PR 링크와 한 줄 요약을 적고, 급하면 기한을 적음(hotfix는 당일)
    - GitHub 알림만으로 끝내지 않음
@@ -279,7 +280,7 @@ CodeRabbit(자동 AI 리뷰) 코멘트
 상황: 승인과 검사가 끝남. 머지는 작성자가 함
 
 머지 전 체크리스트
-- [ ] 승인 1건 이상이 현재 커밋에 붙어 있음
+- [ ] 승인 1건 이상이 현재 커밋에 붙어 있음(짧은 문서 PR의 봇 승인과 backend-docs 예외는 [conventions/code-review.md](../conventions/code-review.md) "봇 승인 대상 PR")
 - [ ] `repo-rule-keeper`와 저장소 CI가 성공임
 - [ ] 모든 대화가 해결됨
 - [ ] PR 본문 체크리스트가 모두 체크됨
