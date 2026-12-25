@@ -218,6 +218,7 @@ PM 결정(2026-12-26, `decisions/0036-hotfix-bot-approval-and-bypass-scope.md`).
   - 사유 댓글은 남기되 사후 리뷰는 선택임
   - 2027-01-16부터 playbook도 우회를 허용하지 않음
   - PM이 2027-01-16에 이 예외 문구를 지우는 PR을 올림
+- 예외(공통화 작업): 2027-01-15까지 PM이 지시한 공통화 PR은 우회를 허용하지 않는 저장소에서도 룰셋을 잠시 풀어 머지할 수 있음. 범위와 조건은 `conventions/repos.md` "룰셋 표준"의 "공통화 작업 예외"
 - 근거: `decisions/0012-review-types-and-bypass.md`
 - 조직 `.github` 저장소의 사후 리뷰 면제(2026-12-22 PMO 결정, 결정 0027)는 결정 0036으로 폐지함
 
