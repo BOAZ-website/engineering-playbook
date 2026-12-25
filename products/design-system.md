@@ -120,7 +120,7 @@
 | 2 | 우선순위 결정 | PM |
 | 3 | 값 변경은 접수한 design-system 이슈를 그대로 씀. 화면 요청은 PM이 만든 티켓에 앱 이슈를 연결 | Product Engineer |
 | 4 | 릴리스 태그. design-system 변경이 있을 때만 하고, 앱만 바꾸는 화면 이슈는 건너뜀(`contracts/design-system-versioning.md`) | 릴리스를 맡은 Product Engineer |
-| 5 | 영향 앱별 반영 PR | Product Engineer |
+| 5 | 영향 앱별 반영 PR. 컴포넌트 적용 상태가 바뀌면 머지 뒤 Component Inventory도 고침(`conventions/notion-formats/product-design.md` "확인 시점") | Product Engineer |
 | 6 | 값 변경은 모든 영향 앱 반영 또는 제외 사유 기록 뒤에만 design-system 이슈를 닫음. 화면 요청은 연결 티켓이 완료 단계가 된 뒤 `디자인 요청사항`의 `디자인 적용 여부`를 `완료`로 바꿈 | PM |
 
 - 요청 접수(순서 1): 접수 위치의 근거는 결정 0010 41번과 `conventions/notion-formats/product-design.md` "디자인 변경 요청 DB"
