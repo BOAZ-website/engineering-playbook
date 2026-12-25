@@ -101,8 +101,8 @@
 | 저장소 | 라이선스 | 비고 |
 |---|---|---|
 | backend | 적용 중 | backend #373 리뷰 대기 |
-| frontend | 없음 | 자산 목록 표와 인물 사진 확인 뒤 적용 |
-| frontend_admin | 없음 | 자산 목록 표와 생성 코드 출처 확인 뒤 적용 |
+| frontend | 없음 | `LICENSE`와 `TRADEMARKS.md`를 함께 넣는 PR로 적용(결정 0038) |
+| frontend_admin | 없음 | `LICENSE`와 `TRADEMARKS.md`를 함께 넣는 PR로 적용(결정 0038) |
 | product-infra | 적용 중 | product-infra #299 리뷰 대기(인프라 팀 code owner 승인 필요) |
 | design-system | Apache-2.0 | 첫 커밋부터 적용. `TRADEMARKS.md`는 후속 |
 | engineering-playbook | 문서 CC BY 4.0, 코드 Apache-2.0 | `LICENSE-docs`, `LICENSE` |

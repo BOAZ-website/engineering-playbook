@@ -17,7 +17,11 @@
 | 의견을 준 역할 | 없음(AI 도구 검토만 거침) |
 
 - 관련 이슈: #313, frontend #363, frontend_admin #406
-- 대체 범위: 결정 0037의 "인물이 나온 사진은 확인할 때까지 공개 저장소에서 뺌"과 "자산은 `assets/brand/`·`assets/third-party/`처럼 경로로 나눔"을 대체함. 0037의 나머지는 그대로임
+- 대체 범위: 결정 0037의 다음 내용을 대체함. 0037의 나머지는 그대로임
+  - "인물이 나온 사진은 확인할 때까지 공개 저장소에서 뺌"
+  - "자산은 `assets/brand/`·`assets/third-party/`처럼 경로로 나눔"
+  - 적용 순서의 "frontend, frontend_admin은 자산 목록 표와 인물 사진 확인이 끝난 뒤 적용함" 가운데 인물 사진 확인 조건
+  - 후속 표 "저장소별 자산 목록 표 작성과 인물 사진 동의 확인"의 완료 조건 "동의를 확인하지 못한 사진은 저장소에서 빠짐"
 
 ## 배경
 
@@ -37,6 +41,8 @@
 ## 결정
 
 - 이미 홈페이지에 공개된 인물 사진은 저장소에 두고, `TRADEMARKS.md`에 경로를 적어 저장소 라이선스 대상에서 뺌
+- frontend_admin의 시드 데이터용 샘플 사진(`public/images/study/sample-study-photo.jpg`)도 같은 기준을 적용함. 홈페이지에 공개된 사진은 아니지만 얼굴을 가렸고, 교체할 때까지 `TRADEMARKS.md`로 라이선스에서 뺌
+- frontend, frontend_admin에는 인물 사진 동의 확인을 기다리지 않고 `LICENSE`를 넣음. 자산 목록(`TRADEMARKS.md`)은 `LICENSE`와 같은 PR에서 작성함
 - 사진을 저장소 밖으로 옮기는 일은 frontend #363, frontend_admin #406에서 진행함
 - 자산 파일은 옮기지 않음. `TRADEMARKS.md`에 현재 경로와 경로 패턴으로 제외 대상을 적음
 - 쓰지 않는 자산 파일은 라이선스를 적용할 때 지움
