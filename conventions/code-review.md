@@ -75,7 +75,7 @@
 
 ## 봇 승인 대상 PR
 
-PM 결정(2026-12-25, `decisions/0035-docs-approve-bot.md`). 짧은 문서 PR은 전용 GitHub 앱 `docs-approvebot`의 승인을 사람 승인 1명과 같게 봄. 호출 파일 `.github/workflows/docs-approve.yml`이 있는 저장소에만 적용함. 예외: backend-docs는 봇을 두지 않고, 아래 "봇이 승인" 조건을 만족하는 PR을 승인 없이 머지할 수 있음
+PM 결정(2026-12-25, `decisions/0035-docs-approve-bot.md`). 짧은 문서 PR은 전용 GitHub 앱 `docs-approvebot`의 승인을 사람 승인 1명과 같게 봄. 호출 파일 `.github/workflows/docs-approve.yml`(조직 `.github` 저장소는 `docs-approve-run.yml`)이 있는 저장소에만 적용함. 예외: backend-docs는 봇을 두지 않고, 아래 "봇이 승인" 조건을 만족하는 PR을 승인 없이 머지할 수 있음
 
 | 구분 | 조건 |
 |---|---|
