@@ -96,7 +96,7 @@ PM 결정(2026-12-25, `decisions/0035-docs-approve-bot.md`). 짧은 문서 PR은
 
 PM 결정(2026-12-26, `decisions/0036-hotfix-bot-approval-and-bypass-scope.md`). 장애 hotfix PR은 같은 앱의 승인을 사람 승인 1명과 같게 봄. 쓰기 권한이 있는 팀원이면 `master`가 아니어도 머지할 수 있음
 
-- 대상 저장소: backend, frontend, frontend_admin, design-system
+- 대상 저장소: backend, frontend, frontend_admin, design-system, product-infra
 - 봇은 아래 조건을 모두 만족할 때만 승인함
 
 | 조건 | 내용 |
@@ -104,11 +104,11 @@ PM 결정(2026-12-26, `decisions/0036-hotfix-bot-approval-and-bypass-scope.md`).
 | 브랜치 | `hotfix/*` → `main` |
 | 제목 | `[Hotfix]`로 시작 |
 | 이슈 | 같은 저장소의 열린 `[Hotfix]` 이슈 1개를 본문에 `Closes #번호`로 연결 |
-| 파일 | `.github/`와 `CODEOWNERS`를 고치지 않음 |
+| 파일 | `.github/`와 `CODEOWNERS`를 고치지 않음. product-infra는 `.tf`·`.tfvars`·`.md`만 고침 |
 
 - hotfix에 해당하는지는 `process/release.md` "hotfix"의 기준(운영 장애, 데이터 손상 위험, 보안 문제)으로 작성자가 판단함. 봇은 형식만 확인함
 - 배포 금지 기간의 장애가 아닌 변경은 본문에 "장애 아님"을 적고 PM 승인을 받음. 봇은 승인하지 않음
-- 필수 검사는 그대로 통과해야 함. backend와 frontend는 운영 반영에 `process/release.md` "운영 배포 승인"이 따로 필요함
+- 필수 검사는 그대로 통과해야 함. backend와 frontend는 운영 반영에 `process/release.md` "운영 배포 승인"이, product-infra는 `dev` 역머지 승인과 apply 절차가 따로 필요함(`products/infra.md` "인프라 hotfix 경로")
 - 사후 리뷰: 리뷰어를 지정해 두고, 지정된 리뷰어가 복구 뒤 첫 업무일까지 코드와 hotfix 해당 여부를 확인해 PR에 남김. 장애가 아니었으면 되돌릴지 함께 정함
 - 이슈를 나중에 연결했거나 제목·본문을 고쳤으면 PR을 닫았다가 다시 열어 봇을 다시 실행함
 - 봇이 승인하지 않거나 멈추면 사람이 승인함

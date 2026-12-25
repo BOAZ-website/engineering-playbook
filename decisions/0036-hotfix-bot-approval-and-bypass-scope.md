@@ -1,6 +1,6 @@
 > 담당 역할: PM
 > 최종 검토일: 2026-12-26
-> 적용 범위: 모든 저장소. hotfix 봇 승인은 backend, frontend, frontend_admin, design-system
+> 적용 범위: 모든 저장소. hotfix 봇 승인은 backend, frontend, frontend_admin, design-system, product-infra
 > 상태: 확정
 
 # 0036 장애 hotfix 봇 승인과 우회 허용 저장소 축소
@@ -36,7 +36,9 @@
 
 - hotfix 봇 승인의 조건과 사후 리뷰는 `conventions/code-review.md` "장애 hotfix PR"에 둠
 - 우회 허용 저장소와 적용 순서는 `conventions/repos.md` "룰셋 표준"에 둠
-- product-infra는 hotfix 봇 승인에서 빼고 우회도 허용하지 않음
+- product-infra도 hotfix 봇 승인을 적용하고 우회는 허용하지 않음
+  - 봇은 `.tf`·`.tfvars`·`.md`만 고친 PR을 승인함. `scripts/`, `tests/`, 검사 설정은 `Apply Ready`를 약하게 만들 수 있어 사람이 승인함
+  - 봇 승인은 code owner 승인으로 인정되지 않으므로 `main`의 두 룰셋에서 code owner 리뷰 요구를 뺌. `dev`는 유지함
 - 조직 `.github`는 공통 검사나 봇이 고장 나면 고치는 PR까지 막히므로 우회를 남김. 평소에는 승인을 받고, 우회하면 사후 리뷰도 받음
 - engineering-playbook은 기존 예외가 끝나는 2027-01-15 뒤에 우회를 없앰
 - 장애가 아닌데 룰셋을 잠시 고쳐 머지하는 것을 금지함
@@ -49,6 +51,7 @@
 - 감수하는 위험
   - 장애가 아닌 변경도 형식을 맞추면 봇이 승인함. 사후 리뷰에서 확인함
   - frontend_admin은 배포 승인 단계가 없어, 사후 리뷰 전에 다른 사람의 확인 없이 반영될 수 있음
+  - product-infra `main`의 code owner 요구가 없어져, 사람이 승인하는 `main` 대상 PR은 엔지니어 팀이 아닌 사람의 승인으로도 머지될 수 있음. apply는 `dev`에서만 하고 `dev`로 가는 역머지에는 엔지니어 팀 승인이 필요함
   - 워크플로를 고치는 `master` 구성원의 PR은 다른 구성원이 승인할 때까지 기다림
 
 ## 후속
@@ -58,6 +61,7 @@
 | hotfix 봇 승인 시험 | PM | 정하지 않음 | 조건을 갖춘 시험 PR은 승인되고, 조건이 빠진 PR은 승인되지 않음 |
 | frontend_admin 운영 공개 전에 배포 승인 방법 결정 | PM | 관리자 콘솔 운영 공개 전 | 배포를 승인하는 사람과 방법이 `process/release.md`에 있음 |
 | backend·frontend_admin·design-system `main`에 `repo-rule-keeper` 호출 파일 반영 | PM | 정하지 않음 | `main` 대상 PR에 `repo-rule-keeper (main)` 상태가 생김 |
+| product-infra `main` 룰셋 2개에서 code owner 리뷰 요구 제거 | PM | 정하지 않음 | 봇이 승인한 hotfix 시험 PR이 머지 가능한 상태가 됨 |
 | 룰셋에서 `master` 우회 제거 | PM | 정하지 않음 | `conventions/repos.md` 표와 룰셋 설정이 같음 |
 | engineering-playbook 룰셋에서 `master` 우회 제거 | PM | 2027-01-16 | playbook 룰셋의 우회 목록이 비어 있음 |
 

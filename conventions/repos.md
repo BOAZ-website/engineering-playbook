@@ -136,7 +136,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - `master`는 기수 번호 없는 고정 팀으로 기수마다 구성원만 바꾸며, 룰셋 우회와 code owner를 함께 맡음
   - `master` 구성원이 작성한 워크플로 PR은 다른 구성원이 승인함. 우회를 허용하지 않는 저장소에서는 그 승인을 기다림
   - 예외: product-infra는 문서(`/docs/`, `*.md`)를 뺀 모든 파일과 `/.github/`(md 포함)의 code owner가 현 기수 엔지니어 팀임
-  - 이 예외에서는 plan 게이트 룰셋(우회 없음)이 code owner 리뷰를 강제하므로 서비스운영팀장의 워크플로·인프라 코드 PR도 그 팀의 다른 구성원이 승인함(`products/infra.md` "룰셋과 머지 게이트")
+  - 이 예외에서는 `dev` 룰셋이 code owner 리뷰를 강제하므로(`main`은 장애 hotfix 봇 승인을 위해 강제하지 않음, 결정 0036) 서비스운영팀장의 워크플로·인프라 코드 PR도 그 팀의 다른 구성원이 승인함(`products/infra.md` "룰셋과 머지 게이트")
 - 예외: product-infra는 룰셋을 리뷰 룰셋과 plan 게이트 룰셋(필수 검사 `Apply Ready`)으로 나눔. 둘 다 우회 없음
   - plan 게이트 룰셋은 `main` strict 끔(`dev` strict 켬)
   - 자세한 내용은 `products/infra.md` "룰셋과 머지 게이트"
@@ -151,6 +151,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 
 - backend-docs는 비공개 무료 요금제라 룰셋이 없음. 승인 없이 머지하는 예외는 `conventions/code-review.md` "봇 승인 대상 PR"만 인정함
 - 적용 순서: hotfix 봇 승인을 시험 PR로 확인한 뒤 룰셋에서 `master` 우회를 뺌. backend, design-system, frontend_admin의 `main`은 `repo-rule-keeper` 호출 파일이 반영된 뒤에 뺌(frontend_admin은 운영 공개도 조건). 그전에는 필수 상태가 생기지 않아 hotfix를 머지할 수 없기 때문임
+- product-infra `main` 룰셋의 code owner 리뷰 요구도 같은 시험을 하면서 뺌. 그전에는 hotfix에 엔지니어 팀 승인이 필요함
 - 룰셋에서 우회를 빼기 전에도 이 표를 따름. 예외는 위 호출 파일이 없는 `main`의 hotfix뿐임
 - 우회해 머지했으면 PR에 `우회 사유: <대상 규칙과 이유>` 댓글을 남기고 리뷰어를 멘션함. 리뷰어가 사후 리뷰함
 - 사후 리뷰 기한: 영업일 2일 안. 장애 때문에 우회했으면 복구 뒤 첫 업무일
