@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-24
+> 최종 검토일: 2026-12-25
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -115,7 +115,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 대상 브랜치 | 기본 브랜치. `dev`가 기본 브랜치이면 `main`도 |
 | 브랜치 삭제 | 금지 |
 | 강제 push | 금지 |
-| PR | 필수. 승인 1명, 새 커밋이 올라오면 이전 승인 무효화, 리뷰 대화 모두 해결 |
+| PR | 필수. 승인 1명(짧은 문서 PR은 봇 승인도 인정, `conventions/code-review.md` "봇 승인 대상 PR"), 새 커밋이 올라오면 이전 승인 무효화, 리뷰 대화 모두 해결 |
 | 필수 검사 | `repo-rule-keeper`(`main` 룰셋은 `repo-rule-keeper (main)`)와 저장소 CI 검사(위 "필수 검사" 열) |
 | 필수 검사 출처 | GitHub Actions로 고정함. 아무나 커밋 상태를 써서 검사를 통과시키지 못하게 하기 위함 |
 | 머지 방식 | merge commit만 허용. squash·rebase는 저장소 설정에서 끔 |
@@ -160,6 +160,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - `main` 직접 push 감지 워크플로(`direct-push-alert.yml`): PR 머지가 아닌 커밋이 `main`에 들어오면 이슈를 만들고 PM 팀을 호출함. Actions 봇의 자동 생성 커밋은 제외
   - PM이 스프린트 점검 때 `main` 커밋 중 PR과 연결되지 않은 것을 확인함(`org/access.md` "점검")
   - 직접 push가 확인되면 되돌리는 PR을 올리고 경위를 기록함
+  - 승인을 강제하는 룰셋이 없어 승인 봇을 두지 않음. `conventions/code-review.md` "봇 승인 대상 PR"의 봇 승인 조건을 만족하는 PR은 승인 없이 머지할 수 있음(2026-12-25 PM 결정)
 - 저장소 CI 워크플로는 `statuses`·`checks` 쓰기 권한을 주지 않음(Actions 기본 권한 읽기 전용 유지). 쓰기가 필요한 것은 repo-rule-keeper 호출 파일뿐임
 - 저장소 CI 검사 이름은 잡 이름이므로 룰셋을 설정할 때 Actions 화면의 체크 이름으로 확인함
 - frontend_recruiting_admin은 임시 저장소라 CI 필수 검사를 도입하지 않음. engineering-playbook은 CI 검사가 없음
