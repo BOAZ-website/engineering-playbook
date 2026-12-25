@@ -108,7 +108,7 @@ PM 결정(2026-12-26, `decisions/0036-hotfix-bot-approval-and-bypass-scope.md`).
 
 - hotfix에 해당하는지는 `process/release.md` "hotfix"의 기준(운영 장애, 데이터 손상 위험, 보안 문제)으로 작성자가 판단함. 봇은 형식만 확인함
 - 배포 금지 기간의 장애가 아닌 변경은 본문에 "장애 아님"을 적고 PM 승인을 받음. 봇은 승인하지 않음
-- 필수 검사는 그대로 통과해야 함. 운영 반영에는 `process/release.md` "운영 배포 승인"이 따로 필요함
+- 필수 검사는 그대로 통과해야 함. backend와 frontend는 운영 반영에 `process/release.md` "운영 배포 승인"이 따로 필요함
 - 사후 리뷰: 리뷰어를 지정해 두고, 지정된 리뷰어가 복구 뒤 첫 업무일까지 코드와 hotfix 해당 여부를 확인해 PR에 남김. 장애가 아니었으면 되돌릴지 함께 정함
 - 이슈를 나중에 연결했거나 제목·본문을 고쳤으면 PR을 닫았다가 다시 열어 봇을 다시 실행함
 - 봇이 승인하지 않거나 멈추면 사람이 승인함
@@ -204,7 +204,7 @@ PM 결정(2026-12-26, `decisions/0036-hotfix-bot-approval-and-bypass-scope.md`).
 ### 우회 머지
 
 - 우회는 `master` 팀만, `conventions/repos.md` "우회 허용 저장소" 표에서 허용한 저장소와 상황에서만 사용함
-- 장애 hotfix는 우회하지 않고 위 "장애 hotfix PR"을 따름
+- 장애 hotfix는 우회하지 않고 위 "장애 hotfix PR"을 따름. 예외: `main`에 `repo-rule-keeper` 호출 파일이 아직 없는 저장소는 필수 상태가 생기지 않으므로, 봇이나 사람의 승인을 받은 뒤 `master`가 우회해 머지함(`conventions/repos.md` "저장소 현황")
 - 머지한 뒤 PR에 다음 세 가지를 남김
 
 | 항목 | 내용 |

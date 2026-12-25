@@ -45,9 +45,10 @@
 ## 근거
 
 - 봇 승인은 hotfix PR에만 걸 수 있으나 룰셋 우회는 PR 종류로 나눌 수 없음
-- 운영 반영에는 배포 승인이 따로 있어, 봇이 승인한 코드도 다른 사람의 확인 없이 운영에 나가지 않음(`process/release.md` "운영 배포 승인")
+- backend와 frontend는 머지 뒤 배포 승인이 따로 있어 다른 사람이 한 번 더 확인함(`process/release.md` "운영 배포 승인"). design-system의 변경도 앱에 반영될 때 그 앱의 배포 승인을 거침. 27&28기부터 허용하는 긴급 배포의 관리자 우회는 예외임
 - 감수하는 위험
   - 장애가 아닌 변경도 형식을 맞추면 봇이 승인함. 사후 리뷰에서 확인함
+  - frontend_admin은 배포 승인 단계가 없어, 사후 리뷰 전에 다른 사람의 확인 없이 반영될 수 있음
   - 워크플로를 고치는 `master` 구성원의 PR은 다른 구성원이 승인할 때까지 기다림
 
 ## 후속
@@ -55,6 +56,7 @@
 | 항목 | 담당 | 기한 | 완료 조건 |
 |---|---|---|---|
 | hotfix 봇 승인 시험 | PM | 정하지 않음 | 조건을 갖춘 시험 PR은 승인되고, 조건이 빠진 PR은 승인되지 않음 |
+| frontend_admin 운영 공개 전에 배포 승인 방법 결정 | PM | 관리자 콘솔 운영 공개 전 | 배포를 승인하는 사람과 방법이 `process/release.md`에 있음 |
 | backend·frontend_admin·design-system `main`에 `repo-rule-keeper` 호출 파일 반영 | PM | 정하지 않음 | `main` 대상 PR에 `repo-rule-keeper (main)` 상태가 생김 |
 | 룰셋에서 `master` 우회 제거 | PM | 정하지 않음 | `conventions/repos.md` 표와 룰셋 설정이 같음 |
 | engineering-playbook 룰셋에서 `master` 우회 제거 | PM | 2027-01-16 | playbook 룰셋의 우회 목록이 비어 있음 |
