@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-13
+> 최종 검토일: 2026-12-25
 > 적용 범위: design-system 저장소
 > 상태: 확정
 
@@ -52,7 +52,7 @@
 | 합류 순서, 권한, 개발 환경, 브랜치·리뷰·커밋 규약, PR 점검 항목 | 저장소 `CONTRIBUTING.md` |
 | 토큰 이름 규칙, 명세·구현 절차, 호환되지 않는 변경 정책 | 저장소 `AGENTS.md` |
 | 작업 정의서(WBS), 작업 목록과 완료 조건 | 저장소 `docs/wbs/`가 정본. Notion의 작업 정의서 6건과 Design System 구축 WBS는 2026-10-31 스냅샷인 이전 기록 사본이며 이후 갱신하지 않음 |
-| 컴포넌트·패턴 명세, 스펙 | 저장소가 정본. Notion 사본 20건(컴포넌트 16, 패턴 4)은 이전 기록 |
+| 컴포넌트·패턴 명세, 스펙 | 저장소가 정본. Notion에는 그림 문서를 두고 릴리스 때 확인함(`conventions/notion-formats/product-design.md` "컴포넌트 명세", 결정 0034) |
 
 작업 정의서 약어 대응(Notion 약어와 저장소 키). Notion 사본의 접두어 `UI-`는 저장소에서 `COMPONENT-17`~`COMPONENT-33`으로 통합됨(저장소 WBS 진행 현황 2026-10-31 기준)
 
@@ -120,7 +120,7 @@
 | 2 | 우선순위 결정 | PM |
 | 3 | 값 변경은 접수한 design-system 이슈를 그대로 씀. 화면 요청은 PM이 만든 티켓에 앱 이슈를 연결 | Product Engineer |
 | 4 | 릴리스 태그. design-system 변경이 있을 때만 하고, 앱만 바꾸는 화면 이슈는 건너뜀(`contracts/design-system-versioning.md`) | 릴리스를 맡은 Product Engineer |
-| 5 | 영향 앱별 반영 PR | Product Engineer |
+| 5 | 영향 앱별 반영 PR. 컴포넌트 적용 상태가 바뀌면 머지 뒤 Component Inventory도 고침(`conventions/notion-formats/product-design.md` "확인 시점") | Product Engineer |
 | 6 | 값 변경은 모든 영향 앱 반영 또는 제외 사유 기록 뒤에만 design-system 이슈를 닫음. 화면 요청은 연결 티켓이 완료 단계가 된 뒤 `디자인 요청사항`의 `디자인 적용 여부`를 `완료`로 바꿈 | PM |
 
 - 요청 접수(순서 1): 접수 위치의 근거는 결정 0010 41번과 `conventions/notion-formats/product-design.md` "디자인 변경 요청 DB"

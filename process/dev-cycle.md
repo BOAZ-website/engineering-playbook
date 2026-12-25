@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-18
+> 최종 검토일: 2026-12-25
 > 적용 범위: 5개 Product 전체
 > 상태: 확정
 
@@ -435,7 +435,7 @@ Epic 종료 회고
 - 정본: 개발 기획 문서는 주 저장소 한 곳의 `docs/`이며, 다른 저장소는 링크만 둠
   - 작업자는 저장소 문서를 먼저 고침
   - Notion에는 티켓과 저장소 문서 이름을 적음
-  - 이미 만든 Notion 사본은 `[보관]` 처리하고 갱신하지 않음. 새 사본을 만들지 않음(`conventions/notion-formats/README.md` "정본과 보관")
+  - 이미 만든 Notion 사본은 `[보관]` 처리하고 갱신하지 않음. 새 사본을 만들지 않음(`conventions/notion-formats/README.md` "정본과 보관"). 디자인 시스템 그림 문서는 예외(결정 0034)
   - 산출물별 위치는 `conventions/record-locations.md`
 - 예외 1: 외부 요구 합의(대표진, 운영지원팀)는 Notion 기획 문서 DB의 `요구사항` 유형 문서에 그대로 기록함. 기획 문서 DB에 두는 문서 범위는 `conventions/notion-formats/README.md` "정본과 보관"을 따름
 - 예외 2: 백엔드 기능 명세는 비공개 명세 저장소(backend-docs)이며 작성·검토·협의 절차는 그 저장소 README를 따름

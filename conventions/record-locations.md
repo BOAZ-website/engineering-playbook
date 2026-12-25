@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-25
 > 적용 범위: BOAZ-website 조직의 모든 저장소와 팀 Notion
 > 상태: 확정
 
@@ -44,7 +44,7 @@ Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/n
 | 디자인 작업 | Notion | 디자인 & FE (Ticket) 작업 | 티켓 행과 Figma 파일 첨부. 디자인만 하는 티켓은 GitHub 이슈를 만들지 않고, 구현과 같은 이슈에서 디자인까지 하면 그 이슈를 링크함 | 해당 티켓 담당, PM | `process/dev-cycle.md` "작업 단위와 연결" |
 | 운영진 요청 | Notion(티켓) | 팀 메신저 창구([확인 필요: 창구 이름]) 후 엔지니어링 (Ticket) 작업 | 1영업일 안에 티켓 또는 거절 답변 | PM | `process/dev-cycle.md` "운영진 요청 접수" |
 | Epic 하나 완료 | Notion | 엔지니어링 문서 (개발 문서 Only)의 `엔지니어링 문서 (문서화)` | 설계·명세·가이드 행 | 담당 Product Engineer | `process/dev-cycle.md` "스프린트 회고" |
-| 디자인 시스템 컴포넌트 추가 | Notion. 구현은 design-system 저장소 | 디자인 & FE (Ticket) 작업, 디자인 문서 | 컴포넌트형 티켓과 `Components - 이름` 페이지(정본은 design-system 저장소이고 Notion에는 저장소 링크만 둠) | 해당 티켓 담당 | `products/design-system.md` |
+| 디자인 시스템 컴포넌트 추가 | Notion. 구현은 design-system 저장소 | 디자인 & FE (Ticket) 작업, 디자인 문서 | 컴포넌트형 티켓과 `Components - 이름` 페이지(정본은 design-system 저장소이고 Notion에는 그림 문서를 둠, 결정 0034) | 해당 티켓 담당 | `products/design-system.md` |
 | 화면 디자인 요청(인하우스·외주) | Notion | 디자인 문서 > 디자인 변경 요청 사항 | `디자인 요청사항` 행(`인하우스` 또는 `외주` 템플릿). PM이 티켓을 만듦 | 요청자, PM | `conventions/notion-formats/product-design.md` |
 | 디자인 시스템 값 변경·추가·삭제 요청 | GitHub | 없음 | design-system 저장소 이슈(결정 0010 41번) | 해당 티켓 담당, PM | `products/design-system.md` |
 | 디자인 산출물(로고, Figma 원본) | 로고는 팀 클라우드 폴더, 원본 디자인은 Figma 팀 프로젝트(링크는 적지 않음, `conventions/doc-writing.md`) | 디자인 문서의 `BOAZ 로고`, `피그마` 페이지 | 정본 위치 이름만 적음. 소유자는 PM이며 인수인계 때 Figma 편집 권한 이전을 확인함 | PM | `org/handover.md` |
