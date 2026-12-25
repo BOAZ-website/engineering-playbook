@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-25
+> 최종 검토일: 2026-12-26
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -9,11 +9,11 @@
 
 | 항목 | 규칙 |
 |---|---|
-| 리뷰어 수 | PR당 작성자 외 1명 이상 승인. 예외: 짧은 문서 PR은 봇 승인으로 대신함(아래 "봇 승인 대상 PR". backend-docs의 예외도 같은 절) |
+| 리뷰어 수 | PR당 작성자 외 1명 이상 승인. 예외: 짧은 문서 PR과 장애 hotfix PR은 봇 승인으로 대신함(아래 "봇 승인 대상 PR". backend-docs의 예외도 같은 절) |
 | 머지 조건 | 승인 1건 이상, 풀리지 않은 Request changes 없음, 필수 검사 통과(`repo-rule-keeper`와 저장소 CI), 미해결 대화 0(사람·봇 모두. 아래 "리뷰어 가이드") |
-| 릴리스 PR 승인 수 | 일반 PR과 같이 1명(`dev` → `main` 릴리스, hotfix 포함) |
+| 릴리스 PR 승인 수 | 일반 PR과 같이 1명(`dev` → `main` 릴리스, hotfix 포함). 장애 hotfix는 봇 승인으로 대신할 수 있음 |
 | 승인 전 머지 | 금지 |
-| 작성자 단독 머지 | 금지. 작성자는 자신의 PR을 승인하지 않음. 예외: `master` 팀의 룰셋 우회. 사유 댓글과 사후 리뷰가 필요하며 기한은 아래 "우회 머지"를 따름(`conventions/repos.md` "룰셋 표준") |
+| 작성자 단독 머지 | 금지. 작성자는 자신의 PR을 승인하지 않음. 예외: 아래 "봇 승인 대상 PR", 우회를 허용한 저장소에서 `master` 팀의 룰셋 우회. 우회하면 사유 댓글과 사후 리뷰가 필요하며 기한은 아래 "우회 머지"를 따름(`conventions/repos.md` "룰셋 표준") |
 | 새 커밋 | 승인 후 새 커밋이 올라오면 기존 승인 무효화 |
 | PR 없이 병합 | 금지. 문서만 바뀌어도 PR 사용 |
 | 머지 방식 | 모든 저장소 merge commit만 허용, squash·rebase는 저장소 설정에서 끔. 승인과 필수 검사 통과를 확인한 뒤 머지(PM 결정 2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`) |
@@ -75,7 +75,7 @@
 
 ## 봇 승인 대상 PR
 
-PM 결정(2026-12-25, `decisions/0035-docs-approve-bot.md`). 짧은 문서 PR은 전용 GitHub 앱 `docs-approvebot`의 승인을 사람 승인 1명과 같게 봄. 호출 파일 `.github/workflows/docs-approve.yml`(조직 `.github` 저장소는 `docs-approve-run.yml`)이 있는 저장소에만 적용함. 예외: backend-docs는 봇을 두지 않고, 아래 "봇이 승인" 조건을 만족하는 PR을 승인 없이 머지할 수 있음
+PM 결정(2026-12-25, `decisions/0035-docs-approve-bot.md`). 짧은 문서 PR은 전용 GitHub 앱 `doguri-docs-approvebot`의 승인을 사람 승인 1명과 같게 봄. 호출 파일 `.github/workflows/docs-approve.yml`(조직 `.github` 저장소는 `docs-approve-run.yml`)이 있는 저장소에만 적용함. 예외: backend-docs는 봇을 두지 않고, 아래 "봇이 승인" 조건을 만족하는 PR을 승인 없이 머지할 수 있음
 
 | 구분 | 조건 |
 |---|---|
@@ -91,6 +91,27 @@ PM 결정(2026-12-25, `decisions/0035-docs-approve-bot.md`). 짧은 문서 PR은
 - 내용 확인이 필요하면 작성자가 리뷰어를 지정함. 사람의 Request changes는 봇이 승인해도 머지를 막음
 - 봇은 승인 직후 다시 판정해 조건을 벗어났으면 자기 승인을 취소함. 이 취소에는 `master` 팀의 권한이 필요하다는 규칙을 적용하지 않음
 - 봇이 승인하지 않거나 멈추면 다른 PR처럼 사람이 승인함
+
+### 장애 hotfix PR
+
+PM 결정(2026-12-26, `decisions/0036-hotfix-bot-approval-and-bypass-scope.md`). 장애 hotfix PR은 같은 앱의 승인을 사람 승인 1명과 같게 봄. 쓰기 권한이 있는 팀원이면 `master`가 아니어도 머지할 수 있음
+
+- 대상 저장소: backend, frontend, frontend_admin, design-system
+- 봇은 아래 조건을 모두 만족할 때만 승인함
+
+| 조건 | 내용 |
+|---|---|
+| 브랜치 | `hotfix/*` → `main` |
+| 제목 | `[Hotfix]`로 시작 |
+| 이슈 | 같은 저장소의 열린 `[Hotfix]` 이슈 1개를 본문에 `Closes #번호`로 연결 |
+| 파일 | `.github/`와 `CODEOWNERS`를 고치지 않음 |
+
+- hotfix에 해당하는지는 `process/release.md` "hotfix"의 기준(운영 장애, 데이터 손상 위험, 보안 문제)으로 작성자가 판단함. 봇은 형식만 확인함
+- 배포 금지 기간의 장애가 아닌 변경은 본문에 "장애 아님"을 적고 PM 승인을 받음. 봇은 승인하지 않음
+- 필수 검사는 그대로 통과해야 함. 운영 반영에는 `process/release.md` "운영 배포 승인"이 따로 필요함
+- 사후 리뷰: 리뷰어를 지정해 두고, 지정된 리뷰어가 복구 뒤 첫 업무일까지 코드와 hotfix 해당 여부를 확인해 PR에 남김. 장애가 아니었으면 되돌릴지 함께 정함
+- 이슈를 나중에 연결했거나 제목·본문을 고쳤으면 PR을 닫았다가 다시 열어 봇을 다시 실행함
+- 봇이 승인하지 않거나 멈추면 사람이 승인함
 
 ## 초안 PR
 
@@ -182,22 +203,23 @@ PM 결정(2026-12-25, `decisions/0035-docs-approve-bot.md`). 짧은 문서 PR은
 
 ### 우회 머지
 
-- 우회는 `master` 팀만 할 수 있고, 장애 hotfix 또는 `conventions/repos.md` "룰셋 표준"의 우회 기준에 해당할 때만 사용함
+- 우회는 `master` 팀만, `conventions/repos.md` "우회 허용 저장소" 표에서 허용한 저장소와 상황에서만 사용함
+- 장애 hotfix는 우회하지 않고 위 "장애 hotfix PR"을 따름
 - 머지한 뒤 PR에 다음 세 가지를 남김
 
 | 항목 | 내용 |
 |---|---|
 | 사유 댓글 | `우회 사유: <대상 규칙과 이유>` |
 | 리뷰어 멘션 | 사후 리뷰를 맡을 리뷰어를 멘션 |
-| 사후 리뷰 기한 | 장애 hotfix 우회는 누가 머지했든 복구 뒤 첫 업무일, 장애가 아닌 우회는 영업일 2일 안 |
+| 사후 리뷰 기한 | 영업일 2일 안. 장애 때문에 우회했으면 복구 뒤 첫 업무일 |
 
 - 예외(engineering-playbook 저장소): 체계 정비 기간인 2027-01-15까지 PM(`master` 팀 구성원)이 기존 `master` 팀 우회 권한으로 우회 머지할 수 있음
   - 별도 권한은 추가하지 않음
   - 사유 댓글은 남기되 사후 리뷰는 선택임
-  - 2027-01-15 뒤 첫 playbook PR부터 다른 저장소와 같은 기준을 적용함. 사유 댓글과 영업일 2일 안 사후 리뷰가 필수임
+  - 2027-01-16부터 playbook도 우회를 허용하지 않음
   - PM이 2027-01-16에 이 예외 문구를 지우는 PR을 올림
 - 근거: `decisions/0012-review-types-and-bypass.md`
-- 예외(조직 `.github` 저장소): 우회 머지의 사후 리뷰를 면제함(2026-12-22 PMO 결정). 사유 댓글은 남기고 리뷰어 멘션과 사후 리뷰 요청은 하지 않음. 기한 없음(`decisions/0027-repo-rule-keeper-to-org-dot-github-and-dependabot.md`)
+- 조직 `.github` 저장소의 사후 리뷰 면제(2026-12-22 PMO 결정, 결정 0027)는 결정 0036으로 폐지함
 
 ## 변경 종류별 테스트 기준
 

@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-25
+> 최종 검토일: 2026-12-26
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -43,13 +43,13 @@
 
 2026-11-29 기준(호출 경로는 2026-12-22 기준). 호출 파일·이슈 폼·CODEOWNERS는 기본 브랜치에 먼저 들어가고, `dev`가 기본인 저장소의 `main`에는 다음 릴리스(`dev` → `main`) 때 들어감
 
-| 저장소 | 이슈 폼(`task.yml`) | repo-rule-keeper | 룰셋(우회: `master` 팀) | 필수 검사 | CODEOWNERS(기본 브랜치 / `main`) | AI 지침 파일 | 마일스톤 |
+| 저장소 | 이슈 폼(`task.yml`) | repo-rule-keeper | 룰셋(우회는 "룰셋 표준"의 우회 허용 저장소 표) | 필수 검사 | CODEOWNERS(기본 브랜치 / `main`) | AI 지침 파일 | 마일스톤 |
 |---|---|---|---|---|---|---|---|
 | backend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`(`main`은 `repo-rule-keeper (main)`), `Gradle Build` | 표준 / 없음 | `AGENTS.md`(`CLAUDE.md`는 `@AGENTS.md`) | 사용 안 함 |
 | frontend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `Lint & Type Check`(`main`은 `repo-rule-keeper (main)`만) | 표준 / 표준(#217) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | frontend_admin | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `build`, `format`, `lint`, `typecheck` | 표준 / 없음 | `CLAUDE.md`, `CONTRIBUTING.md` | 사용 안 함 |
 | frontend_recruiting_admin(임시 저장소) | 있음 | 적용(표준 호출 파일, 2026-12-22부터 `.github@v1`) | `main` 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
-| product-infra | 있음 | 적용(`dev`·`main`) | 리뷰 룰셋(`dev`·`main`, `master` 우회)과 plan 게이트 룰셋(`dev`·`main`, 우회 없음) | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰 | 문서 제외 전체를 현 기수 엔지니어 팀 / 같음(릴리스 PR #151로 반영) | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
+| product-infra | 있음 | 적용(`dev`·`main`) | 리뷰 룰셋(`dev`·`main`)과 plan 게이트 룰셋(`dev`·`main`). 둘 다 우회 없음 | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰 | 문서 제외 전체를 현 기수 엔지니어 팀 / 같음(릴리스 PR #151로 반영) | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
 | backend-docs(비공개) | 있음(`docs_task.md` 유지) | 적용 | 없음(무료 플랜 비공개라 강제할 수 없음. `direct-push-alert` 감지 워크플로로 보완) | `Generated Files`(표시만) | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | engineering-playbook | 있음(`recruiting-season.md`, `incident.md` 유지) | 적용(표준 호출 파일, 2026-12-22부터 로컬 호출 대신) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | design-system | 있음 | 적용(`dev`) | `dev`·`main` 보호, `v*` 태그 보호 | `repo-rule-keeper`(`main`은 `(main)`), `Tokens Build` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |
@@ -66,7 +66,7 @@
 - 기본 브랜치가 `main`인 저장소(engineering-playbook, backend-docs, frontend_recruiting_admin)는 `dev`가 없음. `Closes`는 기본 브랜치를 향한 PR에서만 동작하므로 이 저장소의 일반 PR도 `main` 대상임(`conventions/git.md` "브랜치 흐름")
 - 커밋 훅은 로컬 설정(`git config core.hooksPath .githooks`)을 해야 동작함. backend 훅은 merge 커밋과 자동 생성 revert 커밋을, frontend 검사 스크립트는 merge 메시지·`git revert` 기본 메시지·`fixup!`·`squash!`·`amend!`를 통과시킴
 - 커밋 type은 결정 0022의 11종으로 통일함(frontend_recruiting_admin 제외). 이슈 번호 필수 여부와 훅 유무는 저장소별로 유지함(`decisions/0005-title-type-unification.md`, `decisions/0022-commit-type-unification.md`). PR·이슈 제목은 모든 저장소가 `[Type] 내용`으로 같음(`conventions/issue-pr.md` "제목")
-- 조직 `.github` 저장소는 repo-rule-keeper 원본·견본 저장소임(결정 0027). `main` 룰셋(PR 필수, 승인 1명, code owner 리뷰, 필수 검사 `repo-rule-keeper`, `master` 우회)과 `v*` 태그 룰셋을 둠. 운영은 `process/repo-rule-keeper.md` "운영"
+- 조직 `.github` 저장소는 repo-rule-keeper 원본·견본 저장소임(결정 0027). `main` 룰셋(PR 필수, 승인 1명, code owner 리뷰, 필수 검사 `repo-rule-keeper`, 고장 때만 `master` 우회)과 `v*` 태그 룰셋을 둠. 운영은 `process/repo-rule-keeper.md` "운영"
 - 조직의 그 밖의 저장소(`front_admin`, `backend-load-test`)는 이 표준 밖이며 그대로 둠(PM 결정 2026-11-29)
 
 ### 목표 상태와 차이
@@ -115,17 +115,17 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | 대상 브랜치 | 기본 브랜치. `dev`가 기본 브랜치이면 `main`도 |
 | 브랜치 삭제 | 금지 |
 | 강제 push | 금지 |
-| PR | 필수. 승인 1명(짧은 문서 PR은 봇 승인도 인정, `conventions/code-review.md` "봇 승인 대상 PR"), 새 커밋이 올라오면 이전 승인 무효화, 리뷰 대화 모두 해결 |
+| PR | 필수. 승인 1명(짧은 문서 PR과 장애 hotfix PR은 봇 승인도 인정, `conventions/code-review.md` "봇 승인 대상 PR"), 새 커밋이 올라오면 이전 승인 무효화, 리뷰 대화 모두 해결 |
 | 필수 검사 | `repo-rule-keeper`(`main` 룰셋은 `repo-rule-keeper (main)`)와 저장소 CI 검사(위 "필수 검사" 열) |
 | 필수 검사 출처 | GitHub Actions로 고정함. 아무나 커밋 상태를 써서 검사를 통과시키지 못하게 하기 위함 |
 | 머지 방식 | merge commit만 허용. squash·rebase는 저장소 설정에서 끔 |
-| 우회 | 고정 팀 `master`만 PR 머지 때 우회 가능 |
+| 우회 | 없음. 예외 저장소는 아래 "우회 허용 저장소" 표. 예외 저장소에서도 고정 팀 `master`만 PR 머지 때 우회 가능 |
 | 워크플로 파일 리뷰 | `.github/workflows/` 전체와 `.github/CODEOWNERS` 변경은 code owner(고정 팀 `master`) 승인 필수(룰셋 "Require review from Code Owners") |
 | 태그 | 조직 `.github` 저장소는 `v*` 태그 룰셋을 둠(삭제·갱신 차단, 조직 관리자만 우회. 결정 0027). engineering-playbook의 `v*` 태그 보호는 `v2` 유지를 위해 둠. design-system의 `v*` 태그 보호는 유지 |
 
 - 우회
   - 고정 팀 `master`의 구성원은 서비스운영팀장과 같은 기수 서비스운영팀원 1명, 총 2명
-  - 룰셋 설정은 bypass actor: Team `master`, bypass mode: pull_request
+  - 우회 허용 저장소의 룰셋 설정은 bypass actor: Team `master`, bypass mode: pull_request
   - 우회하면 승인·필수 검사 없이 머지할 수 있으나 `main` 직접 push·강제 push·삭제는 우회로도 막힘
   - 조직 Owner(각 기수 PM 팀 구성원)는 우회 주체가 아님. 저장소 Admin으로 시크릿·룰셋·배포 설정을 관리함(`org/access.md` "GitHub 조직 설정")
   - 기수가 바뀌면 `master` 구성원 교체가 우회 권한 이전이므로 비워 두지 않음(`org/handover.md` "GitHub 팀 교체")
@@ -134,23 +134,35 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
   - 이유 1: 필수 검사는 이름과 출처(GitHub Actions)만 확인하므로, 쓰기 권한자가 PR에서 워크플로를 새로 넣거나 고치면 같은 출처로 `repo-rule-keeper` 통과 상태를 기록할 수 있음
   - 이유 2: CODEOWNERS 자체를 보호하지 않으면 PR로 보호 줄을 지울 수 있음
   - `master`는 기수 번호 없는 고정 팀으로 기수마다 구성원만 바꾸며, 룰셋 우회와 code owner를 함께 맡음
-  - `master` 구성원이 작성한 워크플로 PR은 다른 구성원이 승인함. 다른 구성원이 응답할 수 없을 때만 작성자가 우회 머지하고 사유 댓글을 남김
+  - `master` 구성원이 작성한 워크플로 PR은 다른 구성원이 승인함. 우회를 허용하지 않는 저장소에서는 그 승인을 기다림
   - 예외: product-infra는 문서(`/docs/`, `*.md`)를 뺀 모든 파일과 `/.github/`(md 포함)의 code owner가 현 기수 엔지니어 팀임
   - 이 예외에서는 plan 게이트 룰셋(우회 없음)이 code owner 리뷰를 강제하므로 서비스운영팀장의 워크플로·인프라 코드 PR도 그 팀의 다른 구성원이 승인함(`products/infra.md` "룰셋과 머지 게이트")
-- 예외: product-infra는 룰셋을 리뷰 룰셋(`master` 우회)과 plan 게이트 룰셋(필수 검사 `Apply Ready`, 우회 없음)으로 나눔
+- 예외: product-infra는 룰셋을 리뷰 룰셋과 plan 게이트 룰셋(필수 검사 `Apply Ready`)으로 나눔. 둘 다 우회 없음
   - plan 게이트 룰셋은 `main` strict 끔(`dev` strict 켬)
   - 자세한 내용은 `products/infra.md` "룰셋과 머지 게이트"
-- 우회 사용 기준: 리뷰어가 응답할 수 없는데 머지를 미룰 수 없을 때. 예: 규칙·자동화 자체를 고치는 PR, 시즌 일정상 급한 문서
-  - 우회해 머지했으면 PR에 `우회 사유: <대상 규칙과 이유>` 댓글을 남기고 리뷰어를 멘션함. 리뷰어가 사후 리뷰함
-  - 사후 리뷰 기한: 장애 hotfix 우회는 누가 머지했든 복구 뒤 첫 업무일, 장애가 아닌 우회는 영업일 2일 안
-  - 형식과 풀리지 않은 Request changes 금지는 `conventions/code-review.md` "우회 머지"
+- 우회 허용 저장소(2026-12-26 PM 결정, `decisions/0036-hotfix-bot-approval-and-bypass-scope.md`)
+
+| 저장소 | `master` 우회 | 끝나는 때 |
+|---|---|---|
+| frontend_admin | 개발 중이라 허용. 리뷰어가 응답할 수 없는데 머지를 미룰 수 없을 때 | 관리자 콘솔을 운영에 공개할 때 |
+| 조직 `.github` | 공통 검사나 승인 봇이 고장 나 고치는 PR까지 머지할 수 없을 때만 | 없음 |
+| engineering-playbook | 체계 정비 기간 예외(아래) | 2027-01-15 |
+| backend, frontend, design-system, product-infra, frontend_recruiting_admin | 허용하지 않음 | - |
+
+- backend-docs는 비공개 무료 요금제라 룰셋이 없음. 승인 없이 머지하는 예외는 `conventions/code-review.md` "봇 승인 대상 PR"만 인정함
+- 적용 순서: hotfix 봇 승인을 시험 PR로 확인한 뒤 룰셋에서 `master` 우회를 뺌. backend와 design-system의 `main`은 `repo-rule-keeper` 호출 파일이 반영된 뒤에 뺌. 그전에는 필수 상태가 생기지 않아 hotfix를 머지할 수 없기 때문임
+- 룰셋에서 우회를 빼기 전에도 이 표를 따름. 예외는 위 호출 파일이 없는 `main`의 hotfix뿐임
+- 우회해 머지했으면 PR에 `우회 사유: <대상 규칙과 이유>` 댓글을 남기고 리뷰어를 멘션함. 리뷰어가 사후 리뷰함
+- 사후 리뷰 기한: 영업일 2일 안. 장애 때문에 우회했으면 복구 뒤 첫 업무일
+- 형식과 풀리지 않은 Request changes 금지는 `conventions/code-review.md` "우회 머지"
 - 우회 예외(engineering-playbook 저장소): 체계 정비 기간인 2027-01-15까지 PM(`master` 팀 구성원)이 기존 `master` 팀 우회 권한으로 우회 머지할 수 있음
   - 별도 권한은 추가하지 않음
   - 사유 댓글은 남기되 사후 리뷰는 선택임
-  - 2027-01-15 뒤 첫 playbook PR부터 다른 저장소와 같은 기준을 적용함. 사유 댓글과 영업일 2일 안 사후 리뷰가 필수임
+  - 2027-01-16부터 우회를 허용하지 않음. 룰셋에서 `master` 우회를 뺌
   - PM이 2027-01-16에 이 문구와 `conventions/code-review.md` "우회 머지"의 예외 문구를 지우는 PR을 올림(`decisions/0012-review-types-and-bypass.md`)
-- 우회 예외(조직 `.github` 저장소): 우회 머지의 사후 리뷰를 면제함(2026-12-22 PMO 결정). 사유 댓글(`우회 사유:`)은 남기고 리뷰어 멘션과 사후 리뷰 요청은 하지 않음. 기한 없음
-- `master` 구성원 2명이 모두 부재 시 비상: 다른 Owner가 해당 룰셋을 잠시 고쳐 머지하고 바로 되돌림
+- 비상: 장애 hotfix를 봇도 사람도 승인할 수 없을 때만 Owner가 해당 룰셋을 잠시 고쳐 머지하고 바로 되돌림
+  - 장애가 아니면 급해도 룰셋을 고쳐 머지하지 않음
+  - product-infra의 plan 게이트 룰셋은 비상에도 고치지 않음(`products/infra.md` "룰셋과 머지 게이트")
   - 룰셋은 우회 대상을 추가하거나 필수 조건을 해제하는 방식으로 고침
   - 룰셋 변경은 감사 로그에 남음
   - PR과 장애·작업 이슈에 사유·변경 내용·되돌린 시각을 기록함
