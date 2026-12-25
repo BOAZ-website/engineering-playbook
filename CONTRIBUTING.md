@@ -13,6 +13,10 @@ BOAZ 서비스운영팀의 공통 개발 규칙을 모아 둔 저장소입니다
 - 커밋 메시지는 `type: 설명 (#이슈번호)` 형식입니다(type 11종: feat fix docs style refactor test chore ci build perf revert).
 - PR 제목은 `[Type] 내용`, 본문은 PR 템플릿을 쓰고 `Closes #번호` 1개로 이슈를 연결합니다.
 
+## 라이선스
+
+이 저장소에 올리는 기여물은 문서(`.md`)는 [CC BY 4.0](./LICENSE-docs), 워크플로와 스크립트 같은 코드는 [Apache-2.0](./LICENSE)으로 제공됩니다. BOAZ 이름과 로고는 라이선스에 포함되지 않습니다.
+
 ## 문서를 고칠 때
 
 - 클론한 뒤 커밋 메시지 훅을 한 번 켭니다.
