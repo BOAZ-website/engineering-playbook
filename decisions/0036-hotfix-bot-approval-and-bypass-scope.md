@@ -16,7 +16,7 @@
 | 결정자(역할) | PM |
 | 의견을 준 역할 | 없음(AI 도구 검토만 거침) |
 
-- 관련 이슈: #298, #299, #301, .github#55, .github#57
+- 관련 이슈: #298, #299, #301, #311, .github#55, .github#57
 - 대체 범위: 결정 0006의 `master` 우회 표준, 결정 0012의 우회 사용 기준, 결정 0027의 `.github` 사후 리뷰 면제를 대체함
 
 ## 배경
@@ -42,7 +42,7 @@
   - 봇 승인은 code owner 승인으로 인정되지 않으므로 `main`의 두 룰셋에서 code owner 리뷰 요구를 뺌. `dev`는 유지함
 - 조직 `.github`는 공통 검사나 봇이 고장 나면 고치는 PR까지 막히므로 우회를 남김. 평소에는 승인을 받고, 우회하면 사후 리뷰도 받음
 - engineering-playbook은 기존 예외가 끝나는 2027-01-15 뒤에 우회를 없앰
-- 장애가 아닌데 룰셋을 잠시 고쳐 머지하는 것을 금지함
+- 장애가 아닌데 룰셋을 잠시 고쳐 머지하는 것을 금지함. 예외: 저장소 공통화 PR은 playbook 우회 예외와 같은 2027-01-15까지 PM 지시로 허용함(`conventions/repos.md` "룰셋 표준")
 - 모집 시즌의 규칙 변경 보류(`process/release.md`)에 예외를 둠
 
 ## 근거
@@ -65,6 +65,7 @@
 | product-infra `main` 룰셋 2개에서 code owner 리뷰 요구 제거 | PM | 정하지 않음 | 봇이 승인한 hotfix 시험 PR이 머지 가능한 상태가 됨 |
 | 룰셋에서 `master` 우회 제거 | PM | 정하지 않음 | `conventions/repos.md` 표와 룰셋 설정이 같음 |
 | engineering-playbook 룰셋에서 `master` 우회 제거 | PM | 2027-01-16 | playbook 룰셋의 우회 목록이 비어 있음 |
+| 공통화 작업 예외 문구 삭제 | PM | 2027-01-16 | `conventions/code-review.md`·`conventions/repos.md`에 예외 문구 없음 |
 
 - 되돌림 조건: 장애가 아닌 PR이 반복해서 hotfix로 머지되거나, 승인이 늦어 작업이 계속 막히면 다시 검토함
 
