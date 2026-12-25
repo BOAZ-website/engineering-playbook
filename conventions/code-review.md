@@ -9,7 +9,7 @@
 
 | 항목 | 규칙 |
 |---|---|
-| 리뷰어 수 | PR당 작성자 외 1명 이상 승인. 예외: 짧은 문서 PR은 봇 승인으로 대신함(아래 "봇 승인 대상 PR") |
+| 리뷰어 수 | PR당 작성자 외 1명 이상 승인. 예외: 짧은 문서 PR은 봇 승인으로 대신함(아래 "봇 승인 대상 PR". backend-docs의 예외도 같은 절) |
 | 머지 조건 | 승인 1건 이상, 풀리지 않은 Request changes 없음, 필수 검사 통과(`repo-rule-keeper`와 저장소 CI), 미해결 대화 0(사람·봇 모두. 아래 "리뷰어 가이드") |
 | 릴리스 PR 승인 수 | 일반 PR과 같이 1명(`dev` → `main` 릴리스, hotfix 포함) |
 | 승인 전 머지 | 금지 |
@@ -75,7 +75,7 @@
 
 ## 봇 승인 대상 PR
 
-PM 결정(2026-12-25, `decisions/0035-docs-approve-bot.md`). 짧은 문서 PR은 전용 GitHub 앱 `docs-approvebot`의 승인을 사람 승인 1명과 같게 봄. 호출 파일 `.github/workflows/docs-approve.yml`이 있는 저장소에만 적용함
+PM 결정(2026-12-25, `decisions/0035-docs-approve-bot.md`). 짧은 문서 PR은 전용 GitHub 앱 `docs-approvebot`의 승인을 사람 승인 1명과 같게 봄. 호출 파일 `.github/workflows/docs-approve.yml`이 있는 저장소에만 적용함. 예외: backend-docs는 봇을 두지 않고, 아래 "봇이 승인" 조건을 만족하는 PR을 승인 없이 머지할 수 있음
 
 | 구분 | 조건 |
 |---|---|

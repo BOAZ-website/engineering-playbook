@@ -280,7 +280,7 @@ CodeRabbit(자동 AI 리뷰) 코멘트
 상황: 승인과 검사가 끝남. 머지는 작성자가 함
 
 머지 전 체크리스트
-- [ ] 승인 1건 이상이 현재 커밋에 붙어 있음
+- [ ] 승인 1건 이상이 현재 커밋에 붙어 있음(짧은 문서 PR의 봇 승인과 backend-docs 예외는 [conventions/code-review.md](../conventions/code-review.md) "봇 승인 대상 PR")
 - [ ] `repo-rule-keeper`와 저장소 CI가 성공임
 - [ ] 모든 대화가 해결됨
 - [ ] PR 본문 체크리스트가 모두 체크됨
