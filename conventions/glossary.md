@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-06
+> 최종 검토일: 2026-12-26
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -19,7 +19,7 @@
 | 룰셋(ruleset) | GitHub 저장소 설정의 브랜치 보호 규칙. 직접 push 금지, 승인 1명, 필수 검사를 강제함 | [repos.md](repos.md) "룰셋 표준" |
 | 필수 검사(커밋 상태) | 머지 전에 성공해야 하는 검사. `repo-rule-keeper`와 저장소 CI. 머지는 잡 표시가 아니라 이 커밋 상태로 판정함 | [issue-pr.md](issue-pr.md) "PR 검사 `repo-rule-keeper`" |
 | code owner | 지정된 경로의 변경에 승인이 필요한 사람 또는 팀(`.github/CODEOWNERS`). 워크플로 파일 변경은 `master` 팀이 맡음 | [repos.md](repos.md) "룰셋 표준" |
-| 우회(bypass) | 룰셋의 승인·필수 검사 없이 머지하는 것. `master` 팀만 가능하며 사유 댓글과 사후 리뷰가 필요함 | [repos.md](repos.md) "룰셋 표준" |
+| 우회(bypass) | 룰셋의 승인·필수 검사 없이 머지하는 것. 정해진 저장소에서 `master` 팀만 가능하며 사유 댓글과 사후 리뷰가 필요함 | [repos.md](repos.md) "룰셋 표준" |
 | `master` 팀 | 룰셋 우회와 code owner를 맡는 고정 GitHub 팀. 서비스운영팀장과 서비스운영팀원 1명으로 구성함 | [repos.md](repos.md) "룰셋 표준" |
 | 초안 PR(Draft PR) | 머지할 수 없는 작업 중 PR. 방향을 미리 확인할 때 씀. 준비되면 Ready for review로 바꿈 | [code-review.md](code-review.md) "초안 PR" |
 | `Closes` | PR 본문에 `Closes #번호`를 쓰면 머지 때 이슈가 자동으로 닫히는 키워드. PR 하나에 1개 | [issue-pr.md](issue-pr.md) "PR 제목과 이슈 연결" |
