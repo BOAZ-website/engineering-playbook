@@ -183,7 +183,7 @@ FE 기능형(관리자 화면 기능 티켓)
 - `Components - Component Inventory`는 컴포넌트 목록 문서로 유지함. 대표 그림, 쓰임, 쓰는 화면, 홈페이지 적용 상태, 비슷한 컴포넌트를 고르는 표를 두고 크기·색 값은 적지 않음
 - 명세 전체를 옮긴 사본은 만들지 않음. 그림 문서와 저장소 명세가 다르면 저장소 명세를 따름
 - 저장소 문서 안에는 Notion 링크를 적지 않음
-- 속성은 위 "디자인 문서 DB"를 따름. 유형은 "제목 형태별 유형" 표의 값을 씀
+- 속성은 위 "디자인 문서 DB"를 따름. 유형은 "제목 형태별 유형" 표의 값을 쓰고, 분야는 `Design System`으로 채움. 기존 페이지도 본문을 바꿀 때 분야를 맞춤
 
 그림 문서에 담는 내용
 
@@ -198,9 +198,11 @@ FE 기능형(관리자 화면 기능 티켓)
 - design-system을 릴리스할 때 릴리스를 맡은 Product Engineer가 design-system 저장소에서 아래 명령으로 바뀐 명세를 찾고, 해당하는 그림 문서만 고침
 
 ```bash
-git log --oneline --since=<문서에 적힌 확인한 날> <릴리스 태그> -- home/components home/src/components home/patterns home/tokens home/docs/design-reference.md
+git diff --stat <이전 릴리스 태그> <새 릴리스 태그> -- home/components home/src/components home/patterns home/tokens core/tokens home/docs/design-reference.md
 ```
 
+- 이전 릴리스에서 확인을 건너뛰었으면 마지막으로 확인한 릴리스 태그와 비교함
+- `core/tokens`(공통 글꼴)가 바뀌었으면 `Foundations - Typography`와 글자 값을 적은 그림 문서를 확인함
 - 컴포넌트가 추가·삭제되거나 구현·적용 상태가 바뀌었으면 `Components - Component Inventory`도 고침
 - 고치지 못한 문서는 맨 위에 "저장소 명세가 바뀌어 확인 필요"를 적음
 
@@ -216,6 +218,7 @@ git log --oneline --since=<문서에 적힌 확인한 날> <릴리스 태그> --
 - 이전에 Notion에 만든 컴포넌트 명세 사본(컴포넌트 16, 패턴 4, 모두 20건)의 절 이름만 남김
 - 이 형식으로는 새로 만들지 않음
 - 사본 20건, `Components - Component Inventory`, Foundations·Assets·Audit 사본은 같은 페이지의 본문만 그림 문서로 바꿈. 바꾸기 전 본문은 Notion 버전 기록에서 확인함
+  - 제목의 `[보관]`과 페이지 잠금이 있으면 풂
   - 페이지를 새로 만들어 바꾸지 않음. 티켓의 `디자인 문서` 관계와 속성이 이어지지 않음
   - 가져오기로 새 페이지가 생기면 본문을 기존 페이지로 옮기고, 가져온 페이지는 지움
 
