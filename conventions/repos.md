@@ -49,7 +49,7 @@
 | frontend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `Lint & Type Check`(`main`은 `repo-rule-keeper (main)`만) | 표준 / 표준(#217) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | frontend_admin | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `build`, `format`, `lint`, `typecheck` | 표준 / 없음 | `CLAUDE.md`, `CONTRIBUTING.md` | 사용 안 함 |
 | frontend_recruiting_admin(임시 저장소) | 있음 | 적용(표준 호출 파일, 2026-12-22부터 `.github@v1`) | `main` 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
-| product-infra | 있음 | 적용(`dev`·`main`) | 리뷰 룰셋(`dev`·`main`, `master` 우회. 결정 0036에 따라 제거 예정)과 plan 게이트 룰셋(`dev`·`main`, 우회 없음) | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰 | 문서 제외 전체를 현 기수 엔지니어 팀 / 같음(릴리스 PR #151로 반영) | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
+| product-infra | 있음 | 적용(`dev`·`main`) | 리뷰 룰셋(`dev`·`main`)과 plan 게이트 룰셋(`dev`·`main`). 둘 다 우회 없음 | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰(`dev`만) | 문서 제외 전체를 현 기수 엔지니어 팀 / 같음(릴리스 PR #151로 반영) | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
 | backend-docs(비공개) | 있음(`docs_task.md` 유지) | 적용 | 없음(무료 플랜 비공개라 강제할 수 없음. `direct-push-alert` 감지 워크플로로 보완) | `Generated Files`(표시만) | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | engineering-playbook | 있음(`recruiting-season.md`, `incident.md` 유지) | 적용(표준 호출 파일, 2026-12-22부터 로컬 호출 대신) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | design-system | 있음 | 적용(`dev`) | `dev`·`main` 보호, `v*` 태그 보호 | `repo-rule-keeper`(`main`은 `(main)`), `Tokens Build` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |
@@ -150,11 +150,11 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | backend, frontend, design-system, product-infra, frontend_recruiting_admin | 허용하지 않음 | - |
 
 - backend-docs는 비공개 무료 요금제라 룰셋이 없음. 승인 없이 머지하는 예외는 `conventions/code-review.md` "봇 승인 대상 PR"만 인정함
-- 적용 순서: hotfix 봇 승인을 시험 PR로 확인한 뒤 룰셋에서 `master` 우회를 뺌. backend, design-system, frontend_admin의 `main`은 `repo-rule-keeper` 호출 파일이 반영된 뒤에 뺌(frontend_admin은 운영 공개도 조건). 그전에는 필수 상태가 생기지 않아 hotfix를 머지할 수 없기 때문임
-- product-infra `main` 룰셋의 code owner 리뷰 요구도 같은 시험을 하면서 뺌. 그전에는 hotfix에 엔지니어 팀 승인이 필요함
-- 룰셋에서 우회를 빼기 전에도 이 표를 따름. 예외는 위 호출 파일이 없는 `main`의 hotfix뿐임
+- 룰셋 반영 현황: 2026-12-26에 frontend, product-infra, frontend_recruiting_admin의 전체와 backend, design-system의 `dev`에서 `master` 우회를 뺌. backend, design-system, frontend_admin의 `main`은 `repo-rule-keeper` 호출 파일이 반영된 뒤에 뺌(frontend_admin은 운영 공개도 조건). 그전에는 필수 상태가 생기지 않아 hotfix를 머지할 수 없기 때문임
+- product-infra `main` 룰셋 2개의 code owner 리뷰 요구도 같은 날 뺌
+- 룰셋에 우회가 남아 있어도 이 표를 따름. 예외는 위 호출 파일이 없는 `main`의 hotfix뿐임
 - 우회해 머지했으면 PR에 `우회 사유: <대상 규칙과 이유>` 댓글을 남기고 리뷰어를 멘션함. 리뷰어가 사후 리뷰함
-- 사후 리뷰 기한: 영업일 2일 안. 장애 때문에 우회했으면 복구 뒤 첫 업무일
+- 사후 리뷰 기한: 영업일 2일 안. 장애 때문에 우회했으면 복구 뒤 24시간 안
 - 형식과 풀리지 않은 Request changes 금지는 `conventions/code-review.md` "우회 머지"
 - 우회 예외(engineering-playbook 저장소): 체계 정비 기간인 2027-01-15까지 PM(`master` 팀 구성원)이 기존 `master` 팀 우회 권한으로 우회 머지할 수 있음
   - 별도 권한은 추가하지 않음

@@ -75,7 +75,7 @@
 
 ## 봇 승인 대상 PR
 
-PM 결정(2026-12-25, `decisions/0035-docs-approve-bot.md`). 짧은 문서 PR은 전용 GitHub 앱 `doguri-docs-approvebot`의 승인을 사람 승인 1명과 같게 봄. 호출 파일 `.github/workflows/docs-approve.yml`(조직 `.github` 저장소는 `docs-approve-run.yml`)이 있는 저장소에만 적용함. 예외: backend-docs는 봇을 두지 않고, 아래 "봇이 승인" 조건을 만족하는 PR을 승인 없이 머지할 수 있음
+PM 결정(2026-12-25, `decisions/0035-docs-approve-bot.md`). 짧은 문서 PR은 전용 GitHub 앱 `doguri-approvebot`의 승인을 사람 승인 1명과 같게 봄. 호출 파일 `.github/workflows/docs-approve.yml`(조직 `.github` 저장소는 `docs-approve-run.yml`)이 있는 저장소에만 적용함. 예외: backend-docs는 봇을 두지 않고, 아래 "봇이 승인" 조건을 만족하는 PR을 승인 없이 머지할 수 있음
 
 | 구분 | 조건 |
 |---|---|
@@ -109,7 +109,7 @@ PM 결정(2026-12-26, `decisions/0036-hotfix-bot-approval-and-bypass-scope.md`).
 - hotfix에 해당하는지는 `process/release.md` "hotfix"의 기준(운영 장애, 데이터 손상 위험, 보안 문제)으로 작성자가 판단함. 봇은 형식만 확인함
 - 배포 금지 기간의 장애가 아닌 변경은 본문에 "장애 아님"을 적고 PM 승인을 받음. 봇은 승인하지 않음
 - 필수 검사는 그대로 통과해야 함. backend와 frontend는 운영 반영에 `process/release.md` "운영 배포 승인"이, product-infra는 `dev` 역머지 승인과 apply 절차가 따로 필요함(`products/infra.md` "인프라 hotfix 경로")
-- 사후 리뷰: 리뷰어를 지정해 두고, 지정된 리뷰어가 복구 뒤 첫 업무일까지 코드와 hotfix 해당 여부를 확인해 PR에 남김. 장애가 아니었으면 되돌릴지 함께 정함
+- 사후 리뷰: 리뷰어를 지정해 두고, 지정된 리뷰어가 복구 뒤 24시간 안에 코드와 hotfix 해당 여부를 확인해 PR에 남김. 장애가 아니었으면 되돌릴지 함께 정함
 - 이슈를 나중에 연결했거나 제목·본문을 고쳤으면 PR을 닫았다가 다시 열어 봇을 다시 실행함
 - 봇이 승인하지 않거나 멈추면 사람이 승인함
 
@@ -211,7 +211,7 @@ PM 결정(2026-12-26, `decisions/0036-hotfix-bot-approval-and-bypass-scope.md`).
 |---|---|
 | 사유 댓글 | `우회 사유: <대상 규칙과 이유>` |
 | 리뷰어 멘션 | 사후 리뷰를 맡을 리뷰어를 멘션 |
-| 사후 리뷰 기한 | 영업일 2일 안. 장애 때문에 우회했으면 복구 뒤 첫 업무일 |
+| 사후 리뷰 기한 | 영업일 2일 안. 장애 때문에 우회했으면 복구 뒤 24시간 안 |
 
 - 예외(engineering-playbook 저장소): 체계 정비 기간인 2027-01-15까지 PM(`master` 팀 구성원)이 기존 `master` 팀 우회 권한으로 우회 머지할 수 있음
   - 별도 권한은 추가하지 않음
