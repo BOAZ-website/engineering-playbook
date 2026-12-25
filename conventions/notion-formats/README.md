@@ -176,7 +176,7 @@
 | 디자인 문서 | 디자인 시스템 명세, 제안, design-system 문서의 `[보관]` 사본 | `product-design.md` "디자인 문서 DB" | 사용 중 |
 | 디자인 문서 > `Components - 이름`·`Foundations - 이름`·`Assets - 이름`·`Audit - 이름` | 디자인 시스템 그림 문서(Audit은 그림 없음. 정본은 design-system 저장소) | `product-design.md` "컴포넌트 명세" | 사용 중 |
 | 디자인 문서 > `Patterns - 이름` | 패턴 그림 문서(정본은 design-system 저장소) | `product-design.md` "패턴 명세" | 사용 중 |
-| 디자인 문서 > `Components - Component Inventory`, 작업 정의서 6건, Design System 구축 WBS | 이전에 만든 사본. 정본은 design-system 저장소 | `product-design.md` "컴포넌트 명세", "작업 정의서" | 이전 기록 |
+| 디자인 문서 > 작업 정의서 6건, Design System 구축 WBS | 이전에 만든 사본. 정본은 design-system 저장소 | `product-design.md` "작업 정의서" | 이전 기록 |
 | 디자인 문서 > 디자인 스펙 | Notion 기본 제품 스펙 템플릿 | `product-design.md` "디자인 스펙" | 이전 기록(숨김, 결정 0010 42번) |
 | 디자인 문서 > 디자인 변경 요청 사항 > 디자인 요청사항 | 화면 디자인 요청(인하우스·외주 템플릿) | `product-design.md` "디자인 변경 요청 DB" | 사용 중(결정 0010 41번) |
 | 디자인 문서 > 디자인 변경 요청 사항 > 디자인 시스템 변경 추가 삭제 | 디자인 시스템 값 변경·추가 요청 | `product-design.md` "디자인 변경 요청 DB" | 이전 기록(값 변경은 design-system 저장소 이슈, 결정 0010 41번) |

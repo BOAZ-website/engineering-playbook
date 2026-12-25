@@ -180,6 +180,7 @@ FE 기능형(관리자 화면 기능 티켓)
   - 기준 브랜치는 `dev`
   - `main`은 `v0.2.0` 릴리스 전까지 옛 경로 `components/`를 씀
 - Notion의 `Components - 이름`, `Foundations - 이름`, `Patterns - 이름`, `Assets - 이름` 페이지에는 그림 문서를 둠. `Audit - 이름`은 그림 없이 남은 문제와 정할 것만 적음
+- `Components - Component Inventory`는 컴포넌트 목록 문서로 유지함. 대표 그림, 쓰임, 쓰는 화면, 홈페이지 적용 상태, 비슷한 컴포넌트를 고르는 표를 두고 크기·색 값은 적지 않음
 - 명세 전체를 옮긴 사본은 만들지 않음. 그림 문서와 저장소 명세가 다르면 저장소 명세를 따름
 - 저장소 문서 안에는 Notion 링크를 적지 않음
 - 속성은 위 "디자인 문서 DB"를 따름. 유형은 "제목 형태별 유형" 표의 값을 씀
@@ -200,6 +201,7 @@ FE 기능형(관리자 화면 기능 티켓)
 git log --oneline --since=<문서에 적힌 확인한 날> <릴리스 태그> -- home/components home/src/components home/patterns home/tokens home/docs/design-reference.md
 ```
 
+- 컴포넌트가 추가·삭제되거나 구현·적용 상태가 바뀌었으면 `Components - Component Inventory`도 고침
 - 고치지 못한 문서는 맨 위에 "저장소 명세가 바뀌어 확인 필요"를 적음
 
 표기와 링크
@@ -213,10 +215,9 @@ git log --oneline --since=<문서에 적힌 확인한 날> <릴리스 태그> --
 
 - 이전에 Notion에 만든 컴포넌트 명세 사본(컴포넌트 16, 패턴 4, 모두 20건)의 절 이름만 남김
 - 이 형식으로는 새로 만들지 않음
-- 사본 20건과 Foundations·Assets·Audit 사본은 같은 페이지의 본문만 그림 문서로 바꿈. 바꾸기 전 본문은 Notion 버전 기록에서 확인함
+- 사본 20건, `Components - Component Inventory`, Foundations·Assets·Audit 사본은 같은 페이지의 본문만 그림 문서로 바꿈. 바꾸기 전 본문은 Notion 버전 기록에서 확인함
   - 페이지를 새로 만들어 바꾸지 않음. 티켓의 `디자인 문서` 관계와 속성이 이어지지 않음
   - 가져오기로 새 페이지가 생기면 본문을 기존 페이지로 옮기고, 가져온 페이지는 지움
-- `Components - Component Inventory`는 `[보관]`으로 바꿈. 컴포넌트 목록은 "컴포넌트" 보기로 확인함
 
 남긴 절 이름은 아래와 같음
 
