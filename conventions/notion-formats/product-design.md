@@ -202,10 +202,12 @@ git diff --stat <이전 릴리스 태그> <새 릴리스 태그> -- home/compone
 ```
 
 - 이전 릴리스에서 확인을 건너뛰었거나 "확인 필요"가 적힌 문서는 마지막으로 확인한 릴리스 태그와 비교함
+- 첫 비교(`v0.2.0`)는 `v0.1.1`에 `home/` 경로가 없으므로 이전 태그 대신 확인한 날의 `dev` 커밋과 비교함. 커밋은 `git rev-list -1 --first-parent --before="<확인한 날> 00:00" origin/dev`로 찾음
 - `core/tokens`(공통 글꼴)가 바뀌었으면 `Foundations - Typography`와 글자 값을 적은 그림 문서를 확인함
 - 컴포넌트가 추가·삭제되거나 구현·적용 상태가 바뀌었으면 `Components - Component Inventory`도 고침
 - 앱 반영 PR로 컴포넌트의 홈페이지 적용 상태가 바뀌면 릴리스를 기다리지 않고, PR을 맡은 Product Engineer가 머지 뒤 `Components - Component Inventory`의 적용 상태를 고침
 - 고치지 못한 문서는 맨 위에 "저장소 명세가 바뀌어 확인 필요(마지막 확인: <릴리스 태그>)"를 적음. 태그는 고칠 때까지 바꾸지 않음
+- 고친 문서는 확인한 날을 바꾸고 "확인 필요" 표시를 지움
 
 표기와 링크
 
