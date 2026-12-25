@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-25
 > 적용 범위: 팀 Notion "26 & 27기 서비스운영팀" 아래의 모든 DB와 페이지 템플릿
 > 상태: 확정(문서 전체의 상태. 개별 항목의 미확정은 "(제안)" 표기로 구분함)
 
@@ -43,7 +43,7 @@
 | 본문 자유 | 정해진 본문 양식이 없음. 구성은 권장일 뿐 |
 | `[확인 필요: …]` | Notion export로 확인하지 못한 것. 각 파일 끝 "확인 필요" 표에 모음 |
 
-보기는 "기본 보기" 표로 정의함. 열은 이름, 형식(표, 보드, 캘린더, 타임라인), 필터, 정렬, 그룹이며 표의 첫 행이 기본 보기
+보기는 "기본 보기" 표로 정의함. 열은 이름, 형식(표, 보드, 갤러리, 캘린더, 타임라인), 필터, 정렬, 그룹이며 표의 첫 행이 기본 보기
 
 ## 문서 DB 공통 속성
 
@@ -116,8 +116,7 @@
   - 제목에 `[보관]`을 붙임
   - 본문 맨 위에 "정본은 <저장소> <경로>"를 적음
   - 페이지를 잠금
-  - 갱신하지 않으며 새 사본을 만들지 않음
-  - 이전 컴포넌트·패턴 명세 사본 20건은 지금 정본 위치와 보관 표시 한 줄을 붙임. 정본 경로 갱신만 시즌 뒤에 함(`product-design.md` "이전 기록 형식")
+  - 갱신하지 않으며 새 사본을 만들지 않음. 예외: 디자인 시스템 그림 문서(`product-design.md` "컴포넌트 명세"·"패턴 명세", 결정 0034)
 - 보관 위치는 backend-docs·product-infra 문서가 엔지니어링 문서 DB, playbook 문서가 기획 문서 DB, design-system 문서가 디자인 문서 DB
 - 기획 문서 DB에는 외부 요구 합의, 비개발 기획(콘텐츠·운영), 운영 가이드, playbook 문서의 `[보관]` 사본을 둠
   - 노션의 `정책` 행은 `[보관]` 사본이거나 playbook PR 전의 초안임
@@ -175,10 +174,9 @@
 | 인수인계 노트(만들 예정) | 기수 교체 | `org/handover.md` "인수인계 노트" | 신설 |
 | 디자인 & FE (Ticket) 작업 | FE·디자인·디자인 시스템 티켓 | 속성은 `process/dev-cycle.md` "Notion 티켓 형식". 보기와 본문은 `product-design.md` "디자인 & FE (Ticket) 작업" | 사용 중 |
 | 디자인 문서 | 디자인 시스템 명세, 제안, design-system 문서의 `[보관]` 사본 | `product-design.md` "디자인 문서 DB" | 사용 중 |
-| 디자인 문서 > `Components - 이름` | 컴포넌트 명세로 가는 링크 페이지(정본은 design-system 저장소) | `product-design.md` "컴포넌트 명세" | 사용 중 |
-| 디자인 문서 > `Components - 이름`의 Notion 사본(11절 명세) | 이전에 만든 컴포넌트 명세 사본 | `product-design.md` "컴포넌트 명세", "이전 기록 형식" | 이전 기록 |
-| 디자인 문서 > `Patterns - 이름` | 패턴 명세로 가는 링크 페이지(정본은 design-system 저장소) | `product-design.md` "패턴 명세" | 사용 중 |
-| 디자인 문서 > `Components - 이름`·`Patterns - 이름`의 Notion 사본(컴포넌트 16, 패턴 4), Foundations·Inventory·Assets·Audit 사본, 작업 정의서 6건, Design System 구축 WBS | 이전에 만든 사본. 정본은 design-system 저장소 | `product-design.md` "컴포넌트 명세", "작업 정의서" | 이전 기록 |
+| 디자인 문서 > `Components - 이름`·`Foundations - 이름`·`Assets - 이름`·`Audit - 이름` | 디자인 시스템 그림 문서(Audit은 그림 없음. 정본은 design-system 저장소) | `product-design.md` "컴포넌트 명세" | 사용 중 |
+| 디자인 문서 > `Patterns - 이름` | 패턴 그림 문서(정본은 design-system 저장소) | `product-design.md` "패턴 명세" | 사용 중 |
+| 디자인 문서 > `Components - Component Inventory`, 작업 정의서 6건, Design System 구축 WBS | 이전에 만든 사본. 정본은 design-system 저장소 | `product-design.md` "컴포넌트 명세", "작업 정의서" | 이전 기록 |
 | 디자인 문서 > 디자인 스펙 | Notion 기본 제품 스펙 템플릿 | `product-design.md` "디자인 스펙" | 이전 기록(숨김, 결정 0010 42번) |
 | 디자인 문서 > 디자인 변경 요청 사항 > 디자인 요청사항 | 화면 디자인 요청(인하우스·외주 템플릿) | `product-design.md` "디자인 변경 요청 DB" | 사용 중(결정 0010 41번) |
 | 디자인 문서 > 디자인 변경 요청 사항 > 디자인 시스템 변경 추가 삭제 | 디자인 시스템 값 변경·추가 요청 | `product-design.md` "디자인 변경 요청 DB" | 이전 기록(값 변경은 design-system 저장소 이슈, 결정 0010 41번) |
