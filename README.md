@@ -158,6 +158,8 @@ BOAZ-website 조직의 저장소 8개 전부임. 앞의 5개는 Product, 나머�
 
 모든 문서는 6개월마다, 기수가 바뀌기 전에 한 번씩 검토합니다.
 
+README에는 문서별 상태나 현황 서술을 넣지 않고 갱신 날짜만 적습니다. 문서별 상태는 각 문서 머리말(담당 역할, 최종 검토일, 적용 범위, 상태)에 둡니다. 저장소별 적용 현황과 일정은 [conventions/repos.md](conventions/repos.md)에 있습니다.
+
 ## 라이선스
 
 Copyright 2026 BOAZ contributors
@@ -165,7 +167,3 @@ Copyright 2026 BOAZ contributors
 - 문서(`.md`)는 [CC BY 4.0](LICENSE-docs)으로 배포합니다. 출처를 밝히면 자유롭게 복사하고 고쳐 쓸 수 있습니다.
 - 워크플로, 스크립트 같은 코드는 [Apache-2.0](LICENSE)으로 배포합니다.
 - BOAZ 이름과 로고는 두 라이선스에 포함되지 않습니다.
-
-기준은 [결정 0037](decisions/0037-public-repo-license.md)입니다.
-
-README에는 문서별 상태나 현황 서술을 넣지 않고 갱신 날짜만 적습니다. 문서별 상태는 각 문서 머리말(담당 역할, 최종 검토일, 적용 범위, 상태)에 둡니다. 저장소별 적용 현황과 일정은 [conventions/repos.md](conventions/repos.md)에 있습니다.
