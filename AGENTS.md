@@ -68,5 +68,6 @@
 ## 협업 규칙
 
 이 저장소에만 있는 규칙이다. 공통 규칙은 위 "작업별로 먼저 읽을 playbook 문서"를 따른다.
-- 커밋: `type: 설명 (#이슈번호)`, 훅 있음(`commit-msg`. `git config core.hooksPath .githooks`)
+- 커밋: `type: 설명 (#이슈번호)`, 훅 있음(`commit-msg`)
+- 커밋 훅: 클론한 뒤 `git config core.hooksPath .githooks`를 한 번 실행해 켠다. AI 도구는 커밋하기 전에 `git config core.hooksPath`가 `.githooks`인지 확인하고, 아니면 이 명령을 실행한다. 훅은 건너뛰지 않는다.
 - PR 저장소별 확인: 최종 검토일, 결정 기록, 문서 간 어긋남, 공개 저장소 확인

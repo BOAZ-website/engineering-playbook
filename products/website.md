@@ -143,7 +143,7 @@
 | 빌드 환경 변수 | `VITE_API_BASE_URL`, `VITE_APP_URL`(GitHub 저장소 변수) |
 | 승인 | 배포 job이 `production` 환경을 사용합니다. 2026-11-25 기준 환경 승인자는 서비스운영팀(`2nd-PMO` 팀)입니다. 본인 승인 금지, 관리자 우회 금지이며 배포 브랜치는 `main`만 허용합니다 |
 | 확인 방법 | 배포 후 고정 체크리스트(`process/release.md`)로 확인합니다 |
-| 되돌리는 방법 | 되돌리기(revert) PR을 `main`에 머지해 재배포하는 것이 정식 절차입니다. 워크플로에 롤백 전용 절차는 없습니다 |
+| 되돌리는 방법 | 되돌리기 워크플로 `Rollback WWW`를 수동 실행합니다. 직전 배포 기록이 없으면 되돌리기(revert) PR을 `main`에 머지해 재배포합니다 |
 | 되돌리기 승인 | 평소대로 운영 배포 승인 규칙(`process/release.md`)을 적용합니다. 긴급해도 승인을 생략할 수 없습니다. 관리자 우회 금지 설정이고 승인 팀 인원이 3명이라 빠르게 승인할 수 있습니다 |
 
 - 배포 경로
@@ -157,29 +157,26 @@
   - 없는 정적 파일 요청이 404입니다.
 - 되돌리는 방법
   - 배포는 `main` push마다 빌드해 S3를 덮어쓰고 캐시를 무효화합니다.
-  - 되돌리기 전용 워크플로(Rollback WWW)는 `dev`에만 있고 운영에는 반영되지 않았습니다.
+  - 배포 기록은 2026-12-24에 새 방식으로 처음 배포할 때부터 남습니다. 그다음 배포가 업로드를 시작하기 전에는 돌아갈 대상이 없어 `Rollback WWW`를 쓸 수 없습니다. 그다음 배포가 도중에 멈추면 빈 입력으로 직전 정상 배포를 복원합니다(frontend 런북).
+  - 예전 `Deploy WWW` 실행을 Re-run해서 되돌리지 않습니다(`process/release.md` "승인 전 확인").
 - 백엔드 변경과 함께 배포할 때 순서는 `contracts/release-order.md`를 따릅니다.
 
-### 새 배포 방식(운영 반영 뒤 적용)
+### 새 배포 방식
 
-위 표는 지금 운영(`main`)의 예전 방식입니다. 새 방식은 BOAZ-website/frontend#212에서 만든 것으로 S3 잠금, 배포 기록, 공개 파일 체크섬 이력, 빌드 없는 되돌리기를 포함합니다.
+지금 운영(`main`)의 배포 방식입니다. BOAZ-website/frontend#212에서 만들었고 S3 잠금, 배포 기록, 공개 파일 체크섬 이력, 빌드 없는 되돌리기를 포함합니다.
 
-- 새 방식은 `dev` → `main` 릴리스(BOAZ-website/frontend#225)로 운영에 반영됩니다. 그 뒤 위 표의 "배포 경로", "되돌리는 방법"을 대신합니다.
-- 버킷 상태, 평소 절차, 실패 단계별 조치, 잠금 수동 삭제의 정본은 frontend [`.github/www-deploy-runbook.md`](https://github.com/BOAZ-website/frontend/blob/dev/.github/www-deploy-runbook.md)입니다.
+- 2026-12-24 릴리스로 운영에 반영했습니다.
+- 버킷 상태, 평소 절차, 실패 단계별 조치, 잠금 수동 삭제의 정본은 frontend [`.github/www-deploy-runbook.md`](https://github.com/BOAZ-website/frontend/blob/main/.github/www-deploy-runbook.md)입니다.
 - 이 절에는 사람이 판단할 기준만 둡니다.
 
 | 항목 | 기준 |
 |---|---|
-| 첫 운영 배포 | `dev` 전체 릴리스로 2026-12-26~27에 합니다(결정 2026-12-10) |
+| 첫 운영 배포 | `dev` 전체 릴리스로 2026-12-24에 마쳤습니다 |
 | 첫 운영 배포를 되돌릴 때 | 되돌리기 워크플로를 쓸 수 없어 revert PR로 되돌립니다. 화면 변경만 되돌리고 배포 방식 파일(`deploy-www.yml`, `rollback-www.yml`, `scripts/www-*.sh`)은 남기는 것이 기본입니다 |
 | 되돌릴지 판단 | 배포 후 점검 결과에 따라 판단합니다. 참조 파일 오류가 계속되면 되돌리고 캐시 헤더만 틀리면 고쳐서 다시 배포합니다. 화면이 계속 깨지면 `process/incident.md` 기준으로 장애를 판단합니다 |
 | 되돌리기 승인 | 위 표 "되돌리기 승인"과 같습니다. 승인자가 응답하지 않으면 `process/release.md` "운영 배포 승인"의 무응답 규칙을 따르며 따로 대리자를 두지 않습니다 |
 | 변수 두 개 | `BOOTSTRAP_PUBLIC_SUMS`(첫 운영 배포 기준선), `ALLOW_PUBLIC_OVERWRITE`(공개 파일 내용 변경)는 `production` 환경 변수로 두고 저장소 관리자가 설정·삭제합니다. 쓰고 나면 바로 지우고 지웠는지 확인합니다 |
 
-- 첫 운영 배포
-  - #212만 먼저 내는 경로는 릴리스 규칙에 없습니다.
-  - 함께 나가는 화면 변경은 BOAZ-website/frontend#254뿐입니다.
-  - 배포일(2026-12-26~27)은 배포 금지 기간이 끝난 뒤 서류·최종 발표일을 피해 잡은 날짜입니다.
 - 첫 운영 배포를 되돌릴 때 릴리스를 통째로 revert하면 예전 워크플로의 `sync --delete`가 배포 기록(`_deploys/`)을 지웁니다. 세부는 frontend 런북을 참고합니다.
 - 운영 버킷 이름과 CloudFront 배포 ID는 공개 저장소에 적지 않습니다(`conventions/doc-writing.md`). 비공개 위치는 `conventions/record-locations.md`에 있습니다.
 
