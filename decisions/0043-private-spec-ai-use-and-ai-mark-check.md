@@ -36,7 +36,7 @@
 ## 결정
 
 - 선택지 B를 채택한다. 시크릿과 개인정보를 넣는 것, 명세 내용을 공개 저장소로 옮기는 것은 계속 금지한다.
-- AI 표기는 커밋 훅에 더해 `repo-rule-keeper`로도 검사한다. 시행일은 2027-01-04이다. 대상과 고치는 방법은 `conventions/ai-usage.md` "AI 표기 검사"에 둔다.
+- AI 표기는 커밋 훅에 더해 `repo-rule-keeper`로도 검사한다. 시행일은 2026-12-27이다(처음에는 2027-01-04로 정했으나 막히는 열린 PR이 없어 2026-12-27에 앞당겼다). 대상과 고치는 방법은 `conventions/ai-usage.md` "AI 표기 검사"에 둔다.
 - 고친 문서: `conventions/ai-usage.md`, `conventions/git.md`, `conventions/issue-pr.md`, `process/repo-rule-keeper.md`, `process/work-guide.md`.
 
 ## 근거
@@ -48,7 +48,7 @@
 
 | 항목 | 담당 | 기한 | 완료 조건 |
 |---|---|---|---|
-| `repo-rule-keeper`에 AI 표기 검사 추가 | PM | 2027-01-04 | BOAZ-website/.github#63을 머지하고 `v1` 태그를 옮긴다 |
+| `repo-rule-keeper`에 AI 표기 검사 추가 | PM | 2026-12-27 | BOAZ-website/.github#63을 머지하고 `v1` 태그를 옮긴다 |
 
 - 되돌림 조건: 검사가 사람이 쓴 정상 커밋을 반복해서 막으면 검사를 끄고 기준을 다시 정한다.
 
