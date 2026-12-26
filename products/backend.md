@@ -145,7 +145,7 @@
 
 - 복원 시각 이후의 데이터는 사라지므로 복원 전 쓰기 발생 여부 확인
 - 복구 절차 전문: backend 저장소 `db/README.md`의 "마이그레이션이 실패했을 때"
-- 장애 시 복구 담당 지정: 장애 대응 절차 문서(`process/incident.md`)는 미작성. 작성 전까지 PM이 지정
+- 장애 시 복구 담당 지정: 대응 담당은 `process/incident.md` "역할"대로 PM이 지정
 
 ## 비공개 저장소 참조(backend-docs)
 
@@ -174,6 +174,5 @@ backend 작업자가 지켜야 할 규칙
 
 | 질문 | 결정 필요 주체 | 필요 시점 |
 |---|---|---|
-| 운영 장애 대응 절차 문서화 | PM | 인프라 Product 문서 작성 시 |
 | backend README의 협업 안내를 `conventions/repos.md` 견본으로 갱신 | Product Engineer | 저장소별 전환 시 |
 | 첫 prod 배포 뒤 Flyway baseline 설정 두 줄 삭제 PR | Product Engineer | 첫 prod 배포 뒤 |
