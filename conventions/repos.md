@@ -426,7 +426,7 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 - [ ] 저장소 설정에서 merge commit만 허용하고 squash·rebase는 끈다
 - [ ] 저장소 설정 "Automatically delete head branches"를 켠다(`conventions/git.md` "브랜치")
 - [ ] 커밋 훅을 넣고, AI 표기가 있는 커밋을 거절하는지 확인한다
-  - 기본: 조직 `.github` 저장소 `templates/githooks/commit-msg`를 `.githooks/commit-msg`로 복사한다(실행 권한 유지). 클론한 뒤 `git config core.hooksPath .githooks`를 한 번 실행하라고 `AGENTS.md`에 적는다
+  - 기본: 조직 `.github` 저장소 `templates/githooks/commit-msg`를 `.githooks/commit-msg`로 복사한다(실행 권한 유지). `AGENTS.md`에는 견본의 "커밋 훅" 줄을 그대로 넣는다
   - lefthook을 쓰는 저장소: frontend_admin의 `scripts/check-commit-msg.mjs`를 복사하고 `lefthook.yml`의 `commit-msg` 설정을 옮긴다. 이미 lefthook 설정이 있으면 덮어쓰지 않고 `commit-msg` 부분만 더한다. `package.json`에 `lefthook` 개발 의존성과 `"prepare": "lefthook install"`을 넣는다
 - [ ] 조직 `.github` 저장소 `templates/`의 `AGENTS.md`와 `CLAUDE.md`를 저장소 루트에 복사하고 `AGENTS.md`의 `<...>` 빈칸을 모두 채운다(AI 도구 규칙은 `conventions/ai-usage.md`)
   - 표식 블록 2개가 아래 "저장소 쪽 안내 문구 견본"과 같은 판인지 확인한다. 다르면 아래 견본을 따른다
@@ -461,6 +461,7 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 - 블록 앞뒤 표식 `<!-- playbook-block:start YYYY-MM-DD -->`·`<!-- playbook-block:end -->`의 날짜로 견본과 저장소 블록이 같은 판인지 확인한다.
 - `CLAUDE.md`는 `@AGENTS.md` 한 줄만 둔다. `AGENTS.md`가 없는 저장소는 `CLAUDE.md`에 넣는다.
 - 견본의 자리 표시 값은 아래에서 가져온다.
+  - "커밋 훅" 줄은 lefthook을 쓰거나 훅이 없는 저장소에서는 지운다. lefthook은 패키지를 설치할 때 켜진다.
   - `<형식>`, `<있음/없음>`, `<항목>`: 위 "브랜치·커밋·PR 확인" 표의 "커밋 형식·훅"과 "PR 저장소별 확인" 값
   - `<이 저장소 Project 기본값>`: `conventions/issue-pr.md` "분류 방식"의 저장소 기본값 표
 - 받기 블록은 macOS 기본 bash 3.2, Linux bash, Git Bash(Windows)에서 쓸 수 있다. `sh`로는 실행하지 않는다.
@@ -536,5 +537,6 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 
 이 저장소에만 있는 규칙이다. 공통 규칙은 위 "작업별로 먼저 읽을 playbook 문서"를 따른다.
 - 커밋: <형식>, 훅 <있음/없음>
+- 커밋 훅: 클론한 뒤 `git config core.hooksPath .githooks`를 한 번 실행해 켠다. AI 도구는 커밋하기 전에 `git config core.hooksPath`가 `.githooks`인지 확인하고, 아니면 이 명령을 실행한다. 훅은 건너뛰지 않는다.
 - PR 저장소별 확인: <항목>
 ```
