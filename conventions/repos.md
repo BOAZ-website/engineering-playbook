@@ -32,7 +32,7 @@
 
 | 저장소 | 코드 스타일 문서 |
 |---|---|
-| frontend | 팀 Notion 컨벤션 DB의 FE 문서(위치는 `conventions/record-locations.md`). 지금은 위치만 적고 시즌이 끝난 뒤 frontend 저장소로 옮긴다 |
+| frontend | 별도 문서가 없다. 저장소 `AGENTS.md`, ESLint·Stylelint 설정, 현재 코드를 따른다. Notion 컨벤션 DB의 FE 문서는 이전 기록이다(결정 0041) |
 | frontend_admin | 저장소 `docs/04-code-style.md` |
 | design-system | 저장소 `AGENTS.md` |
 | frontend_recruiting_admin | 없음(보관 예정) |

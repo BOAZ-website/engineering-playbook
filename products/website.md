@@ -56,10 +56,9 @@
 | 실행·빌드·린트 명령, 폴더 구조 | frontend 저장소 `README.md` |
 | 문서 작성 규칙 | frontend 저장소 `AGENTS.md` |
 | 커밋·브랜치·PR 규칙 | `conventions/git.md` |
-| 코드 스타일 | 팀 Notion 컨벤션 DB의 FE 문서 |
+| 코드 스타일 | frontend 저장소 `AGENTS.md`, ESLint·Stylelint 설정, 현재 코드 |
 
-- 코드 스타일 문서는 현재 유효한 규칙이며 저장소로 옮기기 전까지 정본입니다.
-- 시즌이 끝난 뒤 frontend 저장소로 옮깁니다. 위치는 `conventions/repos.md`에 있습니다.
+- 팀 Notion 컨벤션 DB의 FE 문서는 이전 기록이며 기준으로 쓰지 않습니다(결정 0041).
 
 ## 접근성 최소 기준
 
