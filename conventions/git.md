@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -139,4 +139,6 @@
 - merge 커밋(`Merge pull request …`, `Merge remote-tracking branch …`)과 자동 생성 revert 커밋에는 번호를 요구하지 않는다(backend 훅은 통과시킨다).
 - 커밋 type은 결정 0022로 통일했다. 이슈 번호 필수 여부와 훅 유무는 저장소별로 유지한다. PR·이슈 제목 형식은 모든 저장소가 같다(`decisions/0005-title-type-unification.md`, `decisions/0022-commit-type-unification.md`).
 - `hotfix`는 커밋 type이 아니다. hotfix 브랜치의 커밋은 `fix` 등 그 저장소가 허용하는 type으로 쓰고 PR 제목만 `[Hotfix]`로 쓴다(backend 훅은 `hotfix:` 커밋을 거부한다).
+- 커밋 훅은 건너뛰지 않는다(`--no-verify` 금지). 훅이 거절하면 메시지를 고쳐 다시 커밋한다.
+- frontend_recruiting_admin을 뺀 위 저장소의 `commit-msg` 훅은 줄 맨 앞에 있는 AI 공동 작성자·생성 도구 표기도 거절한다. 사람 공동 작성자는 통과한다(`conventions/ai-usage.md`).
 - 기존 커밋 기록은 수정하지 않는다.
