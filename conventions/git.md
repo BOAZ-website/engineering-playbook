@@ -120,7 +120,7 @@
 | 항목 | 규칙 |
 |---|---|
 | 형식 | `type: 설명` 꼴. type은 결정 0022의 11종(feat fix docs style refactor test chore ci build perf revert)이며 소문자만 쓴다 |
-| 적용 대상 | 표준 저장소 8개(`conventions/repos.md`) 중 규약 없는 frontend_recruiting_admin을 뺀 7개(backend, frontend, frontend_admin, product-infra, backend-docs, engineering-playbook, design-system) |
+| 적용 대상 | 표준 저장소 8개(`conventions/repos.md`) 중 규약 없는 frontend_recruiting_admin을 뺀 7개(backend, frontend, frontend_admin, product-infra, backend-docs, engineering-playbook, design-system)와 조직 `.github` 저장소 |
 | 대상 제외 | 표준 밖 저장소(`front_admin` 등). 저장소별 값은 `conventions/repos.md`를 따른다 |
 | 이슈 번호 | `(#이슈번호)`를 끝에 적는다. 필수 여부는 저장소마다 다르며 `conventions/repos.md` "브랜치·커밋·PR 확인"과 같다 |
 | 예 | `feat: 로그인 API 구현 (#12)` |
@@ -132,6 +132,7 @@
 | 저장소 | 이슈 번호 | 강제 수단 |
 |---|---|---|
 | backend, product-infra, design-system, backend-docs, engineering-playbook | 필수 | `commit-msg` 훅(`git config core.hooksPath .githooks` 설정 필요) |
+| .github | 필수 | `commit-msg` 훅(`git config core.hooksPath templates/githooks` 설정 필요) |
 | frontend_admin | 필수 | lefthook `commit-msg` 훅(`scripts/check-commit-msg.mjs`, `npm ci` 때 설치) |
 | frontend | 필수(2026-12-13부터. 이전 커밋은 그대로) | lefthook이 실행하는 `commitlint.config.ts`(자체 스크립트) |
 | frontend_recruiting_admin | 규약 없음 | 없음 |
