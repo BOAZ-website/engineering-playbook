@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: BOAZ-website 조직의 모든 저장소와 팀 Notion
 > 상태: 확정
 
