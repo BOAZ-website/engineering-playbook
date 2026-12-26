@@ -12,7 +12,7 @@
 | 항목 | 내용 |
 |---|---|
 | 담당 역할 | Product Engineer(영역 고정 없음), PM(우선순위·승인) |
-| 상태 | 개발 중. `v0.1.1` 릴리스 완료(2026-11-24 기준), 컴포넌트 구현 진행 중. 구현 컴포넌트 1종(Button), 명세 16종 `review`, 앱 적용 0건(2026-12-01 기준) |
+| 상태 | 개발 중. `v0.2.0` 릴리스 완료(2026-12-26, Button과 `home/` 경로), 컴포넌트 구현 진행 중. 구현 컴포넌트 1종(Button), 명세 16종 `review`, 앱 적용 0건(2026-12-26 기준) |
 | 저장소 | https://github.com/BOAZ-website/design-system |
 | 사용자 | 웹사이트와 관리자 페이지를 개발하는 Product Engineer |
 | 의존하는 Product | 없음 |
@@ -44,7 +44,7 @@
 | 사용처 | 웹사이트(`products/website.md`), 관리자 페이지(`products/admin.md`) |
 | 스택 | 토큰은 DTCG 형식 JSON을 Style Dictionary로 빌드. 컴포넌트는 React 19, TypeScript, Vite. 미리보기는 Storybook, 테스트는 Vitest |
 | 산출물 | CSS 변수(`--boaz-*`), Tailwind v4 테마, 토큰 참조 객체와 타입, 컴포넌트 JS와 CSS |
-| 현황 | 2026-11-24 기준 `v0.1.1` 릴리스 완료(파운데이션 토큰). 컴포넌트 구현 진행 중이며 컴포넌트가 처음 들어가는 버전은 `v0.2.0` |
+| 현황 | 2026-12-26 `v0.2.0` 릴리스 완료(첫 컴포넌트 Button, 불러오는 경로에 `home` 추가). 나머지 컴포넌트는 `v0.2.x`로 이어서 배포함 |
 
 | 자료 | 위치 |
 |---|---|
@@ -183,8 +183,8 @@
 |---|---|---|
 | 브랜치 | `type/이슈번호-짧은-설명` | 없음 |
 | 커밋 | `type: 내용 (#이슈번호)`. 훅이 강제. type 11종 | 없음 |
-| PR 제목 | `[Type] 내용` 하나로 통일. 티켓 키는 본문에 적음. `[Hotfix]`는 PR 제목과 `hotfix/*` 브랜치에만 사용 | `main`에 남은 예전 `title-guard`만 `[Release]`를 허용하지 않음. `dev`는 repo-rule-keeper가 허용함 |
-| 보호 | `dev`·`main` 보호 룰셋과 `v*` 태그 보호가 적용됨(2026-11-29 룰셋, `conventions/repos.md`). `main` 대상 PR은 repo-rule-keeper 호출 파일이 없어 `master` 우회로 머지하고 PR에 사유 댓글을 남김 | 없음 |
+| PR 제목 | `[Type] 내용` 하나로 통일. 티켓 키는 본문에 적음. `[Hotfix]`는 PR 제목과 `hotfix/*` 브랜치에만 사용 | 없음(예전 `title-guard`는 `v0.2.0` 릴리스로 `main`에서도 지워짐) |
+| 보호 | `dev`·`main` 보호 룰셋과 `v*` 태그 보호가 적용됨(2026-11-29 룰셋, `conventions/repos.md`). `main`에도 repo-rule-keeper 호출 파일이 있고 `master` 우회는 없음(2026-12-26). 장애 hotfix는 봇 승인으로 머지함(`conventions/code-review.md` "장애 hotfix PR") | 없음 |
 | 역할 이름 | 저장소 문서는 디자인 시스템 리드, 구현 담당, 명세 담당, 리뷰어로 구분 | 27&28기 체계(PM, Product Engineer)에 맞춰 저장소 문서 수정 필요 |
 
 ## 미결

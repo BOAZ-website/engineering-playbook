@@ -60,7 +60,7 @@
   - 표식 블록 2개: 필수 받기 `2026-11-29f`, 작업별로 먼저 읽을 문서 `2026-11-29e`
   - 8개 저장소 모두 같은 판으로 기본 브랜치에 반영됨(2026-11-29)
 - "필수 검사"의 값은 저장소 Actions 화면에 보이는 체크 이름임. 워크플로 이름과 잡 이름이 합쳐져 보일 수 있음
-- `main`에 repo-rule-keeper 호출 파일이 없는 저장소: backend, frontend_admin, design-system
+- `main`에 repo-rule-keeper 호출 파일이 없는 저장소: backend, frontend_admin. design-system은 `v0.2.0` 릴리스(design-system#171, 2026-12-26)로 반영함
   - 다음 릴리스 전까지 `main` 대상 hotfix PR에서 `repo-rule-keeper (main)` 상태가 생기지 않으므로 `master` 우회로 머지하고 PR에 사유 댓글을 남김
 - 모든 저장소의 PR 머지 시 브랜치 자동 삭제가 켜져 있음(2026-11-28). 작업 종류 라벨 9종은 8개 저장소 모두 있음
 - 기본 브랜치가 `main`인 저장소(engineering-playbook, backend-docs, frontend_recruiting_admin)는 `dev`가 없음. `Closes`는 기본 브랜치를 향한 PR에서만 동작하므로 이 저장소의 일반 PR도 `main` 대상임(`conventions/git.md` "브랜치 흐름")
@@ -68,6 +68,7 @@
 - 커밋 type은 결정 0022의 11종으로 통일함(frontend_recruiting_admin 제외). 이슈 번호 필수 여부와 훅 유무는 저장소별로 유지함(`decisions/0005-title-type-unification.md`, `decisions/0022-commit-type-unification.md`). PR·이슈 제목은 모든 저장소가 `[Type] 내용`으로 같음(`conventions/issue-pr.md` "제목")
 - 조직 `.github` 저장소는 repo-rule-keeper 원본·견본 저장소임(결정 0027). `main` 룰셋(PR 필수, 승인 1명, code owner 리뷰, 필수 검사 `repo-rule-keeper`, 고장 때만 `master` 우회)과 `v*` 태그 룰셋을 둠. 운영은 `process/repo-rule-keeper.md` "운영"
 - 조직의 그 밖의 저장소(`front_admin`, `backend-load-test`)는 이 표준 밖이며 그대로 둠(PM 결정 2026-11-29)
+  - backend-load-test는 부하 시험에 계속 쓰는 저장소임(2026-12-26 PM 결정). 보관하지 않으며, 룰셋·훅·라이선스 등 표준을 어디까지 적용할지는 #320에서 정함
 
 ### 목표 상태와 차이
 
@@ -80,7 +81,7 @@
 | product-infra | 없음(릴리스 PR #151로 `main` 반영, 2026-11-29) |
 | backend-docs | 룰셋은 비공개 무료 플랜 한계로 강제 불가(감지 워크플로로 보완) |
 | engineering-playbook | 없음 |
-| design-system | `main` 반영 대기(다음 릴리스). `main`에 예전 워크플로 `auto-assign`, `pr-base-guard`, `title-guard`(`main` 대상 PR에서 실행), `auto-label`(실행되지 않음)이 남음 |
+| design-system | 없음(릴리스 PR #171로 `main` 반영, 2026-12-26) |
 
 - `main`에 남은 예전 워크플로는 `dev`에서 이미 지웠으므로 다음 릴리스(`dev` → `main`) 머지 때 함께 지워짐
   - 그전까지 `title-guard`·`pr-base-guard`는 `main` 대상 hotfix PR의 제목·대상 브랜치를 검사함
@@ -104,10 +105,10 @@
 | frontend | Apache-2.0 | `dev`에 적용. `main`은 다음 릴리스 때 반영. 제외 자산은 `TRADEMARKS.md`(결정 0038) |
 | frontend_admin | Apache-2.0 | `dev`에 적용. `main`은 다음 릴리스 때 반영. 제외 자산은 `TRADEMARKS.md`, 외부 자료는 `ATTRIBUTIONS.md` |
 | product-infra | Apache-2.0 | `dev`에 적용. `main`은 다음 릴리스 때 반영 |
-| design-system | Apache-2.0 | 첫 커밋부터 적용. `TRADEMARKS.md`는 후속 |
+| design-system | Apache-2.0 | 첫 커밋부터 적용. 제외 자산은 `TRADEMARKS.md`(design-system#169) |
 | engineering-playbook | 문서 CC BY 4.0, 코드 Apache-2.0 | `LICENSE-docs`, `LICENSE` |
 | `.github` | Apache-2.0 | 조직 프로필 이미지는 제외 |
-| backend-load-test | 없음 | 표준 밖. 보관 여부와 함께 정함 |
+| backend-load-test | 없음 | 계속 쓰는 저장소. 적용 여부는 표준 적용 범위와 함께 정함(#320) |
 | frontend_recruiting_admin, backend-docs(비공개) | 적용 안 함 | |
 
 - 저장소의 라이선스를 바꾸거나 새 저장소에 `LICENSE`를 넣으면 같은 PR이나 다음 playbook 문서 PR에서 이 표를 고침
@@ -168,7 +169,7 @@ PM 결정(2026-11-29, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`
 | backend, frontend, design-system, product-infra, frontend_recruiting_admin | 허용하지 않음 | - |
 
 - backend-docs는 비공개 무료 요금제라 룰셋이 없음. 승인 없이 머지하는 예외는 `conventions/code-review.md` "봇 승인 대상 PR"만 인정함
-- 룰셋 반영 현황: 2026-12-26에 frontend, product-infra, frontend_recruiting_admin의 전체와 backend, design-system의 `dev`에서 `master` 우회를 뺌. backend, design-system, frontend_admin의 `main`은 `repo-rule-keeper` 호출 파일이 반영된 뒤에 뺌(frontend_admin은 운영 공개도 조건). 그전에는 필수 상태가 생기지 않아 hotfix를 머지할 수 없기 때문임
+- 룰셋 반영 현황: 2026-12-26에 frontend, product-infra, frontend_recruiting_admin의 전체와 backend, design-system의 `dev`에서 `master` 우회를 뺌. design-system의 `main`도 `v0.2.0` 릴리스 뒤 같은 날 빼고 hotfix 시험(design-system#173)으로 봇 승인과 머지 가능 상태를 확인함. backend, frontend_admin의 `main`은 `repo-rule-keeper` 호출 파일이 반영된 뒤에 뺌(frontend_admin은 운영 공개도 조건). 그전에는 필수 상태가 생기지 않아 hotfix를 머지할 수 없기 때문임
 - product-infra `main` 룰셋 2개의 code owner 리뷰 요구도 같은 날 뺌
 - 룰셋에 우회가 남아 있어도 이 표를 따름. 예외는 위 호출 파일이 없는 `main`의 hotfix뿐임
 - 우회해 머지했으면 PR에 `우회 사유: <대상 규칙과 이유>` 댓글을 남기고 리뷰어를 멘션함. 리뷰어가 사후 리뷰함
