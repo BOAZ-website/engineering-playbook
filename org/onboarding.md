@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-15
+> 최종 검토일: 2026-12-26
 > 적용 범위: 서비스운영팀 신규 합류자
 > 상태: 확정
 
@@ -9,8 +9,8 @@
 
 | 항목 | 담당 | 완료 조건 |
 |---|---|---|
-| 저장소 쓰기, AWS 읽기 전용, Terraform `plan` 권한 요청 | 신규 합류자 | 권한 부여 확인(`org/access.md`) |
-| 팀 메신저 합류 | PM | 초대 수락 |
+| 계정과 권한 받기 | 신규 합류자 | 아래 "받을 계정과 권한" 표의 완료 조건을 모두 확인 |
+| 첫 커밋 전 준비 | 신규 합류자 | 아래 "첫 커밋 전 준비" 표를 모두 마침 |
 | `README.md` 읽기 | 신규 합류자 | 읽음 |
 | `org/culture.md` 읽기 | 신규 합류자 | 팀 문화와 엔지니어링 가치관 숙지 |
 | `conventions/doc-writing.md` 읽기 | 신규 합류자 | 공개 저장소 금지 항목 숙지 |
@@ -22,6 +22,34 @@
 - 문서를 읽다가 이해되지 않는 부분은 "질문하는 곳"에 따라 물음
 - 이유: 공개 저장소 금지 항목과 git 규칙을 먼저 읽어야 첫 커밋과 PR에서 규칙 위반이 생기지 않음
 - 이유: 권한은 합류 첫날 요청해야 첫 주에 로컬 실행과 PR을 시작할 수 있음
+
+### 받을 계정과 권한
+
+| 받을 것 | 주는 사람 | 완료 조건 |
+|---|---|---|
+| GitHub 조직 초대, 기수 팀 편입 | 조직 Owner(PM 팀) | 초대 수락, 맡은 저장소에 브랜치 push 가능(`org/access.md` "팀별 저장소 권한") |
+| AWS 계정(읽기 전용), MFA 등록 | AWS 관리자 | MFA 등록 뒤 콘솔 로그인과 `aws login` 성공(`org/aws-access.md`) |
+| Terraform `plan` | AWS 관리자 | `products/infra.md`의 `plan` 실행 성공 |
+| 팀 메신저(Discord) 서버, 서비스운영팀·웹사이트 TF 역할 | PM | 두 역할의 채널이 보임 |
+| Notion 팀 공간 | PM | 팀 공간의 업무 페이지가 열림 |
+| Figma 파일 | Figma 파일 소유자(디자인 시스템 담당) | 디자인 시안 파일이 열림 |
+| Google Drive 공유 폴더 | PM | 공유 폴더가 열림 |
+| 경보 메일 수신 그룹 | 그룹 소유자 | 그룹 구성원으로 추가되고 시험 경보 메일을 받음(`org/handover.md` "경보 수신자 갱신") |
+| 비밀번호 관리자 팀 공유 보관함 | PM | 맡은 Product의 로컬 환경 값을 볼 수 있음(`org/access.md`) |
+
+- 요청은 PM에게 한 번에 하고, 주는 사람이 부여한 뒤 합류자가 완료 조건을 직접 확인함(표 구성은 2026-12-26 PM 결정)
+- 개인 GitHub 2FA는 권장함. 조직 Owner·`master` 팀 권한을 받을 때는 필수임(`org/access.md` "GitHub 조직 설정")
+- 링크와 초대 주소는 이 문서에 적지 않음. PM이 팀 메신저로 전달함
+- 이유: 받을 것과 확인 방법이 정해져 있어야 기수 교체 때 후임의 접근을 확인한 뒤 전임자 권한을 회수할 수 있음(`org/handover.md` "접근 권한 이전과 회수")
+
+### 첫 커밋 전 준비
+
+| 항목 | 완료 조건 |
+|---|---|
+| 저장소별 커밋 훅 설치 | 클론한 저장소마다 `process/work-guide.md` 0절 표의 방법으로 설치하고, 형식이 틀린 커밋 메시지가 거부되는지 확인 |
+| gh CLI 로그인 | `gh auth status`에 개인 계정이 보임. 이슈는 `tools/new-issue.sh`로 만듦(`conventions/issue-pr.md`) |
+| AI 도구를 쓰는 경우 | 작업 공간에 engineering-playbook을 받고 `AGENTS.md`의 확인 명령이 `확인 완료`를 출력함 |
+| 런타임 버전 | 맡은 Product 문서의 "처음 하는 작업 순서"에 적힌 Node·Java 버전을 설치함 |
 
 ## 첫 주
 
@@ -38,7 +66,7 @@
 | 로컬 실행 중 어긋난 문서 수정 | 신규 합류자 | 수정 PR 머지 |
 
 - 첫 PR은 작은 변경으로 선택. 문서 수정도 가능
-- 로컬 환경 값은 무료 비밀번호 관리자의 팀 공유 보관함에서 수령(`org/access.md`). 저장소에 커밋 금지
+- 로컬 환경 값은 첫날 받은 팀 공유 보관함에서 꺼내 씀(`org/access.md`). 저장소에 커밋 금지
 - 첫 PR은 이슈에 연결하고 `conventions/git.md`의 브랜치·커밋·PR 제목 형식을 따름
 - 이유: 작은 PR 하나를 끝까지 머지해 보면 이슈 생성부터 머지까지의 흐름과 리뷰 규칙을 직접 확인할 수 있음
 - 이유: 로컬 실행 중 문서가 실제와 어긋난 곳을 고치면 다음 합류자가 같은 곳에서 막히지 않음(`org/handover.md`의 인수 확인 조건과 같은 방식)
@@ -52,7 +80,7 @@
 | [backend](https://github.com/BOAZ-website/backend) | 백엔드 서버(사용자·관리자 API) | Java 21, Spring Boot 3.4, JPA, MySQL, Spring Security + JWT + OAuth2 | `products/backend.md` |
 | [product-infra](https://github.com/BOAZ-website/product-infra) | 인프라(AWS 인프라의 Terraform 이전) | Terraform | `products/infra.md` |
 | [design-system](https://github.com/BOAZ-website/design-system) | 디자인 시스템(토큰과 공용 컴포넌트, `v*` 태그로 배포) | 토큰(DTCG), React 컴포넌트, Storybook | `products/design-system.md` |
-| [frontend_recruiting_admin](https://github.com/BOAZ-website/frontend_recruiting_admin) | 28기 서류 평가용 임시 관리자 화면. 서류 평가 기간(~2026-12-25) 뒤 보관 | React 19 | 저장소 `AGENTS.md` |
+| [frontend_recruiting_admin](https://github.com/BOAZ-website/frontend_recruiting_admin) | 28기 서류 평가용 임시 관리자 화면. 28기 모집이 마무리된 뒤 보관(2027-01 예정) | React 19 | 저장소 `AGENTS.md` |
 | [backend-docs](https://github.com/BOAZ-website/backend-docs)(비공개) | API·DB 명세 문서 | 문서와 생성 스크립트 | 저장소 `AGENTS.md` |
 | [engineering-playbook](https://github.com/BOAZ-website/engineering-playbook) | 조직 공통 규칙. 다른 저장소 지침과 다르면 이 저장소가 우선 | 문서, 재사용 워크플로, `tools/new-issue.sh` | 이 문서와 `AGENTS.md` |
 
