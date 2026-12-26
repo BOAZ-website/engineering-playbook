@@ -28,16 +28,15 @@
 | 받을 것 | 주는 사람 | 완료 조건 |
 |---|---|---|
 | GitHub 조직 초대, 기수 팀 편입 | 조직 Owner(PM 팀) | 초대 수락, 맡은 저장소에 브랜치 push 가능(`org/access.md` "팀별 저장소 권한") |
-| AWS 계정(읽기 전용), MFA 등록 | AWS 관리자 | MFA 등록 뒤 콘솔 로그인과 `aws login` 성공(`org/aws-access.md`) |
-| Terraform `plan` | AWS 관리자 | `products/infra.md`의 `plan` 실행 성공 |
-| 팀 메신저(Discord) 서버, 서비스운영팀·웹사이트 TF 역할 | PM | 두 역할의 채널이 보임 |
+| AWS 계정(읽기 전용과 Terraform `plan`), MFA 등록 | AWS 관리자 | MFA 등록 뒤 콘솔 로그인과 `aws login` 성공. 두 권한은 같은 그룹으로 함께 받음(`org/aws-access.md` "그룹") |
+| 팀 메신저(Discord) 서버, 서비스운영팀·웹사이트 TF 역할 | PM | 두 역할의 채널과 경보 채널이 보임(`org/handover.md` "경보 수신자 갱신") |
 | Notion 팀 공간 | PM | 팀 공간의 업무 페이지가 열림 |
-| Figma 파일 | Figma 파일 소유자(디자인 시스템 담당) | 디자인 시안 파일이 열림 |
+| Figma 파일 | PM(`conventions/record-locations.md`) | 디자인 시안 파일이 열림 |
 | Google Drive 공유 폴더 | PM | 공유 폴더가 열림 |
-| 경보 메일 수신 그룹 | 그룹 소유자 | 그룹 구성원으로 추가되고 시험 경보 메일을 받음(`org/handover.md` "경보 수신자 갱신") |
+| 경보 메일 수신 그룹 | 그룹 소유자 | 그룹 구성원으로 추가됨(`org/handover.md` "경보 수신자 갱신"). 시험 경보 확인 방법은 그 문서의 미결을 따름 |
 | 비밀번호 관리자 팀 공유 보관함 | PM | 맡은 Product의 로컬 환경 값을 볼 수 있음(`org/access.md`) |
 
-- 요청은 PM에게 한 번에 하고, 주는 사람이 부여한 뒤 합류자가 완료 조건을 직접 확인함(표 구성은 2026-12-26 PM 결정)
+- 요청은 PM에게 한 번에 하고 주는 사람이 부여한 뒤 합류자가 완료 조건을 직접 확인함(표 구성은 2026-12-26 PM 결정)
 - 개인 GitHub 2FA는 권장함. 조직 Owner·`master` 팀 권한을 받을 때는 필수임(`org/access.md` "GitHub 조직 설정")
 - 링크와 초대 주소는 이 문서에 적지 않음. PM이 팀 메신저로 전달함
 - 이유: 받을 것과 확인 방법이 정해져 있어야 기수 교체 때 후임의 접근을 확인한 뒤 전임자 권한을 회수할 수 있음(`org/handover.md` "접근 권한 이전과 회수")
@@ -46,10 +45,11 @@
 
 | 항목 | 완료 조건 |
 |---|---|
-| 저장소별 커밋 훅 설치 | 클론한 저장소마다 `process/work-guide.md` 0절 표의 방법으로 설치하고, 형식이 틀린 커밋 메시지가 거부되는지 확인 |
-| gh CLI 로그인 | `gh auth status`에 개인 계정이 보임. 이슈는 `tools/new-issue.sh`로 만듦(`conventions/issue-pr.md`) |
+| 저장소별 커밋 훅 설치 | 클론한 저장소마다 `process/work-guide.md` 0절 표의 방법으로 설치하고 형식이 틀린 커밋 메시지가 거부되는지 확인 |
+| gh CLI 로그인 | `gh auth status`에 개인 계정이 보이고 `gh auth refresh -s project`로 Project 권한을 더함. 이슈는 `tools/new-issue.sh`로 만듦(`conventions/issue-pr.md`) |
+| AWS CLI | `org/aws-access.md` "조사 도구 준비"를 마침(AWS CLI v2, 예전 키 설정 제거, `--profile` 사용) |
 | AI 도구를 쓰는 경우 | 작업 공간에 engineering-playbook을 받고 `AGENTS.md`의 확인 명령이 `확인 완료`를 출력함 |
-| 런타임 버전 | 맡은 Product 문서의 "처음 하는 작업 순서"에 적힌 Node·Java 버전을 설치함 |
+| 개발 도구 | 맡은 Product 문서의 첫 실행 절(backend "처음 하는 작업 순서", website "첫 실행에 필요한 것", admin "첫 실행", design-system "로컬 개발과 미리보기")에 적힌 Node·Java 버전과 Docker를 설치함. 인프라를 맡으면 Terraform도 설치함 |
 
 ## 첫 주
 
@@ -80,13 +80,14 @@
 | [backend](https://github.com/BOAZ-website/backend) | 백엔드 서버(사용자·관리자 API) | Java 21, Spring Boot 3.4, JPA, MySQL, Spring Security + JWT + OAuth2 | `products/backend.md` |
 | [product-infra](https://github.com/BOAZ-website/product-infra) | 인프라(AWS 인프라의 Terraform 이전) | Terraform | `products/infra.md` |
 | [design-system](https://github.com/BOAZ-website/design-system) | 디자인 시스템(토큰과 공용 컴포넌트, `v*` 태그로 배포) | 토큰(DTCG), React 컴포넌트, Storybook | `products/design-system.md` |
-| [frontend_recruiting_admin](https://github.com/BOAZ-website/frontend_recruiting_admin) | 28기 서류 평가용 임시 관리자 화면. 28기 모집이 마무리된 뒤 보관(2027-01 예정) | React 19 | 저장소 `AGENTS.md` |
+| [frontend_recruiting_admin](https://github.com/BOAZ-website/frontend_recruiting_admin) | 28기 서류 평가용 임시 관리자 화면. 28기 모집이 마무리된 뒤 보관(2027-01 예정, 2026-12-26 PM 결정) | React 19 | 저장소 `AGENTS.md` |
 | [backend-docs](https://github.com/BOAZ-website/backend-docs)(비공개) | API·DB 명세 문서 | 문서와 생성 스크립트 | 저장소 `AGENTS.md` |
 | [engineering-playbook](https://github.com/BOAZ-website/engineering-playbook) | 조직 공통 규칙. 다른 저장소 지침과 다르면 이 저장소가 우선 | 문서, 재사용 워크플로, `tools/new-issue.sh` | 이 문서와 `AGENTS.md` |
 | [.github](https://github.com/BOAZ-website/.github)(조직) | 모든 저장소가 함께 쓰는 GitHub 설정 원본. PR 규칙 검사(repo-rule-keeper) 재사용 워크플로, 승인 봇(짧은 문서·장애 hotfix, Dependabot), 커버리지 댓글 액션, PR·이슈 템플릿과 CODEOWNERS 견본, 조직 프로필 | GitHub Actions 워크플로, JavaScript 스크립트 | `process/repo-rule-keeper.md`, `conventions/repos.md` |
 
 - 기본 브랜치, 커밋 형식, 훅, 필수 검사는 저장소마다 다르므로 `conventions/repos.md`를 봄
-- 조직 `.github` 저장소를 고치면 그 워크플로를 부르는 모든 저장소의 PR 검사와 봇 승인이 바뀜. 각 저장소는 `@v1` 태그를 부르므로 머지만으로는 반영되지 않고 `v1` 태그를 옮겨야 반영되고, 태그는 조직 관리자만 옮길 수 있음(`process/repo-rule-keeper.md` "9. 운영"). 워크플로·스크립트는 `master` 팀이 code owner임
+- 조직에는 이 표 밖의 저장소도 있음: backend-load-test(부하 시험에 계속 씀), front_admin·legacy-website-2023(보관됨). 표준 적용 여부는 `conventions/repos.md`
+- 조직 `.github` 저장소를 고치면 그 워크플로를 부르는 모든 저장소의 PR 검사와 봇 승인이 바뀜. repo-rule-keeper를 쓰는 저장소는 대부분 `@v1` 태그를 부르므로(예외는 `conventions/repos.md`) 머지만으로는 반영되지 않고 `v1` 태그를 옮겨야 반영되고 태그는 조직 관리자만 옮길 수 있음(`process/repo-rule-keeper.md` "9. 운영"). 워크플로·스크립트는 `master` 팀이 code owner임
 - Product 간 약속: `contracts/api.md`, `contracts/auth.md`, `contracts/release-order.md`, `contracts/design-system-versioning.md`
 - Product Engineer는 5개 Product를 모두 다루므로 첫 달 안에 각 Product 문서를 한 번씩 읽음
 - 작업이 Product 사이에 걸치면 `contracts/` 문서를 확인함
