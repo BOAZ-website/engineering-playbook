@@ -56,13 +56,15 @@
 
 #### 적용 세부 사항
 
-- frontend_recruiting_admin은 임시 저장소다. 28기 서류 평가 기간(~2026-12-25)만 쓰고 끝나면 보관(archive)한다.
+- frontend_recruiting_admin은 임시 저장소다. 28기 서류 평가 기간(~2026-12-25)에 썼고, 28기 모집이 마무리된 뒤 보관(archive)한다(2027-01 예정, 2026-12-26 PM 결정).
 - repo-rule-keeper 호출 경로(2026-12-22, 결정 0027): 조직 `.github` 저장소의 `@v1`을 부른다.
   - 전환 완료: backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook, frontend_recruiting_admin.
   - product-infra는 PR #249(인프라 팀 code owner 승인 대기)가 머지될 때까지 playbook `@v2`를 부른다. backend-load-test는 repo-rule-keeper를 쓰지 않아 해당 없다.
 - `main`에 repo-rule-keeper 호출 파일이 없는 저장소는 backend와 frontend_admin이다. design-system은 `v0.2.0` 릴리스(design-system#171, 2026-12-26)로 반영했다.
   - 다음 릴리스 전까지 `main` 대상 hotfix PR에서 `repo-rule-keeper (main)` 상태가 생기지 않으므로 `master` 우회로 머지하고 PR에 사유 댓글을 남긴다.
-- AI 지침 파일에는 견본의 표식 블록 2개(필수 받기 `2026-11-29f`, 작업별로 먼저 읽을 문서 `2026-11-29e`)와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣는다. playbook 규칙 본문은 복사하지 않으며 8개 저장소 모두 같은 판으로 기본 브랜치에 반영됐다(2026-11-29).
+- AI 지침 파일에는 견본의 표식 블록 2개와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣고 playbook 규칙 본문은 복사하지 않는다.
+  - 표식 블록 2개: 필수 받기 `2026-11-29f`, 작업별로 먼저 읽을 문서 `2026-11-29e`
+  - 8개 저장소 모두 같은 판으로 기본 브랜치에 반영됐다(2026-11-29).
 - "필수 검사"의 값은 저장소 Actions 화면에 보이는 체크 이름이다. 워크플로 이름과 잡 이름이 합쳐져 보일 수 있다.
 
 #### 공통 설정과 예외 저장소
