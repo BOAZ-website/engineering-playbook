@@ -86,7 +86,7 @@
 | [.github](https://github.com/BOAZ-website/.github)(조직) | 모든 저장소가 함께 쓰는 GitHub 설정 원본. PR 규칙 검사(repo-rule-keeper) 재사용 워크플로, 승인 봇(짧은 문서·장애 hotfix, Dependabot), 커버리지 댓글 액션, PR·이슈 템플릿과 CODEOWNERS 견본, 조직 프로필 | GitHub Actions 워크플로, JavaScript 스크립트 | `process/repo-rule-keeper.md`, `conventions/repos.md` |
 
 - 기본 브랜치, 커밋 형식, 훅, 필수 검사는 저장소마다 다르므로 `conventions/repos.md`를 봄
-- 조직 `.github` 저장소를 고치면 그 워크플로를 부르는 모든 저장소의 PR 검사와 봇 승인이 바뀜. 각 저장소는 `@v1` 태그를 부르므로 머지만으로는 반영되지 않고 `v1` 태그를 옮겨야 반영되고, 태그는 조직 관리자만 옮길 수 있음(`process/repo-rule-keeper.md` "운영"). 워크플로·스크립트는 `master` 팀이 code owner임
+- 조직 `.github` 저장소를 고치면 그 워크플로를 부르는 모든 저장소의 PR 검사와 봇 승인이 바뀜. 각 저장소는 `@v1` 태그를 부르므로 머지만으로는 반영되지 않고 `v1` 태그를 옮겨야 반영되고, 태그는 조직 관리자만 옮길 수 있음(`process/repo-rule-keeper.md` "9. 운영"). 워크플로·스크립트는 `master` 팀이 code owner임
 - Product 간 약속: `contracts/api.md`, `contracts/auth.md`, `contracts/release-order.md`, `contracts/design-system-versioning.md`
 - Product Engineer는 5개 Product를 모두 다루므로 첫 달 안에 각 Product 문서를 한 번씩 읽음
 - 작업이 Product 사이에 걸치면 `contracts/` 문서를 확인함
