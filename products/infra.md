@@ -29,7 +29,7 @@
 
 ## Product 소개
 
-인프라는 BOAZ 홈페이지가 도는 AWS 환경(서버, 데이터베이스, 정적 호스팅, CDN, 배포 파이프라인)을 콘솔·스크립트 대신 Terraform 코드로 관리하는 Product입니다. 애플리케이션 저장소와 분리되어 인프라만 담당하며 세부 환경 구성은 아래 "환경 구성 개요"에 정리했습니다.
+인프라는 BOAZ 홈페이지가 도는 AWS 환경(서버, 데이터베이스, 정적 호스팅, CDN, 배포 파이프라인)을 콘솔·스크립트 대신 Terraform 코드로 관리하는 것을 목표로 하는 Product입니다. 아직 이전하는 중이며 진행 상황은 위 "메타"에 있습니다. 애플리케이션 저장소와 분리되어 인프라만 담당하며 세부 환경 구성은 아래 "환경 구성 개요"에 정리했습니다.
 
 - 시즌 전환은 `season_capacity`, `api_origin` 두 Terraform 변수로 관리하는 방향입니다.
   - Terraform 이전 전까지는 product-infra 저장소의 `scripts/season/season-up.sh`, `season-down.sh`가 전환을 수행합니다(2026-12-23 backend `infra/scripts/`에서 이관, product-infra#266).
