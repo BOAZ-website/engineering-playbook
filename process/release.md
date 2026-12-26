@@ -179,6 +179,7 @@ git push -u origin hotfix/back-merge-main-into-dev
   - 평가 기간에는 삭제 포함 동기화를 하지 않습니다.
   - 버킷 버전 관리가 꺼져 있어 루트를 덮어쓰기 전에 백업합니다.
 - 수동 배포 최소 규칙(frontend_admin, frontend_recruiting_admin)은 배포 워크플로를 도입하기 전까지 지킵니다.
+  - frontend_admin은 배포하기 전에 배포하는 사람이 아닌 1명이 변경 내용과 배포 대상을 확인합니다(결정 0042).
   - 배포 전에 버킷 사본을 보관합니다.
   - 삭제 포함 동기화를 할 때는 `index.html`만 no-cache로 따로 올립니다.
   - 캐시 무효화 완료를 확인합니다.

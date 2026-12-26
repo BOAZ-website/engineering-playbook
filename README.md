@@ -28,6 +28,7 @@ BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. �
 |---|---|
 | 팀에 처음 합류했을 때 | 아래 "처음 읽는 순서"부터 읽습니다. 첫 작업을 따라 하려면 [process/work-guide.md](process/work-guide.md)를 봅니다 |
 | 이슈 받기부터 머지·정리, 충돌 해결, 실수 복구까지 따라 할 때 | [process/work-guide.md](process/work-guide.md) |
+| 오래 적용하는 근간 규칙을 확인할 때 | [conventions/core-rules.md](conventions/core-rules.md) |
 | 모르는 용어(업스트림, 룰셋, 역머지 등)를 찾을 때 | [conventions/glossary.md](conventions/glossary.md) |
 | 브랜치, dev→main 흐름, 커밋 원칙을 확인할 때 | [conventions/git.md](conventions/git.md) |
 | PR·이슈 제목 `[Type]`, 라벨, 이슈 필수 6값, `Closes`, 템플릿, 검사, 분류 기준을 볼 때 | [conventions/issue-pr.md](conventions/issue-pr.md) |
