@@ -190,7 +190,7 @@ GitHub은 필수 값 없이도 이슈를 만들 수 있어 생성 자체를 막�
 - PR용 원본은 `.github/workflows/repo-rule-keeper.yml`(비공개 저장소는 `repo-rule-keeper-private.yml`), 이슈·댓글용은 `.github/workflows/repo-rule-keeper-issue.yml`이다.
 - 화면 표시 이름은 PR용 호출 파일 "🛡️ repo-rule-keeper (PR)", 이슈용 호출 파일 "🛡️ repo-rule-keeper (Issue)"다("PR 검사 `repo-rule-keeper`"). 이벤트 종류가 달라 실행이 따로 잡히므로 Actions 목록에서 구분되게 이름을 나눈다.
 - 저장소는 `.github` 저장소 `workflow-templates/`의 견본 2개(`repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`)를 `.github/workflows/`에 같은 이름으로 복사해 `@v1` 태그로 고정한다.
-- 이 견본은 Actions "New workflow" 화면에도 보이며 playbook도 같은 호출 파일을 쓴다. product-infra는 PR #249가 머지될 때까지 playbook의 옛 원본을 `engineering-playbook@v2`로 부른다.
+- 이 견본은 Actions "New workflow" 화면에도 보이며 playbook도 같은 호출 파일을 쓴다. product-infra `main`만 다음 릴리스 전까지 playbook의 옛 원본을 `engineering-playbook@v2`로 부른다.
 - 원본을 고치면 `.github` 저장소의 `v1` 태그를 옮겨 모든 저장소에 반영하고 확인을 마친 뒤 고정 태그 `v1.N.M`을 붙인다. 태그 이동은 조직 Owner(PM)가 맡는다([process/repo-rule-keeper.md](../process/repo-rule-keeper.md) "운영").
 
 이슈를 만들거나 고치거나 라벨·담당자를 바꿀 때마다 "이슈 정리·연결 PR 찾기" 잡이 실행되어 아래 항목을 처리한다.
@@ -291,7 +291,7 @@ GitHub은 필수 값 없이도 이슈를 만들 수 있어 생성 자체를 막�
 | 이슈 연결 | `Closes` 이슈 정확히 1개. 비기본 브랜치 대상 PR과 `dev`·`hotfix/*`에서 온 PR은 0~1개 허용한다(브랜치로 판정, 제목만으로는 면제되지 않는다). 같은 저장소 이슈만 허용하며 다른 저장소 이슈·PR 번호·없는 번호는 실패한다 | 검사 |
 | 담당자·리뷰어 | Assignee가 있어야 한다. Reviewer가 지정됐거나(요청·취소 기록의 최종 상태 기준, 팀 지정 포함) 작성자가 아닌 사람의 리뷰가 있어야 한다 | 검사 |
 | 체크리스트 | PR 본문과 `Closes` 이슈(1개일 때) 본문에 미체크 항목(`- [ ]`)이 없어야 한다. 주석과 코드 블록 안의 줄은 제외하며 사유 댓글은 인정하지 않는다(결정 0019) | 검사 |
-| AI 표기 | PR 본문과 커밋 메시지에 AI 공동 작성자·생성 도구 표기가 없어야 한다. 2027-01-04부터 검사하며 그날 이후에 만든 커밋만 본다([ai-usage.md](ai-usage.md) "AI 표기 검사") | 검사 |
+| AI 표기 | PR 본문과 커밋 메시지에 AI 공동 작성자·생성 도구 표기가 없어야 한다. 2027-01-04부터 검사하며 그날 이후에 만든 커밋만 본다. 릴리스 PR은 본문만 본다([ai-usage.md](ai-usage.md) "AI 표기 검사") | 검사 |
 | 최종 판정 | 앞의 결과를 모아 커밋 상태 `repo-rule-keeper`를 `success`("모든 규칙을 지켰습니다.") 또는 `failure`(위반 문구 140자)로 기록한다. 같은 커밋으로 같은 대상 브랜치에 열린 PR이 여럿이면 모두 `failure`로 기록한다 | 공개 저장소는 규칙별 상태 6개도 함께 기록한다. 위반이 있으면 "규칙 검사" 잡도 실패로 표시된다 |
 
 - 6개 검사 단계(제목, 대상 브랜치, 이슈 연결, 담당자·리뷰어, 체크리스트, AI 표기)에서 규칙을 어기면 공개 저장소는 해당 규칙별 상태를 실패로 표시하고 잡 요약에 상세를 남긴다.
@@ -422,7 +422,7 @@ Priority는 4단계 하나만 쓴다. GitHub 조직 이슈 필드 값과 Notion 
 
 #### 업데이트 종류 라벨
 
-Dependabot PR 목록에서 major·minor·patch를 구별하려고 조직 `.github` 저장소의 승인 워크플로(`dependabot-approve`)가 붙인다(2026-12-22 PM 결정, `.github` `v1.7.0`). 승인 워크플로를 부르는 저장소(backend, frontend, frontend_admin, design-system)에만 둔다.
+Dependabot PR 목록에서 major·minor·patch를 구별하려고 조직 `.github` 저장소의 승인 워크플로(`dependabot-approve`)가 붙인다(2026-12-22 PM 결정, `.github` `v1.7.0`). 승인 워크플로를 부르는 저장소(backend, frontend, frontend_admin, design-system, product-infra)에만 둔다.
 
 | 이름 | 색 | 설명 |
 |---|---|---|

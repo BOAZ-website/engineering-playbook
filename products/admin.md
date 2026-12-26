@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: frontend_admin 저장소(관리자 페이지)
 > 상태: 초안 (백엔드 연동 범위·시즌 중 운영·타입 생성 방식은 연동 시작 후 확정)
 
@@ -155,7 +155,7 @@
 - 백엔드 역할은 main(운영) `SUPER`·`TEAM`, dev(다음 릴리스) `MASTER`·`SUPER`·`TEAM`·`HOST`로 병기합니다(`contracts/auth.md`와 같은 시점 표기).
 - 예시 계정은 개발 빌드 전용이며 백엔드 연동 전에 제거합니다(연동 전 게이트에서 확인).
 - 역할 제한은 사이드바에만 적용됩니다. 주소 해시 접근은 막지 않습니다.
-- 권한 정본은 저장소 `docs/spec/06-system.md`입니다.
+- 기본 권한의 원천은 backend `DefaultPermissions`입니다. 저장소 `docs/spec/06-system.md`와 `src/entities/admin-account/model/permissions.ts`는 화면 개발에 쓰는 사본입니다.
 
 ## 서류 평가 앱(임시 저장소)
 

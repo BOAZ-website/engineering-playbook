@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: backend, frontend, frontend_admin
 > 상태: 확정
 
@@ -22,15 +22,14 @@
 |---|---|---|---|
 | `status` | 처리 결과 | 포함 | 포함 |
 | `data` | 응답 본문 | 포함 | 포함(null) |
-| `errorCode` | 오류 코드 | 없음 | 포함 |
+| `error_code` | 오류 코드 | 없음 | 포함 |
 | `message` | 오류 메시지 | 없음 | 포함 |
 
 - 실패 시에도 `data` 필드는 null로 포함된다. 프론트엔드가 `data` 존재 여부로 성공을 판별하지 않는지 확인한다.
 - 백엔드 타입 이름은 `ApiResponse<T>`다.
 - 오류는 `CustomException(ErrorCode)`를 던지면 전역 예외 처리기가 같은 형식으로 변환한다.
 - 프론트엔드 호출 헬퍼가 `data`를 꺼내므로 호출부는 `data` 안쪽 타입만 다룬다.
-- `errorCode`의 실제 JSON 필드명 표기(2026-11-25 기준)
-  - backend `application-local/dev/prod.yml`에 Jackson `property-naming-strategy: SNAKE_CASE`가 설정되어 `error_code`로 직렬화된다.
+- 백엔드 코드의 필드 이름은 `errorCode`이며 Jackson `SNAKE_CASE` 설정 때문에 JSON에서는 `error_code`가 된다.
 
 ## 코드 위치
 
