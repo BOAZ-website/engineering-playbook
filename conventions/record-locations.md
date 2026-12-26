@@ -13,7 +13,7 @@ Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/n
 
 | 대상 | 원천 |
 |---|---|
-| 규칙·절차 | engineering-playbook. Notion 컨벤션 DB는 이전 기록으로 보관한다 |
+| 규칙·절차 | engineering-playbook. Notion에는 읽기용 요약만 두며(결정 0041) 내용이 다르면 playbook을 따른다. Notion 컨벤션 DB는 이전 기록으로 보관한다 |
 | 개발 작업의 Project·우선순위 | GitHub 이슈. Notion 개발 티켓은 GitHub 값과 같은 이름의 Projects DB 행을 `Project`로 연결하고 우선순위는 같은 값을 둔다 |
 | 개발 티켓의 진행 상태 | GitHub 이슈와 PR. Notion 티켓이 다르면 티켓을 고친다(`process/dev-cycle.md`) |
 | 설계 문서 | 그 코드나 인프라가 있는 저장소의 `docs/`. 백엔드 기능 명세는 backend-docs. 그 밖에 비공개 내용이 있거나 특정 저장소에 속하지 않으면 Notion `엔지니어링 문서 (문서화)` DB(결정 0044) |
@@ -77,7 +77,7 @@ Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/n
 | 신규 합류 | `org/onboarding.md` 체크리스트 | 엔지니어링 (Ticket) 작업(Project `온보딩`), 회의록 리스트의 `{파트} - 온보딩 N차` | 합류 첫날·첫 주 항목 | PM | `org/onboarding.md` |
 | 웹사이트 데이터 업로드(아카이빙, 수료자후기) | Notion | 엔지니어링 (Ticket) 작업의 `[운영]` 티켓, 기획 문서 DB의 유형 `가이드`(분야 PM) | 정리 가이드 뒤 업로드 가이드 순서. 관리자 콘솔 콘텐츠 탭이 운영에 반영되면 Swagger 업로드 가이드는 이전 기록 | 운영 담당 | `process/dev-cycle.md` "티켓 생성과 배정" |
 | 권한 요청·회수 | `org/access.md` | 팀 Notion 권한 보유자 목록(Notion에서 확인 필요), AWS 접근 목록(Notion에서 확인 필요) | 목록 갱신 | PM | `org/access.md`, `org/aws-access.md` |
-| 규칙·컨벤션 변경 | engineering-playbook | Notion에 두지 않는다. `컨벤션` DB는 보관한다 | playbook PR. 필요하면 결정 기록 | PM | `README.md` "문서를 고치는 방법" |
+| 규칙·컨벤션 변경 | engineering-playbook | 기획 문서 DB의 유형 `가이드`에 있는 컨벤션 요약. `컨벤션` DB는 보관한다 | playbook PR. 필요하면 결정 기록. 머지 뒤 요약을 고친다 | PM | `README.md` "문서를 고치는 방법", `conventions/notion-formats/README.md` "컨벤션 요약" |
 | 저장소로 이관된 노션 문서 | 정본 저장소 | 노션 사본은 제자리에서 `[보관]` 처리. 보관 위치는 `conventions/notion-formats/README.md` "정본과 보관" | `conventions/notion-formats/README.md` "정본과 보관"의 보관 표시 | PM | `conventions/notion-formats/README.md` "정본과 보관", `decisions/0021-notion-document-classification.md` |
 | 환경 변수·시크릿 | 비밀번호 관리자 | Notion에 두지 않는다. 비밀번호 관리자에 둔다 | 값은 어느 문서·이슈·PR에도 적지 않는다 | PM | `org/access.md`, `conventions/doc-writing.md` |
 | 대표진·운영지원팀 요구 수집 | Notion | 기획 문서 DB의 유형 `요구사항`(PRD - TF의 대표진의 요구사항은 이전 기록) | 요구사항 목록 | PM | `process/dev-cycle.md` "신규 개발과 프로젝트의 사전 문서" |

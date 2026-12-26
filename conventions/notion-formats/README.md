@@ -119,11 +119,23 @@
   - 갱신하지 않으며 새 사본을 만들지 않는다.
 - 예외: 디자인 시스템 그림 문서에는 위 보관 처리(`[보관]` 표시, 잠금, 갱신 금지)를 적용하지 않는다(`product-design.md` "컴포넌트 명세"·"패턴 명세", 결정 0034).
 - 보관 위치는 backend-docs·product-infra 문서가 엔지니어링 문서 DB, playbook 문서가 기획 문서 DB, design-system 문서가 디자인 문서 DB다.
-- 기획 문서 DB에는 외부 요구 합의, 비개발 기획(콘텐츠·운영), 운영 가이드, playbook 문서의 `[보관]` 사본을 둔다.
+- 기획 문서 DB에는 외부 요구 합의, 비개발 기획(콘텐츠·운영), 운영 가이드, 컨벤션 요약, playbook 문서의 `[보관]` 사본을 둔다.
   - 노션의 `정책` 행은 `[보관]` 사본이거나 playbook PR 전의 초안이다.
   - 팀을 구속하는 정책의 정본은 playbook이다.
   - 개발 기획 문서(WBS·기능 명세·계획서)는 Notion에 새로 쓰지 않는다.
 - 테스트, 리서치 문서 DB는 이 공통 체계 밖이며 `test-qa.md`를 따른다(결정 0010).
+
+### 컨벤션 요약
+
+새 팀원이 규칙을 빨리 찾도록 playbook 규칙의 읽기용 요약을 기획 문서 DB에 둔다(결정 0041).
+
+- 유형은 `가이드`, 분야는 `공통`이다.
+- 맨 위에 대상, 원본 경로, 확인일과 "원본과 다르면 원본을 따릅니다"를 적는다.
+- playbook에 없는 규칙을 새로 적지 않는다. 저장소의 현재 코드에서 확인한 작성 방식은 원본이 생길 때까지 확인일과 함께 적을 수 있다.
+- 긴 예외와 절차는 옮기지 않고 원본 문서의 이름과 절을 적는다.
+- 규칙을 바꾸는 PR을 머지한 뒤 PM이 요약과 확인일을 고친다. PR보다 요약을 먼저 고치지 않는다.
+- 스프린트 회고 때 PM이 그 스프린트에 바뀐 규칙이 요약에 반영됐는지 확인한다.
+- 저장소로 옮긴 문서의 `[보관]` 사본과 다르다. 요약에는 `[보관]` 표시와 잠금을 적용하지 않는다.
 
 ### Project 값 관리
 
@@ -153,13 +165,13 @@
 |---|---|---|---|
 | EPIC 로드맵 | 목표·큰 작업(Epic) | 속성은 `process/dev-cycle.md` "Notion Epic 형식". 보기와 템플릿은 `product-management.md` "EPIC 로드맵" | 사용 중 |
 | Sprint 관리 | 스프린트(기간, 티켓 연결, 진행률) | `product-management.md` "Sprint 관리" | 사용 중 |
-| Product Management 문서 (인수인계, 기획) > 기획 문서 | 외부 요구 합의, 비개발 기획, 운영 가이드(웹사이트 데이터 정리·업로드 가이드 포함), playbook 문서의 `[보관]` 사본. 개발 기획 문서는 규모별로 저장소 `docs/`에 작성한다 | 속성은 이 문서 "문서 DB 공통 속성". 보기와 템플릿은 `product-management.md` "기획 문서 DB" | 사용 중 |
+| Product Management 문서 (인수인계, 기획) > 기획 문서 | 외부 요구 합의, 비개발 기획, 운영 가이드(웹사이트 데이터 정리·업로드 가이드 포함), 컨벤션 요약, playbook 문서의 `[보관]` 사본. 개발 기획 문서는 규모별로 저장소 `docs/`에 작성한다 | 속성은 이 문서 "문서 DB 공통 속성". 보기와 템플릿은 `product-management.md` "기획 문서 DB" | 사용 중 |
 | Product Management DB | 웹사이트 데이터 정리·업로드 가이드(기획 문서 DB로 이관) | `product-management.md` "Product Management DB" | 이전 기록 |
 | PRD - TF(대표진의 요구사항, IA) | TF 시절 요구사항 수집 | `product-management.md` "Product Backlog와 PRD - TF" | 이전 기록 |
 | EPIC 로드맵의 이전 템플릿 `프로덕트 스펙` | 이전 Epic 템플릿 | 새 템플릿 `Epic - 끝이 있는`, `Epic - 상시`로 대체한다. `product-management.md` "EPIC 로드맵" | 이전 기록 |
 | Product Backlog | 애자일 참고 자료 | `product-management.md` "Product Backlog와 PRD - TF" | 이전 기록 |
 | 조직 R&R 및 의사결정 권한 정의서 | 26&27기 Lead·PO·파트 PM 체계 | `org/roles-and-authority.md`, `decisions/0002` | 이전 기록 |
-| 컨벤션 DB | 이전 규칙 문서 | 규칙은 playbook이 원천 | 이전 기록 |
+| 컨벤션 DB | 이전 규칙 문서 | 규칙은 playbook이 원천. 읽기용 요약은 이 문서 "컨벤션 요약" | 이전 기록 |
 | 회의록 > 회의록 리스트 | 파트·팀 회의. `회의 유형` 값 이관은 시즌 뒤 결정 | `product-management.md` "회의록 DB" | 사용 중 |
 | 엔지니어링 (Ticket) 작업 | 엔지니어링·기획·운영 티켓 | 속성은 `process/dev-cycle.md` "Notion 티켓 형식". 보기와 본문은 `engineering.md` "엔지니어링 (Ticket) 작업" | 사용 중 |
 | 엔지니어링 회의 (Sprint 회의) | Sprint Planning과 Sprint 회고(스프린트 보고 포함) | `engineering.md` "엔지니어링 회의 (Sprint 회의) DB" | 사용 중 |
