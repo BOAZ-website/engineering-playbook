@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-12
+> 최종 검토일: 2026-12-26
 > 적용 범위: frontend_admin 저장소(관리자 페이지)
 > 상태: 초안 (백엔드 연동 범위·시즌 중 운영·타입 생성 방식은 연동 시작 후 확정)
 
@@ -67,7 +67,7 @@
 위 5줄이 관리자 콘솔의 접근성 원칙임. 구체적인 값과 예외의 정본은 다음과 같음
 
 - 확정 전: 앱 `docs/05-design-system.md`
-- 확정된 것: design-system `admin/`
+- 확정된 것: design-system `admin/`(명세·토큰만. 컴포넌트 코드는 앱 `src/shared/ui/`가 정본, 결정 0039)
 - design-system `home/patterns/accessibility.md`는 웹사이트 기준이라 관리자 값의 정본으로 쓰지 않음(결정 0017, `contracts/design-system-versioning.md`)
 
 - 저장소 명세 예외는 playbook 결정 기록으로 허용한 것만 인정함

@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-25
+> 최종 검토일: 2026-12-26
 > 적용 범위: design-system, frontend, frontend_admin
 > 상태: 확정
 
@@ -77,7 +77,7 @@
   - 패키지에 `./core/*` export가 생기고 관리자 페이지가 패키지를 설치하기 전까지는 글꼴 값(Pretendard, 굵기 4종)을 앱에 직접 적음
   - 관리자 페이지를 `core/` 글꼴로 바꾸는 것은 `core/` 글꼴 스택을 앱의 실제 스택(`Pretendard Variable` 포함)으로 정정한 릴리스가 나온 뒤에 함(정정 전 `core/` 스택은 `Pretendard, sans-serif`)
   - 관리자 값·조각은 확정 전까지 `frontend_admin`이 정함
-  - `admin/`에 옮긴 것이 생기면 그때 사용 범위를 적음
+  - `admin/`에는 명세·토큰만 두고 관리자 컴포넌트 코드는 배포하지 않음(결정 0039). 토큰을 내보내는 방법은 `admin/tokens/`에 첫 토큰을 옮길 때 정함
 - 앱 점검 항목: `products/website.md`, `products/admin.md`
 - 토큰·컴포넌트 값 변경 요청은 design-system 저장소 이슈로 받음(결정 0010 41번)
   - 그 이슈는 영향을 받는 모든 앱에 반영하거나 제외 사유를 기록한 뒤에만 닫음
