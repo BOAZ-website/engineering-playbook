@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: backend 저장소
 > 상태: 확정
 
@@ -34,7 +34,7 @@
 - 웹사이트는 `/api/v1/recruitment`, `/api/v1/reviews`, `/api/v1/curriculums`, `/api/v1/archiving` 등을 호출합니다(`frontend/src/shared/api/end-point.ts`).
 - 관리자 API 역할은 main(운영)이 `SUPER`, `TEAM`이고 dev(다음 릴리스)가 `MASTER`, `SUPER`, `TEAM`, `HOST`입니다. 관리자 페이지는 2026-10-31 기준 백엔드에 연결되지 않았습니다.
 - 권한 모델의 정본은 내용에 따라 나뉩니다.
-  - 현재 동작: 코드(`Permission.java`)와 Swagger
+  - 현재 동작과 기본 권한: 코드(`Permission.java`, `DefaultPermissions.java`)와 Swagger
   - 설계 근거와 결정 이력: Notion 엔지니어링 문서
   - 기능 명세와 합의: backend-docs
 - `Permission.java` 변경은 `docs-sync-reminder`가 감지합니다.
@@ -145,7 +145,7 @@
 
 - 복원 시각 이후의 데이터는 사라지므로 복원 전에 쓰기 발생 여부를 확인합니다.
 - 복구 절차 전문은 backend 저장소 `db/README.md`의 "마이그레이션이 실패했을 때"에 있습니다.
-- 장애 대응 절차 문서(`process/incident.md`)가 아직 미작성이므로 작성 전까지 장애 시 복구 담당은 PM이 지정합니다.
+- 장애 시 복구 담당은 `process/incident.md` "역할"의 대응 담당 규칙대로 PM이 지정합니다.
 
 ## 비공개 저장소 참조(backend-docs)
 
@@ -174,6 +174,5 @@ backend 작업자가 지켜야 할 규칙입니다.
 
 | 질문 | 결정 필요 주체 | 필요 시점 |
 |---|---|---|
-| 운영 장애 대응 절차 문서화 | PM | 인프라 Product 문서 작성 시 |
 | backend README의 협업 안내를 `conventions/repos.md` 견본으로 갱신 | Product Engineer | 저장소별 전환 시 |
 | 첫 prod 배포 뒤 Flyway baseline 설정 두 줄 삭제 PR | Product Engineer | 첫 prod 배포 뒤 |

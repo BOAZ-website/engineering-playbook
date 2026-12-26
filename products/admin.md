@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: frontend_admin 저장소(관리자 페이지)
 > 상태: 초안 (백엔드 연동 범위·시즌 중 운영·타입 생성 방식은 연동 시작 후 확정)
 
@@ -14,7 +14,7 @@
 | 담당 역할 | Product Engineer(영역 고정 없음), PM(우선순위·승인) |
 | 상태 | 백엔드 미연동 UI 프로토타입(2026-10-31 기준, 저장소 `CLAUDE.md`) |
 | 저장소 | https://github.com/BOAZ-website/frontend_admin |
-| 사용자 | 운영진(`SUPER`, `TEAM`), 출결 입력 담당(`HOST`), 콘텐츠 관리 담당(`CONTENT_ADMIN`) |
+| 사용자 | 운영진(`SUPER`, `TEAM`. dev는 `MASTER` 포함), 출결 입력 담당(`HOST`), 콘텐츠 관리 담당(`CONTENT_ADMIN`) |
 | 의존하는 Product | 백엔드 서버(연동 시), 인프라(정적 호스팅·CDN), 디자인 시스템(적용 예정. ADOPT 미착수이며 2026-12-01 기준 `package.json`에 의존성이 없습니다) |
 | 제공하는 API·산출물 | 관리자 콘솔(정적 번들) |
 | 사용하는 API·산출물 | 연동 전에는 브라우저 안 임시 API·임시 DB, 연동 후에는 백엔드 `/api/v1/admin/...` |
@@ -155,11 +155,11 @@
 - 백엔드 역할은 main(운영) `SUPER`·`TEAM`, dev(다음 릴리스) `MASTER`·`SUPER`·`TEAM`·`HOST`로 병기합니다(`contracts/auth.md`와 같은 시점 표기).
 - 예시 계정은 개발 빌드 전용이며 백엔드 연동 전에 제거합니다(연동 전 게이트에서 확인).
 - 역할 제한은 사이드바에만 적용됩니다. 주소 해시 접근은 막지 않습니다.
-- 권한 정본은 저장소 `docs/spec/06-system.md`입니다.
+- 기본 권한의 원천은 backend `DefaultPermissions`입니다. 저장소 `docs/spec/06-system.md`와 `src/entities/admin-account/model/permissions.ts`는 화면 개발에 쓰는 사본입니다.
 
 ## 서류 평가 앱(임시 저장소)
 
-- 목적: 28기 서류 평가(2026-12-21~25) 전용 임시 앱입니다. 저장소는 frontend_recruiting_admin이고 종료일은 2026-12-25이며 종료 뒤 보관합니다.
+- 목적: 28기 서류 평가(2026-12-21~25) 전용 임시 앱입니다. 저장소는 frontend_recruiting_admin이고 평가 종료일은 2026-12-25이며 28기 모집이 마무리된 뒤 보관합니다(2027-01 예정, 2026-12-26 PM 결정).
 - 배포 경로: 관리자 콘솔 버킷의 루트(하위 경로 아님)에 올려 관리자 도메인으로 서비스합니다.
   - 기존 정적 관리자 페이지는 백업한 뒤 지웁니다.
   - 결정 기록은 product-infra `docs/records/decisions.md` "28기 서류 평가 앱 배포 경로"에 있습니다.

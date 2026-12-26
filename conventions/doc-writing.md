@@ -1,11 +1,11 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: Notion 문서, PR·이슈 본문, 저장소 안 문서 전체
 > 상태: 확정
 
 # 문서 작성 규칙
 
-`product-infra`의 문서 작성 규칙과 공개 저장소 보안 규칙을 팀 공통 규칙으로 옮긴 문서다. 문체, 가독성, AI 문체 점검 기준은 [conventions/doc-style.md](doc-style.md)를 따른다. AI 도구에 문서 작성을 맡길 때도 이 문서와 `conventions/doc-style.md`를 함께 따르게 한다.
+`product-infra`의 문서 작성 규칙과 공개 저장소 보안 규칙을 팀 공통 규칙으로 옮긴 문서다. 문체, 가독성, AI 문체 점검 기준은 [conventions/doc-style.md](doc-style.md)를 따른다. AI 도구에 문서 작성을 맡길 때도 이 문서와 `conventions/doc-style.md`를 함께 따르게 한다. 어떤 정보를 어디에 적는지와 정보별 원천은 `conventions/record-locations.md`를 먼저 확인한다.
 
 ## 작성 규칙
 

@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -56,13 +56,15 @@
 
 #### 적용 세부 사항
 
-- frontend_recruiting_admin은 임시 저장소다. 28기 서류 평가 기간(~2026-12-25)만 쓰고 끝나면 보관(archive)한다.
+- frontend_recruiting_admin은 임시 저장소다. 28기 서류 평가 기간(~2026-12-25)에 썼고, 28기 모집이 마무리된 뒤 보관(archive)한다(2027-01 예정, 2026-12-26 PM 결정).
 - repo-rule-keeper 호출 경로(2026-12-22, 결정 0027): 조직 `.github` 저장소의 `@v1`을 부른다.
-  - 전환 완료: backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook, frontend_recruiting_admin.
-  - product-infra는 PR #249(인프라 팀 code owner 승인 대기)가 머지될 때까지 playbook `@v2`를 부른다. backend-load-test는 repo-rule-keeper를 쓰지 않아 해당 없다.
+  - 전환 완료: product-infra(`dev`), backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook, frontend_recruiting_admin.
+  - product-infra `main`은 다음 릴리스 때 바뀌며 그전까지 playbook `@v2`를 부른다. backend-load-test는 repo-rule-keeper를 쓰지 않아 해당 없다.
 - `main`에 repo-rule-keeper 호출 파일이 없는 저장소는 backend와 frontend_admin이다. design-system은 `v0.2.0` 릴리스(design-system#171, 2026-12-26)로 반영했다.
   - 다음 릴리스 전까지 `main` 대상 hotfix PR에서 `repo-rule-keeper (main)` 상태가 생기지 않으므로 `master` 우회로 머지하고 PR에 사유 댓글을 남긴다.
-- AI 지침 파일에는 견본의 표식 블록 2개(필수 받기 `2026-11-29f`, 작업별로 먼저 읽을 문서 `2026-11-29e`)와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣는다. playbook 규칙 본문은 복사하지 않으며 8개 저장소 모두 같은 판으로 기본 브랜치에 반영됐다(2026-11-29).
+- AI 지침 파일에는 견본의 표식 블록 2개와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣고 playbook 규칙 본문은 복사하지 않는다.
+  - 표식 블록 2개: 필수 받기 `2026-11-29f`, 작업별로 먼저 읽을 문서 `2026-11-29e`
+  - 8개 저장소 모두 같은 판으로 기본 브랜치에 반영됐다(2026-11-29).
 - "필수 검사"의 값은 저장소 Actions 화면에 보이는 체크 이름이다. 워크플로 이름과 잡 이름이 합쳐져 보일 수 있다.
 
 #### 공통 설정과 예외 저장소
@@ -225,7 +227,7 @@
 - Codecov 검사는 정보 표시로만 두어 머지를 막지 않고 필수 검사에 넣지 않는다. 업로드 실패는 CI를 실패시키지 않으며 Dependabot PR은 업로드를 건너뛴다.
 - PR 커버리지 댓글(2026-12-22 PM 결정): Codecov 무료 요금제 댓글은 바꾼 줄의 커버리지만 보여 주고 전체 커버리지는 보여 주지 않는다(`codecov.yml`의 `layout`도 무시된다). 그래서 테스트 CI가 조직 `.github` 저장소의 공통 액션 `coverage-comment`로 댓글 하나를 남긴다.
   - 내용: 위에 전체 커버리지(기준 브랜치 대비 변화, Codecov API 수치), 아래에 바꾼 줄의 커버리지(Codecov 댓글 본문을 옮겨 옴)를 표시한다. 원래 Codecov 댓글은 접으며 커밋마다 같은 댓글을 고친다.
-  - 작성자: 전용 GitHub 앱 `coverage-reportbot`(권한 Pull requests 쓰기만, Contents 권한 없음, 설치 대상은 위 네 저장소)이 남긴다. 키는 조직 시크릿 `COVERAGE_BOT_PRIVATE_KEY`다.
+  - 작성자: 전용 GitHub 앱 `choonsik-coverage-reportbot`(권한 Pull requests 쓰기만, Contents 권한 없음, 설치 대상은 위 네 저장소)이 남긴다. 키는 조직 시크릿 `COVERAGE_BOT_PRIVATE_KEY`다.
   - 권한 기준: GitHub은 Contents 쓰기가 없는 앱의 승인을 필수 승인으로 세지 않으므로 키가 새도 머지 조건을 채울 수 없다. Issues 쓰기만으로는 PR에 새 댓글을 달 수 없어 Pull requests 쓰기를 둔다(2026-12-23 시험, `.github`#37·#39).
   - 폴백과 실행 위치: 키를 읽지 못하는 PR(Dependabot·포크)이나 키 등록 전에는 `github-actions[bot]`으로 남긴다. 정보 표시라 실패해도 CI를 실패시키지 않으며 Codecov 처리를 최대 3분 기다리므로 테스트 잡의 마지막 단계에 둔다.
   - 새 저장소에 적용: 테스트 잡 마지막에 `uses: BOAZ-website/.github/.github/actions/coverage-comment@v1`을 두고 `with:`에 `file: <커버리지 결과 파일>`과 `app-private-key: ${{ secrets.COVERAGE_BOT_PRIVATE_KEY }}`를 넣는다.
@@ -397,12 +399,14 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 
 #### 보드·워크플로·템플릿·라벨
 
+- [ ] 기본 브랜치를 정한다. `dev`를 쓰면 룰셋을 만들기 전에 `dev` 브랜치를 만들고 기본 브랜치로 바꾼다
 - [ ] 기존 이슈를 조직 Project에 넣고 Project 값을 지정한다. 자동 추가 규칙은 무료 플랜이라 1개뿐이므로 PM이 일괄로 넣는다
 - [ ] 조직 `.github` 저장소 `workflow-templates/`의 호출 파일 2개(`repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`)를 `.github/workflows/`에 같은 이름으로 복사한다(`@v1` 고정)
+  - 이 항목은 아래 라벨 항목과 "룰셋·보안·Dependabot"의 앱·시크릿 준비를 끝낸 뒤에 한다. 문서 PR 봇 승인과 커버리지 댓글은 쓰는 저장소만 넣는다(순서와 준비물: 조직 `.github` 저장소 `README.md` "저장소에 적용하는 방법")
   - 저장소 Actions "New workflow" 화면의 조직 견본으로 추가해도 된다
   - 비공개 저장소는 PR용 호출 파일의 `repo-rule-keeper.yml@v1`을 `repo-rule-keeper-private.yml@v1`로 바꾼다
   - 제목 검사·자동 라벨·Assignee 자동 지정·대상 브랜치 경고는 repo-rule-keeper에 들어 있으므로 저장소별 파일(`title-guard.yml`, `auto-label.yml`, `auto-assign.yml`, `pr-base-guard.yml`)을 따로 두지 않는다
-- [ ] 조직 `.github` 저장소 `templates/`의 이슈 폼(`task.yml`, `config.yml`)과 PR 템플릿을 `.github/`에 복사하고 PR 템플릿의 저장소별 확인 칸을 채운다
+- [ ] 조직 `.github` 저장소 `templates/`의 이슈 폼(`task.yml`, `config.yml`)은 `.github/ISSUE_TEMPLATE/`에, PR 템플릿은 `.github/`에 복사하고 PR 템플릿의 저장소별 확인 칸을 채운다
 - [ ] GitHub 기본 라벨을 지우고 작업 종류 라벨 9종을 이름·색·설명까지 같게 만든다(`conventions/issue-pr.md` "라벨")
 
 #### 룰셋·보안·Dependabot
@@ -421,11 +425,19 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 
 - [ ] 저장소 설정에서 merge commit만 허용하고 squash·rebase는 끈다
 - [ ] 저장소 설정 "Automatically delete head branches"를 켠다(`conventions/git.md` "브랜치")
-- [ ] 커밋 훅을 설정하거나 커밋 형식을 이 문서의 표에 적는다
-- [ ] AI 지침 파일(`AGENTS.md`, `CONTRIBUTING.md`)에 아래 "저장소 쪽 안내 문구 견본"을 넣고 `CLAUDE.md`는 `@AGENTS.md` 한 줄로 둔다(AI 도구 규칙은 `conventions/ai-usage.md`)
+- [ ] 커밋 훅을 넣고, AI 표기가 있는 커밋을 거절하는지 확인한다
+  - 기본: 조직 `.github` 저장소 `templates/githooks/commit-msg`를 `.githooks/commit-msg`로 복사한다(실행 권한 유지). `AGENTS.md`에는 견본의 "커밋 훅" 줄을 그대로 넣는다
+  - lefthook을 쓰는 저장소: frontend_admin의 `scripts/check-commit-msg.mjs`를 복사하고 `lefthook.yml`의 `commit-msg` 설정을 옮긴다. 이미 lefthook 설정이 있으면 덮어쓰지 않고 `commit-msg` 부분만 더한다. `package.json`에 `lefthook` 개발 의존성과 `"prepare": "lefthook install"`을 넣는다
+- [ ] 조직 `.github` 저장소 `templates/`의 `AGENTS.md`와 `CLAUDE.md`를 저장소 루트에 복사하고 `AGENTS.md`의 `<...>` 빈칸을 모두 채운다(AI 도구 규칙은 `conventions/ai-usage.md`)
+  - 표식 블록 2개가 아래 "저장소 쪽 안내 문구 견본"과 같은 판인지 확인한다. 다르면 아래 견본을 따른다
 - [ ] AWS 배포가 필요하면 배포 롤 신뢰 조건을 `org/aws-access.md` 절차대로 설정한다([org/aws-access.md](../org/aws-access.md))
-- [ ] 이 문서의 표에 저장소 행을 추가한다
-- [ ] 워크스페이스 루트 `CLAUDE.md`의 저장소 표에 추가한다
+- [ ] 공개 저장소는 `LICENSE`를 넣는다(위 라이선스 표)
+- [ ] 저장소 목록이 있는 곳에 새 저장소를 추가한다
+  - 이 문서의 표, `conventions/git.md` "커밋"의 강제 수단 표, `conventions/issue-pr.md` "분류 방식"의 Project 기본값 표
+  - `tools/audit-harness.sh`의 점검 대상 목록
+  - 조직 `.github` 저장소 `README.md` "저장소별 적용 현황" 표
+  - 워크스페이스 루트 `CLAUDE.md`의 저장소 표
+- [ ] 위 파일을 기본 브랜치에 머지한 뒤 engineering-playbook 폴더에서 `tools/audit-harness.sh --repo <저장소>`를 실행해 FAIL이 없는지 확인한다. 룰셋, 라벨, 빈칸, 블록 판은 검사하지 않으므로 직접 확인한다
 
 ## 저장소 보관
 
@@ -440,15 +452,16 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 
 ## 저장소 쪽 안내 문구 견본
 
-- 각 저장소의 `AGENTS.md`와 `CONTRIBUTING.md`에 아래 견본을 이 순서로 넣는다: 필수 받기, 작업별로 먼저 읽을 문서(둘 다 표식 있음), 그 아래 협업 규칙(표식 없음).
+- 각 저장소의 `AGENTS.md`에 아래 견본을 이 순서로 넣는다: 필수 받기, 작업별로 먼저 읽을 문서(둘 다 표식 있음), 그 아래 협업 규칙(표식 없음).
   - 표식 블록은 이 견본에서만 고친다.
   - playbook 규칙 본문만 고치면 저장소 파일은 고치지 않아도 된다.
-  - 견본 블록 내용을 고치면 표식 날짜를 새 판으로 바꾸고 각 저장소 블록도 같은 판으로 바꾼다.
+  - 견본 블록 내용을 고치면 표식 날짜를 새 판으로 바꾸고 각 저장소 블록과 조직 `.github` 저장소 `templates/AGENTS.md`도 같은 판으로 바꾼다.
 - 저장소 지침 파일에는 playbook 규칙 본문(문서 작성 규칙, 브랜치·커밋·이슈·PR 규칙 등)을 복사해 두지 않는다. 저장소 고유 정보(스택, 명령어, 구조, 저장소 고유 절차·보안 값)만 둔다.
 - 협업 규칙은 저장소마다 값이 달라 표식 밖에 둔다. 공통 문서 목록은 작업별 안내 표 한 곳에만 둔다.
 - 블록 앞뒤 표식 `<!-- playbook-block:start YYYY-MM-DD -->`·`<!-- playbook-block:end -->`의 날짜로 견본과 저장소 블록이 같은 판인지 확인한다.
 - `CLAUDE.md`는 `@AGENTS.md` 한 줄만 둔다. `AGENTS.md`가 없는 저장소는 `CLAUDE.md`에 넣는다.
 - 견본의 자리 표시 값은 아래에서 가져온다.
+  - "커밋 훅" 줄은 lefthook을 쓰거나 훅이 없는 저장소에서는 지운다. lefthook은 패키지를 설치할 때 켜진다.
   - `<형식>`, `<있음/없음>`, `<항목>`: 위 "브랜치·커밋·PR 확인" 표의 "커밋 형식·훅"과 "PR 저장소별 확인" 값
   - `<이 저장소 Project 기본값>`: `conventions/issue-pr.md` "분류 방식"의 저장소 기본값 표
 - 받기 블록은 macOS 기본 bash 3.2, Linux bash, Git Bash(Windows)에서 쓸 수 있다. `sh`로는 실행하지 않는다.
@@ -524,5 +537,6 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 
 이 저장소에만 있는 규칙이다. 공통 규칙은 위 "작업별로 먼저 읽을 playbook 문서"를 따른다.
 - 커밋: <형식>, 훅 <있음/없음>
+- 커밋 훅: 클론한 뒤 `git config core.hooksPath .githooks`를 한 번 실행해 켠다. AI 도구는 커밋하기 전에 `git config core.hooksPath`가 `.githooks`인지 확인하고, 아니면 이 명령을 실행한다. 훅은 건너뛰지 않는다.
 - PR 저장소별 확인: <항목>
 ```

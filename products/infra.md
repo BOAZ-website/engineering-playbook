@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: product-infra 저장소
 > 상태: 확정
 
@@ -29,7 +29,7 @@
 
 ## Product 소개
 
-인프라는 BOAZ 홈페이지가 도는 AWS 환경(서버, 데이터베이스, 정적 호스팅, CDN, 배포 파이프라인)을 콘솔·스크립트 대신 Terraform 코드로 관리하는 Product입니다. 애플리케이션 저장소와 분리되어 인프라만 담당하며 세부 환경 구성은 아래 "환경 구성 개요"에 정리했습니다.
+인프라는 BOAZ 홈페이지가 도는 AWS 환경(서버, 데이터베이스, 정적 호스팅, CDN, 배포 파이프라인)을 콘솔·스크립트 대신 Terraform 코드로 관리하는 것을 목표로 하는 Product입니다. 아직 이전하는 중이며 진행 상황은 위 "메타"에 있습니다. 애플리케이션 저장소와 분리되어 인프라만 담당하며 세부 환경 구성은 아래 "환경 구성 개요"에 정리했습니다.
 
 - 시즌 전환은 `season_capacity`, `api_origin` 두 Terraform 변수로 관리하는 방향입니다.
   - Terraform 이전 전까지는 product-infra 저장소의 `scripts/season/season-up.sh`, `season-down.sh`가 전환을 수행합니다(2026-12-23 backend `infra/scripts/`에서 이관, product-infra#266).
@@ -109,7 +109,7 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86)에 따라 룰셋을 
 
 | 룰셋 | 대상 | 내용 | 우회 |
 |---|---|---|---|
-| 리뷰 | dev·main | 공통 표준과 같음(PR 필수, 승인 1명, 새 커밋 시 승인 무효화, code owner 리뷰, 대화 해결, merge commit만, 강제 push·삭제 금지). 필수 검사 `repo-rule-keeper`(`main`은 `repo-rule-keeper (main)`) | 없음 |
+| 리뷰 | dev·main | 공통 표준과 같음(PR 필수, 승인 1명, 새 커밋 시 승인 무효화, 대화 해결, merge commit만, 강제 push·삭제 금지). code owner 리뷰는 `dev`에만 있음(아래 행). 필수 검사 `repo-rule-keeper`(`main`은 `repo-rule-keeper (main)`) | 없음 |
 | plan 게이트 | dev·main | 필수 검사 `Apply Ready`(plan + `plan_gate.py`, 출처 GitHub Actions), 강제 push·삭제 금지. strict는 `dev` 켬, `main` 끔(apply 직전 재plan과 게이트로 대체) | 없음(`master`·Owner 포함) |
 | code owner 범위 | 문서를 뺀 모든 파일 | CODEOWNERS의 `*`는 현 기수 엔지니어 팀, `/docs/`·`*.md`·`.terraform.lock.hcl`은 code owner 없음, `/.github/`는 md 포함 다시 보호 | - |
 | code owner 리뷰 | `dev`의 두 룰셋 | code owner 리뷰 필수(plan 게이트 룰셋은 승인 수 0, code owner만). `main`은 장애 hotfix를 봇이 승인할 수 있게 강제하지 않습니다(결정 0036) | 없음 |
