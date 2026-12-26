@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: frontend 저장소(공개 홈페이지)
 > 상태: 확정
 
@@ -119,7 +119,6 @@
 
 - 커밋 전에 `git status`로 의도하지 않은 포맷 변경이 포함됐는지 확인합니다.
 - `--no-verify`는 사용하지 않습니다.
-- 이슈 번호 `(#이슈번호)`는 2026-11-25 기준 훅이 강제하지 않습니다. 통일 기준과의 차이는 `conventions/repos.md`의 저장소 현황을 참고합니다.
 
 ## PR 전 점검
 
@@ -134,7 +133,7 @@
 
 - CI는 `dev`·`main` 대상 PR과 `dev`·`main` push에서 실행합니다. push 실행은 기준 브랜치 커버리지를 Codecov에 올립니다. `main`의 push 실행은 `dev` 변경이 `main`에 릴리스된 뒤부터 적용됩니다(지금 `main` CI는 PR에서만 실행).
 - 테스트는 Vitest·Testing Library·jsdom을 쓰며 소스 옆 `*.test.ts(x)`에 둡니다. Node 버전은 `^22.22.2`·`^24.15.0`·`>=26`(`.nvmrc`는 24)입니다.
-  - PR에는 Codecov와 `coverage-reportbot` 커버리지 댓글이 붙습니다(정보 표시이며 머지를 막지 않습니다, `conventions/repos.md` "룰셋 표준").
+  - PR에는 Codecov와 `choonsik-coverage-reportbot` 커버리지 댓글이 붙습니다(정보 표시이며 머지를 막지 않습니다, `conventions/repos.md` "룰셋 표준").
 
 ## 배포와 되돌리기
 

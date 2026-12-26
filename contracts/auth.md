@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: backend, frontend, frontend_admin
 > 상태: 확정
 
@@ -37,8 +37,8 @@
 |---|---|
 | 로그인 | 아이디·비밀번호 |
 | 백엔드 역할 | main(운영)은 `SUPER`, `TEAM`이다. dev(다음 릴리스)는 `MASTER`, `SUPER`, `TEAM`, `HOST`이다 |
-| 보호 범위 | `/api/v1/admin/**` 전체가 두 역할로 보호된다 |
-| 관리자 페이지의 `CONTENT_ADMIN` | 백엔드에 없다. `HOST`는 main에 없고 dev에 있다(`products/admin.md` 참조) |
+| 보호 범위 | `/api/v1/admin/**` 전체가 위 백엔드 역할로 보호된다. 기능별 권한의 원천은 dev 기준 `DefaultPermissions`다 |
+| 관리자 페이지의 `CONTENT_ADMIN` | 백엔드에 없다. `MASTER`와 `HOST`는 main에 없고 dev에 있다(`products/admin.md` 참조) |
 | 관리자 페이지 연동 상태 | 2026-10-31 기준 미연동 |
 | 탭 간 세션 | 브라우저 단위다. 백엔드는 계정당 Refresh Token 하나만 두고 다시 로그인하면 덮어쓴다. 쿠키를 모든 탭이 함께 쓰므로 새로고침한 탭은 마지막으로 로그인한 계정으로 열리며 탭마다 계정을 고정하지 않는다(frontend_admin #349) |
 

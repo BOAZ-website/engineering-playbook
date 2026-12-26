@@ -58,8 +58,8 @@
 
 - frontend_recruiting_admin은 임시 저장소다. 28기 서류 평가 기간(~2026-12-25)에 썼고, 28기 모집이 마무리된 뒤 보관(archive)한다(2027-01 예정, 2026-12-26 PM 결정).
 - repo-rule-keeper 호출 경로(2026-12-22, 결정 0027): 조직 `.github` 저장소의 `@v1`을 부른다.
-  - 전환 완료: backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook, frontend_recruiting_admin.
-  - product-infra는 PR #249(인프라 팀 code owner 승인 대기)가 머지될 때까지 playbook `@v2`를 부른다. backend-load-test는 repo-rule-keeper를 쓰지 않아 해당 없다.
+  - 전환 완료: product-infra(`dev`), backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook, frontend_recruiting_admin.
+  - product-infra `main`은 다음 릴리스 때 바뀌며 그전까지 playbook `@v2`를 부른다. backend-load-test는 repo-rule-keeper를 쓰지 않아 해당 없다.
 - `main`에 repo-rule-keeper 호출 파일이 없는 저장소는 backend와 frontend_admin이다. design-system은 `v0.2.0` 릴리스(design-system#171, 2026-12-26)로 반영했다.
   - 다음 릴리스 전까지 `main` 대상 hotfix PR에서 `repo-rule-keeper (main)` 상태가 생기지 않으므로 `master` 우회로 머지하고 PR에 사유 댓글을 남긴다.
 - AI 지침 파일에는 견본의 표식 블록 2개와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣고 playbook 규칙 본문은 복사하지 않는다.
@@ -227,7 +227,7 @@
 - Codecov 검사는 정보 표시로만 두어 머지를 막지 않고 필수 검사에 넣지 않는다. 업로드 실패는 CI를 실패시키지 않으며 Dependabot PR은 업로드를 건너뛴다.
 - PR 커버리지 댓글(2026-12-22 PM 결정): Codecov 무료 요금제 댓글은 바꾼 줄의 커버리지만 보여 주고 전체 커버리지는 보여 주지 않는다(`codecov.yml`의 `layout`도 무시된다). 그래서 테스트 CI가 조직 `.github` 저장소의 공통 액션 `coverage-comment`로 댓글 하나를 남긴다.
   - 내용: 위에 전체 커버리지(기준 브랜치 대비 변화, Codecov API 수치), 아래에 바꾼 줄의 커버리지(Codecov 댓글 본문을 옮겨 옴)를 표시한다. 원래 Codecov 댓글은 접으며 커밋마다 같은 댓글을 고친다.
-  - 작성자: 전용 GitHub 앱 `coverage-reportbot`(권한 Pull requests 쓰기만, Contents 권한 없음, 설치 대상은 위 네 저장소)이 남긴다. 키는 조직 시크릿 `COVERAGE_BOT_PRIVATE_KEY`다.
+  - 작성자: 전용 GitHub 앱 `choonsik-coverage-reportbot`(권한 Pull requests 쓰기만, Contents 권한 없음, 설치 대상은 위 네 저장소)이 남긴다. 키는 조직 시크릿 `COVERAGE_BOT_PRIVATE_KEY`다.
   - 권한 기준: GitHub은 Contents 쓰기가 없는 앱의 승인을 필수 승인으로 세지 않으므로 키가 새도 머지 조건을 채울 수 없다. Issues 쓰기만으로는 PR에 새 댓글을 달 수 없어 Pull requests 쓰기를 둔다(2026-12-23 시험, `.github`#37·#39).
   - 폴백과 실행 위치: 키를 읽지 못하는 PR(Dependabot·포크)이나 키 등록 전에는 `github-actions[bot]`으로 남긴다. 정보 표시라 실패해도 CI를 실패시키지 않으며 Codecov 처리를 최대 3분 기다리므로 테스트 잡의 마지막 단계에 둔다.
   - 새 저장소에 적용: 테스트 잡 마지막에 `uses: BOAZ-website/.github/.github/actions/coverage-comment@v1`을 두고 `with:`에 `file: <커버리지 결과 파일>`과 `app-private-key: ${{ secrets.COVERAGE_BOT_PRIVATE_KEY }}`를 넣는다.

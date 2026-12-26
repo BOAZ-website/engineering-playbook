@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: 팀 Notion의 엔지니어링 (Ticket) 작업, 엔지니어링 회의 (Sprint 회의), 엔지니어링 문서 (문서화) DB와 API 명세(BE)
 > 상태: 확정
 
@@ -247,7 +247,7 @@ DB의 새 페이지 템플릿 이름은 `Sprint 회고`다.
 
 상태: 사용 중
 
-- Epic 하나가 끝나거나 설계가 확정되면 설계·명세·가이드를 행으로 만든다. backend-docs·product-infra 문서의 `[보관]` 사본도 이 DB에 둔다.
+- 설계 문서의 정본은 저장소 `docs/`다(결정 0044). 비공개 내용이 있거나 특정 저장소에 속하지 않는 설계·명세·가이드만 이 DB에 행으로 만든다. backend-docs·product-infra 문서의 `[보관]` 사본도 이 DB에 둔다.
 - 등록 시점은 설계 확정 또는 Epic 완료 중 이른 때다(`conventions/record-locations.md`, `process/dev-cycle.md` "스프린트 회고").
 - 담당은 담당 Product Engineer다.
 
