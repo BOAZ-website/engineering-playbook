@@ -427,7 +427,7 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 - [ ] 저장소 설정 "Automatically delete head branches"를 켠다(`conventions/git.md` "브랜치")
 - [ ] 커밋 훅을 넣고, AI 표기가 있는 커밋을 거절하는지 확인한다
   - 기본: 조직 `.github` 저장소 `templates/githooks/commit-msg`를 `.githooks/commit-msg`로 복사한다(실행 권한 유지). 클론한 뒤 `git config core.hooksPath .githooks`를 한 번 실행하라고 `AGENTS.md`에 적는다
-  - lefthook을 쓰는 저장소: frontend_admin의 `lefthook.yml`과 `scripts/check-commit-msg.mjs`를 복사하고, `package.json`에 `lefthook` 개발 의존성과 `"prepare": "lefthook install"`을 넣는다
+  - lefthook을 쓰는 저장소: frontend_admin의 `scripts/check-commit-msg.mjs`를 복사하고 `lefthook.yml`의 `commit-msg` 설정을 옮긴다. 이미 lefthook 설정이 있으면 덮어쓰지 않고 `commit-msg` 부분만 더한다. `package.json`에 `lefthook` 개발 의존성과 `"prepare": "lefthook install"`을 넣는다
 - [ ] 조직 `.github` 저장소 `templates/`의 `AGENTS.md`와 `CLAUDE.md`를 저장소 루트에 복사하고 `AGENTS.md`의 `<...>` 빈칸을 모두 채운다(AI 도구 규칙은 `conventions/ai-usage.md`)
   - 표식 블록 2개가 아래 "저장소 쪽 안내 문구 견본"과 같은 판인지 확인한다. 다르면 아래 견본을 따른다
 - [ ] AWS 배포가 필요하면 배포 롤 신뢰 조건을 `org/aws-access.md` 절차대로 설정한다([org/aws-access.md](../org/aws-access.md))
@@ -437,7 +437,7 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
   - `tools/audit-harness.sh`의 점검 대상 목록
   - 조직 `.github` 저장소 `README.md` "저장소별 적용 현황" 표
   - 워크스페이스 루트 `CLAUDE.md`의 저장소 표
-- [ ] 위 파일을 기본 브랜치에 머지한 뒤 `tools/audit-harness.sh --repo <저장소>`를 실행해 FAIL이 없는지 확인한다. 룰셋, 라벨, 빈칸, 블록 판은 검사하지 않으므로 직접 확인한다
+- [ ] 위 파일을 기본 브랜치에 머지한 뒤 engineering-playbook 폴더에서 `tools/audit-harness.sh --repo <저장소>`를 실행해 FAIL이 없는지 확인한다. 룰셋, 라벨, 빈칸, 블록 판은 검사하지 않으므로 직접 확인한다
 
 ## 저장소 보관
 
