@@ -64,17 +64,28 @@ add_note() {
   esac
 }
 
-fetch_raw() {
-  local repo=$1 br=$2 path=$3 out
-  if out=$(gh api "repos/${ORG}/${repo}/contents/${path}?ref=${br}" \
-    -H "Accept: application/vnd.github.raw" 2>/dev/null); then
+# 파일 내용을 출력한다. 파일이 없으면(404) 1을 반환하고, 그 밖의 조회 오류는 "없음"으로 오인하지 않게 감사를 중단한다.
+get_file() {
+  local out
+  if out=$(gh api "repos/${ORG}/$1/contents/$3?ref=$2" -H "Accept: application/vnd.github.raw" 2>&1); then
     printf '%s' "$out"
+    return 0
   fi
+  case "$out" in
+    *"HTTP 404"*) return 1 ;;
+  esac
+  echo "중단: $1의 $3 조회 실패로 감사를 끝내지 못함: $out" >&2
+  exit 2
+}
+
+fetch_raw() {
+  local rc=0
+  get_file "$@" || rc=$?
+  [ "$rc" -le 1 ] || exit "$rc"
 }
 
 path_exists() {
-  local repo=$1 br=$2 path=$3
-  gh api "repos/${ORG}/${repo}/contents/${path}?ref=${br}" >/dev/null 2>&1
+  get_file "$@" >/dev/null
 }
 
 printf '%-22s %-5s %-11s %-11s %-25s %-15s %-10s %-10s\n' \
@@ -127,17 +138,23 @@ for repo in $REPOS; do
   block_src="$agents_raw"
   [ -z "$block_src" ] && block_src="$claude_raw"
   blocks=$(printf '%s\n' "$block_src" | sed -nE 's/.*<!-- playbook-block:start ([^ ]+) -->.*/\1/p' | tr '\n' ',' | sed 's/,$//')
-  block_cnt=$(printf '%s\n' "$block_src" | grep -c '<!-- playbook-block:start ' || true)
+  # 시작·끝 표식이 순서대로 짝을 이룬 블록만 센다. 짝이 어긋나면 0
+  block_cnt=$(printf '%s\n' "$block_src" | awk '
+    /<!-- playbook-block:start / { if (open) bad = 1; open = 1 }
+    /<!-- playbook-block:end -->/ { if (!open) bad = 1; else n++; open = 0 }
+    END { print (bad || open) ? 0 : n + 0 }')
   if [ "$block_cnt" -ge 2 ]; then
     blk_col="$blocks"
     PASS_COUNT=$((PASS_COUNT + 1))
   else
     blk_col="FAIL(${block_cnt}개)"
-    add_note FAIL "$repo" "playbook-block 표식이 2개 미만(${block_cnt}개)"
+    add_note FAIL "$repo" "완성된 playbook-block이 2개 미만이거나 시작·끝 표식이 짝이 맞지 않음(${block_cnt}개)"
   fi
 
   # 4. Commit hook (.githooks/commit-msg or lefthook.yml)
   hook_raw=$(fetch_raw "$repo" "$br" ".githooks/commit-msg")
+  lefthook_raw=$(fetch_raw "$repo" "$br" "lefthook.yml")
+  [ -n "$lefthook_raw" ] || lefthook_raw=$(fetch_raw "$repo" "$br" "lefthook.yaml")
   if [ -n "$hook_raw" ]; then
     if printf '%s\n' "$hook_raw" | grep -qE '건너뛸 수 있습니다|--no-verify 지양'; then
       hook_col="FAIL(우회허용)"
@@ -149,9 +166,14 @@ for repo in $REPOS; do
       hook_col="PASS(.githooks)"
       PASS_COUNT=$((PASS_COUNT + 1))
     fi
-  elif path_exists "$repo" "$br" "lefthook.yml" || path_exists "$repo" "$br" "lefthook.yaml"; then
-    hook_col="PASS(lefthook)"
-    PASS_COUNT=$((PASS_COUNT + 1))
+  elif [ -n "$lefthook_raw" ]; then
+    if printf '%s\n' "$lefthook_raw" | grep -E '^commit-msg:' >/dev/null; then
+      hook_col="WARN(lefthook)"
+      add_note WARN "$repo" "lefthook commit-msg 있음. 부르는 검사 스크립트의 AI 표기 검사와 안내 문구는 직접 확인 필요"
+    else
+      hook_col="FAIL(없음)"
+      add_note FAIL "$repo" "lefthook 설정에 commit-msg 없음"
+    fi
   elif [ "$repo" = ".github" ]; then
     hook_col="INFO(미적용)"
   else
@@ -165,10 +187,10 @@ for repo in $REPOS; do
   if [ -z "$keeper_raw" ]; then
     keeper_col="FAIL(없음)"
     add_note FAIL "$repo" "repo-rule-keeper 워크플로 없음"
-  elif printf '%s\n' "$keeper_raw" | grep -qE 'BOAZ-website/\.github/.+@v1'; then
+  elif printf '%s\n' "$keeper_raw" | grep -E '^[[:space:]]*uses:[[:space:]]*BOAZ-website/\.github/\.github/workflows/repo-rule-keeper\.yml@v1[[:space:]]*(#.*)?$' >/dev/null; then
     keeper_col="PASS(@v1)"
     PASS_COUNT=$((PASS_COUNT + 1))
-  elif printf '%s\n' "$keeper_raw" | grep -qE '\./\.github/workflows/repo-rule-keeper\.yml'; then
+  elif printf '%s\n' "$keeper_raw" | grep -E '^[[:space:]]*uses:[[:space:]]*\./\.github/workflows/repo-rule-keeper\.yml[[:space:]]*(#.*)?$' >/dev/null; then
     keeper_col="PASS(로컬)"
     PASS_COUNT=$((PASS_COUNT + 1))
   else

@@ -11,8 +11,8 @@
 #   1: 검증 실패 (원인을 stderr에 출력하고 즉시 중단)
 set -euo pipefail
 
-SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
-P=${1:-$(cd "$SCRIPT_DIR/.." && pwd)}
+SCRIPT_DIR=$(CDPATH= cd "$(dirname "$0")" && pwd)
+P=${1:-$(CDPATH= cd "$SCRIPT_DIR/.." && pwd)}
 
 fail() {
   echo "중단: $1" >&2
@@ -43,7 +43,7 @@ check_clean_and_visible() {
 
   lf=$(git -C "$P" ls-files -v) || fail "파일 목록을 읽지 못함"
   rc=0
-  printf '%s\n' "$lf" | LC_ALL=C grep -q '^[a-zS] ' || rc=$?
+  printf '%s\n' "$lf" | LC_ALL=C grep '^[a-zS] ' >/dev/null || rc=$?
   [ "$rc" -ne 0 ] || fail "변경을 숨기는 표시(assume-unchanged·skip-worktree)가 있음"
   [ "$rc" -eq 1 ] || fail "숨김 표시 검사 실패(grep 종료 코드 $rc)"
 }
