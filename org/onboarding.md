@@ -55,7 +55,7 @@
 
 | 항목 | 담당 | 완료 조건 |
 |---|---|---|
-| 맡은 Product의 로컬 실행 | 신규 합류자 | Product 문서의 "처음 하는 작업 순서" 완료 |
+| 맡은 Product의 로컬 실행 | 신규 합류자 | Product 문서의 첫 실행 절(backend "처음 하는 작업 순서", website "첫 실행에 필요한 것", admin "첫 실행", design-system "로컬 개발과 미리보기", infra "변경 절차"의 plan 검토) 완료 |
 | `org/ground-rules.md` 읽기 | 신규 합류자 | 응답 시간, 부재 공유, 막혔을 때 순서 숙지 |
 | `conventions/code-review.md` 읽기 | 신규 합류자 | 읽음 |
 | `process/dev-cycle.md` 읽기 | 신규 합류자 | 읽음 |
