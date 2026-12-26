@@ -15,11 +15,24 @@ Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/n
 |---|---|
 | 규칙·절차 | engineering-playbook. Notion에는 읽기용 요약만 두며(결정 0041) 내용이 다르면 playbook을 따른다. Notion 컨벤션 DB는 이전 기록으로 보관한다 |
 | 개발 작업의 Project·우선순위 | GitHub 이슈. Notion 개발 티켓은 GitHub 값과 같은 이름의 Projects DB 행을 `Project`로 연결하고 우선순위는 같은 값을 둔다 |
+| 개발 티켓의 진행 상태 | GitHub 이슈와 PR. Notion 티켓이 다르면 티켓을 고친다(`process/dev-cycle.md`) |
+| 설계 문서 | 그 코드나 인프라가 있는 저장소의 `docs/`. 백엔드 기능 명세는 backend-docs. 그 밖에 비공개 내용이 있거나 특정 저장소에 속하지 않으면 Notion `엔지니어링 문서 (문서화)` DB(결정 0044) |
 | Epic, Sprint, 개발이 아닌 티켓, 사람·역할 연결 | Notion |
 | 장애 공개 기록 | 주관 이슈(engineering-playbook). Notion은 속성, 본문 사본, 비공개 기록 |
+| API 계약 | 구현된 API는 Swagger(backend가 만드는 OpenAPI 스펙), 구현 전 합의와 설계 근거는 backend-docs 명세서(`contracts/api.md`) |
+| DB 스키마 | backend 엔티티와 Flyway 마이그레이션(`src/main/resources/db/migration`, `dev` 기준). backend-docs의 `erd/`에는 구현 전 설계(`[설계 중]`)를 먼저 적고, 구현된 테이블은 코드를 따른다 |
+| 관리자 기본 권한 | backend `DefaultPermissions`. frontend_admin의 권한 표와 코드, backend-docs의 권한 문서는 사본이다 |
 | 시크릿 | 비밀번호 관리자에만 둔다(`org/access.md`). 어느 문서에도 적지 않는다 |
 | 자원 ID, IP, AWS 콘솔 링크 | 게스트 공유가 없는 비공개 Notion 페이지에만 적을 수 있다. 공개 저장소에는 계속 금지한다(`conventions/doc-writing.md`) |
 
+- 원천을 정하는 기준
+  - 정보마다 원천은 한 곳이다.
+  - 값을 바꿀 때는 원천을 먼저 고친다. 원천과 사본이 다르면 원천을 따른다.
+  - 다른 문서에는 내용을 옮겨 적지 않고 원천의 위치를 적는다.
+- 사본을 둘 수 있는 경우
+  - 원천에서 자동으로 만든다(예: frontend `schema.d.ts`).
+  - 실행에 필요한 값이다(예: 커밋 훅과 검사 코드의 type 목록, 저장소 `AGENTS.md`의 표식 블록).
+  - 읽기나 화면 개발에 필요하고, 사본이라는 표시와 원천의 위치를 함께 적는다.
 - 개발 작업의 Project·우선순위
   - 스프린트 시작 때 PM이 대조한다.
   - 도중에 GitHub 값을 바꾼 사람은 같은 날 Notion 티켓도 고친다.
@@ -43,15 +56,15 @@ Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/n
 | 기획·운영·콘텐츠 작업 | Notion | 엔지니어링 (Ticket) 작업 | 티켓 행(Epic, Sprint, Project, 우선순위) | PM | `process/dev-cycle.md` "티켓 생성과 배정" |
 | 디자인 작업 | Notion | 디자인 & FE (Ticket) 작업 | 티켓 행과 Figma 파일 첨부. 디자인만 하는 티켓은 GitHub 이슈를 만들지 않고 구현과 같은 이슈에서 디자인까지 하면 그 이슈를 링크한다 | 해당 티켓 담당, PM | `process/dev-cycle.md` "작업 단위와 연결" |
 | 운영진 요청 | Notion(티켓) | 팀 메신저 창구([확인 필요: 창구 이름]) 후 엔지니어링 (Ticket) 작업 | 1영업일 안에 티켓 또는 거절 답변 | PM | `process/dev-cycle.md` "운영진 요청 접수" |
-| Epic 하나 완료 | Notion | 엔지니어링 문서 (개발 문서 Only)의 `엔지니어링 문서 (문서화)` | 설계·명세·가이드 행 | 담당 Product Engineer | `process/dev-cycle.md` "스프린트 회고" |
-| 디자인 시스템 컴포넌트 추가 | Notion. 구현은 design-system 저장소 | 디자인 & FE (Ticket) 작업, 디자인 문서 | 컴포넌트형 티켓과 `Components - 이름` 페이지(정본은 design-system 저장소이고 Notion에는 그림 문서를 둔다, 결정 0034) | 해당 티켓 담당 | `products/design-system.md` |
+| Epic 하나 완료 | 저장소 `docs/`. 비공개이거나 특정 저장소에 속하지 않는 문서는 Notion | 정본이 Notion인 문서만 엔지니어링 문서 (개발 문서 Only)의 `엔지니어링 문서 (문서화)` | 설계·명세·가이드의 정본 위치를 Epic 본문에 기록. 정본이 Notion이면 행 | 담당 Product Engineer | `process/dev-cycle.md` "스프린트 회고" |
+| 디자인 시스템 컴포넌트 추가 | 명세와 구현은 design-system 저장소, 티켓은 Notion | 디자인 & FE (Ticket) 작업, 디자인 문서 | 컴포넌트형 티켓과 `Components - 이름` 페이지(정본은 design-system 저장소이고 Notion에는 그림 문서를 둔다, 결정 0034) | 해당 티켓 담당 | `products/design-system.md` |
 | 화면 디자인 요청(인하우스·외주) | Notion | 디자인 문서 > 디자인 변경 요청 사항 | `디자인 요청사항` 행(`인하우스` 또는 `외주` 템플릿). PM이 티켓을 만든다 | 요청자, PM | `conventions/notion-formats/product-design.md` |
 | 디자인 시스템 값 변경·추가·삭제 요청 | GitHub | 없음 | design-system 저장소 이슈(결정 0010 41번) | 해당 티켓 담당, PM | `products/design-system.md` |
 | 디자인 산출물(로고·Figma 원본) | 로고는 팀 클라우드 폴더, 원본 디자인은 Figma 팀 프로젝트(링크는 적지 않는다, `conventions/doc-writing.md`) | 디자인 문서의 `BOAZ 로고`, `피그마` 페이지 | 정본 위치 이름만 적는다. 소유자는 PM이며 인수인계 때 Figma 편집 권한 이전을 확인한다 | PM | `org/handover.md` |
 | 파트·팀 회의 | Notion | 회의록 리스트 | 행(Sprint 관리 연결, 회의 유형, 참석자). 결정 사항은 이슈로 옮긴다 | 회의 진행자 | `process/dev-cycle.md` "스프린트" |
 | 장애 발생 | 주관 이슈(engineering-playbook) | SRE & 장애대응 아래 `장애 기록`. Notion 현재 이름: Incident (장애 목록) | 주관 이슈가 공개 원천. Notion은 속성, 본문 사본, 비공개 기록 영역 | 장애 대응 담당, PM | `process/incident.md` "Notion 장애 기록" |
 | 장애 사후 조치 | 주관 이슈의 하위 이슈 | 엔지니어링 (Ticket) 작업, 디자인 & FE (Ticket) 작업 | 파트별 티켓과 `장애 기록` 속성 연결 | 파트별 Product Engineer | `process/incident.md` "Notion 장애 기록" |
-| 장애 사후 분석 | 주관 이슈 | `장애 기록` 페이지의 "비공개 기록" 영역(Incident (장애 목록)) | playbook 양식의 사후 분석 | PM | `process/incident.md` "Notion 장애 기록" |
+| 장애 사후 분석 | 공개 가능한 내용은 주관 이슈, 비공개 내용은 Notion `장애 기록` | `장애 기록` 페이지의 "비공개 기록" 영역(Incident (장애 목록)) | playbook 양식의 사후 분석 | PM | `process/incident.md` "Notion 장애 기록" |
 | 운영 환경 변경(GitHub Actions 운영 배포 제외) | 변경 실행자의 기록 | SRE & 장애대응 아래 `변경 이력`. Notion 현재 이름: Production 변경 관련기록 | `변경 이력` 행(한 줄 서술, 서비스, 실행 역할, 반영 시각, 유형, 처리, 확인 상태) | 변경 실행자 | `process/incident.md` "Notion 변경 이력" |
 | 운영 환경 읽기 전용 조사(경보 분석, 용량 검토) | 해당 GitHub 이슈 댓글 | 없음 | 조사 결과 댓글(조회 범위, 통계, 단위, 변경 없음, 실행 역할, 사실과 `(추정)` 구분) | 조사한 사람 | `process/dev-cycle.md` "읽기 전용 조사" |
 | 관리 서비스 추가·Tier·SLO | Notion | 서비스 및 SLO(위 변경 이력과 같은 SRE & 장애대응 아래) | 서비스 행(구분, 상태, Tier, 담당자) | PM, Infra 담당 | `process/incident.md` "Notion 서비스 목록" |
