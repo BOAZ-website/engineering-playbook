@@ -152,16 +152,19 @@ for repo in $REPOS; do
   fi
 
   # 4. Commit hook (.githooks/commit-msg or lefthook.yml)
-  hook_raw=$(fetch_raw "$repo" "$br" ".githooks/commit-msg")
+  # .github는 다른 저장소에 복사하는 견본 훅을 그대로 쓴다
+  hook_path=".githooks/commit-msg"
+  [ "$repo" != ".github" ] || hook_path="templates/githooks/commit-msg"
+  hook_raw=$(fetch_raw "$repo" "$br" "$hook_path")
   lefthook_raw=$(fetch_raw "$repo" "$br" "lefthook.yml")
   [ -n "$lefthook_raw" ] || lefthook_raw=$(fetch_raw "$repo" "$br" "lefthook.yaml")
   if [ -n "$hook_raw" ]; then
     if printf '%s\n' "$hook_raw" | grep -qE '건너뛸 수 있습니다|--no-verify 지양'; then
       hook_col="FAIL(우회허용)"
-      add_note FAIL "$repo" ".githooks/commit-msg에 --no-verify 허용/지양 문구 잔존"
+      add_note FAIL "$repo" "${hook_path}에 --no-verify 허용/지양 문구 잔존"
     elif ! printf '%s\n' "$hook_raw" | grep -qiE 'Co-Authored-By|AI 생성 표기|AI 표기'; then
       hook_col="WARN(AI미검사)"
-      add_note WARN "$repo" ".githooks/commit-msg에 AI 표기 차단 검사 없음"
+      add_note WARN "$repo" "${hook_path}에 AI 표기 차단 검사 없음"
     else
       hook_col="PASS(.githooks)"
       PASS_COUNT=$((PASS_COUNT + 1))
@@ -174,8 +177,6 @@ for repo in $REPOS; do
       hook_col="FAIL(없음)"
       add_note FAIL "$repo" "lefthook 설정에 commit-msg 없음"
     fi
-  elif [ "$repo" = ".github" ]; then
-    hook_col="INFO(미적용)"
   else
     hook_col="FAIL(없음)"
     add_note FAIL "$repo" "커밋 훅(.githooks/commit-msg 또는 lefthook.yml) 없음"
