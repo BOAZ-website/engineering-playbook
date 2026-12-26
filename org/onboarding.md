@@ -29,7 +29,7 @@
 |---|---|---|
 | GitHub 조직 초대, 기수 팀 편입 | 조직 Owner(PM 팀) | 초대 수락, 맡은 저장소에 브랜치 push 가능(`org/access.md` "팀별 저장소 권한") |
 | AWS 계정(읽기 전용과 Terraform `plan`), MFA 등록 | AWS 관리자 | MFA 등록 뒤 콘솔 로그인과 `aws login` 성공. 두 권한은 같은 그룹으로 함께 받음(`org/aws-access.md` "그룹") |
-| 팀 메신저(Discord) 서버, 서비스운영팀·웹사이트 TF 역할 | PM | 두 역할의 채널과 경보 채널이 보임(`org/handover.md` "경보 수신자 갱신") |
+| Discord 서버, 서비스운영팀·웹사이트 TF 역할 | PM | 두 역할의 채널과 경보 채널이 보임(`org/handover.md` "경보 수신자 갱신") |
 | Notion 팀 공간 | PM | 팀 공간의 업무 페이지가 열림 |
 | Figma 파일 | PM(`conventions/record-locations.md`) | 디자인 시안 파일이 열림 |
 | Google Drive 공유 폴더 | PM | 공유 폴더가 열림 |
