@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: repo-rule-keeper를 적용한 BOAZ-website 조직 저장소
 > 상태: 확정
 
@@ -195,7 +195,7 @@ PR 본문과 연결 이슈 본문의 체크리스트는 모두 체크해야 통�
   - 시험: `.github` 저장소에서 `node .github/scripts/repo-rule-keeper.test.js`
   - `.github` 저장소 자신은 로컬 호출 파일 `repo-rule-keeper-run.yml`, `repo-rule-keeper-issue-run.yml`을 씁니다.
   - 호출 견본: `workflow-templates/`(`repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`과 각 `.properties.json`). 저장소 Actions "New workflow" 화면에 조직 견본으로 보입니다.
-  - 템플릿 견본: `templates/`(`task.yml`, `config.yml`, `PULL_REQUEST_TEMPLATE.md`, `CODEOWNERS`)
+  - 템플릿 견본: `templates/`(`task.yml`, `config.yml`, `PULL_REQUEST_TEMPLATE.md`, `CODEOWNERS`, `AGENTS.md`, `CLAUDE.md`, `githooks/commit-msg`)
 - 규칙 문서와 `tools/new-issue.sh`는 playbook에 있습니다. 검사 규칙을 바꾸면 playbook 문서 PR과 `.github` 코드 PR을 함께 올립니다.
 
 태그
