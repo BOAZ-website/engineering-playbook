@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-22
+> 최종 검토일: 2026-12-26
 > 적용 범위: repo-rule-keeper를 적용한 BOAZ-website 조직 저장소
 > 상태: 확정
 
@@ -50,7 +50,7 @@ PR을 만들거나 고치면 "규칙 검사" 잡 하나가 아래 단계를 차�
 3. PR 제목을 `[Type] 내용`으로 씀
 4. 본문의 이슈 줄에 `Closes #번호`를 1개만 씀. 같은 저장소 이슈여야 함. 검사는 이 이슈의 체크리스트만 보고 하위 이슈 본문은 보지 않음(묶음 PR의 하위 이슈 처리는 `conventions/issue-pr.md` "PR 단위 판단")
 5. 템플릿 체크리스트를 모두 체크함. 끝내지 못한 일은 하위 이슈로 나눈 뒤 항목 뒤에 `→ 후속 #번호(사유: …)`를 적고 체크함(5절)
-6. 작성자가 아닌 리뷰어를 지정함
+6. 작성자가 아닌 리뷰어를 지정함. 봇이 승인한 PR은 7번과 함께 생략할 수 있음(`conventions/code-review.md` "봇 승인 대상 PR")
 7. 지정 직후 리뷰어에게 카카오톡으로 리뷰 요청함. 검사 결과를 기다리지 않음(`conventions/code-review.md` "응답 기준")
 8. PR 화면 검사 목록에서 `repo-rule-keeper` 상태가 성공인지 확인함. 실패면 4절 표로 고침
 
@@ -176,12 +176,10 @@ PR 본문과 연결 이슈 본문의 체크리스트는 모두 체크해야 통�
 
 ## 8. 우회와 비상
 
-- 우회는 `master` 팀만 PR 머지 때 할 수 있음. 승인과 필수 검사 없이 머지할 수 있으며, 기준과 사후 절차는 [conventions/repos.md](../conventions/repos.md) "룰셋 표준"(우회 사용 기준, 비상)
-- 우회해 머지하면 PR에 `우회 사유: <대상 규칙과 이유>` 댓글을 남기고 사후 리뷰를 맡을 리뷰어를 멘션함. 리뷰어가 사후 리뷰함. 형식은 [conventions/code-review.md](../conventions/code-review.md) "우회 머지", 기한은 장애 hotfix와 그 밖의 우회가 다름([conventions/repos.md](../conventions/repos.md) "룰셋 표준")
-  - 장애 hotfix: 누가 머지했든 복구 뒤 첫 업무일
-  - 그 밖의 우회: 영업일 2일 안
-- `master` 구성원 2명이 모두 부재 시: 다른 Owner가 해당 룰셋을 잠시 고쳐 머지하고 바로 되돌림. PR과 이슈에 사유·변경 내용·되돌린 시각을 기록함(같은 절)
-- 예외: product-infra의 plan 게이트(`Apply Ready`)는 우회가 없음
+- 우회는 정해진 저장소에서 `master` 팀만 할 수 있음. 허용 저장소와 상황, 비상 절차는 [conventions/repos.md](../conventions/repos.md) "룰셋 표준"
+- 사유 댓글, 리뷰어 멘션, 사후 리뷰 기한은 [conventions/code-review.md](../conventions/code-review.md) "우회 머지"
+- 장애 hotfix는 우회하지 않고 봇 승인으로 머지함([conventions/code-review.md](../conventions/code-review.md) "장애 hotfix PR")
+- product-infra는 리뷰 룰셋과 plan 게이트 모두 우회가 없음
 - `main`에 호출 파일이 없는 저장소의 `main` 대상 hotfix PR은 `repo-rule-keeper (main)` 상태가 생기지 않아 우회로 머지함. 대상 저장소와 사유 댓글은 [conventions/repos.md](../conventions/repos.md) "저장소 현황"의 표 아래 설명을 따름
 
 ## 9. 운영

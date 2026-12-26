@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-24
+> 최종 검토일: 2026-12-26
 > 적용 범위: backend, frontend, frontend_admin, product-infra
 > 상태: 확정
 
@@ -69,7 +69,7 @@
 |---|---|
 | 1 | `main`에서 `hotfix/이슈번호-짧은-설명` 브랜치 생성 |
 | 2 | 수정 후 `main` 대상 PR 생성 |
-| 3 | 리뷰 승인 후 머지 |
+| 3 | 봇 승인 또는 리뷰 승인 후 머지 |
 | 4 | 머지 직후 `dev`에 역머지 PR 생성 |
 | 5 | 역머지 머지 확인 |
 
@@ -78,7 +78,7 @@
 - 배포 금지 기간에 장애가 아닌 필수 기능 변경은 hotfix 경로로 배포할 수 있음("모집 시즌 전환과 겹칠 때")
   - 조건: PM 승인, 사유 기록, PR 본문에 "장애 아님"과 필요한 이유 명시
   - 장애 주관 이슈는 만들지 않음
-- hotfix 승인 권한: 리뷰어 1명 승인. 작성자는 승인할 수 없고 승인 없이 머지하지 않음
+- hotfix 승인 권한: 장애 hotfix는 조건을 갖추면 봇이 승인하고 복구 뒤 사후 리뷰를 받음(`conventions/code-review.md` "장애 hotfix PR"). 그 밖에는 리뷰어 1명 승인. 작성자는 승인할 수 없고 승인 없이 머지하지 않음
 - hotfix PR의 첫 응답은 당일(`conventions/code-review.md`)
 - hotfix도 머지 후 아래 "운영 배포 승인"을 거쳐야 운영에 반영됨
 - product-infra는 `products/infra.md` "룰셋과 머지 게이트"의 hotfix 경로를 따름
@@ -343,7 +343,7 @@ BOAZ 전체 일정 중 서비스 운영에 영향을 주는 시기. 상반기 �
 | DB 스키마 변경 | DB 스키마 변경이 든 릴리스는 시즌 전환과 같은 주에 하지 않음 | 확정 |
 | 사전 공유 | 시즌 전환 예정일과 겹치는 릴리스는 PM이 일정 조정 | 확정 |
 | 서류 평가 기간 | 서류 평가 기간(일정은 시즌 이슈)에는 관리자 콘솔(frontend_admin)을 배포하지 않음. 서류 평가 앱이 관리자 콘솔 버킷 루트를 쓰기 때문. 평가 앱 문제는 장애 경로(`process/incident.md`)로 다룸. 운영진의 평가 종료 확인과 PM의 관리자 콘솔 복귀 결정이 시즌 이슈에 기록되고 평가 앱 배포 workflow를 끈 뒤(workflow 도입 전이면 workflow가 없다는 사실과 마지막 수동 업로드 기록을 남긴 뒤) 이 행 삭제(`process/recruiting-season.md` REL-18) | 확정 |
-| 규칙 변경 보류 | 2026-12 리크루팅 시즌 중에는 저장소별 규칙 전환 보류. 예외: 장애 이슈 구조 개정과 repo-rule-keeper `v2` 태그 이동(2026-11-30 PM 결정, `decisions/0009-incident-lead-issue-in-playbook.md`), repo-rule-keeper 원본의 조직 `.github` 저장소 이전과 Dependabot 설정(2026-12-22 PM 결정, `decisions/0027-repo-rule-keeper-to-org-dot-github-and-dependabot.md`) | 확정 |
+| 규칙 변경 보류 | 2026-12 리크루팅 시즌 중에는 저장소별 규칙 전환 보류. 예외: 장애 이슈 구조 개정과 repo-rule-keeper `v2` 태그 이동(2026-11-30 PM 결정, `decisions/0009-incident-lead-issue-in-playbook.md`), repo-rule-keeper 원본의 조직 `.github` 저장소 이전과 Dependabot 설정(2026-12-22 PM 결정, `decisions/0027-repo-rule-keeper-to-org-dot-github-and-dependabot.md`), 짧은 문서 PR의 봇 승인(2026-12-25 PM 결정, `decisions/0035-docs-approve-bot.md`), 장애 hotfix 봇 승인과 우회 축소(2026-12-26 PM 결정, `decisions/0036-hotfix-bot-approval-and-bypass-scope.md`) | 확정 |
 
 - 배포 금지 기간: 서류 모집 시작 2일 전(D-2)에 시작하고, 끝나는 시점은 대상마다 다름(`process/recruiting-season.md`, 2026-12-21 PM 결정, `decisions/0026-deploy-freeze-ends-at-review-end.md`)
 

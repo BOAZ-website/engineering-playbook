@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-11
+> 최종 검토일: 2026-12-26
 > 적용 범위: design-system, frontend, frontend_admin
 > 상태: 확정
 
@@ -25,9 +25,9 @@
 |---|---|
 | `v0.1.0` | 파운데이션 토큰. 2026-10-11 |
 | `v0.1.1` | radius 토큰 1종 추가 |
-| `v0.2.0`(예정) | React 컴포넌트 첫 포함. 불러오는 경로에 앱 이름(`home`) 추가 |
+| `v0.2.0` | React 컴포넌트 첫 포함(Button). 불러오는 경로에 앱 이름(`home`) 추가. 2026-12-26 |
 
-- `v0.2.0`(예정): 필요한 컴포넌트가 준비된 시점에 부분 릴리스하고 범위는 릴리스 PR에 적음(2026-12-01 기준 머지된 컴포넌트는 Button 1종)
+- `v0.2.0`: Button만 담아 부분 릴리스함(릴리스 PR design-system#171). 나머지 컴포넌트는 `v0.2.x`로 이어서 배포함
 
 ## 버전 규칙
 
@@ -53,6 +53,7 @@
 | 4 | 리뷰어 승인과 검사 통과 후 merge commit으로 머지 | Product Engineer(PR 작성자) |
 | 5 | 릴리스 태그 생성 | PM 승인 아래 릴리스를 맡은 Product Engineer(디자인 시스템 저장소 문서에는 디자인 시스템 리드로 적혀 있어 저장소 쪽을 맞추는 일은 후속) |
 
+- 태그를 만든 뒤 순서 5의 담당자가 바뀐 명세를 찾아 팀 Notion의 그림 문서를 고침(`conventions/notion-formats/product-design.md` "컴포넌트 명세", 결정 0034)
 - 태그를 push하면 Release Check가 실행됨. 실패해도 `v*` 태그는 삭제·이동할 수 없으므로 고친 뒤 수 자리 버전을 올려 새 태그를 만듦
 - 순서 2와 3은 `v0.1.1` 릴리스의 선례(버전 지정 PR, 릴리스 PR)를 따름
 - 빌드 결과(`dist/`)는 커밋에 포함되어 있어 태그만으로 설치 가능
@@ -69,14 +70,14 @@
 
 - 앱은 태그를 명시해 설치하므로 디자인 시스템을 릴리스해도 앱이 자동으로 바뀌지 않음. 앱의 PR이 머지되어야 반영됨
 - `v0.1.x`에서 `v0.2.0`으로 올릴 때는 불러오는 경로를 함께 수정. 경로는 design-system 저장소 `README.md` "Usage"
-- `home/` 경로와 `home/components/`는 2026-12-01 기준 `dev`에만 있음. `v0.1.1` 태그와 `main`은 옛 경로(`components/`, `tokens/`)이며 `v0.2.0` 릴리스 때 `main`에 들어감
+- `home/` 경로와 `home/components/`는 `v0.2.0`(2026-12-26)부터 `main`과 태그에 있음. `v0.1.x` 태그는 옛 경로(`components/`, `tokens/`)임
 - 두 앱의 스타일 방식이 다름. 웹사이트는 CSS 변수와 토큰 참조 객체, 관리자 페이지는 Tailwind 테마를 사용
-- 2026-11-25 기준 frontend, frontend_admin 모두 `package.json`에 디자인 시스템 의존성 없음(미설치). 최신 태그는 `v0.1.1`
+- 2026-12-26 기준 frontend, frontend_admin 모두 `package.json`에 디자인 시스템 의존성 없음(미설치). 최신 태그는 `v0.2.0`
 - 관리자 페이지가 design-system에서 받는 것은 `core/` 글꼴뿐임(목표, 결정 0017). 적용 규칙은 다음과 같음
   - 패키지에 `./core/*` export가 생기고 관리자 페이지가 패키지를 설치하기 전까지는 글꼴 값(Pretendard, 굵기 4종)을 앱에 직접 적음
   - 관리자 페이지를 `core/` 글꼴로 바꾸는 것은 `core/` 글꼴 스택을 앱의 실제 스택(`Pretendard Variable` 포함)으로 정정한 릴리스가 나온 뒤에 함(정정 전 `core/` 스택은 `Pretendard, sans-serif`)
   - 관리자 값·조각은 확정 전까지 `frontend_admin`이 정함
-  - `admin/`에 옮긴 것이 생기면 그때 사용 범위를 적음
+  - `admin/`에는 명세·토큰만 두고 관리자 컴포넌트 코드는 배포하지 않음(결정 0039). 토큰을 내보내는 방법은 `admin/tokens/`에 첫 토큰을 옮길 때 정함
 - 앱 점검 항목: `products/website.md`, `products/admin.md`
 - 토큰·컴포넌트 값 변경 요청은 design-system 저장소 이슈로 받음(결정 0010 41번)
   - 그 이슈는 영향을 받는 모든 앱에 반영하거나 제외 사유를 기록한 뒤에만 닫음

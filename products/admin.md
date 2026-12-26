@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-12
+> 최종 검토일: 2026-12-26
 > 적용 범위: frontend_admin 저장소(관리자 페이지)
 > 상태: 초안 (백엔드 연동 범위·시즌 중 운영·타입 생성 방식은 연동 시작 후 확정)
 
@@ -67,7 +67,7 @@
 위 5줄이 관리자 콘솔의 접근성 원칙임. 구체적인 값과 예외의 정본은 다음과 같음
 
 - 확정 전: 앱 `docs/05-design-system.md`
-- 확정된 것: design-system `admin/`
+- 확정된 것: design-system `admin/`(명세·토큰만. 컴포넌트 코드는 앱 `src/shared/ui/`가 정본, 결정 0039)
 - design-system `home/patterns/accessibility.md`는 웹사이트 기준이라 관리자 값의 정본으로 쓰지 않음(결정 0017, `contracts/design-system-versioning.md`)
 
 - 저장소 명세 예외는 playbook 결정 기록으로 허용한 것만 인정함
@@ -159,7 +159,7 @@
 
 ## 서류 평가 앱(임시 저장소)
 
-- 목적: 28기 서류 평가(2026-12-21~25) 전용 임시 앱. 저장소는 frontend_recruiting_admin이고 종료일은 2026-12-25이며, 종료 뒤 보관함
+- 목적: 28기 서류 평가(2026-12-21~25) 전용 임시 앱. 저장소는 frontend_recruiting_admin이고 평가 종료일은 2026-12-25이며, 28기 모집이 마무리된 뒤 보관함(2027-01 예정, 2026-12-26 PM 결정)
 - 배포 경로: 관리자 콘솔 버킷의 루트(하위 경로 아님)에 올려 관리자 도메인으로 서비스함
   - 기존 정적 관리자 페이지는 백업한 뒤 지움
   - 결정 기록: product-infra `docs/records/decisions.md` "28기 서류 평가 앱 배포 경로"

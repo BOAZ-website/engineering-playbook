@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-13
+> 최종 검토일: 2026-12-26
 > 적용 범위: design-system 저장소
 > 상태: 확정
 
@@ -12,7 +12,7 @@
 | 항목 | 내용 |
 |---|---|
 | 담당 역할 | Product Engineer(영역 고정 없음), PM(우선순위·승인) |
-| 상태 | 개발 중. `v0.1.1` 릴리스 완료(2026-11-24 기준), 컴포넌트 구현 진행 중. 구현 컴포넌트 1종(Button), 명세 16종 `review`, 앱 적용 0건(2026-12-01 기준) |
+| 상태 | 개발 중. `v0.2.0` 릴리스 완료(2026-12-26, Button과 `home/` 경로), 컴포넌트 구현 진행 중. 구현 컴포넌트 1종(Button), 명세 16종 `review`, 앱 적용 0건(2026-12-26 기준) |
 | 저장소 | https://github.com/BOAZ-website/design-system |
 | 사용자 | 웹사이트와 관리자 페이지를 개발하는 Product Engineer |
 | 의존하는 Product | 없음 |
@@ -32,19 +32,19 @@
 
 - 이 저장소는 기준을 만들고, 두 앱 코드는 각 앱 저장소에서 고침(저장소 `AGENTS.md`)
 - `core/`는 두 앱 공통 글꼴(글꼴 스택, 굵기)만 둠. `home/`은 웹사이트, `admin/`은 관리자 콘솔의 정본이며 서로 참조하지 않음(결정 0017)
-- 관리자 콘솔 값과 화면 조각은 확정 전까지 `frontend_admin`(`docs/05-design-system.md`, `theme.css`, `src/shared/ui/`)이 정하고, 확정된 것부터 `admin/`으로 옮김
+- 관리자 콘솔 값과 화면 조각은 확정 전까지 `frontend_admin`(`docs/05-design-system.md`, `theme.css`, `src/shared/ui/`)이 정하고, 확정된 명세·토큰부터 `admin/`으로 옮김. 관리자 컴포넌트 코드는 `frontend_admin` `src/shared/ui/`에 두고 design-system으로 옮기지 않음(결정 0039)
 - 토큰 이름 삭제·변경은 그 폴더를 쓰는 앱(`core/`는 두 앱, `home/`은 웹사이트, `admin/`은 관리자 콘솔)을 깨뜨리는 호환되지 않는 변경이라 버전 규칙이 중요함(`contracts/design-system-versioning.md`)
 
 ## 역할과 범위
 
 | 항목 | 내용 |
 |---|---|
-| 목적 | 웹사이트 토큰·컴포넌트·패턴 명세·React 컴포넌트(`home/`), 두 앱 공통 글꼴(`core/`), 확정된 관리자 기준(`admin/`)을 관리 |
+| 목적 | 웹사이트 토큰·컴포넌트·패턴 명세·React 컴포넌트(`home/`), 두 앱 공통 글꼴(`core/`), 확정된 관리자 명세·토큰(`admin/`)을 관리 |
 | 저장소 | design-system |
 | 사용처 | 웹사이트(`products/website.md`), 관리자 페이지(`products/admin.md`) |
 | 스택 | 토큰은 DTCG 형식 JSON을 Style Dictionary로 빌드. 컴포넌트는 React 19, TypeScript, Vite. 미리보기는 Storybook, 테스트는 Vitest |
 | 산출물 | CSS 변수(`--boaz-*`), Tailwind v4 테마, 토큰 참조 객체와 타입, 컴포넌트 JS와 CSS |
-| 현황 | 2026-11-24 기준 `v0.1.1` 릴리스 완료(파운데이션 토큰). 컴포넌트 구현 진행 중이며 컴포넌트가 처음 들어가는 버전은 `v0.2.0` |
+| 현황 | 2026-12-26 `v0.2.0` 릴리스 완료(첫 컴포넌트 Button, 불러오는 경로에 `home` 추가). 나머지 컴포넌트는 `v0.2.x`로 이어서 배포함 |
 
 | 자료 | 위치 |
 |---|---|
@@ -52,7 +52,7 @@
 | 합류 순서, 권한, 개발 환경, 브랜치·리뷰·커밋 규약, PR 점검 항목 | 저장소 `CONTRIBUTING.md` |
 | 토큰 이름 규칙, 명세·구현 절차, 호환되지 않는 변경 정책 | 저장소 `AGENTS.md` |
 | 작업 정의서(WBS), 작업 목록과 완료 조건 | 저장소 `docs/wbs/`가 정본. Notion의 작업 정의서 6건과 Design System 구축 WBS는 2026-10-31 스냅샷인 이전 기록 사본이며 이후 갱신하지 않음 |
-| 컴포넌트·패턴 명세, 스펙 | 저장소가 정본. Notion 사본 20건(컴포넌트 16, 패턴 4)은 이전 기록 |
+| 컴포넌트·패턴 명세, 스펙 | 저장소가 정본. Notion에는 그림 문서를 두고 릴리스 때 확인함(`conventions/notion-formats/product-design.md` "컴포넌트 명세", 결정 0034) |
 
 작업 정의서 약어 대응(Notion 약어와 저장소 키). Notion 사본의 접두어 `UI-`는 저장소에서 `COMPONENT-17`~`COMPONENT-33`으로 통합됨(저장소 WBS 진행 현황 2026-10-31 기준)
 
@@ -74,7 +74,7 @@
 | `home/components/`, `home/patterns/` | 웹사이트 컴포넌트 명세(파일 이름은 id 기준), 패턴과 가이드라인 |
 | `home/docs/` | `design-reference.md`(Foundations·Inventory·Assets·Audit 정본) |
 | `home/src/` | 명세를 구현한 React 컴포넌트 |
-| `admin/` | 관리자 콘솔 정본. 확정된 관리자 값·조각부터 옮김. 그 전까지는 `frontend_admin`이 정함 |
+| `admin/` | 관리자 콘솔 명세·토큰 정본. 확정된 것부터 옮김. 그 전까지는 `frontend_admin`이 정함. 컴포넌트 코드는 두지 않음(결정 0039) |
 | `dist/` | 빌드 결과. 직접 고치지 않고 커밋에 포함 |
 
 - `home/components/`, `home/patterns/`의 기준 브랜치는 `dev`임. `main`은 `v0.2.0` 릴리스 전까지 옛 경로(`components/`, `tokens/`)를 씀
@@ -101,6 +101,7 @@
 | 명세 작성 | 저장소의 명세 양식을 따름. Figma에 없는 값은 추정이라고 표시. 대비 계산 근거 기재 |
 | 명세 `status` | `draft`, `review`, `stable`. `stable` 전환은 해당 컴포넌트 담당 Product Engineer가 하고 PM이 확인함. 운영상 `review`도 기준으로 인정하며 앱 적용이 끝나면 일괄 검토 |
 | 외부 자산 | 외부 자료의 출처·라이선스는 자산 목록 표(이름, 정본 위치 이름, 출처, 라이선스, 사용처)로 저장소 문서에 둠. 확인 전에는 자산 파일을 저장소에 넣지 않음 |
+| BOAZ 자산 | BOAZ 로고·캐릭터도 같은 자산 목록 표에 적음. 출처는 웹사이트 TF 제작, 라이선스 열은 결정 0037 채택과 제작 디자이너의 관리 동의 기록이 있은 뒤 "BOAZ 관리, 저장소 라이선스 대상 아님"으로 적고, 그 전에는 `확인 필요`로 둠 |
 | PR 점검 | 저장소 `CONTRIBUTING.md`의 "컴포넌트 PR 점검", "명세 PR 점검" |
 | 머지 후 | 이슈 종료 확인, 팀 Notion 티켓 상태 갱신, 저장소 `docs/wbs/`의 티켓 상태 확인 |
 
@@ -120,7 +121,7 @@
 | 2 | 우선순위 결정 | PM |
 | 3 | 값 변경은 접수한 design-system 이슈를 그대로 씀. 화면 요청은 PM이 만든 티켓에 앱 이슈를 연결 | Product Engineer |
 | 4 | 릴리스 태그. design-system 변경이 있을 때만 하고, 앱만 바꾸는 화면 이슈는 건너뜀(`contracts/design-system-versioning.md`) | 릴리스를 맡은 Product Engineer |
-| 5 | 영향 앱별 반영 PR | Product Engineer |
+| 5 | 영향 앱별 반영 PR. 컴포넌트 적용 상태가 바뀌면 머지 뒤 Component Inventory도 고침(`conventions/notion-formats/product-design.md` "확인 시점") | Product Engineer |
 | 6 | 값 변경은 모든 영향 앱 반영 또는 제외 사유 기록 뒤에만 design-system 이슈를 닫음. 화면 요청은 연결 티켓이 완료 단계가 된 뒤 `디자인 요청사항`의 `디자인 적용 여부`를 `완료`로 바꿈 | PM |
 
 - 요청 접수(순서 1): 접수 위치의 근거는 결정 0010 41번과 `conventions/notion-formats/product-design.md` "디자인 변경 요청 DB"
@@ -182,8 +183,8 @@
 |---|---|---|
 | 브랜치 | `type/이슈번호-짧은-설명` | 없음 |
 | 커밋 | `type: 내용 (#이슈번호)`. 훅이 강제. type 11종 | 없음 |
-| PR 제목 | `[Type] 내용` 하나로 통일. 티켓 키는 본문에 적음. `[Hotfix]`는 PR 제목과 `hotfix/*` 브랜치에만 사용 | `main`에 남은 예전 `title-guard`만 `[Release]`를 허용하지 않음. `dev`는 repo-rule-keeper가 허용함 |
-| 보호 | `dev`·`main` 보호 룰셋과 `v*` 태그 보호가 적용됨(2026-11-29 룰셋, `conventions/repos.md`). `main` 대상 PR은 repo-rule-keeper 호출 파일이 없어 `master` 우회로 머지하고 PR에 사유 댓글을 남김 | 없음 |
+| PR 제목 | `[Type] 내용` 하나로 통일. 티켓 키는 본문에 적음. `[Hotfix]`는 PR 제목과 `hotfix/*` 브랜치에만 사용 | 없음(예전 `title-guard`는 `v0.2.0` 릴리스로 `main`에서도 지워짐) |
+| 보호 | `dev`·`main` 보호 룰셋과 `v*` 태그 보호가 적용됨(2026-11-29 룰셋, `conventions/repos.md`). `main`에도 repo-rule-keeper 호출 파일이 있고 `master` 우회는 없음(2026-12-26). 장애 hotfix는 봇 승인으로 머지함(`conventions/code-review.md` "장애 hotfix PR") | 없음 |
 | 역할 이름 | 저장소 문서는 디자인 시스템 리드, 구현 담당, 명세 담당, 리뷰어로 구분 | 27&28기 체계(PM, Product Engineer)에 맞춰 저장소 문서 수정 필요 |
 
 ## 미결
