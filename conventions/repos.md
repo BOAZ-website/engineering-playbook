@@ -54,7 +54,7 @@
 | engineering-playbook | 있음(`recruiting-season.md`, `incident.md` 유지) | 적용(표준 호출 파일, 2026-12-22부터 로컬 호출 대신) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용 안 함 |
 | design-system | 있음 | 적용(`dev`) | `dev`·`main` 보호, `v*` 태그 보호 | `repo-rule-keeper`(`main`은 `(main)`), `Tokens Build` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |
 
-- frontend_recruiting_admin은 임시 저장소. 28기 서류 평가 기간(~2026-12-25)만 쓰고 끝나면 보관(archive)함
+- frontend_recruiting_admin은 임시 저장소. 28기 서류 평가 기간(~2026-12-25)에 썼고, 28기 모집이 마무리된 뒤 보관(archive)함(2027-01 예정, 2026-12-26 PM 결정)
 - repo-rule-keeper 호출 경로(2026-12-22, 결정 0027): 조직 `.github` 저장소의 `@v1`을 부름. backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook, frontend_recruiting_admin은 전환됨. product-infra는 PR #249(인프라 팀 code owner 승인 대기)가 머지될 때까지 playbook `@v2`를 부름. backend-load-test는 repo-rule-keeper를 쓰지 않아 해당 없음
 - AI 지침 파일에는 견본의 표식 블록 2개와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣고 playbook 규칙 본문은 복사하지 않음
   - 표식 블록 2개: 필수 받기 `2026-11-29f`, 작업별로 먼저 읽을 문서 `2026-11-29e`

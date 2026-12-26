@@ -176,9 +176,10 @@
 
 | 항목 | 완료 조건 |
 |---|---|
-| playbook 실행 | 인수받는 사람이 Product 문서의 처음 하는 작업 순서를 수행 |
+| playbook 실행 | 인수받는 사람이 Product 문서의 첫 실행 절(backend "처음 하는 작업 순서", website "첫 실행에 필요한 것", admin "첫 실행", design-system "로컬 개발과 미리보기", infra "변경 절차"의 plan 검토)을 수행 |
 | 어긋난 부분 수정 | 어긋난 문서를 고치는 PR 머지 |
-| 권한 확인 | `org/access.md`의 보유 규칙 충족 |
+| 권한 확인 | `org/access.md`의 보유 규칙 충족. 합류자는 `org/onboarding.md` "받을 계정과 권한" 표의 완료 조건을 모두 확인 |
+| 공통 규칙 유지 | 저장소마다 커밋 훅이 설치되어 동작하고(`process/work-guide.md` 0절), 라이선스 파일과 봇·룰셋 설정이 `conventions/repos.md` 현황과 같음 |
 | 문서 검토 | 각 문서의 "최종 검토일" 갱신 |
 | 팀 문화 | `org/culture.md`를 다시 읽고 확인 |
 | 팀 기본 규칙 | `org/ground-rules.md`를 다시 읽고 확인 |
