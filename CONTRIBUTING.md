@@ -6,7 +6,7 @@ BOAZ 서비스운영팀의 공통 개발 규칙을 모아 둔 저장소입니다
 
 ## 규칙
 
-브랜치, 커밋, 이슈, PR, 리뷰 규칙은 이 저장소의 [conventions/](conventions/)를 따릅니다. 문서를 고치는 순서는 [README](README.md)의 "문서를 고치는 방법"에 있으니 그대로 따르고, 여기에 다시 적지 않습니다.
+브랜치, 커밋, 이슈, PR, 리뷰 규칙은 이 저장소의 [conventions/](conventions/)를 따릅니다. 문서를 고치는 순서는 [README](README.md)의 "문서를 고치는 방법"에 있으니 그대로 따르고 여기에 다시 적지 않습니다.
 
 - 이슈는 `tools/new-issue.sh`로 만듭니다.
 - 이 저장소는 기본 브랜치가 `main`이며 `dev`가 없습니다. 기능 PR도 `main`으로 올립니다.
@@ -27,5 +27,6 @@ BOAZ 서비스운영팀의 공통 개발 규칙을 모아 둔 저장소입니다
 
 - 고친 문서 맨 위의 "최종 검토일"을 갱신합니다.
 - 규칙 자체를 바꾸면 [decisions/_template.md](decisions/_template.md)로 결정 기록을 함께 추가합니다.
-- 문서 작성 규칙은 [conventions/doc-writing.md](conventions/doc-writing.md)를 따릅니다. 이 저장소는 공개 저장소이므로 실명, 계정명, 이메일, 시크릿, 계정 ID, 자원 ID, 내부 도구 링크를 적지 않습니다.
+- 문서 작성 규칙은 [conventions/doc-writing.md](conventions/doc-writing.md), 문체·가독성 기준은 [conventions/doc-style.md](conventions/doc-style.md)를 따릅니다.
+- 이 저장소는 공개 저장소이므로 실명, 계정명, 이메일, 시크릿, 계정 ID, 자원 ID, 내부 도구 링크를 적지 않습니다.
 - 다른 문서와 내용이 어긋나지 않는지 확인합니다.
