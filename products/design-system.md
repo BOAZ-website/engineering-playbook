@@ -32,14 +32,14 @@
 
 - 이 저장소는 기준을 만들고, 두 앱 코드는 각 앱 저장소에서 고침(저장소 `AGENTS.md`)
 - `core/`는 두 앱 공통 글꼴(글꼴 스택, 굵기)만 둠. `home/`은 웹사이트, `admin/`은 관리자 콘솔의 정본이며 서로 참조하지 않음(결정 0017)
-- 관리자 콘솔 값과 화면 조각은 확정 전까지 `frontend_admin`(`docs/05-design-system.md`, `theme.css`, `src/shared/ui/`)이 정하고, 확정된 것부터 `admin/`으로 옮김
+- 관리자 콘솔 값과 화면 조각은 확정 전까지 `frontend_admin`(`docs/05-design-system.md`, `theme.css`, `src/shared/ui/`)이 정하고, 확정된 명세·토큰부터 `admin/`으로 옮김. 관리자 컴포넌트 코드는 `frontend_admin` `src/shared/ui/`에 두고 design-system으로 옮기지 않음(결정 0039)
 - 토큰 이름 삭제·변경은 그 폴더를 쓰는 앱(`core/`는 두 앱, `home/`은 웹사이트, `admin/`은 관리자 콘솔)을 깨뜨리는 호환되지 않는 변경이라 버전 규칙이 중요함(`contracts/design-system-versioning.md`)
 
 ## 역할과 범위
 
 | 항목 | 내용 |
 |---|---|
-| 목적 | 웹사이트 토큰·컴포넌트·패턴 명세·React 컴포넌트(`home/`), 두 앱 공통 글꼴(`core/`), 확정된 관리자 기준(`admin/`)을 관리 |
+| 목적 | 웹사이트 토큰·컴포넌트·패턴 명세·React 컴포넌트(`home/`), 두 앱 공통 글꼴(`core/`), 확정된 관리자 명세·토큰(`admin/`)을 관리 |
 | 저장소 | design-system |
 | 사용처 | 웹사이트(`products/website.md`), 관리자 페이지(`products/admin.md`) |
 | 스택 | 토큰은 DTCG 형식 JSON을 Style Dictionary로 빌드. 컴포넌트는 React 19, TypeScript, Vite. 미리보기는 Storybook, 테스트는 Vitest |
@@ -74,7 +74,7 @@
 | `home/components/`, `home/patterns/` | 웹사이트 컴포넌트 명세(파일 이름은 id 기준), 패턴과 가이드라인 |
 | `home/docs/` | `design-reference.md`(Foundations·Inventory·Assets·Audit 정본) |
 | `home/src/` | 명세를 구현한 React 컴포넌트 |
-| `admin/` | 관리자 콘솔 정본. 확정된 관리자 값·조각부터 옮김. 그 전까지는 `frontend_admin`이 정함 |
+| `admin/` | 관리자 콘솔 명세·토큰 정본. 확정된 것부터 옮김. 그 전까지는 `frontend_admin`이 정함. 컴포넌트 코드는 두지 않음(결정 0039) |
 | `dist/` | 빌드 결과. 직접 고치지 않고 커밋에 포함 |
 
 - `home/components/`, `home/patterns/`의 기준 브랜치는 `dev`임. `main`은 `v0.2.0` 릴리스 전까지 옛 경로(`components/`, `tokens/`)를 씀
