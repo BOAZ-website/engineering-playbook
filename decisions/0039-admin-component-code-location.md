@@ -67,8 +67,8 @@
 
 | 저장소 | 할 일 | 이슈 |
 |---|---|---|
-| design-system | `admin/README.md`, `AGENTS.md`, `docs/wbs/00-wbs.md`, `docs/wbs/50-adopt.md`의 코드 이전 문구를 이 결정에 맞추고, 빈 `admin/src/` 폴더를 지움 | 새 이슈 |
-| frontend_admin | `docs/05-design-system.md`의 "패키지로 뺄 때 폴더째 옮김"(3절)과 5-1절 근거를 이 결정에 맞춤 | 새 이슈 |
+| design-system | `admin/README.md`, `AGENTS.md`, `docs/wbs/00-wbs.md`, `docs/wbs/50-adopt.md`의 코드 이전 문구를 이 결정에 맞추고, 빈 `admin/src/` 폴더를 지움 | BOAZ-website/design-system#165 |
+| frontend_admin | `docs/05-design-system.md`의 "패키지로 뺄 때 폴더째 옮김"(3절)과 5-1절 근거를 이 결정에 맞춤 | BOAZ-website/frontend_admin#411 |
 
 - 되돌림 조건: 관리자 콘솔 컴포넌트를 쓰는 앱이 둘 이상이 되면 코드 이전을 새 결정으로 다시 정함
 
