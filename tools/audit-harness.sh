@@ -152,10 +152,13 @@ for repo in $REPOS; do
   fi
 
   # 4. Commit hook (.githooks/commit-msg or lefthook.yml)
-  # .github는 다른 저장소에 복사하는 견본 훅을 그대로 쓴다
   hook_path=".githooks/commit-msg"
-  [ "$repo" != ".github" ] || hook_path="templates/githooks/commit-msg"
   hook_raw=$(fetch_raw "$repo" "$br" "$hook_path")
+  # .github의 훅은 다른 저장소에 복사하는 견본을 실행하므로, 훅이 있으면 내용은 견본에서 확인한다
+  if [ "$repo" = ".github" ] && [ -n "$hook_raw" ]; then
+    hook_path="templates/githooks/commit-msg"
+    hook_raw=$(fetch_raw "$repo" "$br" "$hook_path")
+  fi
   lefthook_raw=$(fetch_raw "$repo" "$br" "lefthook.yml")
   [ -n "$lefthook_raw" ] || lefthook_raw=$(fetch_raw "$repo" "$br" "lefthook.yaml")
   if [ -n "$hook_raw" ]; then
