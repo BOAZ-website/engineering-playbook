@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: backend 저장소
 > 상태: 확정
 
@@ -34,7 +34,7 @@
 - 웹사이트는 `/api/v1/recruitment`, `/api/v1/reviews`, `/api/v1/curriculums`, `/api/v1/archiving` 등을 호출합니다(`frontend/src/shared/api/end-point.ts`).
 - 관리자 API 역할은 main(운영)이 `SUPER`, `TEAM`이고 dev(다음 릴리스)가 `MASTER`, `SUPER`, `TEAM`, `HOST`입니다. 관리자 페이지는 2026-10-31 기준 백엔드에 연결되지 않았습니다.
 - 권한 모델의 정본은 내용에 따라 나뉩니다.
-  - 현재 동작: 코드(`Permission.java`)와 Swagger
+  - 현재 동작과 기본 권한: 코드(`Permission.java`, `DefaultPermissions.java`)와 Swagger
   - 설계 근거와 결정 이력: Notion 엔지니어링 문서
   - 기능 명세와 합의: backend-docs
 - `Permission.java` 변경은 `docs-sync-reminder`가 감지합니다.

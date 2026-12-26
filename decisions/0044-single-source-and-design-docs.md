@@ -47,6 +47,7 @@
 | 항목 | 담당 | 기한 | 완료 조건 |
 |---|---|---|---|
 | frontend_admin의 권한 표와 코드를 사본으로 표시(BOAZ-website/frontend_admin#419) | Product Engineer | 2027-01-10 | 문서와 코드에 원천이 적혀 있고 다른 값의 처리 방법이 정해져 있다 |
+| backend-docs의 ERD와 설계 문서 안내를 이 결정에 맞춤(BOAZ-website/backend-docs#104) | Product Engineer | 2027-01-10 | README와 `erd/README.md`의 원본 설명이 `conventions/record-locations.md`와 같다 |
 
 - 기존 Notion 설계 문서는 옮기지 않는다. 새 문서와 크게 고치는 문서부터 적용한다.
 

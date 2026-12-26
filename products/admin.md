@@ -14,7 +14,7 @@
 | 담당 역할 | Product Engineer(영역 고정 없음), PM(우선순위·승인) |
 | 상태 | 백엔드 미연동 UI 프로토타입(2026-10-31 기준, 저장소 `CLAUDE.md`) |
 | 저장소 | https://github.com/BOAZ-website/frontend_admin |
-| 사용자 | 운영진(`SUPER`, `TEAM`), 출결 입력 담당(`HOST`), 콘텐츠 관리 담당(`CONTENT_ADMIN`) |
+| 사용자 | 운영진(`SUPER`, `TEAM`. dev는 `MASTER` 포함), 출결 입력 담당(`HOST`), 콘텐츠 관리 담당(`CONTENT_ADMIN`) |
 | 의존하는 Product | 백엔드 서버(연동 시), 인프라(정적 호스팅·CDN), 디자인 시스템(적용 예정. ADOPT 미착수이며 2026-12-01 기준 `package.json`에 의존성이 없습니다) |
 | 제공하는 API·산출물 | 관리자 콘솔(정적 번들) |
 | 사용하는 API·산출물 | 연동 전에는 브라우저 안 임시 API·임시 DB, 연동 후에는 백엔드 `/api/v1/admin/...` |

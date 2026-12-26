@@ -16,17 +16,17 @@ Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/n
 | 규칙·절차 | engineering-playbook. Notion 컨벤션 DB는 이전 기록으로 보관한다 |
 | 개발 작업의 Project·우선순위 | GitHub 이슈. Notion 개발 티켓은 GitHub 값과 같은 이름의 Projects DB 행을 `Project`로 연결하고 우선순위는 같은 값을 둔다 |
 | 개발 티켓의 진행 상태 | GitHub 이슈와 PR. Notion 티켓이 다르면 티켓을 고친다(`process/dev-cycle.md`) |
-| 설계 문서 | 그 코드나 인프라가 있는 저장소의 `docs/`. 비공개 내용이 있거나 특정 저장소에 속하지 않으면 Notion `엔지니어링 문서 (문서화)` DB(결정 0044) |
+| 설계 문서 | 그 코드나 인프라가 있는 저장소의 `docs/`. 백엔드 기능 명세는 backend-docs. 그 밖에 비공개 내용이 있거나 특정 저장소에 속하지 않으면 Notion `엔지니어링 문서 (문서화)` DB(결정 0044) |
 | Epic, Sprint, 개발이 아닌 티켓, 사람·역할 연결 | Notion |
 | 장애 공개 기록 | 주관 이슈(engineering-playbook). Notion은 속성, 본문 사본, 비공개 기록 |
 | API 계약 | 구현된 API는 Swagger(backend가 만드는 OpenAPI 스펙), 구현 전 합의와 설계 근거는 backend-docs 명세서(`contracts/api.md`) |
-| DB 스키마 | backend 엔티티와 Flyway 마이그레이션(`src/main/resources/db/migration`, `dev` 기준). backend-docs의 `erd/`는 설명용 사본이다 |
+| DB 스키마 | backend 엔티티와 Flyway 마이그레이션(`src/main/resources/db/migration`, `dev` 기준). backend-docs의 `erd/`에는 구현 전 설계(`[설계 중]`)를 먼저 적고, 구현된 테이블은 코드를 따른다 |
 | 관리자 기본 권한 | backend `DefaultPermissions`. frontend_admin의 권한 표와 코드, backend-docs의 권한 문서는 사본이다 |
 | 시크릿 | 비밀번호 관리자에만 둔다(`org/access.md`). 어느 문서에도 적지 않는다 |
 | 자원 ID, IP, AWS 콘솔 링크 | 게스트 공유가 없는 비공개 Notion 페이지에만 적을 수 있다. 공개 저장소에는 계속 금지한다(`conventions/doc-writing.md`) |
 
 - 원천을 정하는 기준
-  - 정보마다 원천은 한 곳이고 관리하는 역할이 정해져 있다.
+  - 정보마다 원천은 한 곳이다.
   - 값을 바꿀 때는 원천을 먼저 고친다. 원천과 사본이 다르면 원천을 따른다.
   - 다른 문서에는 내용을 옮겨 적지 않고 원천의 위치를 적는다.
 - 사본을 둘 수 있는 경우
