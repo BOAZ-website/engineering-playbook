@@ -31,11 +31,13 @@
 | A | 비공개 명세의 AI 입력을 계속 금지 | 외부로 나가는 내용이 가장 적다 | 명세 작업에 AI 도구를 쓸 수 없고 지금 쓰는 작업 절차와 맞지 않는다 | 아니오 | 명세 내용은 backend 코드에도 구현되어 있어 명세만 막는 효과가 작다 |
 | B | 입력을 학습에 쓰지 않도록 설정한 도구만 허용 | 명세와 코드를 AI로 대조할 수 있다 | 각자 도구 설정을 확인해야 한다 | 예 | 해당 없음 |
 
+- 이전에 시도한 것: 없음
+
 ## 결정
 
 - 선택지 B를 채택한다. 시크릿과 개인정보를 넣는 것, 명세 내용을 공개 저장소로 옮기는 것은 계속 금지한다.
 - AI 표기는 커밋 훅에 더해 `repo-rule-keeper`로도 검사한다. 시행일은 2027-01-04이다. 대상과 고치는 방법은 `conventions/ai-usage.md` "AI 표기 검사"에 둔다.
-- 고친 문서: `conventions/ai-usage.md`, `conventions/git.md`.
+- 고친 문서: `conventions/ai-usage.md`, `conventions/git.md`, `conventions/issue-pr.md`, `process/repo-rule-keeper.md`, `process/work-guide.md`.
 
 ## 근거
 
