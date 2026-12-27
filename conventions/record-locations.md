@@ -72,7 +72,7 @@ Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/n
 | 계획된 운영 시험(경보, 부하) | GitHub 시험 이슈 | Notion `테스트` DB는 이전 기록(링크만 둔다) | 시험 이슈 1건: 종류·등급, 시작·종료, 결과는 댓글 | 시험 담당 | `process/incident.md` "계획된 운영 시험" |
 | 큰 작업의 완료 QA | GitHub 상위 이슈 댓글 | QA 현황은 이전 기록 | 확인 항목 표와 결과 | PM, 작성자가 아닌 확인자 | `process/dev-cycle.md` "큰 작업의 완료 QA" |
 | 테스트·리서치 결과 문서 | Notion | `테스트, 리서치 문서 (자료 공유)` DB | 문서 행(유형 문서화, 개발 분야 Test) | 담당 Product Engineer | `conventions/notion-formats/test-qa.md` "테스트, 리서치 문서 (자료 공유) DB", `process/dev-cycle.md` "Notion 티켓 형식" |
-| 모집 시즌 준비 | GitHub 시즌 이슈(정본은 playbook). 기획 문서 `N기 리크루팅`의 PDF는 이전 기록, 정본은 시즌 이슈 | 비공개 시즌 페이지(Notion에서 확인 필요). `Recruiting 시즌 체크리스트`는 엔지니어링 문서 (문서화)의 사본 | P0~P10 게이트 체크와 단계별 댓글(GitHub). 증빙·역할 연결(Notion) | PM | `process/recruiting-season.md` |
+| 모집 시즌 준비 | GitHub 시즌 이슈(정본은 playbook). 기획 문서 `28기 리크루팅`의 PDF는 이전 기록, 정본은 시즌 이슈 | 비공개 시즌 페이지(Notion에서 확인 필요). `Recruiting 시즌 체크리스트`는 엔지니어링 문서 (문서화)의 사본 | P0~P10 게이트 체크와 단계별 댓글(GitHub). 증빙·역할 연결(Notion) | PM | `process/recruiting-season.md` |
 | 기수 교체 | GitHub 인수인계 이슈 | 인수인계 노트(Notion에서 확인 필요) | 7항목 노트 | 퇴임 PM, 신임 PM | `org/handover.md` "인수인계 노트" |
 | 신규 합류 | `org/onboarding.md` 체크리스트 | 엔지니어링 (Ticket) 작업(Project `온보딩`), 회의록 리스트의 `{파트} - 온보딩 N차` | 합류 첫날·첫 주 항목 | PM | `org/onboarding.md` |
 | 웹사이트 데이터 업로드(아카이빙, 수료자후기) | Notion | 엔지니어링 (Ticket) 작업의 `[운영]` 티켓, 기획 문서 DB의 유형 `가이드`(분야 PM) | 정리 가이드 뒤 업로드 가이드 순서. 관리자 콘솔 콘텐츠 탭이 운영에 반영되면 Swagger 업로드 가이드는 이전 기록 | 운영 담당 | `process/dev-cycle.md` "티켓 생성과 배정" |
