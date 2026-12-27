@@ -340,7 +340,7 @@ BOAZ 전체 일정 중 서비스 운영에 영향을 주는 시기입니다. 상
 | DB 스키마 변경 | DB 스키마 변경이 든 릴리스는 시즌 전환과 같은 주에 하지 않습니다 | 확정 |
 | 사전 공유 | 시즌 전환 예정일과 겹치는 릴리스는 PM이 일정을 조정합니다 | 확정 |
 | 서류 평가 기간 | 서류 평가 기간(일정은 시즌 이슈)에는 서류 평가 앱이 관리자 콘솔 버킷 루트를 쓰므로 관리자 콘솔(frontend_admin)을 배포하지 않습니다. 평가 앱 문제는 장애 경로(`process/incident.md`)로 다룹니다(삭제 조건은 아래 참고) | 확정 |
-| 규칙 변경 보류 | 2026-12 리크루팅 시즌 중에는 저장소별 규칙 전환을 보류합니다(PM 승인 예외 4건은 아래 목록 참고) | 확정 |
+| 규칙 변경 보류 | 2026-12 리크루팅 시즌 중에는 저장소별 규칙 전환을 보류합니다(PM 승인 예외 5건은 아래 목록 참고) | 확정 |
 
 - 위 표의 "서류 평가 기간" 행 삭제 조건(`process/recruiting-season.md` REL-18): 운영진의 평가 종료 확인과 PM의 관리자 콘솔 복귀 결정이 시즌 이슈에 기록되고 평가 앱 배포 workflow를 끈 뒤에 삭제합니다.
   - workflow 도입 전이면 workflow가 없다는 사실과 마지막 수동 업로드 기록을 남긴 뒤 삭제합니다.
@@ -349,6 +349,7 @@ BOAZ 전체 일정 중 서비스 운영에 영향을 주는 시기입니다. 상
   - 2026-12-22: repo-rule-keeper 원본의 조직 `.github` 저장소 이전과 Dependabot 설정(`decisions/0027-repo-rule-keeper-to-org-dot-github-and-dependabot.md`)
   - 2026-12-25: 짧은 문서 PR의 봇 승인(`decisions/0035-docs-approve-bot.md`)
   - 2026-12-26: 장애 hotfix 봇 승인과 우회 축소(`decisions/0036-hotfix-bot-approval-and-bypass-scope.md`)
+  - 2026-12-27: 하네스 동기화 PR의 자동 생성과 봇 승인(`decisions/0048-harness-sync-bot.md`)
 - 배포 금지 기간은 서류 모집 시작 2일 전(D-2)에 시작하며 끝나는 시점은 대상마다 다릅니다(`process/recruiting-season.md`, 2026-12-21 PM 결정, `decisions/0026-deploy-freeze-ends-at-review-end.md`).
 
 | 대상 | 끝나는 시점 | 이유 |

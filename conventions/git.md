@@ -20,7 +20,7 @@
 | 형식 | `type/이슈번호-짧은-설명`. `type/#이슈번호-짧은-설명`도 허용한다 |
 | 예 | `feat/12-login-api` |
 | `#` | 새 브랜치는 `#` 없는 형식을 권장한다. `#`가 든 기존 브랜치 이름은 그대로 두며 repo-rule-keeper도 검사하지 않는다(결정 0013) |
-| 번호 없는 브랜치 | `dev`(릴리스 PR), `hotfix/back-merge-*`(역머지 PR), 이슈 없이 먼저 올리는 장애 hotfix의 `hotfix/짧은-설명`만 허용한다. 그 밖의 작업 브랜치에는 번호를 붙인다. 장애 hotfix는 복구 뒤 24시간 안에 이슈를 만들어 PR 본문에 번호를 적는다(`process/release.md` "hotfix") |
+| 번호 없는 브랜치 | `dev`(릴리스 PR), `hotfix/back-merge-*`(역머지 PR), 이슈 없이 먼저 올리는 장애 hotfix의 `hotfix/짧은-설명`, 하네스 동기화 봇의 `chore/harness-sync`만 허용한다. 그 밖의 작업 브랜치에는 번호를 붙인다. 장애 hotfix는 복구 뒤 24시간 안에 이슈를 만들어 PR 본문에 번호를 적는다(`process/release.md` "hotfix") |
 | 설명 | 영어 소문자와 하이픈만 사용한다 |
 | 보호 브랜치 | `main`, `dev`. 직접 커밋·push 금지 |
 | 삭제 | PR을 머지하거나 머지 없이 닫으면 그 작업 브랜치를 즉시 삭제한다(`main`, `dev` 제외). 원격 브랜치는 저장소 설정 "Automatically delete head branches"로 자동 삭제하고 로컬 브랜치는 작업자가 `git fetch --prune` 뒤 `git branch -d`로 지운다 |
@@ -136,7 +136,7 @@
 | frontend | 필수 | lefthook이 실행하는 `commitlint.config.ts`(자체 스크립트) |
 | frontend_recruiting_admin | 규약 없음 | 없음 |
 
-- merge 커밋(`Merge pull request …`, `Merge remote-tracking branch …`)과 자동 생성 revert 커밋에는 번호를 요구하지 않는다(backend 훅은 통과시킨다).
+- merge 커밋(`Merge pull request …`, `Merge remote-tracking branch …`)과 자동 생성 revert 커밋에는 번호를 요구하지 않는다(backend 훅은 통과시킨다). 하네스 동기화 봇의 커밋도 번호를 적지 않는다(결정 0048).
 - 커밋 type은 결정 0022로 통일했다. 이슈 번호 필수 여부와 훅 유무는 저장소별로 유지한다. PR·이슈 제목 형식은 모든 저장소가 같다(`decisions/0005-title-type-unification.md`, `decisions/0022-commit-type-unification.md`).
 - `hotfix`는 커밋 type이 아니다. hotfix 브랜치의 커밋은 `fix` 등 그 저장소가 허용하는 type으로 쓰고 PR 제목만 `[Hotfix]`로 쓴다(backend 훅은 `hotfix:` 커밋을 거부한다).
 - 커밋 훅은 건너뛰지 않는다(`--no-verify` 금지). 훅이 거절하면 메시지를 고쳐 다시 커밋한다.

@@ -9,7 +9,7 @@
 
 | 항목 | 규칙 |
 |---|---|
-| 리뷰어 수 | PR당 작성자 외 1명 이상 승인한다. 예외: 짧은 문서 PR과 장애 hotfix PR은 봇 승인으로 대신한다(아래 "봇 승인 대상 PR", backend-docs 예외 포함) |
+| 리뷰어 수 | PR당 작성자 외 1명 이상 승인한다. 예외: 짧은 문서 PR, 장애 hotfix PR, 하네스 동기화 PR은 봇 승인으로 대신한다(아래 "봇 승인 대상 PR", backend-docs 예외 포함) |
 | 머지 조건 | 승인 1건 이상, 풀리지 않은 Request changes 없음, 필수 검사 통과(`repo-rule-keeper`와 저장소 CI), 미해결 대화 0(사람·봇 모두, 아래 "리뷰어 가이드") |
 | 릴리스 PR 승인 수 | 일반 PR과 같이 1명이다(`dev` → `main` 릴리스, hotfix 포함). 장애 hotfix는 봇 승인으로 대신할 수 있다 |
 | 승인 전 머지 | 금지 |
@@ -73,7 +73,7 @@
 | 구분 | 조건 |
 |---|---|
 | 봇이 승인 | `.md` 파일만 추가·수정하고 바뀐 줄(추가+삭제)이 20줄 이하 |
-| 사람이 승인 | playbook `conventions/`, AI 지침(`AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `.claude/`, `.kiro/` 등), `.github/`, 파일 삭제·이름 변경, 20줄 초과. draft PR과 `dev`·`main`·`hotfix/*`에서 올린 PR |
+| 사람이 승인 | playbook `conventions/`, AI 지침(`AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `.claude/`, `.kiro/` 등. 예외는 아래 "하네스 동기화 PR"), `.github/`, 파일 삭제·이름 변경, 20줄 초과. draft PR과 `dev`·`main`·`hotfix/*`에서 올린 PR |
 
 - 봇은 승인만 한다. 필수 검사 통과와 미해결 대화 0을 확인하고 머지하는 일은 작성자가 한다.
 - 봇이 승인한 PR은 리뷰어 지정과 카카오톡 리뷰 요청을 하지 않아도 된다. 담당자 지정과 `Closes` 등 나머지 규칙은 그대로 따른다.
@@ -84,6 +84,21 @@
 - 내용 확인이 필요하면 작성자가 리뷰어를 지정한다. 사람의 Request changes는 봇이 승인해도 머지를 막는다.
 - 봇은 승인 직후 다시 판정해 조건을 벗어났으면 자기 승인을 취소한다. 이 취소에는 `master` 팀의 권한이 필요하다는 규칙을 적용하지 않는다.
 - 봇이 승인하지 않거나 멈추면 다른 PR처럼 사람이 승인한다.
+
+### 하네스 동기화 PR
+
+하네스 동기화 봇이 저장소 파일을 견본에 맞춰 올린 PR은 같은 앱(`doguri-approvebot`)의 승인을 사람 승인 1명과 같게 본다(`decisions/0048-harness-sync-bot.md`).
+
+| 구분 | 조건 |
+|---|---|
+| 봇이 승인 | 동기화 봇이 `chore/harness-sync` 브랜치에서 기본 브랜치로 올렸고, 바뀐 파일이 `AGENTS.md`, `CLAUDE.md`, `.githooks/commit-msg`, PR 템플릿뿐이며, 결과가 견본과 정확히 같음. `AGENTS.md`는 공통 블록 밖이 바뀌지 않음 |
+| 사람이 승인 | 위 조건을 하나라도 벗어남. CODEOWNERS나 `.github/workflows/`가 바뀌면 code owner가 승인한다 |
+
+- 봇은 담당자를 지정하지 않는다. 처리할 사람이 자신을 Assignee로 지정하고, 내용과 필수 검사를 확인한 뒤 머지한다. PR 작성자가 봇이므로 처리하는 사람이 code owner면 직접 승인하고 머지할 수 있다.
+- 이 브랜치에는 사람이 커밋하지 않는다. 고칠 내용이 있으면 견본을 고친다. 사람 커밋이 있으면 봇은 갱신도 승인도 하지 않는다.
+- PR을 닫으면 견본이 다시 바뀔 때까지 같은 PR을 만들지 않는다.
+- 조직 `.github` 저장소의 PR 템플릿은 code owner 승인이 필요하다.
+- backend-docs는 승인 봇이 없어 처리하는 사람이 내용을 확인하고 승인 없이 머지할 수 있다. CODEOWNERS나 `.github/workflows/`가 바뀌면 `master` 팀이 확인한다.
 
 ### 장애 hotfix PR
 

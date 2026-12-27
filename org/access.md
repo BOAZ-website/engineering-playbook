@@ -1,5 +1,5 @@
 > 담당 역할: PM
-> 최종 검토일: 2026-12-26
+> 최종 검토일: 2026-12-27
 > 적용 범위: 5개 Product 전체
 > 상태: 확정
 
@@ -129,7 +129,7 @@ for c in $(gh api 'repos/BOAZ-website/backend-docs/commits?sha=main&per_page=50'
 | 규칙 | 내용 |
 |---|---|
 | 승인자 | PR 작성자·머지한 사람이 아닌 사람. 26&27기는 `2nd-PMO` 팀, 27&28기부터는 그 기수의 PM 팀 + Product 담당자 1명 |
-| 작성자 단독 머지 | 금지. 리뷰 승인 후 작성자가 머지한다. 짧은 문서 PR과 장애 hotfix PR은 봇 승인으로 대신한다(`conventions/code-review.md` "봇 승인 대상 PR") |
+| 작성자 단독 머지 | 금지. 리뷰 승인 후 작성자가 머지한다. 짧은 문서 PR, 장애 hotfix PR, 하네스 동기화 PR은 봇 승인으로 대신한다(`conventions/code-review.md` "봇 승인 대상 PR") |
 | hotfix | 봇 승인 또는 리뷰어 1명 승인. 작성자는 승인 불가. 봇이 승인했으면 사후 리뷰를 진행한다(`conventions/code-review.md` "장애 hotfix PR") |
 | 인프라 보호 자원 변경 | plan 검토 후 승인(`products/infra.md`) |
 
