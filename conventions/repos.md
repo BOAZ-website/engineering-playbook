@@ -439,6 +439,25 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 - 예약 실행의 실패 알림은 한 사람에게만 간다. 받는 사람을 바꾸려면 새로 받을 사람이 Actions 화면에서 이 워크플로를 껐다가(Disable workflow) 다시 켠다(Enable workflow).
 - 저장소에 60일 동안 활동이 없으면 GitHub가 예약 실행을 끈다. 같은 화면에서 다시 켠다.
 
+## 하네스 동기화 실행
+
+- 이 저장소의 `.github/workflows/harness-sync.yml`이 고른 저장소의 하네스 파일을 견본과 비교하고, 다르면 `ganadi-harnessbot`이 고친 PR을 올린다(`decisions/0048-harness-sync-bot.md`).
+- 실행 방법: Actions 화면의 "하네스 동기화"에서 "Run workflow"를 누르고 저장소를 고른다. 브랜치는 `main`으로 둔다.
+  - "바뀔 파일만 보고 PR은 만들지 않음"이 기본으로 켜져 있다. 실행 로그에서 바뀔 파일을 확인한 뒤 이 항목을 끄고 다시 실행하면 PR이 만들어진다. backend-docs는 바뀔 것이 있는지만 표시한다.
+- 만들어진 PR은 `conventions/code-review.md` "하네스 동기화 PR"에 따라 처리한다.
+- 견본은 조직 `.github` 저장소의 `v1`에서 읽는다. 견본을 고쳤으면 `v1`을 옮긴 뒤 실행한다.
+- 새 저장소에 적용하려면 조직 Owner가 앱 설치 대상에 저장소를 추가하고, 워크플로의 저장소 목록에도 추가한다.
+- 앱에는 개인 키를 만들지 않는다. 앱 설정의 "Workload federation"에 아래 정책을 둔다. 워크플로 파일 이름이나 실행 방식을 바꾸면 정책도 함께 바꾼다.
+
+| 정책 항목 | 값 |
+|---|---|
+| 저장소 | `BOAZ-website/engineering-playbook` |
+| 워크플로 파일 | `.github/workflows/harness-sync.yml` |
+| 브랜치 | `main` |
+| 실행 이벤트 | `workflow_dispatch`만 |
+
+- 멈추려면 조직 Owner가 앱 설치를 일시 중지(Suspend)한다.
+
 ## 저장소 보관
 
 - 임시 저장소는 만들 때 종료일(절대 날짜)을 이 문서의 표에 적는다(예: frontend_recruiting_admin, 2026-12-28 뒤).

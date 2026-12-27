@@ -1,0 +1,87 @@
+# 고른 저장소의 하네스 파일을 견본과 비교하고, 다르면 ganadi-harnessbot이 고친 PR을 올림(결정 0048)
+# 실행 방법과 앱 신뢰 정책 값은 conventions/repos.md "하네스 동기화 실행"
+# 이 파일의 이름이나 위치를 바꾸면 앱의 신뢰 정책도 함께 바꿔야 함
+name: "하네스 동기화"
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: 저장소
+        required: true
+        type: choice
+        options:
+          - design-system
+          - backend
+          - frontend
+          - frontend_admin
+          - product-infra
+          - engineering-playbook
+          - .github
+          - backend-load-test
+          - backend-docs
+      dry_run:
+        description: 바뀔 파일만 보고 PR은 만들지 않음
+        type: boolean
+        default: true
+permissions: {}
+concurrency:
+  group: harness-sync-${{ inputs.repository }}
+jobs:
+  sync:
+    name: 견본 비교와 PR
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write # 앱 토큰을 개인 키 없이 받는 데 씀
+    env:
+      REPO: ${{ inputs.repository }}
+    steps:
+      # 승인 봇과 같은 견본을 쓰도록 v1에서 받음
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: BOAZ-website/.github
+          ref: refs/tags/v1
+          persist-credentials: false
+      - name: 읽기 토큰 받기
+        id: read
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: Iv23livRF3H37FR74IOW # ganadi-harnessbot 앱의 Client ID(공개 값)
+          repositories: ${{ inputs.repository }}
+          permission-contents: read
+          permission-pull-requests: read
+      - name: 견본과 비교
+        id: check
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        with:
+          github-token: ${{ steps.read.outputs.token }}
+          script: |
+            const { check } = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/harness-sync.js`);
+            await check({ github, core, owner: context.repo.owner, repo: process.env.REPO });
+      - name: 바뀔 파일 보기
+        if: steps.check.outputs.changed == 'true' && inputs.dry_run
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        with:
+          github-token: ${{ steps.read.outputs.token }}
+          script: |
+            const { sync } = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/harness-sync.js`);
+            await sync({ github, core, owner: context.repo.owner, repo: process.env.REPO, dryRun: true });
+      - name: 쓰기 토큰 받기
+        id: write
+        if: steps.check.outputs.changed == 'true' && !inputs.dry_run
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: Iv23livRF3H37FR74IOW
+          repositories: ${{ inputs.repository }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-workflows: ${{ steps.check.outputs.workflows == 'true' && 'write' || '' }}
+      - name: PR 만들기
+        if: steps.write.outputs.token != ''
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        with:
+          github-token: ${{ steps.write.outputs.token }}
+          script: |
+            const { sync } = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/harness-sync.js`);
+            await sync({ github, core, owner: context.repo.owner, repo: process.env.REPO });

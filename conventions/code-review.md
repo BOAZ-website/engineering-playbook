@@ -91,11 +91,12 @@
 
 | 구분 | 조건 |
 |---|---|
-| 봇이 승인 | 동기화 봇이 `chore/harness-sync` 브랜치에서 기본 브랜치로 올렸고, 바뀐 파일이 `AGENTS.md`, `CLAUDE.md`, `.githooks/commit-msg`, PR 템플릿뿐이며, 결과가 견본과 정확히 같음. `AGENTS.md`는 공통 블록 밖이 바뀌지 않음 |
+| 봇이 승인 | 동기화 봇이 `chore/harness-sync` 브랜치에서 기본 브랜치로 올렸고, 바뀐 파일이 `AGENTS.md`, `CLAUDE.md`, `.githooks/commit-msg`, PR 템플릿뿐이며, 결과가 견본과 정확히 같음. `AGENTS.md`는 공통 블록 밖이 바뀌지 않음. 모든 커밋이 GitHub가 서명한 봇 커밋이고, 기본 브랜치보다 뒤처지지 않음 |
 | 사람이 승인 | 위 조건을 하나라도 벗어남. CODEOWNERS나 `.github/workflows/`가 바뀌면 code owner가 승인한다 |
 
 - 봇은 담당자를 지정하지 않는다. 처리할 사람이 자신을 Assignee로 지정하고, 내용과 필수 검사를 확인한 뒤 머지한다. PR 작성자가 봇이므로 처리하는 사람이 code owner면 직접 승인하고 머지할 수 있다.
 - 이 브랜치에는 사람이 커밋하지 않는다. 고칠 내용이 있으면 견본을 고친다. 사람 커밋이 있으면 봇은 갱신도 승인도 하지 않는다.
+- 기본 브랜치보다 뒤처지면 "Update branch"를 누르지 않고 동기화를 다시 실행한다(`conventions/repos.md` "하네스 동기화 실행"). 버튼을 누르면 사람 커밋이 생겨 봇이 승인하지 않는다.
 - PR을 닫으면 견본이 다시 바뀔 때까지 같은 PR을 만들지 않는다.
 - 조직 `.github` 저장소의 PR 템플릿은 code owner 승인이 필요하다.
 - backend-docs는 승인 봇이 없어 처리하는 사람이 내용을 확인하고 승인 없이 머지할 수 있다. CODEOWNERS나 `.github/workflows/`가 바뀌면 `master` 팀이 확인한다.
