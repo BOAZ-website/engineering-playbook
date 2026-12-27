@@ -25,6 +25,7 @@
 | backend-docs(비공개) | `main` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 사용 | `build_index`·`build_dbml --lint`, ErrorCode 동기화, 비고·`updated` 갱신 |
 | engineering-playbook | `main` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 사용 | 최종 검토일, 결정 기록, 문서 간 어긋남, 공개 저장소 확인 |
 | design-system | `dev` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 사용 | 개인 정보 없음, 외부 자료 출처·라이선스 |
+| backend-load-test | `dev` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 사용 | 토큰·`.env`·SSH 키·서버 주소 없음, 부하 시험 대상이 운영 서버면 PM 승인 |
 
 - frontend의 lefthook 훅은 `pre-commit`(lint·format·stylelint), `pre-push`(check-types), `commit-msg`(`commitlint.config.ts` 자체 스크립트, commitlint 패키지 아님)로 구성된다.
 
@@ -53,23 +54,23 @@
 | backend-docs(비공개) | 있음(`docs_task.md` 유지) | 적용 | 없음(무료 플랜 비공개라 강제 불가. `direct-push-alert` 감지 워크플로로 보완) | `Generated Files`(표시만) | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
 | engineering-playbook | 있음(`recruiting-season.md`, `incident.md` 유지) | 적용(표준 호출 파일, 2026-12-22부터 로컬 호출 대신) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
 | design-system | 있음 | 적용(`dev`) | `dev`·`main` 보호, `v*` 태그 보호 | `repo-rule-keeper`(`main`은 `(main)`), `Tokens Build` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |
+| backend-load-test | 있음 | 적용(`dev`) | `dev` 보호 | `repo-rule-keeper` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
 
 #### 적용 세부 사항
 
 - frontend_recruiting_admin은 임시 저장소다. 28기 최종 발표(2026-12-28)까지 쓰고, 28기 모집이 마무리된 뒤 보관(archive)한다(2027-01 예정, 2026-12-26 PM 결정).
 - repo-rule-keeper 호출 경로(2026-12-22, 결정 0027): 조직 `.github` 저장소의 `@v1`을 부른다.
-  - 전환 완료: product-infra(`dev`), backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook, frontend_recruiting_admin.
-  - product-infra `main`은 다음 릴리스 때 바뀌며 그전까지 playbook `@v2`를 부른다. backend-load-test는 repo-rule-keeper를 쓰지 않아 해당 없다.
+  - 전환 완료: product-infra(`dev`), backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook, frontend_recruiting_admin, backend-load-test(`dev`).
+  - product-infra `main`은 다음 릴리스 때 바뀌며 그전까지 playbook `@v2`를 부른다.
 - `main`에 repo-rule-keeper 호출 파일이 없는 저장소는 backend와 frontend_admin이다. design-system은 `v0.2.0` 릴리스(design-system#171, 2026-12-26)로 반영했다.
   - 다음 릴리스 전까지 `main` 대상 hotfix PR에서 `repo-rule-keeper (main)` 상태가 생기지 않으므로 `master` 우회로 머지하고 PR에 사유 댓글을 남긴다.
 - AI 지침 파일에는 견본의 표식 블록 2개와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣고 playbook 규칙 본문은 복사하지 않는다.
   - 표식 블록 2개: 필수 받기 `2026-11-29f`, 작업별로 먼저 읽을 문서 `2026-11-29e`
-  - 8개 저장소 모두 같은 판으로 기본 브랜치에 반영됐다(2026-11-29).
 - "필수 검사"의 값은 저장소 Actions 화면에 보이는 체크 이름이다. 워크플로 이름과 잡 이름이 합쳐져 보일 수 있다.
 
 #### 공통 설정과 예외 저장소
 
-- 모든 저장소의 PR 머지 시 브랜치 자동 삭제가 켜져 있다(2026-11-28). 작업 종류 라벨 9종은 8개 저장소 모두에 있다.
+- backend-load-test를 뺀 모든 저장소의 PR 머지 시 브랜치 자동 삭제가 켜져 있다(2026-11-28). 작업 종류 라벨 9종은 표의 저장소 모두에 있다.
 - 기본 브랜치가 `main`인 저장소(engineering-playbook, backend-docs, frontend_recruiting_admin)는 `dev`가 없다. `Closes`는 기본 브랜치를 향한 PR에서만 동작하므로 이 저장소의 일반 PR도 `main` 대상이다(`conventions/git.md` "브랜치 흐름").
 - 커밋 훅은 로컬 설정(`git config core.hooksPath .githooks`)을 해야 동작한다. backend 훅은 merge 커밋과 자동 생성 revert 커밋을, frontend 검사 스크립트는 merge 메시지·`git revert` 기본 메시지·`fixup!`·`squash!`·`amend!`를 통과시킨다.
 - 커밋 type은 결정 0022의 11종으로 통일한다(frontend_recruiting_admin 제외).
@@ -77,8 +78,9 @@
   - PR·이슈 제목은 모든 저장소가 `[Type] 내용`으로 같다(`conventions/issue-pr.md` "제목").
 - 조직 `.github` 저장소는 repo-rule-keeper 원본·견본 저장소다(결정 0027). 운영은 `process/repo-rule-keeper.md` "운영"을 따른다.
   - `main` 룰셋(PR 필수, 승인 1명, code owner 리뷰, 필수 검사 `repo-rule-keeper`, 고장 때만 `master` 우회)과 `v*` 태그 룰셋을 둔다.
-- 조직의 그 밖의 저장소(`front_admin`, `backend-load-test`)는 이 표준 밖이며 그대로 둔다(2026-11-29 PM 결정).
-  - backend-load-test는 부하 시험에 계속 쓰는 저장소다(2026-12-26 PM 결정). 보관하지 않고 룰셋·훅·라이선스 등 표준을 어디까지 적용할지는 #320에서 정한다.
+- `front_admin`은 이 표준 밖이며 그대로 둔다(2026-11-29 PM 결정).
+  - backend-load-test는 부하 시험에 계속 쓰는 저장소다(2026-12-26 PM 결정). 보관하지 않으며 AI 지침 파일, 커밋 훅, repo-rule-keeper, 이슈·PR 양식, `dev` 룰셋을 적용했다. 라이선스 적용 여부는 #320에서 정한다.
+  - `main`은 쓰지 않으므로(첫 커밋의 README만 있음) 룰셋을 두지 않는다.
 
 ### 목표 상태와 차이
 
@@ -99,10 +101,6 @@
 - 제목 검사, 자동 라벨, 작성자 자동 지정, 대상 브랜치 경고는 모두 repo-rule-keeper에 들어 있으므로 저장소별 `title-guard.yml`, `auto-label.yml`, `auto-assign.yml`, `pr-base-guard.yml`은 삭제했다.
 - 빌드·테스트·배포 워크플로(ci, cd, deploy 등)는 저장소 고유라 유지한다.
 - 저장소 고유라 repo-rule-keeper로 대체하지 않고 유지하는 워크플로: backend의 `docs-sync-reminder`, backend-docs의 `generated-files`·`direct-push-alert`, design-system의 `release-check`, 각 저장소의 CI·배포 워크플로.
-- 라벨 정리
-  - frontend의 사람 이름 라벨(윤지·지선·태영)은 PM 결정으로 2026-11-28 삭제했다. 담당자는 Assignee로 본다.
-  - frontend `🎉 INIT`(15건)·`🚀 Deploy`(9건), product-infra `🚀 DEPLOY`(3건)는 기존 이슈·PR에 `🧹 CHORE`·`🚀 RELEASE`를 붙인 뒤 2026-11-28 삭제했다.
-  - GitHub 기본 라벨 9개(bug, documentation, enhancement 등)도 모든 저장소에서 삭제해 남는 라벨은 작업 종류 9종과 backend 기능 라벨뿐이다.
 - 저장소 PR이 머지되면 이 표를 같은 PR에서 고치고 "최종 검토일"을 갱신한다.
 
 ### 라이선스
@@ -118,24 +116,14 @@
 | design-system | Apache-2.0 | 첫 커밋부터 적용. 제외 자산은 `TRADEMARKS.md`(design-system#169) |
 | engineering-playbook | 문서 CC BY 4.0, 코드 Apache-2.0 | `LICENSE-docs`, `LICENSE` |
 | `.github` | Apache-2.0 | 조직 프로필 이미지는 제외 |
-| backend-load-test | 없음 | 계속 쓰는 저장소. 적용 여부는 표준 적용 범위와 함께 정한다(#320) |
+| backend-load-test | 없음 | 계속 쓰는 저장소. 적용 여부는 #320에서 정한다 |
 | frontend_recruiting_admin, backend-docs(비공개) | 미적용 | |
 
 - 저장소의 라이선스를 바꾸거나 새 저장소에 `LICENSE`를 넣으면 같은 PR이나 다음 playbook 문서 PR에서 이 표를 고친다.
 
-## 적용 일정
-
-| 순서 | 단계 | 일자 | 담당 | 완료 조건 |
-|---|---|---|---|---|
-| 1 | playbook 공개 | 2026-11-24 | PM | 저장소 공개 상태(완료) |
-| 2 | 재사용 워크플로 도입(경고만) | 2026-11-28 | PM | playbook 로컬 호출 적용(완료) |
-| 3 | 저장소별 전환 | 2026-11-29(PM 결정으로 앞당김) | PM | 위 표의 전환 PR 머지, 저장소 포인터 반영(완료, backend는 PR #260으로 2026-11-29 반영) |
-| 4 | 차단 전환 | 2026-11-29(룰셋 적용, PM 결정으로 앞당김) | PM | 공용 검사 실패 시 머지 차단 확인. 공개 저장소 룰셋에 필수 검사 `repo-rule-keeper`, `dev`가 기본인 저장소의 `main` 룰셋에는 `repo-rule-keeper (main)` |
-
-- 기존 커밋 기록은 수정하지 않으며 적용 기준일부터 적용한다.
-- 단계 3은 다른 저장소 적용 기준이다. 2026-12 시즌 중에는 규칙 변경 작업을 보류한다.
-
 ## 룰셋 표준
+
+모집 시즌 중 규칙 전환을 보류하는 조건과 예외는 `process/release.md` "모집 시즌 전환과 겹칠 때"를 따른다.
 
 모든 공개 저장소의 룰셋을 아래 표준으로 맞춘다(2026-11-29 PM 결정, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`). 현황과 다른 부분은 "목표 상태와 차이"에 둔다.
 
@@ -180,7 +168,7 @@
 | frontend_admin | 개발 중이라 허용한다. 리뷰어가 응답할 수 없는데 머지를 미룰 수 없을 때 | 관리자 콘솔을 운영에 공개할 때 |
 | 조직 `.github` | 공통 검사나 승인 봇이 고장 나 고치는 PR까지 머지할 수 없을 때만 | 없음 |
 | engineering-playbook | 체계 정비 기간 예외(아래) | 2027-01-15 |
-| backend, frontend, design-system, product-infra, frontend_recruiting_admin | 허용하지 않는다 | - |
+| backend, frontend, design-system, product-infra, frontend_recruiting_admin, backend-load-test | 허용하지 않는다 | - |
 
 - backend-docs는 비공개 무료 요금제라 룰셋이 없다. 승인 없이 머지하는 예외는 `conventions/code-review.md` "봇 승인 대상 PR"만 인정한다.
 - 룰셋 반영 현황(2026-12-26)
@@ -198,7 +186,7 @@
 - engineering-playbook 저장소: 체계 정비 기간인 2027-01-15까지 PM(`master` 팀 구성원)이 기존 `master` 팀 우회 권한으로 우회 머지할 수 있다(`decisions/0012-review-types-and-bypass.md`).
   - 별도 권한은 추가하지 않으며 사유 댓글은 남기되 사후 리뷰는 선택이다.
   - `conventions/core-rules.md`를 고치는 PR에는 적용하지 않는다(결정 0042).
-  - 2027-01-16부터 우회를 허용하지 않고 룰셋에서 `master` 우회를 뺀다. PM이 2027-01-16에 이 문구와 `conventions/code-review.md` "우회 머지"의 예외 문구를 지우는 PR을 올린다.
+  - 2027-01-16부터 우회를 허용하지 않고 룰셋에서 `master` 우회를 뺀다. PM이 2027-01-16에 이 문구와, 이 절을 가리키는 `conventions/code-review.md`·`README.md`의 안내를 지우는 PR을 올린다.
 - 공통화 작업 예외(2026-12-26 PM 결정): 2027-01-15까지 우회를 허용하지 않는 저장소에서도 PM이 지시한 공통화 PR은 Owner가 리뷰 룰셋에 `master` 우회를 잠시 넣어 승인 전에 머지할 수 있다.
   - 공통화 PR은 여러 저장소의 문서·설정 파일을 같은 기준으로 맞추는 PR을 뜻한다(예: `CONTRIBUTING.md` 추가). 서비스 코드와 인프라 코드(`.tf`)를 고치는 PR은 해당하지 않는다.
   - 필수 검사를 통과하고 풀리지 않은 대화가 없어야 한다. 머지하면 룰셋을 바로 되돌리고 바꾸기 전과 같은지 확인한다.
@@ -450,6 +438,24 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
   - [ ] README 저장소 표와 이 문서의 표에서 빼거나 "보관"으로 표시한다
   - [ ] 조직 Project 보드의 열린 항목을 정리한다
 - 보관 실행은 Owner가 맡는다.
+
+## 적용 기록
+
+끝난 적용 작업의 기록이다. 지금 지킬 규칙과 저장소별 설정은 위 절에 있다.
+
+| 순서 | 단계 | 일자 | 담당 | 완료 조건 |
+|---|---|---|---|---|
+| 1 | playbook 공개 | 2026-11-24 | PM | 저장소 공개 상태(완료) |
+| 2 | 재사용 워크플로 도입(경고만) | 2026-11-28 | PM | playbook 로컬 호출 적용(완료) |
+| 3 | 저장소별 전환 | 2026-11-29(PM 결정으로 앞당김) | PM | 저장소별 전환 PR 머지, 저장소 포인터 반영(완료, backend는 PR #260으로 2026-11-29 반영) |
+| 4 | 차단 전환 | 2026-11-29(룰셋 적용, PM 결정으로 앞당김) | PM | 공용 검사 실패 시 머지 차단 확인. 공개 저장소 룰셋에 필수 검사 `repo-rule-keeper`, `dev`가 기본인 저장소의 `main` 룰셋에는 `repo-rule-keeper (main)` |
+
+- 단계 3은 다른 저장소 적용 기준이다.
+- AI 지침 파일의 표식 블록은 8개 저장소 모두 같은 판으로 기본 브랜치에 반영했다(2026-11-29).
+- 라벨 정리
+  - frontend의 사람 이름 라벨 3개는 PM 결정으로 2026-11-28 삭제했다. 담당자는 Assignee로 본다.
+  - frontend `🎉 INIT`(15건)·`🚀 Deploy`(9건), product-infra `🚀 DEPLOY`(3건)는 기존 이슈·PR에 `🧹 CHORE`·`🚀 RELEASE`를 붙인 뒤 2026-11-28 삭제했다.
+  - GitHub 기본 라벨 9개(bug, documentation, enhancement 등)도 모든 저장소에서 삭제해 남는 라벨은 작업 종류 9종과 backend 기능 라벨뿐이다.
 
 ## 저장소 쪽 안내 문구 견본
 

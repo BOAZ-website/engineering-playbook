@@ -16,7 +16,7 @@
 | 작성자 단독 머지 | 금지한다. 작성자는 자신의 PR을 승인하지 않는다. 예외는 아래 "봇 승인 대상 PR"과 우회 허용 저장소에서 `master` 팀의 룰셋 우회다. 우회하면 사유 댓글과 사후 리뷰가 필요하며 기한은 아래 "우회 머지"를 따른다(`conventions/repos.md` "룰셋 표준") |
 | 새 커밋 | 승인 후 새 커밋이 올라오면 기존 승인이 무효화된다 |
 | PR 없이 병합 | 금지한다. 문서만 바뀌어도 PR을 사용한다 |
-| 머지 방식 | 모든 저장소에서 merge commit만 허용하고 squash·rebase는 저장소 설정에서 끈다. 승인과 필수 검사 통과를 확인한 뒤 머지한다(2026-11-29 PM 결정, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`) |
+| 머지 방식 | 모든 저장소에서 merge commit만 허용하고 squash·rebase는 저장소 설정에서 끈다. 승인과 필수 검사 통과를 확인한 뒤 머지한다(`decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`) |
 
 - 자동 AI 리뷰(CodeRabbit 등 봇)는 승인·차단 어느 쪽으로도 세지 않으며 사람 승인 1명 이상이 필요하다. 승인 전용 봇은 예외다(아래 "봇 승인 대상 PR", Dependabot PR은 `conventions/repos.md` "보안 설정").
   - 봇 스레드 처리는 아래 "리뷰어 가이드"를 따른다.
@@ -68,7 +68,7 @@
 
 ## 봇 승인 대상 PR
 
-짧은 문서 PR은 전용 GitHub 앱 `doguri-approvebot`의 승인을 사람 승인 1명과 같게 본다(2026-12-25 PM 결정, `decisions/0035-docs-approve-bot.md`). 호출 파일 `.github/workflows/docs-approve.yml`(조직 `.github` 저장소는 `docs-approve-run.yml`)이 있는 저장소에만 적용한다. 예외로 backend-docs는 봇을 두지 않고 아래 "봇이 승인" 조건을 만족하는 PR을 승인 없이 머지할 수 있다.
+짧은 문서 PR은 전용 GitHub 앱 `doguri-approvebot`의 승인을 사람 승인 1명과 같게 본다(`decisions/0035-docs-approve-bot.md`). 호출 파일 `.github/workflows/docs-approve.yml`(조직 `.github` 저장소는 `docs-approve-run.yml`)이 있는 저장소에만 적용한다. 예외로 backend-docs는 봇을 두지 않고 아래 "봇이 승인" 조건을 만족하는 PR을 승인 없이 머지할 수 있다.
 
 | 구분 | 조건 |
 |---|---|
@@ -87,7 +87,7 @@
 
 ### 장애 hotfix PR
 
-장애 hotfix PR은 같은 앱의 승인을 사람 승인 1명과 같게 본다(2026-12-26 PM 결정, `decisions/0036-hotfix-bot-approval-and-bypass-scope.md`). 쓰기 권한이 있는 팀원이면 `master`가 아니어도 머지할 수 있다.
+장애 hotfix PR은 같은 앱의 승인을 사람 승인 1명과 같게 본다(`decisions/0036-hotfix-bot-approval-and-bypass-scope.md`). 쓰기 권한이 있는 팀원이면 `master`가 아니어도 머지할 수 있다.
 
 - 대상 저장소: backend, frontend, frontend_admin, design-system, product-infra
 - 봇은 아래 조건을 모두 만족할 때만 승인한다.
@@ -199,7 +199,7 @@
 
 - 필수 검사가 실패한 PR은 우회해서도 머지하지 않고 고친 뒤 머지한다. 검사 자체가 고장 났거나 실행되지 않아 결과가 없을 때만 우회할 수 있으며, 사유 댓글에 그 근거(오류 로그나 실행 링크)를 적는다(결정 0042).
 - 우회는 `master` 팀만, `conventions/repos.md` "우회 허용 저장소" 표에서 허용한 저장소와 상황에서만 사용한다.
-- 장애 hotfix는 우회하지 않고 위 "장애 hotfix PR"을 따른다. 예외로 `main`에 `repo-rule-keeper` 호출 파일이 아직 없는 저장소는 필수 상태가 생기지 않으므로 봇이나 사람의 승인을 받은 뒤 `master`가 우회해 머지한다(`conventions/repos.md` "저장소 현황").
+- 장애 hotfix는 우회하지 않고 위 "장애 hotfix PR"을 따른다. 예외로 `main`에 `repo-rule-keeper` 호출 파일이 없는 저장소는 필수 상태가 생기지 않으므로 봇이나 사람의 승인을 받은 뒤 `master`가 우회해 머지한다(`conventions/repos.md` "저장소 현황").
 - 머지한 뒤 PR에 다음 세 가지를 남긴다.
 
 | 항목 | 내용 |
@@ -208,14 +208,7 @@
 | 리뷰어 멘션 | 사후 리뷰를 맡을 리뷰어를 멘션한다 |
 | 사후 리뷰 기한 | 영업일 2일 안. 장애 때문에 우회했으면 복구 뒤 24시간 안 |
 
-- 예외(engineering-playbook 저장소): 체계 정비 기간인 2027-01-15까지 PM(`master` 팀 구성원)이 기존 `master` 팀 우회 권한으로 우회 머지할 수 있다.
-  - 별도 권한은 추가하지 않는다.
-  - `conventions/core-rules.md`를 고치는 PR에는 적용하지 않는다(결정 0042).
-  - 사유 댓글은 남기되 사후 리뷰는 선택이다.
-  - 2027-01-16부터 playbook도 우회를 허용하지 않는다.
-  - PM이 2027-01-16에 이 예외 문구를 지우는 PR을 올린다.
-- 예외(공통화 작업): 2027-01-15까지 PM이 지시한 공통화 PR은 우회를 허용하지 않는 저장소에서도 룰셋을 잠시 풀어 머지할 수 있다. 범위와 조건은 `conventions/repos.md` "룰셋 표준"의 "공통화 작업 예외"를 따른다.
-- 조직 `.github` 저장소의 사후 리뷰 면제(2026-12-22 PMO 결정, 결정 0027)는 결정 0036으로 폐지했다.
+- 기간이 정해진 우회 예외의 대상, 조건, 종료일은 `conventions/repos.md` "기간 한정 우회 예외"에만 적는다. 종료일이 지난 예외는 쓸 수 없다.
 
 ## 변경 종류별 테스트 기준
 
@@ -239,4 +232,4 @@
 
 | 질문 | 결정 필요 주체 | 필요 시점 |
 |---|---|---|
-| 없음(릴리스 PR 승인 수와 머지 방식은 2026-11-29 PM이 결정했다) | | |
+| 없음 | | |

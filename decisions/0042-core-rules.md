@@ -46,16 +46,12 @@
 
 - 기본 규칙이 한 곳에 있으면 하위 문서가 서로 다를 때 기준이 분명하다.
 - `conventions/` 규칙 본문에 결정 번호만 적으면 날짜와 경위는 `decisions/` 한 곳에서 관리된다.
-- 이미 날짜, 기수, 적용 현황이 적힌 문서는 순서대로 정리한다.
+- 이미 날짜, 기수, 적용 현황이 적힌 문서는 순서대로 정리한다. `conventions/`는 #353에서 정리했다. Notion의 실제 구성을 적는 `conventions/notion-formats/`는 `conventions/repos.md`처럼 설정·현황 문서로 보고 예외로 둔다.
 
 ## 후속
 
 | 항목 | 담당 | 기한 | 완료 조건 |
 |---|---|---|---|
-| `conventions/repos.md` 정리 | [담당 미정] | 미정 | 설정·현황 문서의 역할에 맞게 규칙과 현황을 구분 |
-| `conventions/issue-pr.md` 정리 | [담당 미정] | 미정 | 규칙 본문의 날짜와 적용 현황 제거 |
-| `conventions/code-review.md` 정리 | [담당 미정] | 미정 | 규칙 본문의 날짜와 기한 있는 예외를 분리 |
-| `conventions/git.md`, `conventions/ai-usage.md`, `conventions/record-locations.md` 정리 | [담당 미정] | 미정 | 규칙 본문의 날짜와 기수 번호 제거 |
 | `contracts/auth.md`, `contracts/api.md`의 `main`·`dev` 구분과 연동 현황 정리 | [담당 미정] | backend·frontend_admin의 해당 변경이 `main`에 릴리스된 뒤 | 운영에 적용된 규칙만 남김. 그 전에 지우면 운영의 미등록 경로가 인증 없이 열린다는 경고가 사라지므로 먼저 지우지 않음 |
 | backend PR 템플릿에 "프론트엔드 타입 재생성 필요" 항목 추가 | [담당 미정] | 미정 | 템플릿에 체크 항목이 있음 |
 | `process/release.md` 정리 | [담당 미정] | 미정 | 기수별 조건을 상시 규칙과 분리 |

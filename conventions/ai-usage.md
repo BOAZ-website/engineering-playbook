@@ -5,7 +5,7 @@
 
 # AI 도구 사용 규칙
 
-코드, 문서, 이슈, PR 작성에 AI 도구를 쓸 때 모든 저장소에 같이 적용하는 규칙이다. 근거: `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`(2026-11-29 PM 결정), `decisions/0043-private-spec-ai-use-and-ai-mark-check.md`(2026-12-27 PM 결정).
+코드, 문서, 이슈, PR 작성에 AI 도구를 쓸 때 모든 저장소에 같이 적용하는 규칙이다. 근거: `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`, `decisions/0043-private-spec-ai-use-and-ai-mark-check.md`.
 
 ## 규칙
 
@@ -23,7 +23,7 @@
 
 - playbook 필수 받기
   - 받지 못하면 AI는 코드 수정, 커밋, 이슈·PR 생성을 시작하지 않고 사용자에게 알린다.
-  - 모든 개발 규칙은 playbook을 따르며 저장소 지침 파일과 다르면 playbook이 우선한다(2026-11-29 PM 결정).
+  - 모든 개발 규칙은 playbook을 따르며 저장소 지침 파일과 다르면 playbook이 우선한다.
   - 예외: 파일 수정·커밋·푸시·이슈·PR 생성·댓글 게시를 하지 않는 읽기·리뷰·질문 답변은 받기 없이 할 수 있다. 이때 playbook 기준을 확인하지 못했음을 결과에 밝힌다.
 - AI가 쓴 코드와 설명은 그럴듯해도 틀릴 수 있어 작성자가 직접 확인해야 한다. 확인하지 않은 내용을 PR 본문 "확인"에 적으면 리뷰어가 검증 범위를 잘못 판단한다.
 - 외부 AI 도구에 넣은 값은 회수하기 어렵다. 시크릿과 개인정보는 처음부터 넣지 않는다.
@@ -79,7 +79,7 @@
 
 ## Codex GitHub 앱
 
-근거: `decisions/0028-codex-github-app-optional-self-paid.md`(2026-12-22 PM 결정).
+근거: `decisions/0028-codex-github-app-optional-self-paid.md`.
 
 | 항목 | 규칙 |
 |---|---|
