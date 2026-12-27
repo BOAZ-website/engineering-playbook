@@ -7,6 +7,7 @@
 #   tools/audit-harness.sh --repo backend       # 단일 저장소만 점검
 #   tools/audit-harness.sh --strict             # FAIL이 1건 이상이면 종료 코드 1
 #   tools/audit-harness.sh --include-private    # 비공개 backend-docs 포함
+# 종료 코드 2는 GitHub 조회 실패나 잘못된 옵션이다. 매주 실행과 실패 대응은 conventions/repos.md "주간 저장소 점검"
 #
 # 필요: gh, jq
 set -euo pipefail
@@ -94,11 +95,17 @@ printf '%-22s %-5s %-11s %-11s %-25s %-15s %-10s %-10s\n' \
   "----------------------" "-----" "-----------" "-----------" "-------------------------" "---------------" "----------" "----------"
 
 for repo in $REPOS; do
-  br=$(gh api "repos/${ORG}/${repo}" -q '.default_branch' 2>/dev/null || true)
-  if [ -z "$br" ]; then
-    printf '%-22s %-5s %s\n' "$repo" "-" "조회 실패"
-    add_note FAIL "$repo" "저장소 기본 브랜치를 조회하지 못함"
-    continue
+  # 저장소가 없으면(404) FAIL로 남기고 다음 저장소를 점검한다. 그 밖의 조회 오류는 설정 이상과 섞이지 않게 감사를 중단한다.
+  if ! br=$(gh api "repos/${ORG}/${repo}" -q '.default_branch' 2>&1) || [ -z "$br" ]; then
+    case "$br" in
+      *"HTTP 404"*)
+        printf '%-22s %-5s %s\n' "$repo" "-" "저장소 없음"
+        add_note FAIL "$repo" "저장소를 찾을 수 없음(삭제, 이름 변경, 비공개 전환 여부와 점검 대상 목록 확인)"
+        continue
+        ;;
+    esac
+    echo "중단: ${repo}의 기본 브랜치 조회 실패로 감사를 끝내지 못함: ${br}" >&2
+    exit 2
   fi
 
   # 1. AGENTS.md
