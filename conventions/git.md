@@ -19,7 +19,7 @@
 |---|---|
 | 형식 | `type/이슈번호-짧은-설명`. `type/#이슈번호-짧은-설명`도 허용한다 |
 | 예 | `feat/12-login-api` |
-| `#` | 새 브랜치는 `#` 없는 형식을 권장한다. `#`가 든 기존 브랜치 이름은 그대로 두며 repo-rule-keeper도 검사하지 않는다(2026-12-02 PM 결정) |
+| `#` | 새 브랜치는 `#` 없는 형식을 권장한다. `#`가 든 기존 브랜치 이름은 그대로 두며 repo-rule-keeper도 검사하지 않는다(결정 0013) |
 | 번호 없는 브랜치 | `dev`(릴리스 PR), `hotfix/back-merge-*`(역머지 PR), 이슈 없이 먼저 올리는 장애 hotfix의 `hotfix/짧은-설명`만 허용한다. 그 밖의 작업 브랜치에는 번호를 붙인다. 장애 hotfix는 복구 뒤 24시간 안에 이슈를 만들어 PR 본문에 번호를 적는다(`process/release.md` "hotfix") |
 | 설명 | 영어 소문자와 하이픈만 사용한다 |
 | 보호 브랜치 | `main`, `dev`. 직접 커밋·push 금지 |
@@ -40,7 +40,7 @@
 
 #### main 반영 경로와 보호
 
-- `main`에 변경이 들어가는 경로는 두 가지뿐이다(2026-11-24 PM 확정).
+- `main`에 변경이 들어가는 경로는 두 가지뿐이다(결정 0001).
   - 릴리스: `dev` → `main` PR
   - hotfix: `hotfix/*` → `main` PR
 - 그 밖의 브랜치(`feat/*`, `fix/*` 등)에서 `main`으로 PR을 올리지 않는다. 운영에 바로 반영해야 하는 변경은 반드시 `main`에서 `hotfix/*` 브랜치를 만들어 올린다.
@@ -66,7 +66,7 @@
 - PR 1건에는 이슈 1건의 변경만 포함한다(연결 방법은 `conventions/issue-pr.md` "PR 제목과 이슈 연결"). 하위 이슈를 상위 이슈 PR 하나로 묶는 예외는 `conventions/issue-pr.md` "PR 단위 판단"을 따른다(결정 0016).
 - `dev`에는 완성된 변경만 올린다. 미완성 작업은 자기 브랜치에 유지한다.
 - 충돌 시 최신 `dev`를 작업 브랜치에 머지한다. rebase와 강제 push는 금지한다.
-  - 머지 커밋 제목은 git 기본값(`Merge remote-tracking branch 'origin/dev' into …`)을 그대로 써도 된다(2026-12-02 PM 결정).
+  - 머지 커밋 제목은 git 기본값(`Merge remote-tracking branch 'origin/dev' into …`)을 그대로 써도 된다.
   - 충돌 해결 절차는 `process/work-guide.md` 4절을 따른다.
 
 #### 기준 브랜치 최신 변경 받기
@@ -105,11 +105,11 @@
 - 병합에는 `--ff`를 붙인다. `git merge`도 개인 설정(`merge.ff`)을 따르므로 `--ff`가 이 설정보다 우선해 뒤처지기만 했으면 fast-forward하고 갈라졌으면 병합 커밋을 만든다.
   - `merge.ff=only`이면 작업 브랜치와 `dev`가 갈라졌을 때 멈춘다.
   - `merge.ff=false`이면 뒤처지기만 해도 병합 커밋을 만든다.
-- `--no-track`과 `--ff` 두 동작은 2026-11-29 임시 저장소에서 확인했다(`decisions/0013-work-guide-and-branch-rules.md`).
+- `--no-track`과 `--ff` 동작을 확인한 기록은 `decisions/0013-work-guide-and-branch-rules.md`에 있다.
 
 #### 이슈 없는 작은 문서 수정
 
-- 이슈가 없는 작은 문서 수정(오탈자, 링크, 표기)은 따로 이슈·PR을 만들지 않고 관련 작업이 끝나는 마지막 PR에 함께 넣는다(2026-12-02 PM 결정).
+- 이슈가 없는 작은 문서 수정(오탈자, 링크, 표기)은 따로 이슈·PR을 만들지 않고 관련 작업이 끝나는 마지막 PR에 함께 넣는다(결정 0013).
 - 그 PR 본문에 `함께 넣은 수정: <내용>` 한 줄을 적는다.
 - 관련 작업이 없거나 규칙·절차를 바꾸는 수정은 일반 흐름대로 이슈와 PR을 만든다.
 
@@ -133,7 +133,7 @@
 |---|---|---|
 | backend, product-infra, design-system, backend-docs, engineering-playbook, .github | 필수 | `commit-msg` 훅(`git config core.hooksPath .githooks` 설정 필요) |
 | frontend_admin | 필수 | lefthook `commit-msg` 훅(`scripts/check-commit-msg.mjs`, `npm ci` 때 설치) |
-| frontend | 필수(2026-12-13부터. 이전 커밋은 그대로) | lefthook이 실행하는 `commitlint.config.ts`(자체 스크립트) |
+| frontend | 필수 | lefthook이 실행하는 `commitlint.config.ts`(자체 스크립트) |
 | frontend_recruiting_admin | 규약 없음 | 없음 |
 
 - merge 커밋(`Merge pull request …`, `Merge remote-tracking branch …`)과 자동 생성 revert 커밋에는 번호를 요구하지 않는다(backend 훅은 통과시킨다).
