@@ -54,7 +54,7 @@
 | backend-docs(비공개) | 있음(`docs_task.md` 유지) | 적용 | 없음(무료 플랜 비공개라 강제 불가. `direct-push-alert` 감지 워크플로로 보완) | `Generated Files`(표시만) | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
 | engineering-playbook | 있음(`recruiting-season.md`, `incident.md` 유지) | 적용(표준 호출 파일, 2026-12-22부터 로컬 호출 대신) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
 | design-system | 있음 | 적용(`dev`) | `dev`·`main` 보호, `v*` 태그 보호 | `repo-rule-keeper`(`main`은 `(main)`), `Tokens Build` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |
-| backend-load-test | 있음 | 적용(`dev`) | 없음 | 없음(검사 결과는 표시만) | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
+| backend-load-test | 있음 | 적용(`dev`) | `dev` 보호 | `repo-rule-keeper` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
 
 #### 적용 세부 사항
 
@@ -79,8 +79,8 @@
 - 조직 `.github` 저장소는 repo-rule-keeper 원본·견본 저장소다(결정 0027). 운영은 `process/repo-rule-keeper.md` "운영"을 따른다.
   - `main` 룰셋(PR 필수, 승인 1명, code owner 리뷰, 필수 검사 `repo-rule-keeper`, 고장 때만 `master` 우회)과 `v*` 태그 룰셋을 둔다.
 - `front_admin`은 이 표준 밖이며 그대로 둔다(2026-11-29 PM 결정).
-  - backend-load-test는 부하 시험에 계속 쓰는 저장소다(2026-12-26 PM 결정). 보관하지 않으며 AI 지침 파일, 커밋 훅, repo-rule-keeper, 이슈·PR 양식을 적용했다. 룰셋과 라이선스 적용 여부는 #320에서 정한다.
-  - 룰셋이 없어 검사가 실패하거나 승인이 없어도 머지할 수 있다. 머지하기 전에 승인과 검사 결과를 직접 확인한다.
+  - backend-load-test는 부하 시험에 계속 쓰는 저장소다(2026-12-26 PM 결정). 보관하지 않으며 AI 지침 파일, 커밋 훅, repo-rule-keeper, 이슈·PR 양식, `dev` 룰셋을 적용했다. 라이선스 적용 여부는 #320에서 정한다.
+  - `main`은 쓰지 않으므로(첫 커밋의 README만 있음) 룰셋을 두지 않는다.
 
 ### 목표 상태와 차이
 
@@ -168,7 +168,7 @@
 | frontend_admin | 개발 중이라 허용한다. 리뷰어가 응답할 수 없는데 머지를 미룰 수 없을 때 | 관리자 콘솔을 운영에 공개할 때 |
 | 조직 `.github` | 공통 검사나 승인 봇이 고장 나 고치는 PR까지 머지할 수 없을 때만 | 없음 |
 | engineering-playbook | 체계 정비 기간 예외(아래) | 2027-01-15 |
-| backend, frontend, design-system, product-infra, frontend_recruiting_admin | 허용하지 않는다 | - |
+| backend, frontend, design-system, product-infra, frontend_recruiting_admin, backend-load-test | 허용하지 않는다 | - |
 
 - backend-docs는 비공개 무료 요금제라 룰셋이 없다. 승인 없이 머지하는 예외는 `conventions/code-review.md` "봇 승인 대상 PR"만 인정한다.
 - 룰셋 반영 현황(2026-12-26)
