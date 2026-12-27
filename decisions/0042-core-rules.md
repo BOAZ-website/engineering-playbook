@@ -37,7 +37,7 @@
 
 - `conventions/core-rules.md`를 기본 규칙 1장으로 두고 나머지 문서는 순서대로 정리한다.
 - 하위 문서가 기본 규칙과 다르면 기본 규칙이 우선한다.
-- `conventions/` 규칙 본문에는 날짜, 기수 번호, 적용 현황, 완료 기록을 적지 않는다. 예외는 `conventions/doc-writing.md`를 따른다.
+- `conventions/`와 `contracts/`의 규칙 본문에는 날짜, 기수 번호, 적용 현황, 완료 기록을 적지 않는다(`contracts/`는 2026-12-27 PM 결정으로 추가). 끝나는 날이 있는 예외는 종료일을 한 곳에 남긴다. 예외는 `conventions/doc-writing.md`를 따른다.
 - 기본 규칙 문서를 고칠 때는 PM도 다른 사람의 승인을 받는다. playbook의 다른 문서에 적용하는 PM 예외는 그대로 둔다.
 - frontend_admin을 수동으로 배포할 때는 변경을 작성한 사람도 배포하는 사람도 아닌 1명이 먼저 확인한다.
 - 필수 검사가 실패한 PR은 우회해서도 머지하지 않는다. 검사가 고장 났거나 실행되지 않아 결과가 없을 때만 우회할 수 있다(2026-12-27 PM 결정).
@@ -56,6 +56,8 @@
 | `conventions/issue-pr.md` 정리 | [담당 미정] | 미정 | 규칙 본문의 날짜와 적용 현황 제거 |
 | `conventions/code-review.md` 정리 | [담당 미정] | 미정 | 규칙 본문의 날짜와 기한 있는 예외를 분리 |
 | `conventions/git.md`, `conventions/ai-usage.md`, `conventions/record-locations.md` 정리 | [담당 미정] | 미정 | 규칙 본문의 날짜와 기수 번호 제거 |
+| `contracts/auth.md`, `contracts/api.md`의 `main`·`dev` 구분과 연동 현황 정리 | [담당 미정] | backend·frontend_admin의 해당 변경이 `main`에 릴리스된 뒤 | 운영에 적용된 규칙만 남김. 그 전에 지우면 운영의 미등록 경로가 인증 없이 열린다는 경고가 사라지므로 먼저 지우지 않음 |
+| backend PR 템플릿에 "프론트엔드 타입 재생성 필요" 항목 추가 | [담당 미정] | 미정 | 템플릿에 체크 항목이 있음 |
 | `process/release.md` 정리 | [담당 미정] | 미정 | 기수별 조건을 상시 규칙과 분리 |
 
 - 되돌림 조건: 기본 규칙과 하위 문서가 반복해서 어긋나면 문서 구성을 다시 검토한다.
