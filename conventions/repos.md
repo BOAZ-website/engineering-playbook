@@ -47,9 +47,9 @@
 |---|---|---|---|---|---|---|---|
 | backend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`(`main`은 `repo-rule-keeper (main)`), `Gradle Build` | 표준 / 없음 | `AGENTS.md`(`CLAUDE.md`는 `@AGENTS.md`) | 미사용 |
 | frontend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `Lint & Type Check`(`main`은 `repo-rule-keeper (main)`만) | 표준 / 표준(#217) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
-| frontend_admin | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `build`, `format`, `lint`, `typecheck` | 표준 / 없음 | `CLAUDE.md`, `CONTRIBUTING.md` | 미사용 |
+| frontend_admin | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `build`, `format`, `lint`, `typecheck` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 미사용 |
 | frontend_recruiting_admin(임시 저장소) | 있음 | 적용(표준 호출 파일, 2026-12-22부터 `.github@v1`) | `main` 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
-| product-infra | 있음 | 적용(`dev`·`main`) | 리뷰 룰셋(`dev`·`main`)과 plan 게이트 룰셋(`dev`·`main`). 둘 다 우회 없음 | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰(`dev`만) | 문서 제외 전체를 현 기수 엔지니어 팀 / 같음(릴리스 PR #151로 반영) | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
+| product-infra | 있음 | 적용(`dev`·`main`) | 리뷰 룰셋(`dev`·`main`)과 plan 게이트 룰셋(`dev`·`main`). 둘 다 우회 없음 | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰(`dev`만) | 문서 제외 전체를 현 기수 엔지니어 팀 / 같음(릴리스 PR #151로 반영) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용(WBS Phase 0~2, SRE P0~P3) |
 | backend-docs(비공개) | 있음(`docs_task.md` 유지) | 적용 | 없음(무료 플랜 비공개라 강제 불가. `direct-push-alert` 감지 워크플로로 보완) | `Generated Files`(표시만) | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
 | engineering-playbook | 있음(`recruiting-season.md`, `incident.md` 유지) | 적용(표준 호출 파일, 2026-12-22부터 로컬 호출 대신) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
 | design-system | 있음 | 적용(`dev`) | `dev`·`main` 보호, `v*` 태그 보호 | `repo-rule-keeper`(`main`은 `(main)`), `Tokens Build` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |

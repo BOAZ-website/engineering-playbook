@@ -113,7 +113,7 @@ git show --stat                    # 방금 커밋의 파일 목록 확인
 | 나쁨 | `Feat: 로그인 (12)` | type은 소문자, 이슈 번호는 `(#12)` 형식이어야 합니다 |
 
 - 포맷 변경이나 파일 이동은 기능 변경과 같은 커밋·PR에 섞지 않습니다.
-- 이미 원격에 올린 커밋 메시지는 고치지 않습니다. 강제 push가 필요해지기 때문입니다. 다음 커밋부터 바로잡으면 됩니다. AI 표기 때문에 PR 검사에 걸린 커밋은 [conventions/ai-usage.md](../conventions/ai-usage.md) "AI 표기 검사"의 방법으로 고칩니다.
+- 이미 원격에 올린 커밋 메시지는 고치지 않습니다. 강제 push가 필요해지기 때문입니다. 다음 커밋부터 바로잡으면 됩니다. 이미 올린 커밋에서 AI 표기를 발견하면 [conventions/ai-usage.md](../conventions/ai-usage.md) "AI 표기 검사"의 방법으로 고칩니다.
 
 ### 확인
 - `git log --oneline origin/dev..HEAD`에 내 커밋만 보이고 각 줄이 `type: 설명 (#번호)` 형식인지 확인합니다.

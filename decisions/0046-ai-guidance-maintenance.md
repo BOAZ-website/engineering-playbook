@@ -37,6 +37,7 @@
 
 - 선택지 B를 채택한다. 규칙은 `conventions/ai-usage.md` "AI 지침과 훅 관리"에 둔다.
 - backend, frontend, frontend_admin은 `AGENTS.md`로 backend-docs를 안내하고 CodeRabbit에는 연결하지 않는다.
+- `repo-rule-keeper`의 AI 표기 검사는 PR 본문만 본다. 결정 0043에서 넣은 커밋 메시지 검사는 끄고 커밋 훅에 맡긴다.
 
 ## 근거
 
