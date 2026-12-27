@@ -52,7 +52,7 @@
 
 ### PR 단위 판단
 
-하위 이슈로 나눈 작업도 규모를 보고 PR 단위를 고른다(2026-12-02 PM 결정, `decisions/0016-bundled-pr-and-review-notice.md`). 한 줄이라도 왼쪽(하위 이슈마다 PR)에 해당하면 하위 이슈마다 PR을 올린다. 애매하면 리뷰어에게 물어 정한다.
+하위 이슈로 나눈 작업도 규모를 보고 PR 단위를 고른다(`decisions/0016-bundled-pr-and-review-notice.md`). 한 줄이라도 왼쪽(하위 이슈마다 PR)에 해당하면 하위 이슈마다 PR을 올린다. 애매하면 리뷰어에게 물어 정한다.
 
 | 기준 | 하위 이슈마다 PR | 상위 이슈 PR 하나로 묶음 |
 |---|---|---|
@@ -190,7 +190,7 @@ GitHub은 필수 값 없이도 이슈를 만들 수 있어 생성 자체를 막�
 - PR용 원본은 `.github/workflows/repo-rule-keeper.yml`(비공개 저장소는 `repo-rule-keeper-private.yml`), 이슈·댓글용은 `.github/workflows/repo-rule-keeper-issue.yml`이다.
 - 화면 표시 이름은 PR용 호출 파일 "🛡️ repo-rule-keeper (PR)", 이슈용 호출 파일 "🛡️ repo-rule-keeper (Issue)"다("PR 검사 `repo-rule-keeper`"). 이벤트 종류가 달라 실행이 따로 잡히므로 Actions 목록에서 구분되게 이름을 나눈다.
 - 저장소는 `.github` 저장소 `workflow-templates/`의 견본 2개(`repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`)를 `.github/workflows/`에 같은 이름으로 복사해 `@v1` 태그로 고정한다.
-- 이 견본은 Actions "New workflow" 화면에도 보이며 playbook도 같은 호출 파일을 쓴다. product-infra `main`만 다음 릴리스 전까지 playbook의 옛 원본을 `engineering-playbook@v2`로 부른다.
+- 이 견본은 Actions "New workflow" 화면에도 보이며 playbook도 같은 호출 파일을 쓴다. 저장소별 예외는 `conventions/repos.md` "적용 세부 사항"에 있다.
 - 원본을 고치면 `.github` 저장소의 `v1` 태그를 옮겨 모든 저장소에 반영하고 확인을 마친 뒤 고정 태그 `v1.N.M`을 붙인다. 태그 이동은 조직 Owner(PM)가 맡는다([process/repo-rule-keeper.md](../process/repo-rule-keeper.md) "운영").
 
 이슈를 만들거나 고치거나 라벨·담당자를 바꿀 때마다 "이슈 정리·연결 PR 찾기" 잡이 실행되어 아래 항목을 처리한다.
@@ -211,7 +211,7 @@ GitHub은 필수 값 없이도 이슈를 만들 수 있어 생성 자체를 막�
 
 ### 마일스톤
 
-마일스톤은 저장소 단위라 조직 공통 분류(Project, Priority, Type)로 쓸 수 없다. 한 저장소 안의 Phase 진행률(닫힌 이슈 수/전체)을 보는 용도로만 쓴다(2026-11-29 PM 결정, `decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`).
+마일스톤은 저장소 단위라 조직 공통 분류(Project, Priority, Type)로 쓸 수 없다. 한 저장소 안의 Phase 진행률(닫힌 이슈 수/전체)을 보는 용도로만 쓴다(`decisions/0006-repo-rule-keeper-v2-and-repo-standards.md`).
 
 | 항목 | 규칙 |
 |---|---|
@@ -237,7 +237,7 @@ GitHub은 필수 값 없이도 이슈를 만들 수 있어 생성 자체를 막�
 
 - 이슈 연결 예외: 기본 브랜치가 아닌 곳을 향한 PR과 `dev`(릴리스)·`hotfix/*` 브랜치에서 온 PR은 `Closes`를 0~1개 허용하며 보통 연결하지 않는다. 면제는 브랜치로만 판정하고 제목(`[Release]`·`[Hotfix]`)만으로는 면제되지 않는다.
 - 여러 PR로 나뉘는 작업은 하위 이슈로 나누며 PR 단위는 "PR 단위 판단"으로 정한다. 묶음 PR도 `Closes`는 상위 이슈 1개다.
-- Dependabot PR 예외(결정 0027, 2026-12-22 PM 결정): 이슈 연결과 리뷰어 지정을 면제한다(승인 1명은 룰셋이 요구한다). 설정과 처리 기한은 `conventions/repos.md` "보안 설정"을 따른다.
+- Dependabot PR 예외(결정 0027): 이슈 연결과 리뷰어 지정을 면제한다(승인 1명은 룰셋이 요구한다). 설정과 처리 기한은 `conventions/repos.md` "보안 설정"을 따른다.
   - 담당자는 면제하지 않으므로 처리를 맡은 팀원이 자기를 담당자로 지정해야 머지할 수 있다.
   - minor·patch PR은 봇이 승인하고 처리 담당이 직접 머지한다. major PR은 처리 담당이 리뷰어를 지정한다.
   - Actions 업데이트 PR은 minor·patch여도 `master` 팀 승인이 따로 필요하므로 처리 담당이 `master` 팀을 리뷰어로 추가한다.
@@ -319,7 +319,7 @@ GitHub은 필수 값 없이도 이슈를 만들 수 있어 생성 자체를 막�
 
 1. 제안 이슈(Type `Task`, Project 값 Product Management)에 값의 정의 한 줄과 판정 표에 넣을 행을 적는다.
 2. PM이 승인한다.
-3. 변경 전 기존 배정(이슈 번호와 Project 값 목록)을 내보내 저장한다. API로 옵션 목록을 덮어쓰면 기존 값이 지워질 수 있기 때문이다(2026-11 실제로 발생).
+3. 변경 전 기존 배정(이슈 번호와 Project 값 목록)을 내보내 저장한다. API로 옵션 목록을 덮어쓰면 기존 값이 지워질 수 있기 때문이다(실제로 발생한 적이 있다).
 4. GitHub 조직 Project 필드에 옵션을 추가하고 Notion Projects DB에 같은 이름의 행을 추가한다.
    - 관계 전환 전인 티켓 DB는 `Project` 선택 속성에도 같은 이름의 옵션을 추가한다.
    - GitHub 옵션은 웹 화면에서만 추가한다.
@@ -372,7 +372,6 @@ GitHub은 필수 값 없이도 이슈를 만들 수 있어 생성 자체를 막�
   - `tools/new-issue.sh`는 접두어로 Type을 정한다. `-T`는 생략할 수 있으며 줄 때는 접두어와 맞아야 한다.
   - repo-rule-keeper도 같은 대응을 쓴다.
 - repo-rule-keeper의 이슈 규칙은 라벨을 자동으로 붙이고 Type 변경을 시도한다. 저장소 토큰 권한이 없어 Type 변경에 실패하면 "Type(X이어야 하는데 지금은 Y)"으로 누락 댓글에 알린다.
-  - 2026-11-28 시험에서 playbook #47의 지정 실패를 확인했으며 이 시험 기록은 그대로 둔다.
 - 두 성격이 섞이면 주된 변경 하나를 고르고 규모가 크면 하위 이슈로 나눈다.
 
 ### Priority
@@ -415,14 +414,13 @@ Priority는 4단계 하나만 쓴다. GitHub 조직 이슈 필드 값과 Notion 
 | `📦 DEPENDENCIES` | `#D876E3` | `[Deps] Dependabot 의존성 버전 업데이트(Dependabot이 붙임)` |
 
 - 이름·색·설명은 모든 저장소에서 위 표와 같게 두고 저장소에서 바꾸지 않는다.
-  - 2026-11-28에 8개 저장소에 일괄 적용했다.
-  - `🚨 INCIDENT`는 engineering-playbook 저장소에만 둔다(2026-11-30).
+  - `🚨 INCIDENT`는 engineering-playbook 저장소에만 둔다(결정 0009).
 - repo-rule-keeper의 제목 검사와 자동 라벨은 이 표를 대응표로 쓴다. 제목 검사가 허용하는 접두어는 모두 이 표에 있어야 한다.
 - `📦 DEPENDENCIES`는 Dependabot을 쓰는 저장소에만 둔다. 제목이 `[Deps]`인 PR에 이 라벨 하나만 붙으며 `🧹 CHORE`는 붙지 않는다(결정 0027). 사람이 의존성을 올리는 PR은 `[Chore]`를 쓴다.
 
 #### 업데이트 종류 라벨
 
-Dependabot PR 목록에서 major·minor·patch를 구별하려고 조직 `.github` 저장소의 승인 워크플로(`dependabot-approve`)가 붙인다(2026-12-22 PM 결정, `.github` `v1.7.0`). 승인 워크플로를 부르는 저장소(backend, frontend, frontend_admin, design-system, product-infra)에만 둔다.
+Dependabot PR 목록에서 major·minor·patch를 구별하려고 조직 `.github` 저장소의 승인 워크플로(`dependabot-approve`)가 붙인다(결정 0027). 승인 워크플로를 부르는 저장소(backend, frontend, frontend_admin, design-system, product-infra)에만 둔다.
 
 | 이름 | 색 | 설명 |
 |---|---|---|
@@ -437,8 +435,8 @@ Dependabot PR 목록에서 major·minor·patch를 구별하려고 조직 `.githu
 #### 그 밖의 라벨 규칙
 
 - 기능 라벨은 저장소가 쓰고 싶을 때만 만들고 붙인다(예: backend의 `auth`, `recruitment`, `monitoring`). 조직 공통 규칙이 아니며 프로젝트 구분에 쓰지 않는다(프로젝트는 Project 필드로 구분).
-- 사람 이름 라벨은 쓰지 않는다(담당자는 Assignee). frontend의 사람 이름 라벨 3개는 2026-11-28 삭제했다.
-- GitHub 기본 라벨(bug, documentation, enhancement, duplicate 등)은 작업 종류 라벨과 겹치므로 쓰지 않는다. 2026-11-28 모든 저장소에서 삭제했다.
+- 사람 이름 라벨은 쓰지 않는다(담당자는 Assignee).
+- GitHub 기본 라벨(bug, documentation, enhancement, duplicate 등)은 작업 종류 라벨과 겹치므로 쓰지 않는다.
 - 새 저장소를 만들면 기본 라벨을 지우고 작업 종류 9종을 만든다. `🚨 INCIDENT`는 만들지 않는다.
 
 ## 템플릿
