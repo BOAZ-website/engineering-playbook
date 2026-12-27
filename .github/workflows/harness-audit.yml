@@ -1,0 +1,21 @@
+# 공개 저장소의 AI 지침 파일, 커밋 훅, 워크플로, 템플릿을 매주 점검함(#355)
+# 실패를 알리기만 하고 이슈·PR은 만들지 않음. 실패했을 때 할 일과 알림 받는 사람을 바꾸는 방법은 conventions/repos.md "주간 저장소 점검"
+name: "하네스 점검"
+on:
+  schedule:
+    - cron: "17 1 * * 1" # 매주 월요일 10:17(Asia/Seoul)
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    name: 저장소 설정 점검
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash tools/audit-harness.sh --strict
+        env:
+          GH_TOKEN: ${{ github.token }}
