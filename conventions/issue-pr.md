@@ -129,7 +129,7 @@ Notion Ticket은 PR을 묶었는지와 관계없이 이슈 구조로 정한다(`
 | frontend_admin, frontend_recruiting_admin | 관리자 페이지 개발 |
 | design system 저장소 | Design System 구축 |
 | product-infra | Terraform Migration(Phase 5 인수 판정 OPS-07 뒤에는 SRE & 장애 대응) |
-| backend, backend-docs, engineering-playbook | 없음(판정 표로 판정) |
+| backend, backend-docs, engineering-playbook, backend-load-test | 없음(판정 표로 판정) |
 
 판정 순서(위에서부터 먼저 맞는 것을 적용한다):
 
