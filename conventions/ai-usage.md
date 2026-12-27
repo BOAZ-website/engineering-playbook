@@ -73,6 +73,9 @@
 | 기수가 바뀔 때 | playbook 문서를 검토할 때 저장소마다 `AGENTS.md`를 견본(`conventions/repos.md`)과 비교하고 낡은 내용을 지운다 |
 | 스킬 | 공통 기준을 두지 않는다. 필요한 저장소가 판단해서 만든다 |
 | AI 도구 설정 파일 | `.claude/settings.json`은 저장소에 커밋하지 않고 각자 개인 설정에서 관리한다 |
+| CodeRabbit이 읽는 문서 | 저장소의 `.coderabbit.yaml`에 리뷰에 필요한 playbook 문서를 지정한다. `AGENTS.md`에 위치만 적은 문서는 CodeRabbit이 읽지 않는다 |
+| CodeRabbit과 backend-docs | 공개 저장소의 `.coderabbit.yaml`에 backend-docs를 지정하지 않는다. CodeRabbit은 읽은 문서의 문장을 리뷰 댓글에 인용하므로 비공개 명세가 공개될 수 있다 |
+| backend-docs 안내 | backend, frontend, frontend_admin의 `AGENTS.md`에 API·인증·권한 작업 전에 backend-docs 명세를 읽으라고 적는다 |
 
 ## Codex GitHub 앱
 

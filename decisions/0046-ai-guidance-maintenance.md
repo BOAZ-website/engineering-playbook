@@ -36,12 +36,14 @@
 ## 결정
 
 - 선택지 B를 채택한다. 규칙은 `conventions/ai-usage.md` "AI 지침과 훅 관리"에 둔다.
+- backend, frontend, frontend_admin은 `AGENTS.md`로 backend-docs를 안내하고 CodeRabbit에는 연결하지 않는다.
 
 ## 근거
 
 - 훅은 거절하는 예와 통과하는 예를 모두 실행해야 막지 말아야 할 커밋까지 막는지 알 수 있다.
 - 새 대화에서 물으면 앞선 대화의 영향 없이 지침만으로 답하는지 볼 수 있다.
 - AI 표기는 커밋 훅과 PR 검사가 확인하므로 도구 설정을 공유하지 않아도 된다.
+- backend-docs는 비공개이고 세 저장소는 공개다. CodeRabbit 시험 리뷰(design-system #183, frontend #373)에서 읽은 규칙의 문장이 공개 댓글에 그대로 인용됐다. 명세를 연결하면 결정 0043의 "명세 내용을 공개 저장소로 옮기지 않는다"를 지킬 수 없다.
 
 ## 후속
 
