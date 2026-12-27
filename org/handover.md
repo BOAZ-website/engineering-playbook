@@ -175,6 +175,7 @@
 | 어긋난 부분 수정 | 어긋난 문서를 고치는 PR 머지 |
 | 권한 확인 | `org/access.md`의 보유 규칙 충족. 합류자는 `org/onboarding.md` "받을 계정과 권한" 표의 완료 조건을 모두 확인 |
 | 공통 규칙 유지 | 저장소마다 커밋 훅이 설치되어 동작하고(`process/work-guide.md` 0절), 라이선스 파일과 봇·룰셋 설정이 `conventions/repos.md` 현황과 같음 |
+| 주간 저장소 점검 | Actions "하네스 점검"의 최근 예약 실행 기록이 있고, 후임이 수동 실행해 FAIL이 없음을 확인함. 후임이 워크플로를 껐다가 다시 켜서 실패 알림을 넘겨받음(`conventions/repos.md` "주간 저장소 점검") |
 | 문서 검토 | 각 문서의 "최종 검토일" 갱신. 저장소마다 `AGENTS.md`를 견본과 비교하고 낡은 내용 삭제(`conventions/ai-usage.md` "AI 지침과 훅 관리") |
 | 팀 문화 | `org/culture.md`를 다시 읽고 확인 |
 | 팀 기본 규칙 | `org/ground-rules.md`를 다시 읽고 확인 |
