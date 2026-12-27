@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-27
+> 최종 검토일: 2026-12-28
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -441,12 +441,13 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 
 ## 하네스 동기화 실행
 
-- 이 저장소의 `.github/workflows/harness-sync.yml`이 고른 저장소의 하네스 파일을 견본과 비교하고, 다르면 `ganadi-harnessbot`이 고친 PR을 올린다(`decisions/0048-harness-sync-bot.md`).
-- 실행 방법: Actions 화면의 "하네스 동기화"에서 "Run workflow"를 누르고 저장소를 고른다. 브랜치는 `main`으로 둔다.
+- 이 저장소의 `.github/workflows/harness-sync.yml`이 매일 09:00(Asia/Seoul)에 대상 저장소의 하네스 파일을 견본과 비교하고, 다르면 `ganadi-harnessbot`이 고친 PR을 올린다(`decisions/0048-harness-sync-bot.md`).
+- 바로 확인하려면 직접 실행한다. Actions 화면의 "하네스 동기화"에서 "Run workflow"를 누르고 저장소를 고른다. 브랜치는 `main`으로 둔다.
   - "바뀔 파일만 보고 PR은 만들지 않음"이 기본으로 켜져 있다. 실행 로그에서 바뀔 파일을 확인한 뒤 이 항목을 끄고 다시 실행하면 PR이 만들어진다. backend-docs는 바뀔 것이 있는지만 표시한다.
 - 만들어진 PR은 `conventions/code-review.md` "하네스 동기화 PR"에 따라 처리한다.
-- 견본은 조직 `.github` 저장소의 `v1`에서 읽는다. 견본을 고쳤으면 `v1`을 옮긴 뒤 실행한다.
-- 새 저장소에 적용하려면 조직 Owner가 앱 설치 대상에 저장소를 추가하고, 워크플로의 저장소 목록에도 추가한다.
+- 견본은 조직 `.github` 저장소의 `v1`에서 읽는다. 견본을 고쳐도 `v1`을 옮기기 전에는 반영되지 않는다.
+- 예약 실행이 실패하면 실행 로그에서 실패한 저장소와 이유를 확인해 고친다. 실패 알림을 받는 사람을 바꾸는 방법과 예약 실행이 꺼지는 조건은 위 "주간 저장소 점검"과 같다.
+- 새 저장소에 적용하려면 조직 Owner가 앱 설치 대상에 저장소를 추가하고, 워크플로의 저장소 목록 2곳(`options`, `matrix`)에도 추가한다.
 - 앱에는 개인 키를 만들지 않는다. 앱 설정의 "Workload federation"에 아래 정책을 둔다. 워크플로 파일 이름이나 실행 방식을 바꾸면 정책도 함께 바꾼다.
 
 | 정책 항목 | 값 |
@@ -454,7 +455,7 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 | 저장소 | `BOAZ-website/engineering-playbook` |
 | 워크플로 파일 | `.github/workflows/harness-sync.yml` |
 | 브랜치 | `main` |
-| 실행 이벤트 | `workflow_dispatch`만 |
+| 실행 이벤트 | `schedule`, `workflow_dispatch` |
 
 - 멈추려면 조직 Owner가 앱 설치를 일시 중지(Suspend)한다.
 
