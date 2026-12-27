@@ -1,6 +1,6 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-26
-> 적용 범위: backend, frontend, frontend_admin, frontend_recruiting_admin(2026-12-25까지)
+> 최종 검토일: 2026-12-27
+> 적용 범위: backend, frontend, frontend_admin, frontend_recruiting_admin(2026-12-28까지)
 > 상태: 확정
 
 # 배포 순서
@@ -42,14 +42,14 @@
 | 3 | 백엔드에서 옛 필드를 삭제해 배포한다 | 응답에 옛 필드가 없다 |
 
 - 단계 3은 단계 2 배포 확인 후에 수행한다.
-- 단계 3 전에 구버전 프론트엔드가 캐시에 남아 있을 가능성을 확인한다. 2026-11-25 기준 현황은 다음과 같다.
+- 단계 3 전에 구버전 프론트엔드가 캐시에 남아 있을 가능성을 확인한다. 2026-12-27 기준 현황은 다음과 같다.
   - frontend 배포 워크플로는 S3 동기화 뒤 CloudFront 캐시를 전체 경로(`/*`)로 무효화한다.
-  - 동기화 명령에 `Cache-Control`을 지정하지 않는다.
+  - 이름에 해시가 붙은 파일은 `immutable`, `index.html`과 해시 없는 파일은 `no-cache`로 올린다.
   - frontend_admin 저장소에는 배포 워크플로가 없다.
-  - 관리자 도메인은 서류 평가 기간(~2026-12-25) 동안 서류 평가 앱이 관리자 콘솔 버킷 루트에서 서비스한다. 그동안 관리자 콘솔은 배포하지 않는다.
+  - 관리자 도메인은 최종 발표(2026-12-28)까지 서류 평가 앱이 관리자 콘솔 버킷 루트에서 서비스한다. 그동안 관리자 콘솔은 배포하지 않는다.
   - 수동 배포 최소 규칙은 `process/release.md` "저장소별 환경"을 따른다.
 - 관리자 페이지가 백엔드와 연동된 뒤에는 관리자 페이지도 단계 2에 포함한다.
-- 서류 평가 앱(frontend_recruiting_admin)이 쓰는 API(`/api/v1/admin/recruitment/*`, `/api/v1/auth/admin/*`, `/api/v1/admin/accounts/*`)의 호환되지 않는 변경은 평가 기간 중 위 3단계를 따른다.
+- 서류 평가 앱(frontend_recruiting_admin)이 쓰는 API(`/api/v1/admin/recruitment/*`, `/api/v1/auth/admin/*`, `/api/v1/admin/accounts/*`)의 호환되지 않는 변경은 평가 앱을 유지하는 동안(2026-12-28까지) 위 3단계를 따른다.
 
 ## 시즌 전환과 겹칠 때
 
@@ -70,4 +70,4 @@
 | 질문 | 결정 필요 주체 | 필요 시점 |
 |---|---|---|
 | 호환되지 않는 변경 발생 시 단계 간 최소 간격 | PM | 첫 해당 변경 발생 전 |
-| 프론트엔드 캐시 정책 | Product Engineer(조사) | 첫 해당 변경 발생 전 |
+| 관리자 콘솔의 캐시 정책 | Product Engineer(조사) | 첫 해당 변경 발생 전 |

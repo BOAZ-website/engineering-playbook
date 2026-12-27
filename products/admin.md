@@ -12,7 +12,7 @@
 | 항목 | 내용 |
 |---|---|
 | 담당 역할 | Product Engineer(영역 고정 없음), PM(우선순위·승인) |
-| 상태 | 백엔드 미연동 UI 프로토타입(2026-10-31 기준, 저장소 `CLAUDE.md`) |
+| 상태 | dev는 로그인, 세션 복구, 로그아웃, 사전 알림을 백엔드와 연동했습니다. main은 미연동입니다 |
 | 저장소 | https://github.com/BOAZ-website/frontend_admin |
 | 사용자 | 운영진(`SUPER`, `TEAM`. dev는 `MASTER` 포함), 출결 입력 담당(`HOST`), 콘텐츠 관리 담당(`CONTENT_ADMIN`) |
 | 의존하는 Product | 백엔드 서버(연동 시), 인프라(정적 호스팅·CDN), 디자인 시스템(적용 예정. ADOPT 미착수이며 2026-12-01 기준 `package.json`에 의존성이 없습니다) |
@@ -22,7 +22,7 @@
 
 ## Product 소개
 
-관리자 페이지는 운영진이 모집, 출결, 회원, 시스템 설정을 한 곳에서 관리하는 콘솔입니다. 2026-10-31 기준 백엔드와 연결되지 않았으며 화면이 임시 API로 동작합니다.
+관리자 페이지는 운영진이 모집, 출결, 회원, 시스템 설정을 한 곳에서 관리하는 콘솔입니다. dev에서 일부 화면을 백엔드와 연동했고 나머지는 임시 API로 동작합니다.
 
 | 화면 묶음(`src/pages`) | 내용 |
 |---|---|
@@ -33,7 +33,7 @@
 
 - 역할별로 사이드바 메뉴 범위가 달라집니다. `CONTENT_ADMIN`은 백엔드에 아직 없고 `HOST`는 main(운영)에는 없으며 dev(다음 릴리스)에 있습니다.
 - 임시 API 경로는 백엔드와 같은 `/api/v1/...` 형식이라 연동 시 호출 경로를 유지할 수 있습니다.
-- 백엔드에는 관리자용 모집·지원자 평가·후기·커리큘럼·FAQ·아카이브 컨트롤러가 이미 있습니다(`backend` 저장소 `domain/*`). 화면과의 대응은 [확인 필요: 연동 대상 범위]입니다.
+- 백엔드에는 관리자용 모집·지원자 평가·후기·커리큘럼·FAQ·아카이브 컨트롤러가 있습니다(`backend` 저장소 `domain/*`). 출결, 동아리원, 계정별 권한 컨트롤러는 dev에만 있습니다. 화면과의 대응은 [확인 필요: 연동 대상 범위]입니다.
 - 모집 시즌에는 모집 관리와 지원자 평가 화면의 사용이 많아집니다 [확인 필요: 시즌 중 운영 방식].
 
 ## 상태 요약
@@ -43,7 +43,7 @@
 | 목적 | 운영진용 관리자 콘솔 |
 | 저장소 | frontend_admin |
 | 스택 | React 19, Vite, Tailwind v4, npm |
-| 기준일 확인 | 2026-12-12 기준 백엔드 미연동입니다. 환경 변수 `VITE_API_BASE_URL`이 있으면 해당 서버로 요청합니다. 비어 있으면 개발 서버(`npm run dev`)는 브라우저 안 임시 API가 응답하고 운영 빌드는 요청 전에 오류를 냅니다 |
+| 연동 상태 | dev는 일부 연동, main은 미연동입니다(`contracts/auth.md` "관리자"). 환경 변수 `VITE_API_BASE_URL`이 있으면 해당 서버로 요청합니다. 비어 있으면 개발 서버(`npm run dev`)는 브라우저 안 임시 API가 응답하고 운영 빌드는 요청 전에 오류를 냅니다 |
 
 - 요청 분기는 `src/shared/api/client.ts`에, 임시 API는 `src/shared/api/mock`에 있습니다. `.env.example`에서 `VITE_API_BASE_URL` 값은 비어 있습니다.
 
@@ -53,7 +53,7 @@
 | 협업 규칙, 검사, lint 억제 목록 | `CONTRIBUTING.md`, `README.md` |
 | 설계·명세·화면 문서 지도 | `docs/README.md` |
 | 코드 작성 규칙 | `docs/04-code-style.md` |
-| 임시 API·임시 DB 정의 | 코드가 정본: `src/shared/api/mock/routes/`(임시 API), `db/schema.sql`·`db/seed.sql`(임시 DB) |
+| 임시 API·임시 DB 정의 | 코드가 정본: `src/shared/api/mock/routes/`(임시 API), `db/<영역>-schema.sql`·`db/<영역>-seed.sql`(임시 DB) |
 | WBS와 진행 현황 | `docs/01-wbs.md`, `docs/03-wbs-fe.md` |
 
 ## 접근성 최소 기준
@@ -103,7 +103,7 @@
 |---|---|---|
 | 1 | `src/shared/config/activePage.ts` | `ActivePage` 유니온에 ID 추가 |
 | 2 | `src/shared/config/pageLabels.ts` | `PAGE_LABELS`에 이름 추가(누락 시 타입 오류) |
-| 3 | `src/widgets/sidebar/ui/Sidebar.tsx` | `SIDEBAR_NAV`에 메뉴 추가 |
+| 3 | `src/widgets/sidebar/model/navigation.ts` | `SIDEBAR_NAV`에 메뉴 추가 |
 | 4 | `src/app/App.tsx` | 조건 렌더링 블록 추가 |
 
 - ID 접두사(`att-`, `content-`, `recruiting`, `evaluation`, `system`)는 breadcrumb과 사이드바 섹션 판정에 쓰이므로 규칙을 지킵니다.
@@ -115,7 +115,7 @@
 |---|---|---|
 | 호출 경로 | 화면 → `src/entities/*/api/*Api.ts` → `src/shared/api/client.ts` | 같은 경로 유지 |
 | 응답 주체 | `src/shared/api/mock/`가 브라우저 안 임시 DB(SQLite, sql.js)로 응답합니다 | 서버 주소 키를 설정하면 실제 서버로 요청합니다 |
-| 임시 DB | `db/schema.sql`, `db/seed.sql` | 실제 DB와 별개이며 연동 후 정리 대상입니다 |
+| 임시 DB | `db/<영역>-schema.sql`, `db/<영역>-seed.sql` | 실제 DB와 별개이며 연동 후 정리 대상입니다 |
 | 타입 | 직접 작성 | 타입 생성 방식 [확인 필요: 관리자 페이지 타입 생성 방식] |
 
 - 연동 시 적용 절차는 `contracts/api.md`, `contracts/auth.md`를 따릅니다.
@@ -130,9 +130,9 @@
 | 포맷 | `npm run format:check` | 실행 |
 | 타입 검사 | `npm run check-types` | 실행 |
 | 빌드 | `npm run build` | 실행 |
-| 테스트 | `npx tsx --test tests/*.test.ts` | 미실행(PR 전 로컬 실행) |
+| 테스트 | `npm test` | 실행(`test.yml`) |
 
-- 네 검사는 `main`, `dev` 대상 PR에서 독립 job으로 실행됩니다.
+- 다섯 검사는 `main`, `dev` 대상 PR에서 독립 job으로 실행됩니다.
 - 화면(컴포넌트) 테스트 도구는 없습니다.
 
 ### lint 억제 목록 규칙
@@ -159,19 +159,19 @@
 
 ## 서류 평가 앱(임시 저장소)
 
-- 목적: 28기 서류 평가(2026-12-21~25) 전용 임시 앱입니다. 저장소는 frontend_recruiting_admin이고 평가 종료일은 2026-12-25이며 28기 모집이 마무리된 뒤 보관합니다(2027-01 예정, 2026-12-26 PM 결정).
+- 목적: 28기 서류 평가(2026-12-21~23) 전용 임시 앱입니다. 저장소는 frontend_recruiting_admin이고 최종 발표(2026-12-28)까지 유지하며 28기 모집이 마무리된 뒤 보관합니다(2027-01 예정, 2026-12-26 PM 결정).
 - 배포 경로: 관리자 콘솔 버킷의 루트(하위 경로 아님)에 올려 관리자 도메인으로 서비스합니다.
   - 기존 정적 관리자 페이지는 백업한 뒤 지웁니다.
   - 결정 기록은 product-infra `docs/records/decisions.md` "28기 서류 평가 앱 배포 경로"에 있습니다.
-- 평가 기간이 끝날 때까지 frontend_admin(관리자 콘솔)은 이 버킷에 배포하지 않습니다. 버킷 버전 관리가 꺼져 있어 루트를 덮어쓰기 전에 백업합니다.
+- 최종 발표(2026-12-28)까지 평가 앱을 유지하며, 그동안 frontend_admin(관리자 콘솔)은 이 버킷에 배포하지 않습니다. 버킷 버전 관리가 꺼져 있어 루트를 덮어쓰기 전에 백업합니다.
 - 백업 위치는 product-infra 비공개 기록에 적고 이 문서에는 적지 않습니다(`process/release.md` "저장소별 환경"의 수동 배포 최소 규칙).
-- 평가 종료(2026-12-25) 뒤 관리자 콘솔 복귀(평가 앱 제거와 콘솔 재배포) 여부는 미결입니다. PM이 2026-12-25 전에 정하고 시즌 이슈 P10 항목으로 등록합니다.
+- 최종 발표 뒤 평가 앱의 배포 워크플로를 끄고 관리자 콘솔로 복귀합니다(2026-12-24 PM 결정, 시즌 이슈 #27).
 
 ### 검증과 29기 전환 계획
 
 - 관리자 콘솔은 백엔드 연동 전에는 임시 API로 배포하지 않습니다(2026-12-12 PM 결정, BOAZ-website/frontend_admin#98). 시연은 개발 서버(`npm run dev`)로 합니다.
   - 임시 API는 사용자 브라우저 안에만 저장하므로 운영진이 입력한 내용이 서버에 남지 않는데도 저장된 것처럼 보입니다.
-- 검증은 `npm test`(vitest 5개)로 합니다. 저장소 CI가 없으므로 PR 전에 로컬에서 실행합니다.
+- 검증은 `npm test`(vitest)로 합니다. 저장소 CI가 없으므로 PR 전에 로컬에서 실행합니다.
 - 29기부터는 관리자 콘솔의 서류 평가 탭이 이 앱을 대체합니다(`process/dev-cycle.md` "큰 작업의 완료 QA").
   - 이 탭은 dev(없으면 로컬)에서 역할별 쓰기 QA를 한 뒤 배포합니다.
   - "dev 환경이 없는 신규 앱" 예외는 적용하지 않습니다.
@@ -187,7 +187,6 @@
 | `import type` 누락 | `verbatimModuleSyntax` 활성. 타입은 `import type` 사용 |
 | 미사용 매개변수 | 밑줄 접두사(`_name`) |
 | 출결 모델 혼동 | 화면이 속한 모델 먼저 확인 |
-| 테스트 미실행 | CI가 실행하지 않으므로 로컬 실행 |
 | 브랜치명의 `#` | 명령에서 따옴표로 감싸기 |
 
 ## 저장소별 규칙 현황
@@ -199,6 +198,5 @@
 
 | 질문 | 결정 필요 주체 | 필요 시점 |
 |---|---|---|
-| 백엔드 연동 일정과 타입 생성 방식 | PM | 연동 착수 전 |
+| 남은 화면의 백엔드 연동 일정과 타입 생성 방식 | PM | 연동 완료 전 |
 | `CONTENT_ADMIN` 역할의 백엔드 추가 | PM | 연동 착수 전 |
-| 평가 종료 뒤 관리자 콘솔 복귀(평가 앱 제거와 콘솔 재배포) 여부 | PM | 2026-12-25 전 |

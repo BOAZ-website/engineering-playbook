@@ -14,7 +14,7 @@
 | 담당 역할 | Product Engineer(영역 고정 없음), PM(우선순위·승인) |
 | 상태 | 운영 중(2026-11-25 기준) |
 | 저장소 | https://github.com/BOAZ-website/backend |
-| 사용자 | 웹사이트(공개 API 호출), 관리자 페이지(관리자 API 호출 예정), 운영진(Swagger UI) |
+| 사용자 | 웹사이트(공개 API 호출), 관리자 페이지(관리자 API 호출. dev에서 일부 연동, main은 미연동), 운영진(Swagger UI) |
 | 의존하는 Product | 인프라(서버·DB·배포 구성) |
 | 제공하는 API·산출물 | REST API(`/api/v1/...`, 관리자용은 `/api/v1/admin/...`), OpenAPI 스펙 |
 | 사용하는 API·산출물 | MySQL, S3, Google·Kakao·Naver 소셜 로그인 |
@@ -28,11 +28,11 @@
 |---|---|
 | `recruitment` | 모집 정보, 지원서, 지원자 평가(관리자용 `ApplicantEvaluationAdminController` 포함) |
 | `auth`, `user`, `admin` | 소셜 로그인과 토큰 재발급, 사용자 정보, 관리자 로그인과 관리자 계정 |
-| 출결, 시스템 계정, 권한 | 출결 관리, 시스템 계정, 관리자 권한(permission 기반). 폴더 이름은 backend 저장소 `src/main/java`에서 확인합니다 |
+| `attendance`, `member` | 출결 관리, 동아리원 명단. dev에만 있습니다. 관리자 권한(permission 기반)은 `global/security/authz`에 있습니다 |
 | `review`, `curriculum`, `archive`, `faq` | 후기, 커리큘럼, 아카이브(프로젝트·블로그·활동·terms), FAQ. 공개용과 관리자용 컨트롤러가 나뉩니다 |
 
 - 웹사이트는 `/api/v1/recruitment`, `/api/v1/reviews`, `/api/v1/curriculums`, `/api/v1/archiving` 등을 호출합니다(`frontend/src/shared/api/end-point.ts`).
-- 관리자 API 역할은 main(운영)이 `SUPER`, `TEAM`이고 dev(다음 릴리스)가 `MASTER`, `SUPER`, `TEAM`, `HOST`입니다. 관리자 페이지는 2026-10-31 기준 백엔드에 연결되지 않았습니다.
+- 관리자 API 역할은 main(운영)이 `SUPER`, `TEAM`이고 dev(다음 릴리스)가 `MASTER`, `SUPER`, `TEAM`, `HOST`입니다. 관리자 페이지 연동 상태는 `contracts/auth.md` "관리자"를 봅니다.
 - 권한 모델의 정본은 내용에 따라 나뉩니다.
   - 현재 동작과 기본 권한: 코드(`Permission.java`, `DefaultPermissions.java`)와 Swagger
   - 설계 근거와 결정 이력: Notion 엔지니어링 문서
@@ -92,7 +92,7 @@
 | 3 | 공개용과 관리자용 컨트롤러 분리 | 관리자용은 `/api/v1/admin/...` 경로 |
 | 4 | 응답을 `ApiResponse<T>`로 감싸기 | 성공·실패 형식 일치 |
 | 5 | 오류는 `ErrorCode` enum과 `CustomException` 사용 | `ErrorCode`에 코드 추가 |
-| 6 | 인증이 필요한 경로를 `SecurityConfig`에 추가 | main은 미등록 경로를 모두 허용하므로 무인증으로 노출됩니다. dev는 공개 경로를 화이트리스트에 등록하지 않으면 403이 납니다 |
+| 6 | 사용자 경로와 공개 경로를 `SecurityConfig`에 등록하고, 관리자 API에는 `@PreAuthorize`로 권한 지정(dev 기준) | main은 미등록 경로를 모두 허용하므로 무인증으로 노출됩니다. dev의 미등록 경로는 비로그인 401, 로그인 403으로 막힙니다. 관리자 API에 `@PreAuthorize`가 없으면 모든 관리자 역할이 호출할 수 있습니다(`contracts/auth.md`) |
 | 7 | Swagger 어노테이션 | 모든 컨트롤러에 `@Tag`(관리자용은 `[Admin]` 접두사), 인증 필요 시 `@SecurityRequirement(name = "bearerAuth")` |
 | 8 | 엔티티 변경 시 마이그레이션 파일 추가 | `./gradlew test` 통과 |
 | 9 | 테스트 계층 작성 | 해당 도메인에 있는 계층마다 테스트 파일 존재. `@DisplayName`에 기능 ID·TC ID 표기 |
@@ -114,12 +114,12 @@
 
 - 변경 종류별 영향과 조치의 정본은 `contracts/api.md` "변경 종류별 영향"입니다. 이 표와 다르면 그쪽을 따릅니다.
 - 운영 OpenAPI 스펙에는 Basic 인증이 있어 타입 재생성에 인증 값이 필요합니다. 값은 비밀번호 관리자 팀 보관함에 둡니다.
-- `frontend_admin`은 2026-10-31 기준 백엔드 미연동 상태입니다. 연동 시 영향 범위를 다시 확인합니다.
+- `frontend_admin`은 dev에서 로그인과 사전 알림 등 일부를 백엔드와 연동했습니다. 관리자 API를 바꾸면 이 화면에 미치는 영향도 확인합니다.
 
 ## 로그 규약
 
 - 요청 로그는 JSON 한 줄로 남깁니다. 필드는 요청 ID, 메서드, 경로 템플릿, 상태 코드, 처리 시간, 사용자 식별자, 클라이언트 IP입니다.
-- 4xx 응답은 WARN, 5xx 응답은 ERROR로 남깁니다.
+- 예외 로그는 `CustomException`과 입력 오류를 WARN, 처리하지 못한 예외를 ERROR로 남깁니다. 5xx인 `CustomException`도 WARN이므로 ERROR 로그만으로 5xx를 세지 않습니다.
 - 요청 본문, 쿼리, 헤더, 토큰, 사용자 입력값은 기록하지 않습니다. 예외 로그에는 입력값 대신 필드 이름만 남깁니다.
 - 정본은 코드의 요청 로그 필터와 팀 Notion 모니터링 개선안이며 보관 기간은 product-infra 소관입니다.
 

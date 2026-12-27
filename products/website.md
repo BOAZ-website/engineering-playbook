@@ -68,7 +68,7 @@
 - 오류는 글자로 알리고 `aria-invalid`로 표시합니다. 빨강 단독으로 나타내지 않습니다.
 - `prefers-reduced-motion`을 존중합니다.
 
-구체적인 값과 예외의 정본은 design-system 저장소의 `home/patterns/accessibility.md`입니다. `dev` 기준이며 `main`에는 `v0.2.0` 릴리스 뒤 반영됩니다. 앱의 미달 현황은 ADOPT 이슈가 정본입니다.
+구체적인 값과 예외의 정본은 design-system 저장소의 `home/patterns/accessibility.md`입니다. 앱의 미달 현황은 ADOPT 이슈가 정본입니다.
 
 ## 첫 실행에 필요한 것
 
@@ -78,7 +78,7 @@
 | 2 | 루트에 `.env` 생성. 키 이름은 `VITE_API_BASE_URL`, `VITE_APP_URL` | 값은 비밀번호 관리자 팀 보관함에서 받습니다. 저장소 커밋 금지 |
 | 3 | 타입 재생성이 필요하면 `SWAGGER_BASIC_AUTH` 준비 | 값은 개별 보관 |
 
-- Node 버전은 `dev` CI·배포 기준 24(`.nvmrc`), `main`은 다음 릴리스 전까지 20입니다. pnpm 버전은 CI 기준 10.18.2입니다.
+- Node 버전은 `dev`와 `main` 모두 24(`.nvmrc`)입니다. pnpm 버전은 CI 기준 10.18.2입니다.
 - 설치 시 `prepare` 스크립트가 lefthook 훅을 설치합니다.
 
 ## 구조와 규칙
@@ -113,7 +113,7 @@
 | 훅 | 동작 | 주의 |
 |---|---|---|
 | pre-commit | `pnpm lint`, `pnpm format`, `pnpm lint:css` 병렬 실행 | `pnpm format`이 결과를 자동으로 스테이징합니다(`stage_fixed`). 커밋에 포맷 변경이 섞일 수 있습니다 |
-| commit-msg | `commitlint.config.ts`로 `type: 설명 (#이슈번호)` 검사(이슈 번호는 2026-12-13부터 필수) | 허용 type은 결정 0022의 11종(feat fix docs style refactor test chore ci build perf revert)이며 소문자만 씁니다. merge 메시지, `git revert` 기본 메시지, `fixup!`·`squash!`·`amend!`는 검사 없이 통과합니다 |
+| commit-msg | `commitlint.config.ts`로 `type: 설명 (#이슈번호)` 검사(이슈 번호는 2026-12-13부터 필수) | 허용 type은 결정 0022의 11종(feat fix docs style refactor test chore ci build perf revert)이며 소문자만 씁니다. merge 메시지, `git revert` 기본 메시지, `fixup!`·`squash!`·`amend!`는 형식 검사 없이 통과합니다. AI 공동 작성자와 생성 도구 표기는 dev에서 모든 커밋에 대해 거부합니다 |
 | pre-push | `pnpm check-types` | 타입 오류 시 push 실패 |
 
 - 커밋 전에 `git status`로 의도하지 않은 포맷 변경이 포함됐는지 확인합니다.
@@ -128,9 +128,10 @@
 | 타입 검사 | `pnpm check-types` | 실행 |
 | 테스트 | `pnpm test`(커버리지는 `pnpm test:coverage`) | 실행(`test:coverage`) |
 | 빌드 | `pnpm build` | 실행 |
+| 빌드 산출물 | `scripts/check-dist-files.sh dist` | 실행 |
 | 포맷 | `pnpm format` | 미실행(훅에서만) |
 
-- CI는 `dev`·`main` 대상 PR과 `dev`·`main` push에서 실행합니다. push 실행은 기준 브랜치 커버리지를 Codecov에 올립니다. `main`의 push 실행은 `dev` 변경이 `main`에 릴리스된 뒤부터 적용됩니다(지금 `main` CI는 PR에서만 실행).
+- CI는 `dev`·`main` 대상 PR과 `dev`·`main` push에서 실행합니다. push 실행은 기준 브랜치 커버리지를 Codecov에 올립니다.
 - 테스트는 Vitest·Testing Library·jsdom을 쓰며 소스 옆 `*.test.ts(x)`에 둡니다. Node 버전은 `^22.22.2`·`^24.15.0`·`>=26`(`.nvmrc`는 24)입니다.
   - PR에는 Codecov와 `choonsik-coverage-reportbot` 커버리지 댓글이 붙습니다(정보 표시이며 머지를 막지 않습니다, `conventions/repos.md` "룰셋 표준").
 

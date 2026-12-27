@@ -35,7 +35,7 @@
 |---|---|
 | backend | 상태 점검(health) 응답, 로그인, 주요 조회 1건, 서버별 배포 결과(서버 2대 모두 새 버전이며 시즌 구성이 아니면 1대). 배포 job은 서버 안 상태 점검과 서버별 배포 결과만 자동 확인합니다. 로그인과 주요 조회 1건은 점검 담당이 직접 확인합니다 |
 | frontend(웹사이트) | 메인 페이지와 모집 페이지 열림, 브라우저 콘솔 오류 0. 정적 파일은 `index.html`이 캐시되지 않고(no-cache) 참조하는 JS·CSS가 200과 올바른 MIME 유형으로 응답하며 없는 정적 파일 요청이 404로 응답하는지 확인합니다 |
-| frontend_admin | 배포 워크플로 도입 시 정합니다. 관리자 도메인은 서류 평가 기간(2026-12-25까지) 서류 평가 앱이 서비스하므로 이 기간에는 배포하지 않습니다(아래 "저장소별 환경") |
+| frontend_admin | 배포 워크플로 도입 시 정합니다. 관리자 도메인은 최종 발표(2026-12-28)까지 서류 평가 앱이 서비스하므로 이 기간에는 배포하지 않습니다(아래 "저장소별 환경") |
 | frontend_recruiting_admin(임시) | 로그인, 평가 화면 새로고침, 권한별 화면 확인. 종료일(2026-12-25) 뒤 이 행은 삭제합니다 |
 | product-infra | apply 후 plan이 변경 없음(No changes) |
 
@@ -169,7 +169,7 @@ git push -u origin hotfix/back-merge-main-into-dev
 |---|---|---|---|
 | backend | `production` | 백엔드 담당 | CodeDeploy 배포 job |
 | frontend | `Production` | 웹사이트 담당 | 이 저장소만 대문자 |
-| frontend_admin | `production` | 관리자 페이지 담당 | 서류 평가 기간(~2026-12-25) 배포 금지. 워크플로 도입 전 수동 배포는 아래 수동 배포 최소 규칙을 따릅니다 |
+| frontend_admin | `production` | 관리자 페이지 담당 | 최종 발표(2026-12-28)까지 배포 금지. 워크플로 도입 전 수동 배포는 아래 수동 배포 최소 규칙을 따릅니다 |
 | product-infra | `production` | 인프라 담당 | apply 워크플로(STA-11) 도입 후 사용. 그전에는 로컬 apply |
 | frontend_recruiting_admin(임시) | `production` | 관리자 페이지 담당 | `main`만 허용. 종료일 2026-12-25 |
 | design-system | 없음 | | git 태그 배포. 앱 반영은 각 앱의 배포 승인을 거칩니다 |
