@@ -1,6 +1,6 @@
 # engineering-playbook
 
-> 최종 갱신: 2026-12-27  
+> 최종 갱신: 2026-12-28  
 > author: @daehyun-bigbread
 
 BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. 브랜치 생성과 PR 절차, 의사결정 권한, 운영 배포 방법까지 한곳에서 찾을 수 있습니다.
@@ -53,6 +53,7 @@ BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. �
 | 장애가 났을 때 | [process/incident.md](process/incident.md) |
 | 시크릿이 유출됐을 때 | [process/incident.md](process/incident.md) "시크릿 유출" |
 | 운영진이 공고 수정·데이터 정정 등을 요청했을 때 | [process/dev-cycle.md](process/dev-cycle.md) "운영진 요청 접수" |
+| 새 저장소를 만들고 공통 환경을 적용할 때 | [process/new-repo.md](process/new-repo.md) |
 | 저장소를 보관(archive)할 때 | [conventions/repos.md](conventions/repos.md) "저장소 보관" |
 | 모집 시즌을 준비할 때 | [process/recruiting-season.md](process/recruiting-season.md) |
 | 저장소·조직·시크릿 등 권한을 요청할 때 | [org/access.md](org/access.md) |

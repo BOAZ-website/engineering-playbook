@@ -336,7 +336,7 @@ GitHub은 필수 값 없이도 이슈를 만들 수 있어 생성 자체를 막�
 
 ### 새 저장소 추가
 
-체크리스트는 `conventions/repos.md` "새 저장소 추가"에 있다([repos.md](repos.md)).
+따라 하는 순서는 `process/new-repo.md`([new-repo.md](../process/new-repo.md)), 체크리스트는 `conventions/repos.md` "새 저장소 추가"([repos.md](repos.md))에 있다.
 
 ### 필수 값과 누락 점검
 

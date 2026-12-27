@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-27
+> 최종 검토일: 2026-12-28
 > 적용 범위: repo-rule-keeper를 적용한 BOAZ-website 조직 저장소
 > 상태: 확정
 
@@ -241,15 +241,9 @@ PR 본문과 연결 이슈 본문의 체크리스트는 모두 체크해야 통�
 - 아직 전환하지 않은 저장소(`engineering-playbook@v2` 호출)는 `v2`를 옮기지 않으므로 되돌릴 대상이 아닙니다. 문제가 생기면 그 저장소의 호출 파일을 `.github` `@v1`로 바꾸는 PR을 올립니다.
 
 새 저장소 연결
-1. `.github` 저장소 `workflow-templates/`의 두 파일(`repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`)을 저장소 `.github/workflows/`에 같은 이름으로 복사합니다.
-   - 저장소 Actions "New workflow" 화면의 조직 견본으로 추가해도 됩니다.
-   - 비공개 저장소는 PR용 호출 파일 마지막 줄의 `repo-rule-keeper.yml@v1`을 `repo-rule-keeper-private.yml@v1`로 바꿉니다.
-2. 이슈 폼, PR 템플릿, CODEOWNERS를 `.github` 저장소 `templates/`에서 복사합니다.
-3. 룰셋 필수 검사를 등록합니다. 상태 이름은 PR 대상이 기본 브랜치이면 `repo-rule-keeper`, 아니면 `repo-rule-keeper (<대상>)`입니다.
-   - 기본 브랜치 룰셋(`main`만 쓰는 저장소의 `main` 포함): `repo-rule-keeper`
-   - `dev`가 기본인 저장소의 `main` 룰셋: `repo-rule-keeper (main)`. 이 상태는 `main`에 호출 파일이 들어간 뒤(다음 릴리스)에만 생기므로 그전에 등록하면 `main` 대상 PR은 우회로 머지해야 합니다(8절).
-4. `.github/dependabot.yml`과 Dependabot 보안 설정은 [conventions/repos.md](../conventions/repos.md) "보안 설정"을 따릅니다.
-5. 전체 체크리스트는 [conventions/repos.md](../conventions/repos.md) "새 저장소 추가"와 [conventions/issue-pr.md](../conventions/issue-pr.md) "새 저장소 추가"에 있습니다.
+- 새 저장소는 [process/new-repo.md](new-repo.md)를 따라 `tools/setup-repo.sh`로 연결합니다. 호출 파일을 담은 PR과 룰셋(공개 저장소)을 스크립트가 만듭니다.
+- `dev`가 기본 브랜치인 저장소의 `main` 룰셋 필수 검사는 `repo-rule-keeper (main)`입니다. 새 저장소에서는 첫 릴리스 PR(`dev` → `main`)에서 실행됩니다.
+- `main`에 호출 파일이 없는 기존 저장소의 hotfix 처리와 우회 범위는 [conventions/repos.md](../conventions/repos.md) "우회 허용 저장소"를 따릅니다.
 
 - Actions 사용 분
   - backend-docs(비공개)는 사용 분이 듭니다. 무료 한도는 월 2000분입니다.
