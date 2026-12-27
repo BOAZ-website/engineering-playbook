@@ -386,42 +386,43 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 
 ## 새 저장소 추가
 
-#### 보드·워크플로·템플릿·라벨
+따라 하는 순서는 [process/new-repo.md](../process/new-repo.md)에 있다. 아래는 사람이 정하는 기준과 스크립트가 하지 않는 항목이다.
 
-- [ ] 기본 브랜치를 정한다. `dev`를 쓰면 룰셋을 만들기 전에 `dev` 브랜치를 만들고 기본 브랜치로 바꾼다
+### 스크립트가 하는 것
+
+`tools/setup-repo.sh`가 기본 브랜치, 머지 설정, Actions 권한, `master` 팀 push, 라벨, 보안 설정, 하네스 파일 PR, 룰셋, Actions 정책, 로컬 커밋 훅을 맞춘다([process/new-repo.md](../process/new-repo.md) "스크립트가 하는 일"). 있던 파일과 룰셋, 같은 이름 라벨의 색과 설명은 덮어쓰지 않는다. 머지 방식, Actions 기본 권한, 보안 설정은 기준에 맞게 바꾸고, 없는 라벨을 추가하고 쓰지 않는 GitHub 기본 라벨을 지운다.
+
+- 이슈 템플릿은 조직 `.github` 저장소의 기본값이 자동으로 적용되므로 새 저장소에 복사하지 않는다.
+- 제목 검사·자동 라벨·Assignee 자동 지정·대상 브랜치 경고는 repo-rule-keeper에 들어 있으므로 저장소별 파일(`title-guard.yml`, `auto-label.yml`, `auto-assign.yml`, `pr-base-guard.yml`)을 따로 두지 않는다.
+- 룰셋은 하네스 파일 PR을 올린 직후에 만든다. `repo-rule-keeper`는 그 첫 PR에서도 실행된다.
+
+### 사람이 정하는 것
+
+- [ ] 저장소 이름, 공개 범위, 기본 브랜치(`dev` 또는 `main`), Project 기본값
+- [ ] 기수 팀 권한을 준다(`org/access.md` "팀별 저장소 권한")
+- [ ] `AGENTS.md`와 PR 템플릿의 빈칸을 채운다(값은 아래 "저장소 쪽 안내 문구 견본", AI 도구 규칙은 `conventions/ai-usage.md`)
+  - 표식 블록 2개가 견본과 같은 판인지 확인한다. 다르면 아래 견본을 따른다
+- [ ] 조직 Owner가 앱 `ganadi-harnessbot`(모든 저장소)과 `doguri-approvebot`(공개 저장소) 설치 대상에 저장소를 추가하고, `doguri-approvebot` 신뢰 정책을 등록한다
+
+### 저장소에 따라 직접 하는 것
+
 - [ ] 기존 이슈를 조직 Project에 넣고 Project 값을 지정한다. 자동 추가 규칙은 무료 플랜이라 1개뿐이므로 PM이 일괄로 넣는다
-- [ ] 조직 `.github` 저장소 `workflow-templates/`의 호출 파일 2개(`repo-rule-keeper.yml`, `repo-rule-keeper-issue.yml`)를 `.github/workflows/`에 같은 이름으로 복사한다(`@v1` 고정)
-  - 이 항목은 아래 라벨 항목과 "룰셋·보안·Dependabot"의 앱·시크릿 준비를 끝낸 뒤에 한다. 문서 PR 봇 승인과 커버리지 댓글은 쓰는 저장소만 넣는다(순서와 준비물: 조직 `.github` 저장소 `README.md` "저장소에 적용하는 방법")
-  - 저장소 Actions "New workflow" 화면의 조직 견본으로 추가해도 된다
-  - 비공개 저장소는 PR용 호출 파일의 `repo-rule-keeper.yml@v1`을 `repo-rule-keeper-private.yml@v1`로 바꾼다
-  - 제목 검사·자동 라벨·Assignee 자동 지정·대상 브랜치 경고는 repo-rule-keeper에 들어 있으므로 저장소별 파일(`title-guard.yml`, `auto-label.yml`, `auto-assign.yml`, `pr-base-guard.yml`)을 따로 두지 않는다
-- [ ] 조직 `.github` 저장소 `templates/`의 이슈 폼(`task.yml`, `config.yml`)은 `.github/ISSUE_TEMPLATE/`에, PR 템플릿은 `.github/`에 복사하고 PR 템플릿의 저장소별 확인 칸을 채운다
-- [ ] GitHub 기본 라벨을 지우고 작업 종류 라벨 9종을 이름·색·설명까지 같게 만든다(`conventions/issue-pr.md` "라벨")
-
-#### 룰셋·보안·Dependabot
-
-- [ ] 공개 저장소는 룰셋을 "룰셋 표준" 절대로 설정한다. 필수 검사는 기본 브랜치 룰셋 `repo-rule-keeper`, `main` 룰셋 `repo-rule-keeper (main)`과 저장소 CI 검사다
-- [ ] "보안 설정"대로 켠다: 공개 저장소면 secret scanning, push protection, CodeQL 기본 설정. 모든 저장소에 Dependabot 알림과 보안 업데이트를 켜고 Actions 기본 권한이 읽기 전용인지 확인한다
+- [ ] lefthook을 쓰면 frontend_admin의 `scripts/check-commit-msg.mjs`를 복사하고 `lefthook.yml`의 `commit-msg` 설정을 옮긴다. 이미 lefthook 설정이 있으면 덮어쓰지 않고 `commit-msg` 부분만 더한다. `package.json`에 `lefthook` 개발 의존성과 `"prepare": "lefthook install"`을 넣는다
+- [ ] 커밋 훅이 AI 표기가 있는 커밋을 거절하는지 확인한다
+- [ ] CI를 만들면 검사 이름을 룰셋 필수 검사에 더한다
+- [ ] 코드가 들어간 뒤 CodeQL 기본 설정을 확인한다
+- [ ] CodeRabbit이 읽을 playbook 문서를 `.coderabbit.yaml`에 지정한다(`conventions/ai-usage.md`)
+- [ ] 코드 저장소면 조직 `.github` 저장소 `.github/scripts/docs-approve.js`의 `HOTFIX_REPOS`에 추가한다
+- [ ] 커버리지 댓글을 쓰면 위 "테스트 커버리지(Codecov)"대로 설정한다
+- [ ] `.gitignore`에 `.env`, `*.pem`, `*.tfstate`, 서비스 계정 키 JSON 패턴을 둔다
 - [ ] `.github/dependabot.yml`을 "보안 설정"의 Dependabot 버전 업데이트 설정대로 만들고 GitHub 기본 라벨 `dependencies`·생태계 라벨이 생기면 지운다
 - [ ] 앱 의존성(npm, gradle 등)이 있으면 조직 `.github` 저장소 견본 `workflow-templates/dependabot-approve.yml`을 `.github/workflows/`에 같은 이름으로 복사하고 업데이트 종류 라벨 3개(`conventions/issue-pr.md` "라벨")를 만든다
   - 조직 Owner가 앱 `dependa-approvebot`의 설치 대상에 저장소를 추가하고 저장소 Dependabot 시크릿 `APPROVE_BOT_PRIVATE_KEY`에 앱 개인 키를 등록한다("보안 설정"의 승인)
 - [ ] Gradle 저장소면 조직 `.github` 저장소 견본 `workflow-templates/gradle-dependency-submission.yml`을 `.github/workflows/`에 같은 이름으로 복사하고 한 번 수동 실행해 의존성 그래프에 Maven 패키지가 나타나는지 확인한다("보안 설정"의 알림 처리)
-- [ ] 조직 `.github` 저장소 `templates/CODEOWNERS`의 줄을 `.github/CODEOWNERS`에 넣는다. manifest 파일 줄은 넣지 않는다("보안 설정"의 승인)
-  - 파일이 있으면 끝에 덧붙인다
-  - `master` 팀에 저장소 push 권한을 준다. code owner가 되려면 쓰기 권한이 필요하다
-
-#### 저장소 설정·문서 반영
-
-- [ ] 저장소 설정에서 merge commit만 허용하고 squash·rebase는 끈다
-- [ ] 저장소 설정 "Automatically delete head branches"를 켠다(`conventions/git.md` "브랜치")
-- [ ] 커밋 훅을 넣고, AI 표기가 있는 커밋을 거절하는지 확인한다
-  - 기본: 조직 `.github` 저장소 `templates/githooks/commit-msg`를 `.githooks/commit-msg`로 복사한다(실행 권한 유지). `AGENTS.md`에는 견본의 "커밋 훅" 줄을 그대로 넣는다
-  - lefthook을 쓰는 저장소: frontend_admin의 `scripts/check-commit-msg.mjs`를 복사하고 `lefthook.yml`의 `commit-msg` 설정을 옮긴다. 이미 lefthook 설정이 있으면 덮어쓰지 않고 `commit-msg` 부분만 더한다. `package.json`에 `lefthook` 개발 의존성과 `"prepare": "lefthook install"`을 넣는다
-- [ ] 조직 `.github` 저장소 `templates/`의 `AGENTS.md`와 `CLAUDE.md`를 저장소 루트에 복사하고 `AGENTS.md`의 `<...>` 빈칸을 모두 채운다(AI 도구 규칙은 `conventions/ai-usage.md`)
-  - 표식 블록 2개가 아래 "저장소 쪽 안내 문구 견본"과 같은 판인지 확인한다. 다르면 아래 견본을 따른다
 - [ ] AWS 배포가 필요하면 배포 롤 신뢰 조건을 `org/aws-access.md` 절차대로 설정한다([org/aws-access.md](../org/aws-access.md))
 - [ ] 공개 저장소는 `LICENSE`를 넣는다(위 라이선스 표)
-- [ ] 저장소 목록이 있는 곳에 새 저장소를 추가한다
+- [ ] 하네스 파일 PR을 머지한 뒤 저장소 목록이 있는 곳에 새 저장소를 추가한다
+  - `.github/workflows/harness-sync.yml`의 `options`와 `matrix`
   - 이 문서의 표, `conventions/git.md` "커밋"의 강제 수단 표, `conventions/issue-pr.md` "분류 방식"의 Project 기본값 표
   - `tools/audit-harness.sh`의 점검 대상 목록
   - 조직 `.github` 저장소 `README.md` "저장소별 적용 현황" 표
