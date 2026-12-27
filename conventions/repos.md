@@ -388,7 +388,7 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 
 따라 하는 순서는 [process/new-repo.md](../process/new-repo.md)에 있다. 아래는 사람이 정하는 기준과 스크립트가 하지 않는 항목이다.
 
-#### 스크립트가 하는 것
+### 스크립트가 하는 것
 
 `tools/setup-repo.sh`가 기본 브랜치, 머지 설정, Actions 권한, `master` 팀 push, 라벨, 보안 설정, 하네스 파일 PR, 룰셋, Actions 정책, 로컬 커밋 훅을 맞춘다([process/new-repo.md](../process/new-repo.md) "스크립트가 하는 일"). 있던 파일과 룰셋, 같은 이름 라벨의 색과 설명은 덮어쓰지 않는다. 머지 방식, Actions 기본 권한, 보안 설정은 기준에 맞게 바꾸고, 없는 라벨을 추가하고 쓰지 않는 GitHub 기본 라벨을 지운다.
 
@@ -396,7 +396,7 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 - 제목 검사·자동 라벨·Assignee 자동 지정·대상 브랜치 경고는 repo-rule-keeper에 들어 있으므로 저장소별 파일(`title-guard.yml`, `auto-label.yml`, `auto-assign.yml`, `pr-base-guard.yml`)을 따로 두지 않는다.
 - 룰셋은 하네스 파일 PR을 올린 직후에 만든다. `repo-rule-keeper`는 그 첫 PR에서도 실행된다.
 
-#### 사람이 정하는 것
+### 사람이 정하는 것
 
 - [ ] 저장소 이름, 공개 범위, 기본 브랜치(`dev` 또는 `main`), Project 기본값
 - [ ] 기수 팀 권한을 준다(`org/access.md` "팀별 저장소 권한")
@@ -404,7 +404,7 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
   - 표식 블록 2개가 견본과 같은 판인지 확인한다. 다르면 아래 견본을 따른다
 - [ ] 조직 Owner가 앱 `ganadi-harnessbot`(모든 저장소)과 `doguri-approvebot`(공개 저장소) 설치 대상에 저장소를 추가하고, `doguri-approvebot` 신뢰 정책을 등록한다
 
-#### 저장소에 따라 직접 하는 것
+### 저장소에 따라 직접 하는 것
 
 - [ ] 기존 이슈를 조직 Project에 넣고 Project 값을 지정한다. 자동 추가 규칙은 무료 플랜이라 1개뿐이므로 PM이 일괄로 넣는다
 - [ ] lefthook을 쓰면 frontend_admin의 `scripts/check-commit-msg.mjs`를 복사하고 `lefthook.yml`의 `commit-msg` 설정을 옮긴다. 이미 lefthook 설정이 있으면 덮어쓰지 않고 `commit-msg` 부분만 더한다. `package.json`에 `lefthook` 개발 의존성과 `"prepare": "lefthook install"`을 넣는다

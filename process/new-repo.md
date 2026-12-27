@@ -161,10 +161,12 @@ PR을 머지한 빈 공개 저장소에는 아래 파일이 있습니다. `READM
 3. `AGENTS.md`의 Project 기본값이 다르면 값만 고칩니다. 줄 앞부분은 바꾸지 않습니다.
 4. 커밋하고 push합니다. 커밋 형식은 [git.md](../conventions/git.md) "커밋"을 따릅니다.
    ```bash
-   git add AGENTS.md .github/PULL_REQUEST_TEMPLATE.md
+   git add <고친 파일>
    git commit -m "chore: 저장소별 빈칸 채움 (#<이슈 번호>)"
    git push
    ```
+   - `<고친 파일>`에는 `채울 곳:`에 나온 경로를 적습니다. 새 저장소는 보통 `AGENTS.md`와 `.github/PULL_REQUEST_TEMPLATE.md`입니다.
+   - 5.2에서 신뢰 정책 자리가 없었으면 커밋하기 전에 `git rm .github/workflows/docs-approve.yml`을 실행합니다.
 
 ### 5.4 체크리스트, 리뷰어, 머지
 

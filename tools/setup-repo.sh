@@ -146,16 +146,18 @@ mode='확인만(쓰지 않음)'; [ "$APPLY" = 0 ] || mode=적용
 echo "$VIS 저장소, 기본 브랜치 ${BRANCH}, 방식: $mode"
 
 open_pr= pr_sha= other_prs=0
-if get "repos/$ORG/$REPO/pulls?state=open&per_page=100"; then
+if get --paginate "repos/$ORG/$REPO/pulls?state=open&per_page=100"; then
   other_prs=$(jqr 'map(select(.head.ref|test("^chore/[0-9]+-setup-harness$")|not))|length')
   open_pr=$(jqr --arg r "$ORG/$REPO" 'map(select((.head.ref|test("^chore/[0-9]+-setup-harness$")) and .head.repo.full_name==$r))[0].html_url // empty')
   pr_sha=$(jqr --arg u "$open_pr" 'map(select(.html_url==$u))[0].head.sha // empty')
+  pr_base=$(jqr --arg u "$open_pr" 'map(select(.html_url==$u))[0].base.ref // empty')
+  [ -z "$open_pr" ] || [ "$pr_base" = "$BRANCH" ] || die "열린 설정 PR의 대상 브랜치가 ${pr_base}임(이번 설정은 ${BRANCH}): ${open_pr}. PR의 대상 브랜치를 바꾸거나 PR을 닫은 뒤 다시 실행"
 fi
 
 # 2. 파일 확인(쓰기 전에 함). 조직 .github 저장소 v1의 견본 중 빠진 것만 PR로 넣음
 paths='["README.md"]'
 # 파일을 판정한 커밋. PR 커밋의 부모도 이 커밋이어야 함
-BASE_SHA=
+BASE_SHA= hook_mode=
 if [ "$EMPTY" = 0 ]; then
   get "repos/$ORG/$REPO/git/ref/heads/$TREE_REF" || die "브랜치를 찾지 못함: $TREE_REF"
   BASE_SHA=$(jqr .object.sha)
@@ -163,6 +165,7 @@ if [ "$EMPTY" = 0 ]; then
   get "repos/$ORG/$REPO/git/trees/$(jqr .tree.sha)?recursive=1" || die "파일 목록을 읽지 못함: $TREE_REF"
   [ "$(jqr .truncated)" = false ] || die "파일 목록이 잘려 와 빠진 파일을 판단할 수 없음"
   paths=$(jqr -c '[.tree[] | select(.type!="tree") | .path]')
+  hook_mode=$(jqr '[.tree[] | select(.path==".githooks/commit-msg") | .mode][0] // empty')
 fi
 # found <경로>...: 처음으로 있는 경로를 실제 이름으로 출력(대소문자를 가리지 않음). 앞에 적은 위치가 우선
 found() {
@@ -195,15 +198,15 @@ check_existing() {
   get -H 'Accept: application/vnd.github.raw+json' "repos/$ORG/$REPO/contents/$1?ref=$BASE_SHA" || return 0
   printf '%s\n' "$R" >"$TMP/cur"
   blanks "$1" "$TMP/cur"
-  case $1 in
-    AGENTS.md)
+  case $(tr '[:upper:]' '[:lower:]' <<<"$1") in
+    agents.md)
       [ "$REPO" = engineering-playbook ] && return 0
       [ "$(grep -c '^<!-- playbook-block:start ' "$TMP/cur")" = 2 ] && [ "$(grep -c '^<!-- playbook-block:end -->' "$TMP/cur")" = 2 ] && return 0
       human "AGENTS.md에 공통 블록 표식 2쌍이 없음. 조직 .github 저장소 templates/AGENTS.md의 블록을 넣음" ;;
-    CLAUDE.md)
+    claude.md)
       [ "$(tr -d '\r' <"$TMP/cur" | sed '/^[[:space:]]*$/d')" = "$(tr -d '\r' <"$TMP/t.claude" | sed '/^[[:space:]]*$/d')" ] && return 0
       human "CLAUDE.md가 견본(@AGENTS.md)과 다름. 내용을 AGENTS.md로 옮기고 견본대로 맞춤" ;;
-    *CODEOWNERS)
+    *codeowners)
       grep -Eq "^/?\.github/workflows/[[:space:]].*@$ORG/master" "$TMP/cur" && return 0
       human "$1에 워크플로의 master 팀 줄이 없음. .github/workflows/의 code owner가 의도한 팀인지 확인(뒤 줄이 우선하므로 견본 줄을 그대로 덧붙이면 소유자가 바뀜)" ;;
     *) return 0 ;;
@@ -243,6 +246,7 @@ if has lefthook.yml lefthook.yaml .lefthook.yml .lefthook.yaml; then
   human "lefthook 저장소: .githooks는 넣지 않음. commit-msg 설정이 있는지 확인(conventions/repos.md \"새 저장소 추가\")"
 else
   want .githooks/commit-msg templates/githooks/commit-msg 100755
+  [ "$hook_mode" != 100644 ] || human ".githooks/commit-msg에 실행 권한이 없어 훅이 실행되지 않음. git update-index --chmod=+x .githooks/commit-msg 뒤 커밋"
 fi
 # PR 템플릿이 있는지는 harness-sync.js와 같은 기준(루트·.github·docs, 확장자 무관, 폴더 포함)으로 판정함
 pr_tpl=$(jq -r 'map(select(test("^(\\.github/|docs/)?pull_request_template(\\.[a-z]+$|/.|$)"; "i")))[0] // empty' <<<"$paths")
@@ -409,12 +413,12 @@ else
 fi
 
 # 5. 라벨
-get "repos/$ORG/$REF_REPO/labels?per_page=100" || die "기준 라벨을 읽지 못함: $REF_REPO"
+get --paginate "repos/$ORG/$REF_REPO/labels?per_page=100" || die "기준 라벨을 읽지 못함: $REF_REPO"
 want_labels=$(jq -c '["⭐️ FEAT","🐛 FIX","🚑 HOTFIX","✏️ DOCS","🛠️ REFACTOR","🧁 STYLE","🔎 TEST","🚀 RELEASE","🧹 CHORE","🧩 HARNESS"] as $names
   | [ .[] | select(.name as $n | $names | index($n)) | {name, color, description} ]
   | if length == ($names|length) then . else error("기준 저장소에 없는 라벨이 있음") end' <<<"$R")
 have_labels='[]'
-if get "repos/$ORG/$REPO/labels?per_page=100"; then have_labels=$R; fi
+if get --paginate "repos/$ORG/$REPO/labels?per_page=100"; then have_labels=$R; fi
 
 label_count=0
 while IFS= read -r l; do
@@ -515,7 +519,7 @@ open_files_pr() {
   get "repos/$ORG/$REPO/git/ref/heads/$BRANCH" || die "브랜치를 찾지 못함: $BRANCH"
   [ "$(jqr .object.sha)" = "$BASE_SHA" ] || die "${BRANCH} 브랜치가 파일을 확인한 뒤 바뀜. 같은 명령을 다시 실행"
   num=
-  get "repos/$ORG/$REPO/issues?state=open&per_page=100" || die "이슈 목록을 읽지 못함"
+  get --paginate "repos/$ORG/$REPO/issues?state=open&per_page=100" || die "이슈 목록을 읽지 못함"
   num=$(jqr --arg t "$TITLE" 'map(select(.title==$t and .pull_request==null))[0].number // empty')
   if [ -z "$num" ]; then
     { printf '### ✨ 작업 내용\n\n조직 .github 저장소 v1 견본에서 빠진 하네스 파일을 넣음\n\n'
@@ -601,6 +605,7 @@ ruleset() {
                 require_code_owner_review, require_last_push_approval, required_review_thread_resolution,
                 require_extra_approval_for_unattributed_changes, allowed_merge_methods})
               elif $r.type == "required_status_checks" then .strict = $r.parameters.strict_required_status_checks_policy
+                | .do_not_enforce_on_create = ($r.parameters.do_not_enforce_on_create // false)
               else . end));
       def checks: [.rules[] | select(.type=="required_status_checks") | .parameters.required_status_checks[] | {context, integration_id}];
       (flat) as $h | ($w|flat) as $e
