@@ -132,7 +132,7 @@
 | 대상 브랜치 | 기본 브랜치. `dev`가 기본 브랜치이면 `main`도 포함한다 |
 | 브랜치 삭제 | 금지 |
 | 강제 push | 금지 |
-| PR | 필수. 승인 1명(짧은 문서 PR과 장애 hotfix PR은 봇 승인도 인정, `conventions/code-review.md` "봇 승인 대상 PR"), 새 커밋이 올라오면 이전 승인 무효화, 리뷰 대화 모두 해결 |
+| PR | 필수. 승인 1명(짧은 문서 PR, 장애 hotfix PR, 하네스 동기화 PR은 봇 승인도 인정, `conventions/code-review.md` "봇 승인 대상 PR"), 새 커밋이 올라오면 이전 승인 무효화, 리뷰 대화 모두 해결 |
 | 필수 검사 | `repo-rule-keeper`(`main` 룰셋은 `repo-rule-keeper (main)`)와 저장소 CI 검사(위 "필수 검사" 열) |
 | 필수 검사 출처 | GitHub Actions로 고정한다. 아무나 커밋 상태를 써서 검사를 통과시키지 못하게 막는다 |
 | 머지 방식 | merge commit만 허용한다. squash·rebase는 저장소 설정에서 끈다 |
