@@ -1,8 +1,10 @@
-# 고른 저장소의 하네스 파일을 견본과 비교하고, 다르면 ganadi-harnessbot이 고친 PR을 올림(결정 0048)
+# 매일 저장소의 하네스 파일을 견본과 비교하고, 다르면 ganadi-harnessbot이 고친 PR을 올림(결정 0048)
 # 실행 방법과 앱 신뢰 정책 값은 conventions/repos.md "하네스 동기화 실행"
 # 이 파일의 이름이나 위치를 바꾸면 앱의 신뢰 정책도 함께 바꿔야 함
 name: "하네스 동기화"
 on:
+  schedule:
+    - cron: "0 0 * * *" # 매일 09:00(Asia/Seoul). 아래 matrix의 저장소를 모두 확인함
   workflow_dispatch:
     inputs:
       repository:
@@ -24,18 +26,23 @@ on:
         type: boolean
         default: true
 permissions: {}
-concurrency:
-  group: harness-sync-${{ inputs.repository }}
 jobs:
   sync:
-    name: 견본 비교와 PR
+    name: 견본 비교와 PR (${{ matrix.repository }})
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    strategy:
+      fail-fast: false # 한 저장소가 실패해도 나머지는 계속 확인함
+      matrix:
+        # 저장소를 추가하면 위 options에도 추가함
+        repository: ${{ github.event_name == 'schedule' && fromJSON('["design-system","backend","frontend","frontend_admin","product-infra","engineering-playbook",".github","backend-load-test","backend-docs"]') || fromJSON(format('["{0}"]', inputs.repository)) }}
+    concurrency:
+      group: harness-sync-${{ matrix.repository }}
     permissions:
       contents: read
       id-token: write # 앱 토큰을 개인 키 없이 받는 데 씀
     env:
-      REPO: ${{ inputs.repository }}
+      REPO: ${{ matrix.repository }}
     steps:
       # 승인 봇과 같은 견본을 쓰도록 v1에서 받음
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -48,7 +55,7 @@ jobs:
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: Iv23livRF3H37FR74IOW # ganadi-harnessbot 앱의 Client ID(공개 값)
-          repositories: ${{ inputs.repository }}
+          repositories: ${{ matrix.repository }}
           permission-contents: read
           permission-pull-requests: read
       - name: 견본과 비교
@@ -73,7 +80,7 @@ jobs:
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: Iv23livRF3H37FR74IOW
-          repositories: ${{ inputs.repository }}
+          repositories: ${{ matrix.repository }}
           permission-contents: write
           permission-pull-requests: write
           permission-workflows: ${{ steps.check.outputs.workflows == 'true' && 'write' || '' }}

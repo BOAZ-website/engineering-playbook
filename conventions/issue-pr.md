@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-27
+> 최종 검토일: 2026-12-28
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -435,6 +435,7 @@ Dependabot PR 목록에서 major·minor·patch를 구별하려고 조직 `.githu
 
 #### 그 밖의 라벨 규칙
 
+- `🧩 HARNESS`(`#0FBAB5`, `하네스 동기화 봇이 올린 PR`): repo-rule-keeper가 하네스 동기화 PR에 `🧹 CHORE`와 함께 붙인다. 동기화 대상 저장소에 만들어 둔다.
 - 기능 라벨은 저장소가 쓰고 싶을 때만 만들고 붙인다(예: backend의 `auth`, `recruitment`, `monitoring`). 조직 공통 규칙이 아니며 프로젝트 구분에 쓰지 않는다(프로젝트는 Project 필드로 구분).
 - 사람 이름 라벨은 쓰지 않는다(담당자는 Assignee).
 - GitHub 기본 라벨(bug, documentation, enhancement, duplicate 등)은 작업 종류 라벨과 겹치므로 쓰지 않는다.
