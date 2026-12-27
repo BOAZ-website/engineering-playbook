@@ -35,12 +35,12 @@
 | 항목 | 기준 |
 |---|---|
 | 커밋할 때 | 저장소의 `commit-msg` 훅이 거절한다(적용 저장소는 `conventions/git.md` "커밋") |
-| PR에서 | `repo-rule-keeper`가 PR 본문과 커밋 메시지를 검사한다. 시행일은 2026-12-27이며 그날 이후에 만든 커밋만 본다 |
+| PR에서 | `repo-rule-keeper`가 PR 본문만 검사한다. 커밋 메시지는 보지 않으므로 훅을 켜지 않았거나 GitHub 웹에서 만든 커밋은 작성자와 리뷰어가 확인한다(결정 0046) |
 | 거절하는 표기 | 줄 맨 앞에 있는 AI 공동 작성자(`Co-Authored-By: <AI>`)와 생성 도구 표기(`Generated with <AI>` 등) |
 | 통과하는 것 | 사람 공동 작성자, 줄 중간에서 도구 이름을 언급하거나 표기를 인용한 경우. PR 본문은 코드 블록과 주석 안의 인용도 통과한다 |
-| 검사하지 않는 것 | Dependabot PR과 Dependabot이 만든 커밋(PR 검사). 릴리스 PR(`dev` → `main`)은 이미 머지된 커밋을 다시 고칠 수 없어 본문만 검사한다 |
+| 검사하지 않는 것 | Dependabot PR(PR 검사) |
 
-- 걸렸을 때 고치는 방법
+- 표기를 발견했을 때 고치는 방법
   - PR 본문: 표기를 지우고 저장한다.
   - 아직 올리지 않은 마지막 커밋: `git commit --amend`로 그 줄을 지운다.
   - 이미 올렸거나 마지막이 아닌 커밋: 강제 push를 하지 않고 새 브랜치로 옮긴다.
@@ -59,6 +59,23 @@
 | 설치·실행 | 명령 또는 명령이 있는 문서의 위치 |
 | PR 전 검사 | PR을 올리기 전에 통과해야 하는 명령. 없으면 직접 확인할 항목 |
 | 주의점 | 코드만 봐서는 알기 어려운 제약과 하지 말아야 할 일 |
+
+
+## AI 지침과 훅 관리
+
+근거: `decisions/0046-ai-guidance-maintenance.md`.
+
+| 항목 | 규칙 |
+|---|---|
+| 고치는 시점 | AI가 저장소 규칙을 빠뜨리는 일이 반복되면 그 저장소에 이슈를 만들어 지침을 고친다 |
+| 커밋 훅을 고친 PR | 거절해야 하는 예와 통과해야 하는 예를 하나씩 실행하고 결과를 PR 본문 "확인"에 적는다 |
+| AI 지침 파일을 고친 PR | 새 대화에서 AI에게 고친 내용을 물어 지침대로 답하는지 보고 결과를 PR 본문 "확인"에 적는다 |
+| 기수가 바뀔 때 | playbook 문서를 검토할 때 저장소마다 `AGENTS.md`를 견본(`conventions/repos.md`)과 비교하고 낡은 내용을 지운다 |
+| 스킬 | 공통 기준을 두지 않는다. 필요한 저장소가 판단해서 만든다 |
+| AI 도구 설정 파일 | `.claude/settings.json`은 저장소에 커밋하지 않고 각자 개인 설정에서 관리한다 |
+| CodeRabbit이 읽는 문서 | 저장소의 `.coderabbit.yaml`에 리뷰에 필요한 playbook 문서를 지정한다. `AGENTS.md`에 위치만 적은 문서는 CodeRabbit이 읽지 않는다 |
+| CodeRabbit과 backend-docs | 공개 저장소의 `.coderabbit.yaml`에 backend-docs를 지정하지 않는다. CodeRabbit은 읽은 문서의 문장을 리뷰 댓글에 인용하므로 비공개 명세가 공개될 수 있다 |
+| backend-docs 안내 | backend, frontend, frontend_admin의 `AGENTS.md`에 API·인증·권한 작업 전에 backend-docs 명세를 읽으라고 적는다 |
 
 ## Codex GitHub 앱
 

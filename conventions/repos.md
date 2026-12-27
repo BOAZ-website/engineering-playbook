@@ -47,16 +47,16 @@
 |---|---|---|---|---|---|---|---|
 | backend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`(`main`은 `repo-rule-keeper (main)`), `Gradle Build` | 표준 / 없음 | `AGENTS.md`(`CLAUDE.md`는 `@AGENTS.md`) | 미사용 |
 | frontend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `Lint & Type Check`(`main`은 `repo-rule-keeper (main)`만) | 표준 / 표준(#217) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
-| frontend_admin | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `build`, `format`, `lint`, `typecheck` | 표준 / 없음 | `CLAUDE.md`, `CONTRIBUTING.md` | 미사용 |
+| frontend_admin | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `build`, `format`, `lint`, `typecheck` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 미사용 |
 | frontend_recruiting_admin(임시 저장소) | 있음 | 적용(표준 호출 파일, 2026-12-22부터 `.github@v1`) | `main` 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
-| product-infra | 있음 | 적용(`dev`·`main`) | 리뷰 룰셋(`dev`·`main`)과 plan 게이트 룰셋(`dev`·`main`). 둘 다 우회 없음 | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰(`dev`만) | 문서 제외 전체를 현 기수 엔지니어 팀 / 같음(릴리스 PR #151로 반영) | `CLAUDE.md` | 사용(WBS Phase 0~2, SRE P0~P3) |
+| product-infra | 있음 | 적용(`dev`·`main`) | 리뷰 룰셋(`dev`·`main`)과 plan 게이트 룰셋(`dev`·`main`). 둘 다 우회 없음 | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰(`dev`만) | 문서 제외 전체를 현 기수 엔지니어 팀 / 같음(릴리스 PR #151로 반영) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용(WBS Phase 0~2, SRE P0~P3) |
 | backend-docs(비공개) | 있음(`docs_task.md` 유지) | 적용 | 없음(무료 플랜 비공개라 강제 불가. `direct-push-alert` 감지 워크플로로 보완) | `Generated Files`(표시만) | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
 | engineering-playbook | 있음(`recruiting-season.md`, `incident.md` 유지) | 적용(표준 호출 파일, 2026-12-22부터 로컬 호출 대신) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
 | design-system | 있음 | 적용(`dev`) | `dev`·`main` 보호, `v*` 태그 보호 | `repo-rule-keeper`(`main`은 `(main)`), `Tokens Build` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |
 
 #### 적용 세부 사항
 
-- frontend_recruiting_admin은 임시 저장소다. 28기 서류 평가 기간(~2026-12-25)에 썼고, 28기 모집이 마무리된 뒤 보관(archive)한다(2027-01 예정, 2026-12-26 PM 결정).
+- frontend_recruiting_admin은 임시 저장소다. 28기 최종 발표(2026-12-28)까지 쓰고, 28기 모집이 마무리된 뒤 보관(archive)한다(2027-01 예정, 2026-12-26 PM 결정).
 - repo-rule-keeper 호출 경로(2026-12-22, 결정 0027): 조직 `.github` 저장소의 `@v1`을 부른다.
   - 전환 완료: product-infra(`dev`), backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook, frontend_recruiting_admin.
   - product-infra `main`은 다음 릴리스 때 바뀌며 그전까지 playbook `@v2`를 부른다. backend-load-test는 repo-rule-keeper를 쓰지 않아 해당 없다.
@@ -197,6 +197,7 @@
 
 - engineering-playbook 저장소: 체계 정비 기간인 2027-01-15까지 PM(`master` 팀 구성원)이 기존 `master` 팀 우회 권한으로 우회 머지할 수 있다(`decisions/0012-review-types-and-bypass.md`).
   - 별도 권한은 추가하지 않으며 사유 댓글은 남기되 사후 리뷰는 선택이다.
+  - `conventions/core-rules.md`를 고치는 PR에는 적용하지 않는다(결정 0042).
   - 2027-01-16부터 우회를 허용하지 않고 룰셋에서 `master` 우회를 뺀다. PM이 2027-01-16에 이 문구와 `conventions/code-review.md` "우회 머지"의 예외 문구를 지우는 PR을 올린다.
 - 공통화 작업 예외(2026-12-26 PM 결정): 2027-01-15까지 우회를 허용하지 않는 저장소에서도 PM이 지시한 공통화 PR은 Owner가 리뷰 룰셋에 `master` 우회를 잠시 넣어 승인 전에 머지할 수 있다.
   - 공통화 PR은 여러 저장소의 문서·설정 파일을 같은 기준으로 맞추는 PR을 뜻한다(예: `CONTRIBUTING.md` 추가). 서비스 코드와 인프라 코드(`.tf`)를 고치는 PR은 해당하지 않는다.
@@ -441,7 +442,7 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 
 ## 저장소 보관
 
-- 임시 저장소는 만들 때 종료일(절대 날짜)을 이 문서의 표에 적는다(예: frontend_recruiting_admin, 2026-12-25 뒤).
+- 임시 저장소는 만들 때 종료일(절대 날짜)을 이 문서의 표에 적는다(예: frontend_recruiting_admin, 2026-12-28 뒤).
 - 보관(archive) 전 체크리스트
   - [ ] 열린 이슈·PR을 정리한다(이관 또는 닫기)
   - [ ] 시크릿, 배포 자격, AWS 연결(배포 롤 신뢰 조건)을 회수한다
