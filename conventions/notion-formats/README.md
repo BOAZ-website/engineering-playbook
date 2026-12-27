@@ -172,7 +172,7 @@
 | Product Backlog | 애자일 참고 자료 | `product-management.md` "Product Backlog와 PRD - TF" | 이전 기록 |
 | 조직 R&R 및 의사결정 권한 정의서 | 26&27기 Lead·PO·파트 PM 체계 | `org/roles-and-authority.md`, `decisions/0002` | 이전 기록 |
 | 컨벤션 DB | 이전 규칙 문서 | 규칙은 playbook이 원천. 읽기용 요약은 이 문서 "컨벤션 요약" | 이전 기록 |
-| 회의록 > 회의록 리스트 | 파트·팀 회의. `회의 유형` 값 이관은 시즌 뒤 결정 | `product-management.md` "회의록 DB" | 사용 중 |
+| 회의록 > 회의록 리스트 | 파트·팀 회의. `회의 유형` 값 이관 여부는 PM이 결정 | `product-management.md` "회의록 DB" | 사용 중 |
 | 엔지니어링 (Ticket) 작업 | 엔지니어링·기획·운영 티켓 | 속성은 `process/dev-cycle.md` "Notion 티켓 형식". 보기와 본문은 `engineering.md` "엔지니어링 (Ticket) 작업" | 사용 중 |
 | 엔지니어링 회의 (Sprint 회의) | Sprint Planning과 Sprint 회고(스프린트 보고 포함) | `engineering.md` "엔지니어링 회의 (Sprint 회의) DB" | 사용 중 |
 | 엔지니어링 문서 (개발 문서 Only) > 엔지니어링 문서 (문서화) | Epic 완료 뒤 설계·명세·가이드와 backend-docs·product-infra 문서의 `[보관]` 사본 | `engineering.md` "엔지니어링 문서 (문서화) DB" | 사용 중 |
@@ -183,7 +183,7 @@
 | SRE & 장애대응 > 서비스 및 SLO | 관리 서비스 목록 | 속성은 `process/incident.md` "Notion 서비스 목록". 보기는 `sre.md` "서비스 및 SLO" | 사용 중 |
 | SRE & 장애대응 > Production 변경 관련기록(playbook 이름 `변경 이력`) | 운영 환경 변경 기록 | 속성은 `process/incident.md` "Notion 변경 이력". 보기는 `sre.md` "변경 이력" | 사용 중 |
 | SRE & 장애대응 > Production 변경 이력 | 같은 폴더의 이전 변경 기록 DB(샘플 행만 있다) | 새 기록은 위 `변경 이력`에 쓴다. `sre.md` "변경 이력" | 이전 기록 |
-| SRE & 장애대응 > Runbook | 복구·운영 절차 | `sre.md` "Runbook" | 사용 여부 미정(시즌 뒤 결정) |
+| SRE & 장애대응 > Runbook | 복구·운영 절차 | `sre.md` "Runbook" | 사용 여부 미정(PM이 결정) |
 | 인수인계 노트(만들 예정) | 기수 교체 | `org/handover.md` "인수인계 노트" | 신설 |
 | 디자인 & FE (Ticket) 작업 | FE·디자인·디자인 시스템 티켓 | 속성은 `process/dev-cycle.md` "Notion 티켓 형식". 보기와 본문은 `product-design.md` "디자인 & FE (Ticket) 작업" | 사용 중 |
 | 디자인 문서 | 디자인 시스템 명세, 제안, design-system 문서의 `[보관]` 사본 | `product-design.md` "디자인 문서 DB" | 사용 중 |

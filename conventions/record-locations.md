@@ -5,7 +5,7 @@
 
 # 기록 위치
 
-상황별로 기록을 어디에 만드는지 한 표로 모은 문서다. 근거: `decisions/0010-notion-record-locations.md`. 팀 Notion 페이지는 링크하지 않고 Notion 이름으로만 적는다(결정 0018). 이 표에 있던 링크는 열리지 않아 2026-12-06에 뺐다.
+상황별로 기록을 어디에 만드는지 한 표로 모은 문서다. 근거: `decisions/0010-notion-record-locations.md`. 팀 Notion 페이지는 링크하지 않고 Notion 이름으로만 적는다(결정 0018).
 
 Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/notion-formats/README.md`의 색인이 가리키는 영역별 문서에 있다. 형식을 바꿀 때는 그 문서를 먼저 고치고 Notion을 그다음에 바꾼다.
 
@@ -68,7 +68,7 @@ Notion DB의 속성, 기본 보기, 페이지 템플릿 원문은 `conventions/n
 | 운영 환경 변경(GitHub Actions 운영 배포 제외) | 변경 실행자의 기록 | SRE & 장애대응 아래 `변경 이력`. Notion 현재 이름: Production 변경 관련기록 | `변경 이력` 행(한 줄 서술, 서비스, 실행 역할, 반영 시각, 유형, 처리, 확인 상태) | 변경 실행자 | `process/incident.md` "Notion 변경 이력" |
 | 운영 환경 읽기 전용 조사(경보 분석, 용량 검토) | 해당 GitHub 이슈 댓글 | 없음 | 조사 결과 댓글(조회 범위, 통계, 단위, 변경 없음, 실행 역할, 사실과 `(추정)` 구분) | 조사한 사람 | `process/dev-cycle.md` "읽기 전용 조사" |
 | 관리 서비스 추가·Tier·SLO | Notion | 서비스 및 SLO(위 변경 이력과 같은 SRE & 장애대응 아래) | 서비스 행(구분, 상태, Tier, 담당자) | PM, Infra 담당 | `process/incident.md` "Notion 서비스 목록" |
-| 복구·운영 절차(비공개 상세) | Notion | Runbook | Runbook 행. 사용 여부는 시즌 뒤(2026-12-26 이후) 정한다 | Infra 담당 | `process/incident.md` |
+| 복구·운영 절차(비공개 상세) | Notion | Runbook | Runbook 행. 사용 여부는 정하지 않았다(`conventions/notion-formats/sre.md` "Runbook") | Infra 담당 | `process/incident.md` |
 | 계획된 운영 시험(경보, 부하) | GitHub 시험 이슈 | Notion `테스트` DB는 이전 기록(링크만 둔다) | 시험 이슈 1건: 종류·등급, 시작·종료, 결과는 댓글 | 시험 담당 | `process/incident.md` "계획된 운영 시험" |
 | 큰 작업의 완료 QA | GitHub 상위 이슈 댓글 | QA 현황은 이전 기록 | 확인 항목 표와 결과 | PM, 작성자가 아닌 확인자 | `process/dev-cycle.md` "큰 작업의 완료 QA" |
 | 테스트·리서치 결과 문서 | Notion | `테스트, 리서치 문서 (자료 공유)` DB | 문서 행(유형 문서화, 개발 분야 Test) | 담당 Product Engineer | `conventions/notion-formats/test-qa.md` "테스트, 리서치 문서 (자료 공유) DB", `process/dev-cycle.md` "Notion 티켓 형식" |
