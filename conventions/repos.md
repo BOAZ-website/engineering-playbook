@@ -56,7 +56,7 @@
 
 #### 적용 세부 사항
 
-- frontend_recruiting_admin은 임시 저장소다. 28기 서류 평가 기간(~2026-12-25)에 썼고, 28기 모집이 마무리된 뒤 보관(archive)한다(2027-01 예정, 2026-12-26 PM 결정).
+- frontend_recruiting_admin은 임시 저장소다. 28기 최종 발표(2026-12-28)까지 쓰고, 28기 모집이 마무리된 뒤 보관(archive)한다(2027-01 예정, 2026-12-26 PM 결정).
 - repo-rule-keeper 호출 경로(2026-12-22, 결정 0027): 조직 `.github` 저장소의 `@v1`을 부른다.
   - 전환 완료: product-infra(`dev`), backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook, frontend_recruiting_admin.
   - product-infra `main`은 다음 릴리스 때 바뀌며 그전까지 playbook `@v2`를 부른다. backend-load-test는 repo-rule-keeper를 쓰지 않아 해당 없다.
@@ -442,7 +442,7 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 
 ## 저장소 보관
 
-- 임시 저장소는 만들 때 종료일(절대 날짜)을 이 문서의 표에 적는다(예: frontend_recruiting_admin, 2026-12-25 뒤).
+- 임시 저장소는 만들 때 종료일(절대 날짜)을 이 문서의 표에 적는다(예: frontend_recruiting_admin, 2026-12-28 뒤).
 - 보관(archive) 전 체크리스트
   - [ ] 열린 이슈·PR을 정리한다(이관 또는 닫기)
   - [ ] 시크릿, 배포 자격, AWS 연결(배포 롤 신뢰 조건)을 회수한다
