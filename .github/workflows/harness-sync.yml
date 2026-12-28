@@ -4,7 +4,7 @@
 name: "하네스 동기화"
 on:
   schedule:
-    - cron: "0 0 * * *" # 매일 09:00(Asia/Seoul). 아래 matrix의 저장소를 모두 확인함
+    - cron: "37 0 * * *" # 매일 09:37(Asia/Seoul). 정각 피크를 피해 비정각으로 둠. 아래 matrix의 저장소를 모두 확인함
   workflow_dispatch:
     inputs:
       repository:
