@@ -443,7 +443,7 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 
 ## 하네스 동기화 실행
 
-- 이 저장소의 `.github/workflows/harness-sync.yml`이 매일 09:00(Asia/Seoul)에 대상 저장소의 하네스 파일을 견본과 비교하고, 다르면 `ganadi-harnessbot`이 고친 PR을 올린다(`decisions/0048-harness-sync-bot.md`).
+- 이 저장소의 `.github/workflows/harness-sync.yml`이 매일 09:37(Asia/Seoul)에 대상 저장소의 하네스 파일을 견본과 비교하고, 다르면 `ganadi-harnessbot`이 고친 PR을 올린다(`decisions/0048-harness-sync-bot.md`).
 - 바로 확인하려면 직접 실행한다. Actions 화면의 "하네스 동기화"에서 "Run workflow"를 누르고 저장소를 고른다. 브랜치는 `main`으로 둔다.
   - "바뀔 파일만 보고 PR은 만들지 않음"이 기본으로 켜져 있다. 실행 로그에서 바뀔 파일을 확인한 뒤 이 항목을 끄고 다시 실행하면 PR이 만들어진다. backend-docs는 바뀔 것이 있는지만 표시한다.
 - 만들어진 PR은 `conventions/code-review.md` "하네스 동기화 PR"에 따라 처리한다.
