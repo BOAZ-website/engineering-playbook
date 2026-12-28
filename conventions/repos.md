@@ -284,10 +284,10 @@
 minor·patch PR은 봇(조직 GitHub App `dependa-approvebot`)이 승인하고 머지는 처리 담당 팀원이 필수 검사를 확인한 뒤 직접 한다. 자동 머지는 쓰지 않는다(2026-12-22 PM 결정).
 
 - 저장소의 `.github/workflows/dependabot-approve.yml`(호출 파일)이 조직 `.github` 저장소의 재사용 워크플로 `dependabot-approve.yml@v1`을 부른다.
-- 적용 저장소: backend, frontend, frontend_admin, design-system, product-infra(product-infra#260).
+- 적용 저장소: backend, frontend, frontend_admin, design-system, product-infra(product-infra#260), engineering-playbook.
 - 승인 계정: 조직 GitHub App `dependa-approvebot`(비공개, 권한 Pull requests·Contents 쓰기, 2026-12-22 생성)이며 리뷰어 칸에 봇 이름과 아이콘이 보인다(`.github` `v1.5.0`).
 - 앱 키 관리: 개인 키는 각 저장소의 Dependabot 시크릿 `APPROVE_BOT_PRIVATE_KEY`에만 두고 호출 파일이 `secrets: inherit`로 넘긴다. Actions 시크릿에는 두지 않으며 앱 설정은 조직 Owner가 관리한다.
-- 업데이트 종류 라벨(`🔴 MAJOR`, `🟡 MINOR`, `🟢 PATCH`)을 모든 Dependabot PR에 붙여 PR 목록에서 구별한다(`.github` `v1.7.0`, `conventions/issue-pr.md` "라벨").
+- 업데이트 종류 라벨(`🔴 MAJOR`, `🟡 MINOR`, `🟢 PATCH`)을 적용 저장소의 모든 Dependabot PR에 붙여 PR 목록에서 구별한다(`.github` `v1.7.0`, `conventions/issue-pr.md` "라벨").
 - 대상: 업데이트 종류가 minor·patch인 PR(GitHub Actions 업데이트 포함, 2026-12-22 PM 결정, `.github` #20). 묶음 PR은 묶인 업데이트 중 가장 큰 종류로 판정하며 보안 PR도 같은 기준이다.
 
 #### 사람 커밋과 기본 브랜치 충돌
@@ -308,7 +308,8 @@ minor·patch PR은 봇(조직 GitHub App `dependa-approvebot`)이 승인하고 �
 - Actions 업데이트 PR: minor·patch면 봇이 승인하지만 승인 1명 조건만 채운다. `/.github/workflows/` 줄의 워크플로 승인 게이트는 `master`로 유지하므로 처리 담당이 `master` 팀을 리뷰어로 직접 추가한다(2026-12-22 PM 결정).
 - product-infra: 모든 파일에 2nd-infra 코드 소유자가 있으나 `.terraform.lock.hcl`만 뺐다. lock 파일만 바뀐 minor·patch PR(provider 묶음 PR)은 봇 승인과 plan 게이트(`Apply Ready`)로 머지한다.
   - `versions.tf`·워크플로 등 다른 파일이 함께 바뀌거나 major면 2nd-infra가 승인한다(2026-12-22 PM 결정, product-infra#260).
-- backend-docs·engineering-playbook: Actions 업데이트만 받으므로 봇 승인 대상이 없다. backend-docs는 비공개 무료 플랜이라 CODEOWNERS 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정한다.
+- engineering-playbook: Actions 업데이트만 받는다. minor·patch는 봇이 승인하지만 워크플로 파일이 바뀌므로 위 "Actions 업데이트 PR"대로 `master` 승인도 받는다.
+- backend-docs: Actions 업데이트만 받으며 승인 봇을 두지 않는다("룰셋 표준"). 비공개 무료 플랜이라 CODEOWNERS 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정한다.
 - 버전 업데이트 PR 처리: 담당은 저장소 담당 팀이며 일반 버전 PR은 주간 스프린트에서 리뷰한다.
   - CodeRabbit은 봇 PR을 자동 검토하지 않으므로 major PR은 처리 담당이 `@coderabbitai review` 댓글로 검토를 요청한다.
   - 모집 시즌 중 major PR은 시즌이 끝날 때까지 두되 A 분류와 Critical·High 보안 업데이트는 예외다(아래 "major 업데이트 처리").
@@ -319,7 +320,7 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 
 - 위 "저장소별 예외"(design-system `dist/` 재빌드, product-infra plan 등)가 이 항목보다 우선한다.
 - 안내 댓글(적용 예정: .github#43 머지와 `v1` 태그 이동 뒤): major PR이 열리면 조직 `.github`의 승인 워크플로가 분류·확인 항목을 댓글로 한 번 단다(머지는 막지 않는다).
-  - 대상은 이 워크플로를 부르는 backend, frontend, frontend_admin, design-system, product-infra다. 적용 전이거나 backend-docs, engineering-playbook이면 처리 담당이 아래 표를 직접 확인한다.
+  - 대상은 이 워크플로를 부르는 backend, frontend, frontend_admin, design-system, product-infra, engineering-playbook이다. 적용 전이거나 backend-docs이면 처리 담당이 아래 표를 직접 확인한다.
 - 처리 담당이 major가 무엇을 바꾸는지로 분류하고 분류를 PR 댓글 첫 줄에 적는다. 여러 분류에 걸치거나 애매하면 위험한 쪽(아래 표의 아래쪽)으로 본다.
 - CI 통과는 머지 조건의 일부일 뿐이다. vite 8(frontend#332)은 lint·type·test·build를 모두 통과했지만 빌드 CSS에서 `backdrop-filter`가 빠졌고 화면 비교로만 드러났다.
 
@@ -416,7 +417,7 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 - [ ] 커버리지 댓글을 쓰면 위 "테스트 커버리지(Codecov)"대로 설정한다
 - [ ] `.gitignore`에 `.env`, `*.pem`, `*.tfstate`, 서비스 계정 키 JSON 패턴을 둔다
 - [ ] `.github/dependabot.yml`을 "보안 설정"의 Dependabot 버전 업데이트 설정대로 만들고 GitHub 기본 라벨 `dependencies`·생태계 라벨이 생기면 지운다
-- [ ] 앱 의존성(npm, gradle 등)이 있으면 조직 `.github` 저장소 견본 `workflow-templates/dependabot-approve.yml`을 `.github/workflows/`에 같은 이름으로 복사하고 업데이트 종류 라벨 3개(`conventions/issue-pr.md` "라벨")를 만든다
+- [ ] 공개 저장소에서 Dependabot 버전 업데이트를 쓰면(GitHub Actions만 업데이트하는 저장소 포함) 조직 `.github` 저장소 견본 `workflow-templates/dependabot-approve.yml`을 `.github/workflows/`에 같은 이름으로 복사하고 업데이트 종류 라벨 3개(`conventions/issue-pr.md` "라벨")를 만든다
   - 조직 Owner가 앱 `dependa-approvebot`의 설치 대상에 저장소를 추가하고 저장소 Dependabot 시크릿 `APPROVE_BOT_PRIVATE_KEY`에 앱 개인 키를 등록한다("보안 설정"의 승인)
 - [ ] Gradle 저장소면 조직 `.github` 저장소 견본 `workflow-templates/gradle-dependency-submission.yml`을 `.github/workflows/`에 같은 이름으로 복사하고 한 번 수동 실행해 의존성 그래프에 Maven 패키지가 나타나는지 확인한다("보안 설정"의 알림 처리)
 - [ ] AWS 배포가 필요하면 배포 롤 신뢰 조건을 `org/aws-access.md` 절차대로 설정한다([org/aws-access.md](../org/aws-access.md))

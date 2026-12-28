@@ -196,8 +196,8 @@ git pull --ff-only
 
 | 시점 | 할 일 |
 |---|---|
-| 첫 PR을 머지한 직후 | `.gitignore`의 비밀값 패턴, 공개 저장소의 `LICENSE`, `dependabot.yml` 추가 |
-| 서비스 코드가 들어갈 때 | CodeQL 설정 확인, `HOTFIX_REPOS`에 추가, 앱 의존성이 있으면 Dependabot 봇 승인 설정 |
+| 첫 PR을 머지한 직후 | `.gitignore`의 비밀값 패턴, 공개 저장소의 `LICENSE`, `dependabot.yml` 추가와 Dependabot 봇 승인 설정(공개 저장소만) |
+| 서비스 코드가 들어갈 때 | CodeQL 설정 확인, `HOTFIX_REPOS`에 추가, 앱 의존성이 있으면 `dependabot.yml`에 추가 |
 | CI를 만든 뒤 | Settings > Rulesets에서 CI 검사를 필수 검사에 추가 |
 
 ## 6. 끝났는지 확인

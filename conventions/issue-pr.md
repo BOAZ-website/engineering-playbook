@@ -421,7 +421,7 @@ Priority는 4단계 하나만 쓴다. GitHub 조직 이슈 필드 값과 Notion 
 
 #### 업데이트 종류 라벨
 
-Dependabot PR 목록에서 major·minor·patch를 구별하려고 조직 `.github` 저장소의 승인 워크플로(`dependabot-approve`)가 붙인다(결정 0027). 승인 워크플로를 부르는 저장소(backend, frontend, frontend_admin, design-system, product-infra)에만 둔다.
+Dependabot PR 목록에서 major·minor·patch를 구별하려고 조직 `.github` 저장소의 승인 워크플로(`dependabot-approve`)가 붙인다(결정 0027). 승인 워크플로를 부르는 저장소(backend, frontend, frontend_admin, design-system, product-infra, engineering-playbook)에만 둔다.
 
 | 이름 | 색 | 설명 |
 |---|---|---|
