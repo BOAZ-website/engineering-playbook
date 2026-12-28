@@ -43,6 +43,7 @@ PR을 머지한 빈 공개 저장소에는 아래 파일이 있습니다. `READM
 - 머지 방식, Actions 기본 권한, 보안 설정은 기준에 맞게 바꿉니다.
 - 작업 종류 라벨을 추가하고 이슈·PR에 쓰이지 않은 GitHub 기본 라벨은 삭제합니다.
 - 기존 작업에 영향이 있는 변경에는 "바꿀 것"에 `주의:`가 함께 표시됩니다. 머지 방식, Actions 기본 권한, 룰셋 생성이 대상입니다.
+- 기본 브랜치가 `main`에서 `dev`로 바뀌면, 대상이 "기본 브랜치"로 지정된 기존 룰셋도 `dev`에 적용되어 `main` 보호가 풀릴 수 있습니다. 적용한 뒤 Settings > Rulesets에서 `main`을 보호하는 룰셋이 있는지 확인합니다.
 
 ## 2. 시작 전 준비
 
@@ -59,9 +60,14 @@ PR을 머지한 빈 공개 저장소에는 아래 파일이 있습니다. `READM
    jq --version
    ```
 4. 작업 공간 폴더에 engineering-playbook을 최신으로 받습니다.
+   폴더가 있으면 `main`으로 바꾼 뒤 최신으로 받습니다.
    ```bash
+   git -C engineering-playbook switch main
    git -C engineering-playbook pull --ff-only
-   git clone https://github.com/BOAZ-website/engineering-playbook.git   # 폴더가 없을 때
+   ```
+   폴더가 없으면 clone합니다.
+   ```bash
+   git clone https://github.com/BOAZ-website/engineering-playbook.git
    ```
 5. 아래 값을 정합니다.
 
@@ -122,6 +128,7 @@ PR을 머지한 빈 공개 저장소에는 아래 파일이 있습니다. `READM
 |---|---|---|
 | `ganadi-harnessbot` | 하네스 동기화 | 모든 저장소 |
 | `doguri-approvebot` | 문서 PR 봇 승인 | 공개 저장소 |
+| `coderabbitai` | 자동 코드 리뷰(CodeRabbit) | CodeRabbit을 쓰는 공개 저장소 |
 
 1. 조직 Settings > Third-party Access > Installed GitHub Apps에서 앱의 Configure를 누릅니다.
 2. Repository access의 Select repositories에서 새 저장소를 추가하고 Save를 누릅니다.
@@ -188,7 +195,7 @@ git pull --ff-only
 ../engineering-playbook/tools/audit-harness.sh --repo <저장소>
 ```
 
-`FAIL`이 없어야 합니다.
+`FAIL`이 없어야 합니다. 점검은 `.github/`에 있는 `CODEOWNERS`와 PR 템플릿만 인정합니다. 기존 저장소에서 이 파일이 루트나 `docs/`에 있으면 `FAIL`이 나오므로 `.github/`로 옮깁니다.
 
 ### 5.7 저장소에 따라 하는 일
 

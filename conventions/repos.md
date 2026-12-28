@@ -412,7 +412,7 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
 - [ ] 커밋 훅이 AI 표기가 있는 커밋을 거절하는지 확인한다
 - [ ] CI를 만들면 검사 이름을 룰셋 필수 검사에 더한다
 - [ ] 코드가 들어간 뒤 CodeQL 기본 설정을 확인한다
-- [ ] CodeRabbit이 읽을 playbook 문서를 `.coderabbit.yaml`에 지정한다(`conventions/ai-usage.md`)
+- [ ] 공개 저장소에서 CodeRabbit을 쓰면 조직 Owner가 앱 `coderabbitai` 설치 대상에 저장소를 추가하고, CodeRabbit이 읽을 playbook 문서를 `.coderabbit.yaml`에 지정한다(`conventions/ai-usage.md`)
 - [ ] 코드 저장소면 조직 `.github` 저장소 `.github/scripts/docs-approve.js`의 `HOTFIX_REPOS`에 추가한다
 - [ ] 커버리지 댓글을 쓰면 위 "테스트 커버리지(Codecov)"대로 설정한다
 - [ ] `.gitignore`에 `.env`, `*.pem`, `*.tfstate`, 서비스 계정 키 JSON 패턴을 둔다

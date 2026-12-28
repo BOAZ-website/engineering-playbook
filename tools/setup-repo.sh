@@ -680,6 +680,7 @@ has .github/dependabot.yml || opt ".github/dependabot.yml 추가(conventions/rep
 jq -e 'any(.[]; .name == "📦 DEPENDENCIES")' <<<"$have_labels" >/dev/null || opt "Dependabot을 쓰면 📦 DEPENDENCIES 라벨 생성(conventions/issue-pr.md \"라벨\")"
 if [ "$VIS" = public ]; then
   opt "Dependabot 버전 업데이트를 쓰면 dependa-approvebot 설치, Dependabot 시크릿 APPROVE_BOT_PRIVATE_KEY 등록, dependabot-approve.yml, 업데이트 종류 라벨 3개"
+  opt "CodeRabbit을 쓰면 조직 Owner가 앱 coderabbitai 설치 대상에 저장소 추가"
   opt "CI를 만든 뒤 룰셋 필수 검사에 추가(Settings > Rulesets)"
   opt "코드가 들어간 뒤 CodeQL 기본 설정 확인"
   opt "코드 저장소면 조직 .github 저장소 .github/scripts/docs-approve.js의 HOTFIX_REPOS에 추가"
