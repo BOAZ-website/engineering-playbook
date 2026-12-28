@@ -198,7 +198,7 @@ for repo in $REPOS; do
   if [ -z "$keeper_raw" ]; then
     keeper_col="FAIL(없음)"
     add_note FAIL "$repo" "repo-rule-keeper 워크플로 없음"
-  elif printf '%s\n' "$keeper_raw" | grep -E '^[[:space:]]*uses:[[:space:]]*BOAZ-website/\.github/\.github/workflows/repo-rule-keeper\.yml@v1[[:space:]]*(#.*)?$' >/dev/null; then
+  elif printf '%s\n' "$keeper_raw" | grep -E '^[[:space:]]*uses:[[:space:]]*BOAZ-website/\.github/\.github/workflows/repo-rule-keeper(-private)?\.yml@v1[[:space:]]*(#.*)?$' >/dev/null; then
     keeper_col="PASS(@v1)"
     PASS_COUNT=$((PASS_COUNT + 1))
   elif printf '%s\n' "$keeper_raw" | grep -E '^[[:space:]]*uses:[[:space:]]*\./\.github/workflows/repo-rule-keeper\.yml[[:space:]]*(#.*)?$' >/dev/null; then
