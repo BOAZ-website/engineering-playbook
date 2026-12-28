@@ -679,7 +679,7 @@ opt ".gitignore에 .env, *.pem, *.tfstate, 서비스 계정 키 JSON 패턴이 �
 has .github/dependabot.yml || opt ".github/dependabot.yml 추가(conventions/repos.md \"Dependabot 버전 업데이트 설정\"). Gradle이면 gradle-dependency-submission.yml도 추가"
 jq -e 'any(.[]; .name == "📦 DEPENDENCIES")' <<<"$have_labels" >/dev/null || opt "Dependabot을 쓰면 📦 DEPENDENCIES 라벨 생성(conventions/issue-pr.md \"라벨\")"
 if [ "$VIS" = public ]; then
-  opt "앱 의존성이 있으면 dependa-approvebot 설치, Dependabot 시크릿 APPROVE_BOT_PRIVATE_KEY 등록, dependabot-approve.yml, 업데이트 종류 라벨 3개"
+  opt "Dependabot 버전 업데이트를 쓰면 dependa-approvebot 설치, Dependabot 시크릿 APPROVE_BOT_PRIVATE_KEY 등록, dependabot-approve.yml, 업데이트 종류 라벨 3개"
   opt "CI를 만든 뒤 룰셋 필수 검사에 추가(Settings > Rulesets)"
   opt "코드가 들어간 뒤 CodeQL 기본 설정 확인"
   opt "코드 저장소면 조직 .github 저장소 .github/scripts/docs-approve.js의 HOTFIX_REPOS에 추가"
