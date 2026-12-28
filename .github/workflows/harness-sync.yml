@@ -60,7 +60,7 @@ jobs:
           permission-pull-requests: read
       - name: 견본과 비교
         id: check
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           github-token: ${{ steps.read.outputs.token }}
           script: |
@@ -68,7 +68,7 @@ jobs:
             await check({ github, core, owner: context.repo.owner, repo: process.env.REPO });
       - name: 바뀔 파일 보기
         if: steps.check.outputs.changed == 'true' && inputs.dry_run
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           github-token: ${{ steps.read.outputs.token }}
           script: |
@@ -86,7 +86,7 @@ jobs:
           permission-workflows: ${{ steps.check.outputs.workflows == 'true' && 'write' || '' }}
       - name: PR 만들기
         if: steps.write.outputs.token != ''
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           github-token: ${{ steps.write.outputs.token }}
           script: |
