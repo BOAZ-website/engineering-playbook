@@ -1,5 +1,5 @@
 > 담당 역할: Product Engineer | PM
-> 최종 검토일: 2026-12-27
+> 최종 검토일: 2026-12-31
 > 적용 범위: product-infra 저장소
 > 상태: 확정
 
@@ -12,19 +12,18 @@
 | 항목 | 내용 |
 |---|---|
 | 담당 역할 | Product Engineer(영역 고정 없음, Terraform apply 권한 보유자 2명 이상), PM(다운타임·시즌 일정 승인) |
-| 상태 | 개발 중. 기존 AWS 자원을 Terraform으로 가져오는(import) 작업 진행 중 |
+| 상태 | 개발 중. 기존 AWS 자원의 Terraform import·apply 완료(2026-12-28), 시즌 전환은 Terraform으로 옮기는 중 |
 | 저장소 | https://github.com/BOAZ-website/product-infra |
 | 사용자 | Product Engineer, PM |
 | 의존하는 Product | 다른 Product에 의존하지 않습니다. 반대로 백엔드 서버, 웹사이트, 관리자 페이지가 이 인프라 위에서 동작합니다 |
 | 제공하는 API·산출물 | Terraform 코드(네트워크, 서버, 데이터베이스, 스토리지, CDN, 배포, 권한, 파라미터 모듈), 시즌 전환 런북 |
-| 사용하는 API·산출물 | AWS, GitHub Actions(읽기 전용 plan), 백엔드 저장소의 시즌 전환 스크립트(이전 전까지) |
+| 사용하는 API·산출물 | AWS, GitHub Actions(읽기 전용 plan), product-infra `scripts/season/`의 시즌 전환 스크립트(Terraform 전환 전까지) |
 | 관련 계약 문서 | 해당 없음. 릴리스·시즌 충돌은 `process/release.md` |
 
-- 상태 상세(2026-11-25 기준): 9개 그룹 중 5개 완료, 1개 작업 중이며 3개는 2026-12-29(최종 발표 다음 날)부터 착수합니다(저장소 `docs/wbs/01-schedule.md` "Phase 2 2차").
-  - 완료: 네트워크·권한·파라미터·스토리지·배포
-  - 작업 중: 경보
-  - 착수 예정: 서버·데이터베이스·CDN
-  - 운영에 반영되지 않았습니다.
+- 상태 상세(2026-12-28 기준): 9개 그룹의 import·apply를 마치고 전체 plan에서 변경이 없음을 확인했습니다(저장소 `docs/records/import-log.md`).
+  - 완료: 네트워크·권한·파라미터·스토리지·배포·경보·서버·데이터베이스·CDN
+  - 진행 중: 시즌 전환을 Terraform으로 옮기는 작업(저장소 `docs/wbs/40-sea.md`)
+  - 시즌 전환은 아직 Terraform으로 하지 않고 `scripts/season/` 스크립트로 합니다.
   - 완료 판정(Phase 5)은 저장소 WBS의 OPS-07 기준을 따릅니다.
 
 ## Product 소개
@@ -47,7 +46,7 @@
 | 저장소 | product-infra |
 | 범위 In | 네트워크, 서버, 데이터베이스, 정적 호스팅, CDN, 배포, 권한 설정, 시즌 전환 |
 | 범위 Out | 애플리케이션 코드(backend, frontend, frontend_admin) |
-| 현황 | 기존 자원을 Terraform으로 가져오는(import) 작업 진행 중(그룹별 현황은 위 "메타" 절 참고) |
+| 현황 | 기존 자원의 Terraform import·apply 완료(2026-12-28), 시즌 전환은 Terraform으로 옮기는 중(위 "메타" 절 참고) |
 
 | 자료 | 위치 |
 |---|---|
@@ -180,7 +179,7 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86)에 따라 룰셋을 
 - 동결은 인프라(Terraform) apply 금지를 뜻합니다. 이 문서가 정의의 기준이고 다른 문서는 여기를 가리킵니다.
 - 앱(backend, frontend, frontend_admin) 개발과 배포는 동결과 별개이며 `process/release.md`의 배포 금지 기간 규칙을 따릅니다.
 - 기간과 그룹별 apply 마감일은 시즌 이슈에 적습니다(2026-12 시즌 동결 시작 2026-12-07).
-  - 동결은 운영진의 서류 평가 종료 이후에 풉니다. 그룹별 실제 착수일은 product-infra `docs/records/decisions.md`를 따릅니다(28기: 2026-12-29부터, `process/release.md` "모집 시즌 전환과 겹칠 때").
+  - 동결은 운영진의 서류 평가 종료 이후에 풉니다. 그룹별 실제 착수일은 product-infra `docs/records/decisions.md`를 따릅니다(28기: 2026-12-28부터, `process/release.md` "모집 시즌 전환과 겹칠 때").
   - season-down apply는 계획된 시즌 전환이라 예외이며 동결 중 예외 처리는 product-infra `docs/guides/operations.md`가 기준입니다.
 
 ## 보호 리소스 규칙
@@ -229,5 +228,4 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86)에 따라 룰셋을 
 
 | 질문 | 결정 필요 주체 | 필요 시점 |
 |---|---|---|
-| import 진행 단계(2026-11-25 기준) | Product Engineer(조사) | 문서 검토 시 |
 | 비공개 기록 보관 위치 | PM | 인프라 문서 확정 전 |
