@@ -179,7 +179,7 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86)에 따라 룰셋을 
 - 동결은 인프라(Terraform) apply 금지를 뜻합니다. 이 문서가 정의의 기준이고 다른 문서는 여기를 가리킵니다.
 - 앱(backend, frontend, frontend_admin) 개발과 배포는 동결과 별개이며 `process/release.md`의 배포 금지 기간 규칙을 따릅니다.
 - 기간과 그룹별 apply 마감일은 시즌 이슈에 적습니다(2026-12 시즌 동결 시작 2026-12-07).
-  - 동결은 운영진의 서류 평가 종료 이후에 풉니다. 그룹별 실제 착수일은 product-infra `docs/records/decisions.md`를 따릅니다(28기: 2026-12-29부터, `process/release.md` "모집 시즌 전환과 겹칠 때").
+  - 동결은 운영진의 서류 평가 종료 이후에 풉니다. 그룹별 실제 착수일은 product-infra `docs/records/decisions.md`를 따릅니다(28기: 2026-12-28부터, `process/release.md` "모집 시즌 전환과 겹칠 때").
   - season-down apply는 계획된 시즌 전환이라 예외이며 동결 중 예외 처리는 product-infra `docs/guides/operations.md`가 기준입니다.
 
 ## 보호 리소스 규칙
