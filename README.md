@@ -1,6 +1,6 @@
 # engineering-playbook
 
-> 최종 갱신: 2026-12-28  
+> 최종 갱신: 2027-01-01  
 > author: @daehyun-bigbread
 
 BOAZ 서비스운영팀이 일하는 방식을 모아 둔 저장소입니다. 브랜치 생성과 PR 절차, 의사결정 권한, 운영 배포 방법까지 한곳에서 찾을 수 있습니다.
@@ -101,7 +101,7 @@ BOAZ-website 조직의 저장소 8개 전체입니다. 앞의 5개는 Product, �
 | [backend](https://github.com/BOAZ-website/backend) | 사용자·관리자 API 서버(Product: 백엔드 서버) | 공개 | `dev` | Product Engineer | [products/backend.md](products/backend.md) |
 | [frontend](https://github.com/BOAZ-website/frontend) | 공개 홈페이지(Product: 웹사이트) | 공개 | `dev` | Product Engineer | [products/website.md](products/website.md) |
 | [frontend_admin](https://github.com/BOAZ-website/frontend_admin) | 운영진용 관리자 콘솔(Product: 관리자 페이지) | 공개 | `dev` | Product Engineer | [products/admin.md](products/admin.md) |
-| [product-infra](https://github.com/BOAZ-website/product-infra) | AWS 인프라와 Terraform(Product: 인프라) | 공개 | `dev` | Product Engineer | [products/infra.md](products/infra.md) |
+| [product-infra](https://github.com/BOAZ-website/product-infra) | AWS 인프라와 Terraform(Product: 인프라) | 공개 | `main` | Product Engineer | [products/infra.md](products/infra.md) |
 | [design-system](https://github.com/BOAZ-website/design-system) | 공통 디자인 토큰과 컴포넌트(Product: 디자인 시스템) | 공개 | `dev` | Product Engineer | [products/design-system.md](products/design-system.md) |
 | [frontend_recruiting_admin](https://github.com/BOAZ-website/frontend_recruiting_admin) | 28기 서류 평가 앱(관리자 콘솔과 분리) | 공개 | `main` | Product Engineer | [conventions/repos.md](conventions/repos.md) |
 | [backend-docs](https://github.com/BOAZ-website/backend-docs) | 백엔드 기능 명세서, ERD, API 명세 저장소 | 비공개 | `main` | Backend 담당 | [products/backend.md](products/backend.md) "비공개 저장소 참조", [conventions/repos.md](conventions/repos.md) |

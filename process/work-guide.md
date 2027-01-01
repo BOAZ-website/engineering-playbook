@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-27
+> 최종 검토일: 2027-01-01
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -20,7 +20,7 @@
 | 저장소 | 기본 브랜치 | 커밋 형식 | 커밋 훅 설치 |
 |---|---|---|---|
 | backend | `dev` | `type: 설명 (#번호)` | `git config core.hooksPath .githooks` |
-| product-infra | `dev` | `type: 설명 (#번호)` | `git config core.hooksPath .githooks` |
+| product-infra | `main` | `type: 설명 (#번호)` | `git config core.hooksPath .githooks` |
 | design-system | `dev` | `type: 설명 (#번호)` | `git config core.hooksPath .githooks` |
 | backend-docs | `main` | `type: 설명 (#번호)` | `git config core.hooksPath .githooks` |
 | frontend | `dev` | `type: 설명 (#번호)` | lefthook(`pnpm install` 때 자동 설치) |
@@ -399,6 +399,7 @@ git push -u origin hotfix/130-revert-login
 ```
 
 - 운영에서 되돌렸다면 [process/release.md](release.md) "hotfix" 절차에 따라 `dev` 역머지 PR까지 올려야 합니다. 역머지하지 않으면 다음 릴리스 때 되돌린 변경이 운영에 다시 올라갑니다.
+- `dev`가 없는 저장소는 역머지하지 않습니다. product-infra는 되돌린 PR을 머지한 뒤 `main`에서 적용합니다.
 - `git revert`가 "empty"나 충돌로 멈추면 시작 브랜치가 맞는지 다시 확인합니다. 되돌릴 변경이 그 브랜치에 없으면 비어 있다고 나옵니다. `git revert --abort`로 취소하고 2단계부터 다시 진행합니다.
 
 4. PR 제목은 대상 브랜치에 맞춰 적습니다.

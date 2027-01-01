@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-27
+> 최종 검토일: 2027-01-01
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -44,7 +44,8 @@
   - 릴리스: `dev` → `main` PR
   - hotfix: `hotfix/*` → `main` PR
 - 그 밖의 브랜치(`feat/*`, `fix/*` 등)에서 `main`으로 PR을 올리지 않는다. 운영에 바로 반영해야 하는 변경은 반드시 `main`에서 `hotfix/*` 브랜치를 만들어 올린다.
-- 예외: `main`만 쓰는 저장소(engineering-playbook, backend-docs, frontend_recruiting_admin)는 `dev` 없이 모든 PR을 `main` 대상으로 올린다. 위 두 경로 규칙은 적용하지 않는다.
+- 예외: `main`만 쓰는 저장소(product-infra, engineering-playbook, backend-docs, frontend_recruiting_admin)는 `dev` 없이 모든 PR을 `main` 대상으로 올린다. 위 두 경로 규칙은 적용하지 않는다.
+  - product-infra의 장애 hotfix는 `hotfix/*` 브랜치에서 올리며 역머지하지 않는다(`products/infra.md` "인프라 hotfix 경로").
 - 저장소별 브랜치 모델(기본 브랜치, `dev` 유무)의 원천은 `conventions/repos.md` 하나다. 이 문서와 다르면 `conventions/repos.md`를 따른다.
 - `main` 직접 push는 관리자도 예외 없이 금지한다. 룰셋 우회는 `master` 팀이 PR 머지 때만 쓴다(`conventions/repos.md` "룰셋 표준").
 - 대상 브랜치 규칙은 repo-rule-keeper가 검사한다([issue-pr.md](issue-pr.md) "PR 검사").
