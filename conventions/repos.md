@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-28
+> 최종 검토일: 2027-01-01
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -11,7 +11,7 @@
 
 ## 저장소 현황
 
-2026-11-28 조회 기준이다. 목표 상태(모든 저장소에 repo-rule-keeper 적용, 공개 저장소 룰셋을 "룰셋 표준"대로 설정)와 다른 부분은 "차이"로 표시한다.
+2026-11-28 조회 기준이다. 목표 상태(모든 저장소에 repo-rule-keeper 적용, 공개 저장소 룰셋을 "룰셋 표준"대로 설정)와 다른 부분은 "차이"로 표시한다. product-infra 행은 2027-01-01 `main` 단일 브랜치 전환(결정 0049) 기준이다.
 
 ### 브랜치·커밋·PR 확인
 
@@ -21,7 +21,7 @@
 | frontend | `dev` | `type: 설명 (#번호)`(2026-12-13부터 번호 필수). type은 11종. lefthook 훅 사용 | lint·stylelint·check-types·test·build 통과, UI 변경 시 스크린샷(PR #211에서 통일 템플릿으로 교체) |
 | frontend_admin | `dev` | `type: 설명 (#번호)`. type은 11종(backend와 동일). lefthook `commit-msg` 훅 사용(`npm ci` 때 설치) | lint·format·check-types·build 4종 통과, UI 변경 시 전후 화면 |
 | frontend_recruiting_admin | `main` | 규약 없음(혼재) | 없음 |
-| product-infra | `dev` | `type: 설명 (#번호)`. type은 11종. `commit-msg`·`pre-commit` 훅 사용 | 자기 그룹 파일만 수정, plan의 교체·삭제 0건, 보호 자원 `prevent_destroy`, 시크릿·계정 ID 없음, 계정·자원 ID는 `docs/records/`에만 |
+| product-infra | `main` | `type: 설명 (#번호)`. type은 11종. `commit-msg`·`pre-commit` 훅 사용 | 자기 그룹 파일만 수정, plan의 교체·삭제 0건, 보호 자원 `prevent_destroy`, 시크릿·계정 ID 없음, 계정·자원 ID는 `docs/records/`에만 |
 | backend-docs(비공개) | `main` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 사용 | `build_index`·`build_dbml --lint`, ErrorCode 동기화, 비고·`updated` 갱신 |
 | engineering-playbook | `main` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 사용 | 최종 검토일, 결정 기록, 문서 간 어긋남, 공개 저장소 확인 |
 | design-system | `dev` | `type: 설명 (#번호)`. type은 11종. `commit-msg` 훅 사용 | 개인 정보 없음, 외부 자료 출처·라이선스 |
@@ -42,7 +42,7 @@
 
 ### 템플릿·검사·룰셋·AI 지침 파일
 
-2026-11-29 기준이다(호출 경로는 2026-12-22 기준). 호출 파일·이슈 폼·CODEOWNERS는 기본 브랜치에 먼저 들어가고 `dev`가 기본인 저장소의 `main`에는 다음 릴리스(`dev` → `main`) 때 들어간다.
+2026-11-29 기준이다(호출 경로는 2026-12-22 기준). 호출 파일·이슈 폼·CODEOWNERS는 기본 브랜치에 먼저 들어가고 `dev`가 기본인 저장소의 `main`에는 다음 릴리스(`dev` → `main`) 때 들어간다. product-infra 행은 2027-01-01 전환 기준이다.
 
 | 저장소 | 이슈 폼(`task.yml`) | repo-rule-keeper | 룰셋(우회는 "룰셋 표준"의 우회 허용 저장소 표) | 필수 검사 | CODEOWNERS(기본 브랜치 / `main`) | AI 지침 파일 | 마일스톤 |
 |---|---|---|---|---|---|---|---|
@@ -50,7 +50,7 @@
 | frontend | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `Lint & Type Check`(`main`은 `repo-rule-keeper (main)`만) | 표준 / 표준(#217) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
 | frontend_admin | 있음 | 적용(`dev`) | `dev`·`main` 보호 | `repo-rule-keeper`, `build`, `format`, `lint`, `typecheck` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 미사용 |
 | frontend_recruiting_admin(임시 저장소) | 있음 | 적용(표준 호출 파일, 2026-12-22부터 `.github@v1`) | `main` 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
-| product-infra | 있음 | 적용(`dev`·`main`) | 리뷰 룰셋(`dev`·`main`)과 plan 게이트 룰셋(`dev`·`main`). 둘 다 우회 없음 | 리뷰: `repo-rule-keeper`(`main`은 `(main)`). plan 게이트: `Apply Ready`와 code owner 리뷰(`dev`만) | 문서 제외 전체를 현 기수 엔지니어 팀 / 같음(릴리스 PR #151로 반영) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용(WBS Phase 0~2, SRE P0~P3) |
+| product-infra | 있음 | 적용(`main`) | 리뷰 룰셋(`main 리뷰`)과 plan 게이트 룰셋(`main plan 게이트`). 둘 다 우회 없음 | 리뷰: `repo-rule-keeper`와 code owner 리뷰. plan 게이트: `Apply Ready`(최신 `main` 기준)와 code owner 리뷰 | 문서와 `*.tf`(`bootstrap/`·`versions.tf` 제외) 등을 뺀 파일을 현 기수 엔지니어 팀 / `main`만 있음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 사용(WBS Phase 0~2, SRE P0~P3) |
 | backend-docs(비공개) | 있음(`docs_task.md` 유지) | 적용 | 없음(무료 플랜 비공개라 강제 불가. `direct-push-alert` 감지 워크플로로 보완) | `Generated Files`(표시만) | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
 | engineering-playbook | 있음(`recruiting-season.md`, `incident.md` 유지) | 적용(표준 호출 파일, 2026-12-22부터 로컬 호출 대신) | `main` 보호, `v*` 태그 보호 | `repo-rule-keeper` | 표준(`main`만 있음) | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`) | 미사용 |
 | design-system | 있음 | 적용(`dev`) | `dev`·`main` 보호, `v*` 태그 보호 | `repo-rule-keeper`(`main`은 `(main)`), `Tokens Build` | 표준 / 없음 | `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `CONTRIBUTING.md` | 사용(Phase 0~3) |
@@ -60,8 +60,7 @@
 
 - frontend_recruiting_admin은 임시 저장소다. 28기 최종 발표(2026-12-28)까지 쓰고, 28기 모집이 마무리된 뒤 보관(archive)한다(2027-01 예정, 2026-12-26 PM 결정).
 - repo-rule-keeper 호출 경로(2026-12-22, 결정 0027): 조직 `.github` 저장소의 `@v1`을 부른다.
-  - 전환 완료: product-infra(`dev`), backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook, frontend_recruiting_admin, backend-load-test(`dev`).
-  - product-infra `main`은 다음 릴리스 때 바뀌며 그전까지 playbook `@v2`를 부른다.
+  - 전환 완료: product-infra, backend, frontend, frontend_admin, design-system, backend-docs, engineering-playbook, frontend_recruiting_admin, backend-load-test(`dev`).
 - `main`에 repo-rule-keeper 호출 파일이 없는 저장소는 backend와 frontend_admin이다. design-system은 `v0.2.0` 릴리스(design-system#171, 2026-12-26)로 반영했다.
   - 다음 릴리스 전까지 `main` 대상 hotfix PR에서 `repo-rule-keeper (main)` 상태가 생기지 않으므로 `master` 우회로 머지하고 PR에 사유 댓글을 남긴다.
 - AI 지침 파일에는 견본의 표식 블록 2개와 저장소 고유 규칙만 둔 "협업 규칙" 절을 넣고 playbook 규칙 본문은 복사하지 않는다.
@@ -71,7 +70,7 @@
 #### 공통 설정과 예외 저장소
 
 - backend-load-test를 뺀 모든 저장소의 PR 머지 시 브랜치 자동 삭제가 켜져 있다(2026-11-28). 작업 종류 라벨 9종은 표의 저장소 모두에 있다.
-- 기본 브랜치가 `main`인 저장소(engineering-playbook, backend-docs, frontend_recruiting_admin)는 `dev`가 없다. `Closes`는 기본 브랜치를 향한 PR에서만 동작하므로 이 저장소의 일반 PR도 `main` 대상이다(`conventions/git.md` "브랜치 흐름").
+- 기본 브랜치가 `main`인 저장소(product-infra, engineering-playbook, backend-docs, frontend_recruiting_admin)는 `dev`가 없다. `Closes`는 기본 브랜치를 향한 PR에서만 동작하므로 이 저장소의 일반 PR도 `main` 대상이다(`conventions/git.md` "브랜치 흐름").
 - 커밋 훅은 로컬 설정(`git config core.hooksPath .githooks`)을 해야 동작한다. backend 훅은 merge 커밋과 자동 생성 revert 커밋을, frontend 검사 스크립트는 merge 메시지·`git revert` 기본 메시지·`fixup!`·`squash!`·`amend!`를 통과시킨다.
 - 커밋 type은 결정 0022의 11종으로 통일한다(frontend_recruiting_admin 제외).
   - 이슈 번호 필수 여부와 훅 유무는 저장소별로 유지한다(`decisions/0005-title-type-unification.md`, `decisions/0022-commit-type-unification.md`).
@@ -112,7 +111,7 @@
 | backend | Apache-2.0 | `dev`에 적용. `main`은 다음 릴리스 때 반영 |
 | frontend | Apache-2.0 | `dev`에 적용. `main`은 다음 릴리스 때 반영. 제외 자산은 `TRADEMARKS.md`(결정 0038) |
 | frontend_admin | Apache-2.0 | `dev`에 적용. `main`은 다음 릴리스 때 반영. 제외 자산은 `TRADEMARKS.md`, 외부 자료는 `ATTRIBUTIONS.md` |
-| product-infra | Apache-2.0 | `dev`에 적용. `main`은 다음 릴리스 때 반영 |
+| product-infra | Apache-2.0 | `main`에 적용 |
 | design-system | Apache-2.0 | 첫 커밋부터 적용. 제외 자산은 `TRADEMARKS.md`(design-system#169) |
 | engineering-playbook | 문서 CC BY 4.0, 코드 Apache-2.0 | `LICENSE-docs`, `LICENSE` |
 | `.github` | Apache-2.0 | 조직 프로필 이미지는 제외 |
@@ -155,9 +154,10 @@
 - `master`는 기수 번호 없는 고정 팀으로 기수마다 구성원만 바꾸며 룰셋 우회와 code owner를 함께 맡는다.
 - `master` 구성원이 작성한 워크플로 PR은 다른 구성원이 승인한다. 우회를 허용하지 않는 저장소에서는 그 승인을 기다린다.
 - product-infra 예외
-  - 문서(`/docs/`, `*.md`)를 뺀 모든 파일과 `/.github/`(md 포함)의 code owner는 현 기수 엔지니어 팀이다.
-  - `dev` 룰셋이 code owner 리뷰를 강제하므로 서비스운영팀장의 워크플로·인프라 코드 PR도 그 팀의 다른 구성원이 승인한다. `main`은 장애 hotfix 봇 승인을 위해 강제하지 않는다(결정 0036, `products/infra.md` "룰셋과 머지 게이트").
-  - 룰셋을 리뷰 룰셋과 plan 게이트 룰셋(필수 검사 `Apply Ready`)으로 나누며 둘 다 우회가 없다. plan 게이트 룰셋은 `main` strict를 끄고 `dev` strict를 켠다(`products/infra.md` "룰셋과 머지 게이트").
+  - `scripts/`, `tests/`, 검사 설정, `bootstrap/`, `versions.tf`, `*.tfvars`, `/.github/`(md 포함)의 code owner는 현 기수 엔지니어 팀이다.
+  - `*.tf`(`bootstrap/`·`versions.tf` 제외)와 문서(`/docs/`, `*.md`)는 code owner가 없다(결정 0049).
+  - `main` 룰셋이 code owner 리뷰를 강제하므로 서비스운영팀장도 code owner가 있는 파일을 고친 PR은 그 팀의 다른 구성원이 승인한다.
+  - 룰셋을 리뷰 룰셋과 plan 게이트 룰셋(필수 검사 `Apply Ready`)으로 나누며 둘 다 우회가 없다. plan 게이트 룰셋은 strict를 켜 최신 `main` 기준으로 검사한다(`products/infra.md` "룰셋과 머지 게이트").
 
 #### 우회 허용 저장소
 
@@ -306,8 +306,8 @@ minor·patch PR은 봇(조직 GitHub App `dependa-approvebot`)이 승인하고 �
 - 봇은 코드 소유자가 될 수 없어 manifest 파일(의존성 선언 파일)의 CODEOWNERS 줄은 두지 않는다(2026-12-22 제거). 의존성 파일을 바꾸는 사람 PR에도 담당 팀 리뷰가 자동으로 요청되지 않으며 승인 1명은 룰셋이 요구한다.
 - major PR: 처리 담당이 저장소 담당 팀을 리뷰어로 지정하고 다른 팀원의 승인을 받는다(확인 항목과 머지 시점은 아래 "major 업데이트 처리").
 - Actions 업데이트 PR: minor·patch면 봇이 승인하지만 승인 1명 조건만 채운다. `/.github/workflows/` 줄의 워크플로 승인 게이트는 `master`로 유지하므로 처리 담당이 `master` 팀을 리뷰어로 직접 추가한다(2026-12-22 PM 결정).
-- product-infra: 모든 파일에 2nd-infra 코드 소유자가 있으나 `.terraform.lock.hcl`만 뺐다. lock 파일만 바뀐 minor·patch PR(provider 묶음 PR)은 봇 승인과 plan 게이트(`Apply Ready`)로 머지한다.
-  - `versions.tf`·워크플로 등 다른 파일이 함께 바뀌거나 major면 2nd-infra가 승인한다(2026-12-22 PM 결정, product-infra#260).
+- product-infra: 2nd-infra 코드 소유자 범위에서 `.terraform.lock.hcl`을 뺐다(문서와 `.tf`의 범위는 위 "워크플로 파일 리뷰"). lock 파일만 바뀐 minor·patch PR(provider 묶음 PR)은 봇 승인과 plan 게이트(`Apply Ready`)로 머지한다.
+  - `versions.tf`·워크플로 등 code owner가 있는 파일이 함께 바뀌거나 major면 2nd-infra가 승인한다(2026-12-22 PM 결정, product-infra#260).
 - engineering-playbook: Actions 업데이트만 받는다. minor·patch는 봇이 승인하지만 워크플로 파일이 바뀌므로 위 "Actions 업데이트 PR"대로 `master` 승인도 받는다.
 - backend-docs: Actions 업데이트만 받으며 승인 봇을 두지 않는다("룰셋 표준"). 비공개 무료 플랜이라 CODEOWNERS 자동 요청이 없어 처리 담당이 리뷰어를 직접 지정한다.
 - 버전 업데이트 PR 처리: 담당은 저장소 담당 팀이며 일반 버전 PR은 주간 스프린트에서 리뷰한다.
@@ -338,6 +338,9 @@ major 버전을 들이는 모든 PR에 적용한다(2026-12-23 PM 결정, `decis
   - B·C·D는 릴리스 PR(`dev` → `main`)이 열려 있는 동안, 배포 금지 기간, 모집 시즌에는 머지하지 않는다. A는 제한이 없다.
   - B·C·D는 장애 때 원인을 나누기 위해 한 번에 하나씩 머지한다. 앞의 것이 dev에서 확인된 뒤 다음 것을 머지한다.
   - 머지한 B·C·D는 릴리스 PR 본문에 적고 첫 운영 배포 때 처리 담당이 배포 로그와 영향 화면을 확인한다.
+- product-infra는 `dev`와 릴리스 PR이 없다. 이 절과 아래 "되돌리기"의 `dev`는 `main`으로 읽는다.
+  - B·C·D는 앞의 것을 적용해 확인한 뒤 다음 것을 머지하고, 적용 결과는 PR에 적는다.
+  - 되돌릴 때는 `main` 대상 revert PR을 머지해 적용한다.
 - 배포·롤백 워크플로가 쓰는 Actions(D): PR CI는 이 워크플로를 실행하지 않고 비운영 배포 환경도 없으므로 첫 실행이 운영 배포다.
   - 다른 B·C·D나 배포 방식을 바꾸는 변경 없이 배포 금지 기간이 아닌 평시에 단독 릴리스로 내보낸다.
   - 릴리스에는 dev의 변경이 모두 들어가므로 dev에만 있는 B·C·D와 배포 방식 변경을 먼저 릴리스한 뒤 머지한다. 머지한 뒤에는 이 릴리스가 끝날 때까지 다른 B·C·D와 배포 방식 변경을 dev에 머지하지 않는다.

@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-31
+> 최종 검토일: 2027-01-01
 > 적용 범위: backend, frontend, frontend_admin, product-infra
 > 상태: 확정
 
@@ -17,6 +17,7 @@
 | 4 | 머지. 이후 저장소별 배포 자동 실행 | Product Engineer |
 | 5 | 배포 결과 확인 | Product Engineer |
 
+- product-infra는 `main` 브랜치만 써서 이 절차와 릴리스 PR이 없습니다. 작업 브랜치에서 `main`으로 PR을 올려 머지한 뒤 `main`에서 운영에 적용합니다(`products/infra.md` "변경 절차").
 - 1단계 조건: 릴리스할 변경이 QA 대상이면 `process/dev-cycle.md` "큰 작업의 완료 QA"를 통과해야 합니다.
 - QA 결과 위치: 상위 GitHub 이슈 댓글에 남기고 2단계 PR의 검증 결과와 운영 배포 승인 요청에 그 링크를 적습니다.
 - 리뷰어 수와 승인 수: 승인 1명이 필요합니다(`conventions/code-review.md`).
@@ -78,7 +79,7 @@
 - hotfix 승인 권한: 장애 hotfix는 조건을 갖추면 봇이 승인하고 복구 뒤 사후 리뷰를 받습니다(`conventions/code-review.md` "장애 hotfix PR"). 그 밖에는 리뷰어 1명이 승인합니다. 작성자는 승인할 수 없고 승인 없이 머지하지 않습니다.
 - hotfix PR의 첫 응답 기한은 당일입니다(`conventions/code-review.md`).
 - hotfix도 머지 후 아래 "운영 배포 승인"을 거쳐야 운영에 반영됩니다.
-- product-infra는 `products/infra.md` "룰셋과 머지 게이트"의 hotfix 경로를 따릅니다.
+- product-infra는 `dev`가 없어 위 4·5단계와 아래 "dev 역머지 PR"이 없습니다. 머지 뒤 `main`에서 적용하며 `products/infra.md` "인프라 hotfix 경로"를 따릅니다.
 
 hotfix 시작 명령은 저장소 기본 브랜치가 `dev`인 저장소 기준입니다. `main`을 받아 그 위에서 브랜치를 만듭니다.
 
@@ -170,7 +171,7 @@ git push -u origin hotfix/back-merge-main-into-dev
 | backend | `production` | 백엔드 담당 | CodeDeploy 배포 job |
 | frontend | `Production` | 웹사이트 담당 | 이 저장소만 대문자 |
 | frontend_admin | `production` | 관리자 페이지 담당 | 최종 발표(2026-12-28)까지 배포 금지. 워크플로 도입 전 수동 배포는 아래 수동 배포 최소 규칙을 따릅니다 |
-| product-infra | `production` | 인프라 담당 | apply 워크플로(STA-11) 도입 후 사용. 그전에는 로컬 apply |
+| product-infra | `production` | 인프라 담당 | apply 워크플로(STA-11)를 켠 뒤 사용. 그전에는 로컬 apply. `iam`·`database`·`obs`·`bootstrap`은 켠 뒤에도 관리자가 직접 적용 |
 | frontend_recruiting_admin(임시) | `production` | 관리자 페이지 담당 | `main`만 허용. 종료일 2026-12-28 |
 | design-system | 없음 | | git 태그 배포. 앱 반영은 각 앱의 배포 승인을 거칩니다 |
 
@@ -241,7 +242,7 @@ git push -u origin hotfix/back-merge-main-into-dev
 | frontend(웹사이트) | `main` push | `deploy-www.yml` 빌드 → S3 동기화(해시 파일 유지) → `index.html`을 no-cache로 마지막에 교체 → CloudFront 캐시 무효화 | 배포 job의 `production` 환경 | 약 2~3분 | `products/website.md` "배포와 되돌리기" |
 | frontend_recruiting_admin(임시, 서류 평가 앱) | `main` push, 수동 실행(미리 보기 가능) | `deploy.yml` 빌드·검사 → 버킷 전체 백업 → S3 업로드 → CloudFront 캐시 무효화 | 배포 job의 `production` 환경 | 약 1~3분 | `products/admin.md`, 저장소 README |
 | frontend_admin(관리자 콘솔) | 배포 workflow 없음 | 수동 배포만 수행. 위 "저장소별 환경"의 수동 배포 최소 규칙을 따릅니다 | 해당 없음 | 해당 없음 | `products/admin.md` |
-| product-infra | 자동 배포 없음 | 로컬에서 plan 저장 → 승인 → 저장한 plan으로 apply(`scripts/apply-group.sh`) | `products/infra.md` apply 절차 | 해당 없음 | `products/infra.md` |
+| product-infra | `main` 머지 뒤 실행(자동 시작 없음) | apply workflow 또는 로컬 `scripts/apply-group.sh`로 저장한 plan 적용. `iam`·`database`·`obs`·`bootstrap`은 관리자가 직접 적용 | apply workflow는 `production` 환경(위 "운영 배포 승인"의 승인자) | 해당 없음 | `products/infra.md` |
 | design-system | git 태그 | 각 앱이 태그를 받아 그 앱의 배포 경로로 반영 | 각 앱의 배포 승인 | 해당 없음 | `products/design-system.md` |
 
 - 소요 시간은 2026-11~12에 성공한 운영 배포 실행에서 승인 대기 시간을 뺀 대략값입니다.
@@ -355,11 +356,12 @@ BOAZ 전체 일정 중 서비스 운영에 영향을 주는 시기입니다. 상
 | 대상 | 끝나는 시점 | 이유 |
 |---|---|---|
 | backend(API) | 운영진의 서류 평가 종료 | 서버 1대 구성이라 배포 중 재시작이 평가 저장 실패로 이어집니다 |
-| product-infra(인프라 apply) | 운영진의 서류 평가 종료 이후. 그룹별 실제 착수일은 product-infra `docs/records/decisions.md`를 따릅니다(28기: 면접·최종 발표 뒤인 2026-12-28부터) | 평가·면접 기간의 운영 구성을 바꾸지 않습니다. season-down은 계획된 시즌 전환이라 예외입니다 |
+| product-infra(`main` 머지와 운영 적용) | 운영진의 서류 평가 종료 이후. 그룹별 실제 착수일은 product-infra `docs/records/decisions.md`를 따릅니다(28기: 면접·최종 발표 뒤인 2026-12-28부터) | 평가·면접 기간의 운영 구성을 바꾸지 않습니다. season-down은 계획된 시즌 전환이라 예외입니다 |
 | frontend_admin(관리자 콘솔) | 운영진의 서류 평가 종료와 REL-18 완료. 평가 앱을 더 유지하면 그 기간이 끝난 뒤(28기: 최종 발표 뒤인 2026-12-29부터) | 서류 평가 앱이 관리자 콘솔 버킷 루트를 씁니다(위 "서류 평가 기간") |
 | frontend_recruiting_admin(서류 평가 앱, 임시) | 운영진의 서류 평가 종료. 앱은 REL-18에서 종료합니다(28기는 최종 발표까지 유지) | 평가 기간에 운영진이 쓰는 서비스이고 관리자 콘솔과 같은 버킷 루트를 씁니다. 평가 중 문제는 장애 경로로 다룹니다(위 "서류 평가 기간") |
 | frontend(웹사이트) | 서류 모집 마감 | 마감 뒤에는 지원서 접수가 없어 평가와 무관합니다 |
 
+- product-infra는 릴리스가 없으므로 배포 금지 기간의 "릴리스 금지"는 `main` 머지와 운영 적용 금지를 뜻합니다. 승인 조건은 같고 예외는 `products/infra.md` "동결"을 따릅니다.
 - season-down(인프라 축소)은 서류 모집 마감 뒤 24시간 안에 진행하며 배포 금지 해제와 연동하지 않습니다.
 - 해제 시점과 권한: 시즌 판단자가 시즌 이슈 기록을 확인한 뒤 해제합니다(`process/recruiting-season.md` 웹사이트 P6 REL-22, 나머지 P7 REL-21).
   - 웹사이트는 서류 모집 마감과 제출 건수 대조(P6)가 기록된 뒤 해제합니다.

@@ -1,5 +1,5 @@
 > 담당 역할: PM
-> 최종 검토일: 2026-12-27
+> 최종 검토일: 2027-01-01
 > 적용 범위: 5개 Product 전체
 > 상태: 확정
 
@@ -86,7 +86,7 @@ PM 결정(2026-11-29)에 따른 기준이다. 기본 권한이 Read이므로 쓰
 - 비상 절차: 장애 hotfix를 봇도, 작성자가 아닌 사람(code owner가 필요하면 다른 code owner)도 승인할 수 없을 때만 적용한다(`conventions/repos.md` "룰셋 표준").
   - Owner가 해당 룰셋을 잠시 고쳐 머지하고 바로 되돌린다. 이 변경은 감사 로그에 남는다.
   - PR과 장애·작업 이슈에 사유·변경 내용·되돌린 시각을 기록한다.
-- product-infra 예외: 문서(`/docs/`, `*.md`)를 뺀 모든 파일과 `/.github/`의 code owner는 `master`가 아닌 현 기수 엔지니어 팀이며 새 팀에 product-infra 쓰기 권한이 있어야 한다.
+- product-infra 예외: 문서(`/docs/`, `*.md`)와 `*.tf`(`bootstrap/`·`versions.tf` 제외), `.terraform.lock.hcl` 등을 뺀 파일과 `/.github/`의 code owner는 `master`가 아닌 현 기수 엔지니어 팀이며 새 팀에 product-infra 쓰기 권한이 있어야 한다.
 - `master`는 2명으로 둔다. 워크플로 파일을 고치는 `main` hotfix(예: 모집 기간 배포 설정 수정)는 code owner 승인이 필요하다. 1명이면 그 사람이 작성자일 때 승인할 사람이 없어 머지할 수 없지만 2명이면 작성자가 아닌 구성원이 승인한다.
 - 접수 기간 승인자 구성: `master` 구성원 중 한 명이 hotfix 작성자이면 다른 한 명이 code owner 승인을 한다. 다른 한 명이 응답할 수 없을 때만 위 비상 절차를 쓴다.
 - 저장소 Admin은 Owner에게만 둔다. 저장소 Admin은 룰셋과 운영 배포 승인 설정을 바꿀 수 있어 팀에 주면 `master`만 우회하는 설계를 무력화한다.

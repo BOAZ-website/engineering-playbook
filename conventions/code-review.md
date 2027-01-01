@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2026-12-27
+> 최종 검토일: 2027-01-01
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -115,9 +115,10 @@
 | 이슈 | 같은 저장소의 열린 `[Hotfix]` 이슈 1개를 본문에 `Closes #번호`로 연결한다 |
 | 파일 | `.github/`와 `CODEOWNERS`를 고치지 않는다. product-infra는 `.tf`·`.tfvars`·`.md`만 고친다 |
 
+- product-infra는 봇이 승인해도 code owner가 있는 `bootstrap/`, `versions.tf`, `*.tfvars`를 고쳤으면 현 기수 엔지니어 팀 승인이 더 필요하다. 봇 승인만으로 머지되는 파일은 그 밖의 `.tf`와 `.md`다(결정 0049).
 - hotfix에 해당하는지는 `process/release.md` "hotfix"의 기준(운영 장애, 데이터 손상 위험, 보안 문제)으로 작성자가 판단한다. 봇은 형식만 확인한다.
 - 배포 금지 기간의 장애가 아닌 변경은 본문에 "장애 아님"을 적고 PM 승인을 받는다. 봇은 승인하지 않는다.
-- 필수 검사는 그대로 통과해야 한다. backend와 frontend는 운영 반영에 `process/release.md` "운영 배포 승인"이, product-infra는 `dev` 역머지 승인과 apply 절차가 따로 필요하다(`products/infra.md` "인프라 hotfix 경로").
+- 필수 검사는 그대로 통과해야 한다. backend와 frontend는 운영 반영에 `process/release.md` "운영 배포 승인"이, product-infra는 머지 뒤 `main`에서 적용하는 절차가 따로 필요하다(`products/infra.md` "인프라 hotfix 경로").
 - 사후 리뷰: 리뷰어를 지정해 두고 지정된 리뷰어가 복구 뒤 24시간 안에 코드와 hotfix 해당 여부를 확인해 PR에 남긴다. 장애가 아니었으면 되돌릴지 함께 정한다.
 - 이슈를 나중에 연결했거나 제목·본문을 고쳤으면 PR을 닫았다가 다시 열어 봇을 다시 실행한다.
 - 봇이 승인하지 않거나 멈추면 사람이 승인한다.
