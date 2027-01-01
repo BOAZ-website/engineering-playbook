@@ -98,7 +98,7 @@
   - 출시 차단 결함이 있거나 필수 항목이 실패·미검증·결과 없음이면 상위 이슈를 닫지 않고 다음 작업으로 넘어가지 않습니다. 수정 PR로 고친 뒤 다시 QA합니다.
 - 이 저장소는 `main` 하나만 씁니다. `dev` 브랜치와 릴리스 PR(`dev` → `main`)은 없습니다(결정 0049).
 - 머지한 변경을 적용하지 못하면 되돌리는 PR을 올립니다. 동결 기간은 아래 "동결"을 따릅니다.
-- apply workflow는 `production` environment에서 `2nd-PMO` 팀원이 approve해야 운영에 적용합니다.
+- apply workflow는 `production` environment의 승인자가 approve해야 운영에 적용합니다. 승인자는 `process/release.md` "운영 배포 승인"의 기수별 승인자입니다(26&27기 `2nd-PMO`).
   - `iam`·`database`·`obs`·`bootstrap`은 관리자가 직접 적용합니다. 그 밖의 예외는 product-infra `docs/wbs/11-sta.md` STA-11을 따릅니다.
   - workflow를 켜기 전(product-infra#373)에는 apply 권한자가 `scripts/apply-group.sh`로 적용합니다.
 - 읽기 전용 권한자는 plan과 PR까지 수행하고 머지·apply는 apply 권한자에게 요청합니다.
@@ -115,14 +115,14 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86)에 따라 룰셋을 
 |---|---|---|---|
 | `main 리뷰` | main | 공통 표준과 같음(PR 필수, 승인 1명, 새 커밋 시 승인 무효화, 대화 해결, merge commit만, 강제 push·삭제 금지). code owner 리뷰 필수. 필수 검사 `repo-rule-keeper` | 없음 |
 | `main plan 게이트` | main | 필수 검사 `Apply Ready`(plan + `plan_gate.py`, 출처 GitHub Actions), strict 켬(최신 `main` 기준), code owner 리뷰 필수(승인 수 0, code owner만), 강제 push·삭제 금지 | 없음(`master`·Owner 포함) |
-| code owner 범위 | 문서와 `*.tf`를 뺀 파일 | CODEOWNERS의 `*`는 현 기수 엔지니어 팀. `*.tf`·`/docs/`·`*.md`·`.terraform.lock.hcl`은 code owner 없음. `/bootstrap/`, `versions.tf`, `/.github/`(md 포함)는 다시 보호 | - |
+| code owner 범위 | 문서와 `*.tf`를 뺀 파일 | CODEOWNERS의 `*`는 현 기수 엔지니어 팀. `*.tf`·`/docs/`·`*.md`·`.terraform.lock.hcl`은 code owner 없음. `/bootstrap/`(`.terraform.lock.hcl` 제외), `versions.tf`, `/.github/`(md 포함)는 다시 보호 | - |
 
 - code owner 범위
   - `*.tf`는 봇이 승인한 장애 hotfix가 머지되도록 뺐습니다. GitHub는 hotfix에서만 code owner를 뺄 수 없어 모든 PR에 적용됩니다.
   - `bootstrap/`(CI·apply 역할과 state)과 `versions.tf`(provider 버전)는 계속 엔지니어 팀 승인이 필요합니다.
   - `*`의 현 기수 엔지니어 팀: 26&27기 `2nd-infra`, 27&28기 `3rd-engineer`, 28&29기 `4th-engineer`
   - 다른 저장소는 `master`가 code owner이지만 product-infra는 현 기수 엔지니어 팀이 맡습니다.
-  - `.terraform.lock.hcl`은 code owner에서 뺍니다(2026-12-22 PM 결정, product-infra#260, `conventions/repos.md` "보안 설정").
+  - `.terraform.lock.hcl`은 `bootstrap/` 안의 파일도 code owner에서 뺍니다(2026-12-22 PM 결정, product-infra#260, `conventions/repos.md` "보안 설정").
     - lock 파일만 바뀐 Dependabot minor·patch PR(provider 묶음 PR)은 엔지니어 팀 승인 없이 봇 승인과 `Apply Ready`로 머지합니다.
     - `bootstrap/.terraform.lock.hcl`이 바뀌면 처리 담당이 로컬 bootstrap plan 결과를 PR 댓글에 남긴 뒤 머지합니다.
     - code owner가 있는 파일이 함께 바뀌거나 major 업데이트면 엔지니어 팀이 승인합니다.
@@ -140,6 +140,7 @@ PM 결정(2026-11-29, 이슈 #82, 룰셋 분리 개정 #86)에 따라 룰셋을 
   - 시즌 뒤 후속 과제는 게이트를 기준 브랜치 코드로 실행하는 신뢰된 실행 경로로 옮겨 기술적으로 강제하는 일입니다. 아직 하지 않았으며 완료돼도 code owner 범위는 더 좁히지 않습니다. Terraform 코드는 plan과 apply 때 직접 실행되므로 리뷰가 계속 필요합니다.
 - 동작: `master`를 포함한 모든 팀원은 승인 1명과 `Apply Ready`가 필요합니다. 장애 hotfix는 봇 승인으로 대신할 수 있습니다. CI 장애로 `Apply Ready`가 돌지 못하면 누구도 머지할 수 없습니다.
 - 비상 시(`conventions/repos.md` "룰셋 표준") Owner는 리뷰 룰셋만 잠시 고치고 plan 게이트 룰셋은 고치지 않습니다.
+  - 그래서 code owner가 있는 파일을 고친 PR은 비상 때도 엔지니어 팀 승인이 필요합니다. 승인할 사람이 없으면 아래 "인프라 hotfix 경로"처럼 콘솔·런북으로 먼저 복구하고 사후 PR을 올립니다.
 
 ### 인프라 hotfix 경로
 

@@ -43,7 +43,7 @@
 | 리뷰 | 일반 PR은 승인 1명. 장애 hotfix는 지금 조건대로 봇 승인으로 대신하고 24시간 안에 사후 리뷰 |
 | code owner | `*.tf`와 문서는 없음. `bootstrap/`, `versions.tf`, `*.tfvars`, `scripts/`, `tests/`, 검사 설정, `.github/`는 현 기수 엔지니어 팀 |
 | 룰셋 | `main 리뷰`, `main plan 게이트` 2개. 우회 없음. `Apply Ready` 필수, 최신 `main` 기준 |
-| 적용 | apply workflow는 `production` environment에서 `2nd-PMO` 팀 approve. `iam`·`database`·`obs`·`bootstrap`은 관리자가 직접 적용 |
+| 적용 | apply workflow는 `production` environment에서 그 기수의 승인자가 approve(26&27기 `2nd-PMO`). `iam`·`database`·`obs`·`bootstrap`은 관리자가 직접 적용 |
 
 - 운영 규칙은 `products/infra.md` "변경 절차"와 "룰셋과 머지 게이트"에 둔다.
 

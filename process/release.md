@@ -242,7 +242,7 @@ git push -u origin hotfix/back-merge-main-into-dev
 | frontend(웹사이트) | `main` push | `deploy-www.yml` 빌드 → S3 동기화(해시 파일 유지) → `index.html`을 no-cache로 마지막에 교체 → CloudFront 캐시 무효화 | 배포 job의 `production` 환경 | 약 2~3분 | `products/website.md` "배포와 되돌리기" |
 | frontend_recruiting_admin(임시, 서류 평가 앱) | `main` push, 수동 실행(미리 보기 가능) | `deploy.yml` 빌드·검사 → 버킷 전체 백업 → S3 업로드 → CloudFront 캐시 무효화 | 배포 job의 `production` 환경 | 약 1~3분 | `products/admin.md`, 저장소 README |
 | frontend_admin(관리자 콘솔) | 배포 workflow 없음 | 수동 배포만 수행. 위 "저장소별 환경"의 수동 배포 최소 규칙을 따릅니다 | 해당 없음 | 해당 없음 | `products/admin.md` |
-| product-infra | `main` 머지 뒤 실행(자동 시작 없음) | apply workflow 또는 로컬 `scripts/apply-group.sh`로 저장한 plan 적용. `iam`·`database`·`obs`·`bootstrap`은 관리자가 직접 적용 | apply workflow는 `production` 환경(`2nd-PMO` 팀) | 해당 없음 | `products/infra.md` |
+| product-infra | `main` 머지 뒤 실행(자동 시작 없음) | apply workflow 또는 로컬 `scripts/apply-group.sh`로 저장한 plan 적용. `iam`·`database`·`obs`·`bootstrap`은 관리자가 직접 적용 | apply workflow는 `production` 환경(위 "운영 배포 승인"의 승인자) | 해당 없음 | `products/infra.md` |
 | design-system | git 태그 | 각 앱이 태그를 받아 그 앱의 배포 경로로 반영 | 각 앱의 배포 승인 | 해당 없음 | `products/design-system.md` |
 
 - 소요 시간은 2026-11~12에 성공한 운영 배포 실행에서 승인 대기 시간을 뺀 대략값입니다.
