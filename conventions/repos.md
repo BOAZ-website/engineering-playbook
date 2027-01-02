@@ -1,5 +1,5 @@
 > 담당 역할: PM | Product Engineer
-> 최종 검토일: 2027-01-01
+> 최종 검토일: 2027-01-02
 > 적용 범위: BOAZ-website 조직의 모든 저장소
 > 상태: 확정
 
@@ -71,6 +71,7 @@
 
 - backend-load-test를 뺀 모든 저장소의 PR 머지 시 브랜치 자동 삭제가 켜져 있다(2026-11-28). 작업 종류 라벨 9종은 표의 저장소 모두에 있다.
 - 기본 브랜치가 `main`인 저장소(product-infra, engineering-playbook, backend-docs, frontend_recruiting_admin)는 `dev`가 없다. `Closes`는 기본 브랜치를 향한 PR에서만 동작하므로 이 저장소의 일반 PR도 `main` 대상이다(`conventions/git.md` "브랜치 흐름").
+- 저장소의 기본 브랜치를 바꾸면 같은 날 조직 Owner가 `doguri-approvebot` 신뢰 정책의 Branch도 새 기본 브랜치로 바꾼다(`process/new-repo.md` 5.2). 바꾸지 않으면 문서 PR 봇 승인이 토큰 발급 오류(401)로 실패한다. 이미 실패한 실행은 정책을 고친 뒤 "Re-run all jobs"로 다시 실행한다.
 - 커밋 훅은 로컬 설정(`git config core.hooksPath .githooks`)을 해야 동작한다. backend 훅은 merge 커밋과 자동 생성 revert 커밋을, frontend 검사 스크립트는 merge 메시지·`git revert` 기본 메시지·`fixup!`·`squash!`·`amend!`를 통과시킨다.
 - 커밋 type은 결정 0022의 11종으로 통일한다(frontend_recruiting_admin 제외).
   - 이슈 번호 필수 여부와 훅 유무는 저장소별로 유지한다(`decisions/0005-title-type-unification.md`, `decisions/0022-commit-type-unification.md`).
